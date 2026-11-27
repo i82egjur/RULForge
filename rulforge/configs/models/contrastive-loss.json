@@ -1,0 +1,60 @@
+{
+  "enc_hidden_dim": 64,
+  "enc_layers": 1,
+  "enc_dropout": 0.226898342313749,
+  "proj_dim": 64,
+  "proj_mlp_hidden": 32,
+  "reg_hidden_dim": 32,
+  "reg_dropout": 0.1075394163139857,
+  "reg_act": "ReLU",
+  "lr": 0.0014302750372935547,
+  "tau": 0.15206535225254367,
+  "pretrain_epochs": 2000,
+  "epochs": 4000,
+  "pretrain_patience": 50,
+  "early_stopping": 200,
+  "scheduler": {
+    "factor": 0.25,
+    "patience": 5,
+    "min_lr": 0.001
+  },
+  "max_grad_norm": 1.0,
+  "unfreeze_epoch": 300,
+  "architectures": {
+    "encoder": "bidirectional_lstm",
+    "projection": "contrastive_projection",
+    "regressor": "contrastive_mlp"
+  },
+  "losses": {
+    "supervised": {
+      "name": "mse"
+    },
+    "validation": {
+      "name": "rmse"
+    },
+    "pretraining": {
+      "name": "supcr",
+      "hyperparameters": {
+        "tau": "$tau"
+      }
+    },
+    "pretraining_validation": {
+      "name": "supcr",
+      "hyperparameters": {
+        "tau": "$tau"
+      }
+    }
+  },
+  "training": {
+    "trainer": "relational",
+    "sampling": "contrastive_loss",
+    "builder": "contrastive_views",
+    "representation_loss": "pretraining",
+    "auxiliary_losses": [
+      "pretraining_validation"
+    ],
+    "fine_tuning": "contrastive_readout",
+    "scheduler": "plateau",
+    "validation_loader": "first"
+  }
+}

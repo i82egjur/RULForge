@@ -1,0 +1,90 @@
+{
+  "epochs": 2000,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "early_stopping": 20,
+  "scheduler": {
+    "factor": 0.25,
+    "patience": 5,
+    "min_lr": 0.0001
+  },
+  "architecture": {
+    "architecture": "SRGAN-S",
+    "dataset": "cmapss",
+    "evidential": false,
+    "dropout": 0.0,
+    "channels_first": true,
+    "hidden_sizes": [
+      30,
+      10
+    ],
+    "generator_hidden_sizes": [
+      200,
+      100
+    ],
+    "noise_dim": 200
+  },
+  "objective": {
+    "lambda_ft": 1.0,
+    "lambda_st": 1.0,
+    "lambda_matching": 0.0,
+    "lambda_generated": 0.0,
+    "evidential_regularization": 1.0,
+    "lambda_neighbor": 0.0,
+    "grad_clip": 1.0
+  },
+  "batch_size": 128,
+  "preprocessing": {
+    "k_neighbors": 5
+  },
+  "architectures": {
+    "model": "gan",
+    "discriminator": "discriminator",
+    "decoder": "conditional_generator",
+    "encoder": "stacked_lstm",
+    "regressor": "sigmoid_linear",
+    "evidential_regressor": "evidential"
+  },
+  "losses": {
+    "supervised": {
+      "name": "mse"
+    },
+    "validation": {
+      "name": "rmse"
+    },
+    "evidential": {
+      "name": "evidential_nll",
+      "hyperparameters": {
+        "regularization": "$objective.evidential_regularization"
+      }
+    },
+    "censored": {
+      "name": "gan_censored",
+      "hyperparameters": {
+        "failure_weight": "$objective.lambda_ft",
+        "censor_weight": "$objective.lambda_st",
+        "matching_weight": "$objective.lambda_matching",
+        "generated_weight": "$objective.lambda_generated"
+      }
+    },
+    "generator": {
+      "name": "mse",
+      "hyperparameters": {
+        "reduction": "sum"
+      }
+    }
+  },
+  "training": {
+    "trainer": "adversarial",
+    "sampling": "gan",
+    "builder": "gan",
+    "representation_loss": "censored",
+    "auxiliary_losses": [
+      "evidential",
+      "generator"
+    ],
+    "optimization": "alternating",
+    "prediction": "gan",
+    "validation_loader": "first"
+  }
+}

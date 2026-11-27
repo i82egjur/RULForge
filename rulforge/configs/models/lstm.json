@@ -1,0 +1,45 @@
+{
+  "epochs": 500,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "early_stopping": 50,
+  "architecture": {
+    "hidden_size1": 32,
+    "hidden_size2": 64,
+    "dense_size1": 32,
+    "dense_size2": 16,
+    "dropout": 0.2
+  },
+  "scheduler": {
+    "factor": 0.5,
+    "patience": 5,
+    "min_lr": 0.0001
+  },
+  "max_grad_norm": 1.0,
+  "preprocessing": {
+    "exponential_smoothing": false,
+    "smoothing_span": 40,
+    "seed": 42
+  },
+  "architectures": {
+    "model": "recurrent_rul",
+    "encoder": "stacked_lstm",
+    "regressor": "recurrent_mlp"
+  },
+  "losses": {
+    "supervised": {
+      "name": "mse"
+    },
+    "validation": {
+      "name": "rmse"
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "lstm",
+    "builder": "recurrent_rul",
+    "objective": "point",
+    "scheduler": "plateau",
+    "skip_singletons": true
+  }
+}

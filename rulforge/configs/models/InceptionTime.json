@@ -1,0 +1,46 @@
+{
+  "epochs": 1,
+  "lr": 0.0001,
+  "batch_size": 15,
+  "early_stopping": null,
+  "preprocessing": {
+    "normalize_rul": false,
+    "step": 1
+  },
+  "architecture": {
+    "nb_filters": 32,
+    "use_residual": true,
+    "use_bottleneck": true,
+    "depth": 6,
+    "kernel_size": 41,
+    "bottleneck_size": 32,
+    "inception_number": 3
+  },
+  "architectures": {
+    "model": "InceptionTime",
+    "encoder": "inception_time",
+    "regressor": {
+      "name": "linear",
+      "hyperparameters": {
+        "activation": "relu",
+        "glorot_init": true
+      }
+    }
+  },
+  "losses": {
+    "supervised": {
+      "name": "mae"
+    },
+    "validation": {
+      "name": "mae"
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "lstm",
+    "builder": "catalog_model",
+    "objective": "point",
+    "validation": "objective",
+    "optimizer": "sgd"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "teacher_epochs": 10,
+  "teacher_lr": 0.001,
+  "lr": 0.0001,
+  "alpha": 0.5,
+  "architecture": {
+    "teacher": {
+      "hidden_dim": 64,
+      "num_layers": 4,
+      "dense_dim": 32
+    },
+    "student": {
+      "hidden_dim": 32,
+      "num_layers": 2
+    }
+  },
+  "preprocessing": {
+    "exponential_smoothing": false,
+    "smoothing_span": 40,
+    "seed": 42
+  },
+  "architectures": {
+    "teacher": "teacher",
+    "student": "student",
+    "teacher_encoder": "last_state_lstm",
+    "teacher_regressor": "dense_column",
+    "encoder": "last_state_lstm",
+    "regressor": "linear"
+  },
+  "losses": {
+    "teacher": {
+      "name": "mse"
+    },
+    "supervised": {
+      "name": "mse"
+    },
+    "distillation": {
+      "name": "mse"
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "lstm",
+    "builder": "distillation",
+    "objective": "distillation"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "graph_batch_size": 160,
+  "lr": 0.001,
+  "early_stopping": 50,
+  "graph_training": {
+    "num_epochs": 81,
+    "weight_decay": 0.0001
+  },
+  "architecture": {
+    "num_nodes": null,
+    "time_length": null,
+    "kernel_size": 6
+  },
+  "graph_seed": 0,
+  "architectures": {
+    "model": "ST_Conv",
+    "regressor": "linear"
+  },
+  "losses": {
+    "supervised": {
+      "name": "mse"
+    },
+    "validation": {
+      "name": "mse"
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "graph",
+    "builder": "graph",
+    "objective": "graph",
+    "graph_contract": "ST_Conv"
+  }
+}

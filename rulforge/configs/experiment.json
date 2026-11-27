@@ -1,0 +1,51 @@
+{
+  "datasets": [
+    "FEMTO1",
+    "FEMTO2",
+    "FEMTO3",
+    "XJU1",
+    "XJU2",
+    "XJU3"
+  ],
+  "models": [
+    "temporal_loss"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "censor_fractions": {
+    "1": [
+      0.0
+    ],
+    "2": [
+      0.0,
+      0.5
+    ],
+    "3": [
+      0.0,
+      0.5,
+      0.99
+    ],
+    "4": [
+      0.0,
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "default_censor_fractions": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    0.99
+  ],
+  "validation_fraction": 0.3,
+  "validation_fraction_threshold": 5,
+  "fd001_train_only_scaling": true
+}

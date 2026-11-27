@@ -1,0 +1,50 @@
+div.body {
+    min-width: 0;
+}
+
+div.body table.docutils {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+table.docutils td, table.docutils th {
+    vertical-align: top;
+}
+
+code.literal {
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 870px) {
+    div.sphinxsidebar {
+        display: block;
+    }
+
+    div.body {
+        padding: 1rem;
+    }
+}
+
+div.sphinxsidebarwrapper {
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+}
+
+details {
+    margin-block: 1rem;
+}
+
+details > summary {
+    cursor: pointer;
+}
+
+@media screen and (max-width: 875px) {
+    div.sphinxsidebarwrapper {
+        max-height: none;
+    }
+
+    div.sphinxsidebar > div.sphinxsidebarwrapper {
+        padding-inline: 0.75rem;
+    }
+}

@@ -1,0 +1,42 @@
+{
+  "lr": 0.000857,
+  "batch_size": 100,
+  "weight_decay": 0.0,
+  "early_stopping": 20,
+  "max_grad_norm": 15.0,
+  "optimizer": {
+    "betas": [
+      0.95,
+      0.999
+    ]
+  },
+  "inference": {
+    "draws": 20,
+    "variance_convention": "sample"
+  },
+  "losses": {
+    "supervised": {
+      "name": "gaussian_nll",
+      "hyperparameters": {
+        "min_scale": 0.0,
+        "full": true
+      }
+    },
+    "elbo": {
+      "name": "negative_weight_elbo"
+    },
+    "mean_pretraining": {
+      "name": "mse"
+    }
+  },
+  "bayesrul": {
+    "method": "lrt",
+    "clip_kind": "value",
+    "posterior": {
+      "prior_scale": 0.138793,
+      "initial_scale": 0.001351,
+      "training_draws": 1,
+      "pretrain_epochs": 5
+    }
+  }
+}

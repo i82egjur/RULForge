@@ -1,0 +1,80 @@
+{
+  "epochs": 4000,
+  "early_stopping": 30,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "encoder_lr": 1e-06,
+  "pretrain_epochs": 100,
+  "pretrain_patience": 20,
+  "pretrain_lr": 0.001,
+  "pretrain_weight_decay": 1e-05,
+  "architecture": {
+    "encoder": {
+      "num_layers_1_lstm": 3,
+      "num_hidden_1_lstm": 64,
+      "num_hidden2_lstm": 4,
+      "attention_size": 4,
+      "dropout": 0.1
+    }
+  },
+  "scheduler": {
+    "factor": 0.5,
+    "patience": 5,
+    "min_lr": 0.0001
+  },
+  "unfreeze_epoch": 10,
+  "encoder_lr_step": 10,
+  "encoder_lr_gamma": 1.25,
+  "max_grad_norm": 1.0,
+  "temporal_objective": {
+    "min_delta": 0.05,
+    "max_delta": 1.0,
+    "eps": 1e-08,
+    "max_pairs": 2048,
+    "fair_latent": false,
+    "lambda_reg": 5.0
+  },
+  "batch_size": 64,
+  "architectures": {
+    "encoder": "diffusion_lstm",
+    "regressor": "gaussian_linear"
+  },
+  "losses": {
+    "supervised": {
+      "name": "gaussian_nll"
+    },
+    "validation": {
+      "name": "gaussian_crps",
+      "hyperparameters": {
+        "min_scale": 1e-06
+      }
+    },
+    "pretraining": {
+      "name": "temporal_displacement_crps",
+      "hyperparameters": {
+        "eps": "$temporal_objective.eps",
+        "lambda_reg": "$temporal_objective.lambda_reg"
+      }
+    },
+    "pretraining_validation": {
+      "name": "temporal_displacement_crps",
+      "hyperparameters": {
+        "eps": "$temporal_objective.eps",
+        "lambda_reg": "$temporal_objective.lambda_reg"
+      }
+    }
+  },
+  "training": {
+    "trainer": "relational",
+    "sampling": "temporal_loss",
+    "builder": "stochastic_temporal",
+    "representation_loss": "pretraining",
+    "auxiliary_losses": [
+      "pretraining_validation"
+    ],
+    "fine_tuning": "scheduled_readout",
+    "optimization": "coordinated",
+    "prediction": "temporal_loss",
+    "validation_loader": "first"
+  }
+}

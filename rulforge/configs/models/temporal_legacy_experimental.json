@@ -1,0 +1,50 @@
+{
+  "enc_hidden_dim": 64,
+  "enc_layers": 1,
+  "enc_dropout": 0.226898342313749,
+  "reg_hidden_dim": 32,
+  "reg_dropout": 0.1075394163139857,
+  "lr": 0.0014302750372935547,
+  "pretrain_epochs": 2000,
+  "epochs": 4000,
+  "pretrain_patience": 20,
+  "early_stopping": 200,
+  "pretrain_weight_decay": 0.0001,
+  "scheduler": {
+    "factor": 0.25,
+    "patience": 5,
+    "min_lr": 0.001
+  },
+  "max_grad_norm": 1.0,
+  "architectures": {
+    "model": "temporal_pooling_rul",
+    "encoder": "bidirectional_lstm",
+    "regressor": "dense_column"
+  },
+  "losses": {
+    "supervised": {
+      "name": "mse"
+    },
+    "validation": {
+      "name": "rmse"
+    },
+    "pretraining": {
+      "name": "temporal_pairwise_crps"
+    },
+    "pretraining_validation": {
+      "name": "temporal_pairwise_crps"
+    }
+  },
+  "training": {
+    "trainer": "relational",
+    "sampling": "contrastive_loss",
+    "builder": "legacy_temporal",
+    "representation_loss": "pretraining",
+    "auxiliary_losses": [
+      "pretraining_validation"
+    ],
+    "fine_tuning": "selected",
+    "scheduler": "plateau",
+    "validation_loader": "first"
+  }
+}

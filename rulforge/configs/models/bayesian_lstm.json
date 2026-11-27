@@ -1,0 +1,57 @@
+{
+  "epochs": 100,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "early_stopping": 25,
+  "architecture": {
+    "hidden_dim": 32,
+    "dense_size1": 32,
+    "dense_size2": 16,
+    "min_std": 0.0001,
+    "flipout": {
+      "prior_std": 1.0,
+      "initial_rho": -5.0
+    }
+  },
+  "scheduler": {
+    "factor": 0.5,
+    "patience": 5,
+    "min_lr": 0.0001
+  },
+  "inference": {
+    "draws": 50
+  },
+  "max_grad_norm": 1.0,
+  "kl_weight": 1e-06,
+  "validation_draws": 10,
+  "preprocessing": {
+    "exponential_smoothing": false,
+    "smoothing_span": 40,
+    "seed": 42
+  },
+  "architectures": {
+    "model": "bayesian_rul",
+    "encoder": "bayesian_lstm",
+    "regressor": "bayesian_mlp"
+  },
+  "losses": {
+    "supervised": {
+      "name": "bayesian_gaussian",
+      "hyperparameters": {
+        "kl_weight": "$kl_weight"
+      }
+    },
+    "validation": {
+      "name": "rmse"
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "lstm",
+    "builder": "bayesian_rul",
+    "objective": "bayesian",
+    "scheduler": "plateau",
+    "skip_singletons": true,
+    "prediction": "bayesian_lstm"
+  }
+}

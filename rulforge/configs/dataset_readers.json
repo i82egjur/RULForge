@@ -1,0 +1,194 @@
+{
+  "FD001": {
+    "reader": "CmapssReader",
+    "graph_window_size": 50,
+    "options": {
+      "fd": 1,
+      "window_size": 30,
+      "max_rul": null,
+      "percent_fail_runs": 1
+    }
+  },
+  "FD002": {
+    "reader": "CmapssReader",
+    "graph_window_size": 50,
+    "options": {
+      "fd": 2,
+      "window_size": 30,
+      "max_rul": null
+    }
+  },
+  "FD003": {
+    "reader": "CmapssReader",
+    "graph_window_size": 50,
+    "options": {
+      "fd": 3,
+      "window_size": 30,
+      "max_rul": null
+    }
+  },
+  "FD004": {
+    "reader": "CmapssReader",
+    "graph_window_size": 50,
+    "options": {
+      "fd": 4,
+      "window_size": 30,
+      "max_rul": null
+    }
+  },
+  "NCMAPSS1": {
+    "reader": "NCmapssReader",
+    "options": {
+      "fd": 1,
+      "resolution_seconds": 1,
+      "window_size": 100,
+      "max_rul": null
+    }
+  },
+  "NCMAPSS2": {
+    "reader": "NCmapssReader",
+    "options": {
+      "fd": 2,
+      "resolution_seconds": 1,
+      "window_size": 100,
+      "max_rul": null
+    }
+  },
+  "NCMAPSS3": {
+    "reader": "NCmapssReader",
+    "options": {
+      "fd": 3,
+      "resolution_seconds": 1,
+      "window_size": 100,
+      "max_rul": null
+    }
+  },
+  "NCMAPSS4": {
+    "reader": "NCmapssReader",
+    "options": {
+      "fd": 4,
+      "resolution_seconds": 1,
+      "window_size": 100,
+      "max_rul": null
+    }
+  },
+  "NCMAPSS5": {
+    "reader": "NCmapssReader",
+    "options": {
+      "fd": 5,
+      "resolution_seconds": 1,
+      "window_size": 100,
+      "max_rul": null
+    }
+  },
+  "NCMAPSS6": {
+    "reader": "NCmapssReader",
+    "options": {
+      "fd": 6,
+      "resolution_seconds": 1,
+      "window_size": 100,
+      "max_rul": null
+    }
+  },
+  "NCMAPSS7": {
+    "reader": "NCmapssReader",
+    "options": {
+      "fd": 7,
+      "resolution_seconds": 1,
+      "window_size": 100,
+      "max_rul": null
+    }
+  },
+  "FEMTO1": {
+    "reader": "FemtoReader",
+    "options": {
+      "fd": 1,
+      "run_split_dist": {
+        "dev": [
+          1
+        ],
+        "val": [
+          2
+        ],
+        "test": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  },
+  "FEMTO2": {
+    "reader": "FemtoReader",
+    "options": {
+      "fd": 2,
+      "run_split_dist": {
+        "dev": [
+          1
+        ],
+        "val": [
+          2
+        ],
+        "test": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  },
+  "FEMTO3": {
+    "reader": "FemtoReader",
+    "options": {
+      "fd": 3,
+      "run_split_dist": {
+        "dev": [
+          1
+        ],
+        "val": [
+          2
+        ],
+        "test": [
+          3
+        ]
+      }
+    }
+  },
+  "XJU1": {
+    "reader": "XjtuSyReader",
+    "options": {
+      "fd": 1
+    }
+  },
+  "XJU2": {
+    "reader": "XjtuSyReader",
+    "options": {
+      "fd": 2
+    }
+  },
+  "XJU3": {
+    "reader": "XjtuSyReader",
+    "options": {
+      "fd": 3
+    }
+  },
+  "MILLING": {
+    "reader": "MillingReader",
+    "options": {}
+  },
+  "CNC_MILLING": {
+    "reader": "CNCMillingReader",
+    "options": {}
+  },
+  "MILLING_PHM1": {
+    "reader": "MillingPHM",
+    "options": {
+      "fd": 1,
+      "window_size": 30
+    }
+  }
+}

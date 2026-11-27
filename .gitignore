@@ -1,0 +1,25 @@
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Environments and credentials
+.env
+.venv/
+venv/
+
+# Datasets and checkpoints
+/datasets/
+*.pth
+*.pt
+*.ckpt
+
+# Generated artifacts
+*.log
+/reports/
+/unused_code/
+/docs/_build/
+/experiments/quantum_rul/results/
+/experiments/

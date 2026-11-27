@@ -1,0 +1,50 @@
+{
+  "epochs": 500,
+  "lr": 0.001,
+  "early_stopping": 200,
+  "lambda_pen": 0.5,
+  "max_grad_norm": 1.0,
+  "architecture": {
+    "embed_dim": 128,
+    "hidden_dim": 128,
+    "kernel_size": 5,
+    "dropout": 0.2
+  },
+  "scheduler": {
+    "factor": 0.25,
+    "patience": 5,
+    "min_lr": 1e-05
+  },
+  "preprocessing": {
+    "seed": 40
+  },
+  "architectures": {
+    "model": "siamese",
+    "encoder": "pooled_conv",
+    "regressor": "siamese_mlp"
+  },
+  "losses": {
+    "supervised": {
+      "name": "siamese_mae",
+      "hyperparameters": {
+        "weight": "$lambda_pen"
+      }
+    },
+    "validation": {
+      "name": "siamese_mae",
+      "hyperparameters": {
+        "weight": "$lambda_pen"
+      }
+    }
+  },
+  "training": {
+    "trainer": "relational",
+    "sampling": "siamese",
+    "builder": "siamese",
+    "representation_loss": "supervised",
+    "auxiliary_losses": [],
+    "scheduler": "plateau",
+    "prediction": "siamese",
+    "initial_torch_seed": 42
+  }
+}

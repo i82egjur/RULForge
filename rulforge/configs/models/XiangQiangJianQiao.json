@@ -1,0 +1,61 @@
+{
+  "epochs": 1,
+  "lr": 0.0001,
+  "batch_size": 15,
+  "early_stopping": null,
+  "preprocessing": {
+    "normalize_rul": false,
+    "step": 1
+  },
+  "architecture": {
+    "convolutional_layers": [
+      [
+        10,
+        10
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        10,
+        10
+      ]
+    ],
+    "dropout": 0.5,
+    "dense_dimension": 100,
+    "convolutional_activation": "tanh"
+  },
+  "architectures": {
+    "model": "XiangQiangJianQiao",
+    "encoder": {
+      "name": "temporal_conv",
+      "hyperparameters": {
+        "output_kernel": 3
+      }
+    },
+    "regressor": {
+      "name": "linear",
+      "hyperparameters": {
+        "activation": "relu",
+        "glorot_init": true
+      }
+    }
+  },
+  "losses": {
+    "supervised": {
+      "name": "mae"
+    },
+    "validation": {
+      "name": "mae"
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "lstm",
+    "builder": "catalog_model",
+    "objective": "point",
+    "validation": "objective",
+    "optimizer": "sgd"
+  }
+}

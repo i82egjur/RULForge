@@ -1,0 +1,59 @@
+{
+  "epochs": 1000,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "early_stopping": 150,
+  "architecture": {
+    "latent_dim": 7,
+    "dropout": 0.5,
+    "encoder_hidden_dim": 10,
+    "decoder_hidden_dim": 20,
+    "rul_hidden_dim": 32,
+    "rul_dense_dim": 8
+  },
+  "pretrain_epochs": 1,
+  "pretrain_patience": 15,
+  "kl_weight": 0.01,
+  "scheduler": {
+    "factor": 0.5,
+    "patience": 5,
+    "min_lr": 0.0001
+  },
+  "architectures": {
+    "model": "corrected_cvae",
+    "encoder": "corrected_cvae",
+    "decoder": "corrected_cvae_mlp",
+    "regressor": "corrected_cvae_lstm"
+  },
+  "losses": {
+    "supervised": {
+      "name": "mse"
+    },
+    "validation": {
+      "name": "rmse"
+    },
+    "pretraining": {
+      "name": "variational_mse",
+      "hyperparameters": {
+        "kl_weight": "$kl_weight"
+      }
+    },
+    "pretraining_validation": {
+      "name": "variational_mse",
+      "hyperparameters": {
+        "kl_weight": "$kl_weight"
+      }
+    }
+  },
+  "training": {
+    "trainer": "reconstruction",
+    "sampling": "cvae",
+    "builder": "corrected_cvae",
+    "representation_loss": "pretraining",
+    "auxiliary_losses": [
+      "pretraining_validation"
+    ],
+    "fine_tuning": "selected",
+    "scheduler": "plateau"
+  }
+}

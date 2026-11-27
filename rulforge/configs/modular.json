@@ -1,0 +1,22 @@
+{
+  "epochs": 20,
+  "lr": 0.001,
+  "weight_decay": 0.0,
+  "early_stopping": 10,
+  "max_grad_norm": null,
+  "preprocessing": {
+    "exponential_smoothing": false,
+    "smoothing_span": 40,
+    "normalize_rul": true,
+    "complete_only": false,
+    "step": 1
+  },
+  "architectures": {
+    "encoder": "stacked_lstm",
+    "regressor": "mlp"
+  },
+  "losses": {
+    "supervised": {"name": "mse"},
+    "validation": {"name": "rmse"}
+  }
+}

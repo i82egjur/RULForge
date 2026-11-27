@@ -1,0 +1,36 @@
+{
+  "epochs": 500,
+  "early_stopping": 50,
+  "lr": 0.001574,
+  "optimizer": {"betas": [0.9, 0.999], "eps": 1e-8},
+  "weight_decay": 0.001,
+  "max_grad_norm": null,
+  "batch_size": 250,
+  "evaluation_batch_size": 10000,
+  "architecture": {"activation": "relu", "dropout": 0.0, "bias": true},
+  "architectures": {"model": "gaussian_rul", "encoder": "bayesrul_inception", "regressor": "positive_gaussian"},
+  "training": {"trainer": "supervised", "builder": "gaussian_rul", "sampling": "lstm",
+               "objective": "conditional_gaussian", "prediction": "conditional_gaussian"},
+  "preprocessing": {"exponential_smoothing": false, "smoothing_span": 40, "normalize_rul": false,
+                    "complete_only": false, "step": 1},
+  "inference": {"draws": 1, "variance_convention": "population", "predictive_samples": 0},
+  "evaluation": {
+    "metrics": ["mae", "rmse", "nll", "bayesrul_nll", "crps", "picp", "mpiw", "nmpiw", "rmsce", "sharpness"],
+    "parameters": {"gaussian_approximation": true, "confidence": 0.95, "calibration_bins": 100,
+                   "calibration_type": "interval"}
+  },
+  "losses": {"supervised": {"name": "gaussian_nll", "hyperparameters": {"min_scale": 0.001, "full": false}}},
+  "bayesrul": {
+    "method": "hnn",
+    "seed": 12345,
+    "clip_kind": "norm",
+    "posterior": {
+      "prior_loc": 0.0, "prior_scale": 1.0, "initial_scale": 1.0,
+      "initialize_from_weights": true, "pretrain_epochs": 0, "pretrain_lr": 0.001,
+      "pretrain_weight_decay": 0.001, "training_draws": 1, "normalization": "input_elements",
+      "radial_kl": "analytic"
+    }
+  },
+  "ncmapss_benchmark": {"subsets": [1, 2, 3, 4, 5], "window_size": 30, "window_step": 10, "decimation": 10,
+                        "validation_fraction": 0.1, "split_seed": 0, "max_windows_per_unit": 0}
+}

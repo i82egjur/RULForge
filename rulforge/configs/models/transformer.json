@@ -1,0 +1,47 @@
+{
+  "epochs": 1000,
+  "early_stopping": 200,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "architecture": {
+    "patch_size": 64,
+    "embed_dim": 128,
+    "depth": 2,
+    "num_heads": 4,
+    "head_hidden": 50,
+    "head_output": 10,
+    "dropout": 0.1,
+    "max_positions": 1024,
+    "gating_kernel": 3
+  },
+  "scheduler": {
+    "step_size": 100,
+    "gamma": 0.5
+  },
+  "preprocessing": {
+    "exponential_smoothing": false,
+    "smoothing_span": 40,
+    "seed": 42
+  },
+  "architectures": {
+    "model": "gated_transformer",
+    "regressor": "linear",
+    "encoder": "gated_transformer"
+  },
+  "losses": {
+    "supervised": {
+      "name": "mse"
+    },
+    "validation": {
+      "name": "rmse"
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "lstm",
+    "builder": "gated_transformer",
+    "objective": "point",
+    "scheduler": "step",
+    "validation": "batch_mean"
+  }
+}

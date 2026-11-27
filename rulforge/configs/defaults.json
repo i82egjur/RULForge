@@ -1,0 +1,38 @@
+{
+  "batch_size": 32,
+  "evaluation_batch_size": 64,
+  "feature_extractor": {
+    "features": [
+      "mean",
+      "std",
+      "msra",
+      "rms",
+      "peak_to_peak",
+      "skewness",
+      "kurtosis",
+      "crest_factor",
+      "clearance_factor",
+      "shape_factor",
+      "impulse_factor"
+    ],
+    "patch_size": 64,
+    "sampling_rate": 25600.0,
+    "band": [
+      100.0,
+      1000.0
+    ],
+    "ema_alpha": 0.3,
+    "stft_frame": 16,
+    "spectral_interval": 1,
+    "spectral_band_width": 1
+  },
+  "feature_extraction_enabled": false,
+  "training": {
+    "fine_tuning": "joint",
+    "optimization": "standard"
+  },
+  "evaluation": {
+    "metrics": null,
+    "parameters": {}
+  }
+}

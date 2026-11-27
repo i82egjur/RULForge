@@ -1,0 +1,14 @@
+{
+  "lr": 0.000772,
+  "batch_size": 100,
+  "architecture": {
+    "dropout": 0.241437
+  },
+  "inference": {
+    "draws": 100,
+    "variance_convention": "sample"
+  },
+  "bayesrul": {
+    "method": "mcd"
+  }
+}

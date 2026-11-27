@@ -1,0 +1,5 @@
+{
+  "batch_size": 64,
+  "lr": 0.01,
+  "early_stopping": 10
+}

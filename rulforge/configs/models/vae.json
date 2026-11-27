@@ -1,0 +1,35 @@
+{
+  "num_layers": 4,
+  "base_filters": 64,
+  "latent_dim": 32,
+  "lr": 0.0007821559353410307,
+  "dropout": 0.1,
+  "epochs": 500,
+  "early_stopping": 20,
+  "kernel_size": 3,
+  "encoder": "cnn",
+  "preprocessing": {
+    "exponential_smoothing": false,
+    "smoothing_span": 40,
+    "seed": 42
+  },
+  "architectures": {
+    "model": "cnn_baseline",
+    "encoder": "convolutional",
+    "regressor": "convolutional_mlp"
+  },
+  "losses": {
+    "supervised": {
+      "name": "norm_rmse"
+    },
+    "validation": {
+      "name": "rmse"
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "lstm",
+    "builder": "cnn_baseline",
+    "objective": "cnn_rul"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "graph_batch_size": 160,
+  "lr": 0.001,
+  "early_stopping": 50,
+  "graph_training": {
+    "num_epochs": 81,
+    "weight_decay": 0.0001
+  },
+  "architecture": {
+    "patch_size": 25,
+    "num_patch": 2,
+    "encoder_time_out": 27,
+    "encoder_hidden_dim": 8,
+    "encoder_out_dim": 32,
+    "encoder_conv_kernel": 2,
+    "hidden_dim": 8,
+    "num_sequential": 6,
+    "num_node": null,
+    "num_windows": 2,
+    "pooling_choice": "mean",
+    "decay": 0.7,
+    "moving_window": [
+      2,
+      2
+    ],
+    "stride": [
+      1,
+      2
+    ],
+    "positional_dropout": 0.1,
+    "max_positions": 5000,
+    "encoder_dropout": 0.0
+  },
+  "graph_seed": 0,
+  "architectures": {
+    "model": "FC_STGNN",
+    "regressor": "dense_column"
+  },
+  "losses": {
+    "supervised": {
+      "name": "mse"
+    },
+    "validation": {
+      "name": "mse"
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "graph",
+    "builder": "graph",
+    "objective": "graph",
+    "graph_contract": "FC_STGNN"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "ensemble": {
+    "size": 5,
+    "seed": 12345
+  },
+  "bayesrul": {
+    "method": "de"
+  }
+}

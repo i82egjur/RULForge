@@ -1,0 +1,42 @@
+{
+  "reference_commit": "2943f4d85a1bb71910c100c956b32c3f6b595ceb",
+  "generic_defaults": {
+    "architecture": {"name": "Inception", "activation": "relu", "bias": true, "dropout": 0, "output_size": 2},
+    "nn": {"optimizer": "Adam", "lr": 0.001, "weight_decay": 0.001},
+    "hnn": {"p_dropout": 0, "mc_samples": 0},
+    "mcd": {"p_dropout": null, "mc_samples": 10},
+    "bnn": {"optimizer": "ClippedAdam", "lr": 0.0001, "betas": [0.95, 0.999], "clip_norm": 15,
+            "pretrain_epochs": 0, "mc_samples_train": 1, "mc_samples_eval": 20,
+            "prior_loc": 0, "prior_scale": 1, "q_scale": 1, "dataset_size": null,
+            "fit_context": null, "guide": null},
+    "lrt": {"guide": "normal", "fit_context": "lrt"},
+    "fo": {"guide": "normal", "fit_context": "flipout"},
+    "rad": {"guide": "radial", "fit_context": null},
+    "datamodule": {"batch_size": 100, "test_batch_size": 10000, "num_workers": 12,
+                   "pin_memory": true, "all_dset": false},
+    "trainer": {"min_epochs": 1, "max_epochs": 10, "accelerator": "cpu", "devices": 1,
+                "check_val_every_n_epoch": 1, "deterministic": false},
+    "prediction": {"subset": "val", "checkpoints": "all", "seed": null}
+  },
+  "required_runtime_values": ["net.win_length", "net.n_features", "bnn.dataset_size", "bnn.guide", "mcd.p_dropout",
+                              "hpsearch.study.storage"],
+  "optuna": {
+    "paper_trials_per_method": 60, "study_direction": "minimize",
+    "sampler": {"name": "TPESampler", "seed": 1234, "n_startup_trials": 10},
+    "pruner": {"name": "PatientPruner", "wrapped_pruner": "MedianPruner", "patience": 2},
+    "max_epochs": 20, "disabled_early_stopping": ["mcd", "lrt", "fo", "rad"],
+    "all": {"batch_size": {"type": "categorical", "choices": [100, 250, 500, 1000]}},
+    "hnn_and_mcd": {"target": "validation_nll", "lr": {"type": "float", "low": 0.0001, "high": 0.005, "log": true}},
+    "mcd_extra": {"draws": {"type": "categorical", "choices": [20, 50, 100]},
+                  "dropout": {"type": "float", "low": 0.2, "high": 0.85, "log": false}},
+    "bnn": {"target": "validation_elbo",
+            "lr": {"type": "float", "low": 0.00001, "high": 0.001, "log": true},
+            "pretrain_epochs": {"type": "categorical", "choices": [0, 5]},
+            "training_draws": {"type": "categorical", "choices": [1, 2]},
+            "prior_scale": {"type": "float", "low": 0.01, "high": 0.5, "log": true},
+            "initial_scale": {"type": "float", "low": 0.0001, "high": 0.01, "log": true}}
+  },
+  "benchmark_replicates": {"hnn_runs": 10, "other_single_model_runs": 5, "ensemble_members": 5,
+                           "ensemble_combinations": 5, "combination_seed": 1,
+                           "exact_paper_run_seeds": null, "discarded_hnn_run_ids": null}
+}

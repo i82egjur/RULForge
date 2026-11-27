@@ -1,0 +1,62 @@
+{
+  "epochs": 1,
+  "lr": 0.0001,
+  "batch_size": 15,
+  "early_stopping": null,
+  "preprocessing": {
+    "normalize_rul": false,
+    "step": 1
+  },
+  "architecture": {
+    "n_msblocks": 1,
+    "scales": [
+      2,
+      3
+    ],
+    "n_hidden": 5,
+    "l2": 0.5,
+    "dropout": 0.5,
+    "activation": "relu"
+  },
+  "architectures": {
+    "model": "MultiScaleConvolutional",
+    "encoder": {
+      "name": "multiscale_conv",
+      "hyperparameters": {
+        "convolutional_layers": [
+          [
+            10,
+            10
+          ]
+        ],
+        "output_kernel": 3,
+        "dense_dimension": 64,
+        "dense_activation": "tanh"
+      }
+    },
+    "regressor": {
+      "name": "linear",
+      "hyperparameters": {
+        "activation": "relu",
+        "glorot_init": true
+      }
+    }
+  },
+  "losses": {
+    "supervised": {
+      "name": "mae"
+    },
+    "validation": {
+      "name": "mae"
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "lstm",
+    "builder": "catalog_model",
+    "objective": "point",
+    "validation": "objective",
+    "optimizer": "sgd",
+    "regularization": true
+  }
+}
