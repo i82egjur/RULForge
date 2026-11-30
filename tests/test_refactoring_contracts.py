@@ -1,4 +1,6 @@
 """Characterize scientific and extension contracts exercised by code reduction."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
@@ -7,15 +9,15 @@ import numpy as np
 import torch
 from torch import nn
 
-from rulforge import experiment
+from tools._benchmark import experiment, load_model
 from rulforge.architectures.decoders.convolutional import Decoder
 from rulforge.architectures.encoders.convolutional import Encoder
 from rulforge.data import SensorPartitions
-from rulforge.data.readers.cnc_milling import CNCMillingReader
-from rulforge.data.readers.milling import MillingReader
-from rulforge.trainers import BaseTrainer, LoaderPartitions
-from rulforge.trainers.prediction import point_validation_score
-from rulforge.trainers.supervised import batch_mean
+from benchmarks.datasets.readers.cnc_milling import CNCMillingReader
+from benchmarks.datasets.readers.milling import MillingReader
+from rulforge.training import BaseTrainer, LoaderPartitions
+from rulforge.inference.prediction.prediction import point_validation_score
+from rulforge.learning.plans.supervised import batch_mean
 
 
 class ScientificContractTest(unittest.TestCase):
@@ -46,30 +48,48 @@ class ScientificContractTest(unittest.TestCase):
                             for p in model.tdl.parameters()))
 
     def test_cvae_mixed_population_and_independent_encoder_transfer(self):
-        for name in ("cvae", "cvae_corrected"):
-            with self.subTest(method=name):
-                for group in (self.complete, self.censored):
-                    subset = SensorPartitions(group, self.complete, self.complete)
-                    with self.assertRaisesRegex(ValueError, "both complete and censored"):
-                        experiment(name, partitions=subset, device="cpu")
-                data = SensorPartitions(self.mixed, self.complete, self.complete)
-                run = experiment(name, partitions=data, device="cpu",
-                                 overrides=dict(epochs=1, pretrain_epochs=1, batch_size=4))
-                model = run.model
-                labelled = dict(model.encoder_l.named_parameters())
-                unlabelled = dict(model.encoder_u.named_parameters())
-                original_labeled = {name: p.detach().clone() for name, p in labelled.items()}
-                self.assertEqual(set(labelled), set(unlabelled))
-                self.assertEqual(len(run.loaders.train[0].dataset), 5)
-                self.assertEqual(len(run.loaders.train[1].dataset), 4)
-                run.pretrain()
-                self.assertTrue(all(torch.equal(p, original_labeled[name]) for name, p in labelled.items()))
-                preparation, downstream = run._stages()
-                self.assertEqual(len(preparation), 1)
-                next(iter(downstream))  # Run the transfer at the downstream boundary.
-                for name, parameter in labelled.items():
-                    self.assertNotEqual(parameter.data_ptr(), unlabelled[name].data_ptr())
-                    self.assertTrue(torch.equal(parameter, unlabelled[name]))
+        for group in (self.complete, self.censored):
+            subset = SensorPartitions(group, self.complete, self.complete)
+            with self.assertRaisesRegex(ValueError, "requires (labelled complete|unlabelled or truncated)"):
+                experiment("cvae", partitions=subset, device="cpu")
+        data = SensorPartitions(self.mixed, self.complete, self.complete)
+        run = experiment("cvae", partitions=data, device="cpu",
+                         overrides=dict(epochs=1, pretrain_epochs=1, batch_size=4))
+        model = run.model
+        x = next(iter(run.loaders.validation))[0]
+        model.eval()
+        for branch in ("u", "l"):
+            explicit = model.reconstruct(x, sample=False, branch=branch)
+            forwarded = model(x, reconstruct=True, sample=False, branch=branch)
+            self.assertTrue(all(torch.equal(left, right) for left, right in zip(explicit, forwarded)))
+        self.assertTrue(torch.equal(model(x, reconstruct=True, sample=False)[0],
+                                    model.reconstruct(x, sample=False)[0]))
+        labelled = dict(model.encoder_l.named_parameters())
+        unlabelled = dict(model.encoder_u.named_parameters())
+        original_labeled = {name: p.detach().clone() for name, p in labelled.items()}
+        self.assertEqual(set(labelled), set(unlabelled))
+        self.assertEqual(len(run.loaders.train[0].dataset), 5)
+        self.assertEqual(len(run.loaders.train[1].dataset), 4)
+        run.pretrain()
+        self.assertTrue(all(torch.equal(p, original_labeled[name]) for name, p in labelled.items()))
+        preparation, downstream = run._stages()
+        self.assertEqual(len(preparation), 1)
+        next(iter(downstream))  # Run the transfer at the downstream boundary.
+        for name, parameter in labelled.items():
+            self.assertNotEqual(parameter.data_ptr(), unlabelled[name].data_ptr())
+            self.assertTrue(torch.equal(parameter, unlabelled[name]))
+
+    def test_cvae_checkpoint_keeps_its_kl_reduction_and_forecast(self):
+        data = SensorPartitions(self.mixed, self.complete, self.complete)
+        with TemporaryDirectory() as directory:
+            run = experiment("cvae", partitions=data, seed=17, device="cpu")
+            path = Path(directory) / "model.pt"
+            run.save_checkpoint(path)
+            expected = run.predict()
+            current = load_model(path, partitions=data, device="cpu")
+            self.assertEqual(current.pretraining_loss.keywords["kl_dim"], -1)
+
+            np.testing.assert_allclose(current.predict()["y_pred"], expected["y_pred"], rtol=1e-6, atol=1e-7)
 
     def test_convolutional_padding_preserves_odd_and_even_kernel_geometry(self):
         settings = dict(in_channels=2, seq_len=12, num_layers=4, base_filters=2,

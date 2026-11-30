@@ -7,8 +7,8 @@ from torch.nn import functional as F
 
 from rulforge.configs import load_config
 from rulforge.losses import available_losses, build_loss, stage_loss
-from rulforge.losses.variational import flipout_kl
-from rulforge.models._catalog import ACTIVE_MODELS
+from rulforge.losses.regularization.gaussian import flipout_kl
+from rulforge.models.catalog import ACTIVE_MODELS
 
 
 class LossParityTest(unittest.TestCase):
@@ -56,9 +56,6 @@ class LossParityTest(unittest.TestCase):
                           - 1 / math.sqrt(math.pi))
 
         self.compare(build_loss("gaussian_nll")(p, scale, y), nll, p, scale)
-        self.compare(build_loss("rgcnu_mean_std", mix=.1)(p, y, scale),
-                     .9 * (.5 * (-scale).exp() * residual.pow(2) + .5 * scale).mean()
-                     + .1 * (2 * scale).exp().sum(), p, scale)
         self.compare(build_loss("gaussian_crps")(p, scale, y), crps(p, scale, y).mean(), p, scale)
         self.compare(build_loss("bayesian_gaussian", kl_weight=.2)(p, scale, y, q.sum()),
                      nll + .2 * q.sum(), p, scale, q)
@@ -71,11 +68,6 @@ class LossParityTest(unittest.TestCase):
             denominator = 2 * (6 if fair else 9)
             self.compare(build_loss("empirical_crps", fair=fair)(draws, y),
                          (accuracy - distance / denominator).mean(), p, q, scale)
-        first, second = torch.stack([p, q]).unsqueeze(-1), torch.stack([q, scale]).unsqueeze(-1)
-        displacement = (second - first).sum(-1)
-        self.compare(build_loss("temporal_pairwise_crps")(first, second, y),
-                     ((displacement - y).abs().mean(0) - .25 * (displacement[0] - displacement[1]).abs()).mean(),
-                     p, q, scale)
 
         mu, sigma = torch.stack((p, q), dim=1), torch.stack((scale, scale + .1), dim=1)
         latent = torch.stack((mu, mu + sigma))
@@ -131,14 +123,8 @@ class LossParityTest(unittest.TestCase):
                               abs(labels[k] - labels[i]) >= abs(labels[j] - labels[i])]
                 terms.append(torch.logsumexp(logits[candidates], 0) - logits[j])
         self.compare(build_loss("supcr")(mu, sigma, y), torch.stack(terms).mean(), p, q, scale)
-        self.compare(build_loss("sinkhorn")(p[:1], q[:1]), .5 * (p[0] - q[0]).pow(2), p, q)
         age = tensor([.1, .4, .9])
-        differences = torch.stack([((p[j] - p[i]) - (age[j] - age[i])).abs()
-                                   for i, j in [(0, 1), (0, 2), (1, 2)]])
-        self.compare(build_loss("proposal_ranking")(p, age, [[0, 1, 2]]),
-                     (differences - .1).relu().mean(), p)
 
-        self.compare(build_loss("pair_gap")(p - q, age), ((p - q - age).abs() - .1).relu().mean(), p, q)
 
         params = p, scale, q + 1., q
         omega = 2 * q * (1 + scale)
@@ -185,14 +171,13 @@ class LossParityTest(unittest.TestCase):
             ("ewc", ([("a", vector.requires_grad_())], {"a": matrix}, {"a": vector}, .1), {}),
             ("bce_logits", (vector, matrix), {}),
             ("rbm_contrastive_divergence", (vector, matrix), {}),
-            ("pair_gap", (vector, matrix), {}), ("rgcnu_mean_std", (vector, matrix, matrix), {"mix": .1}),
             ("mse", (vector, matrix), {}), ("mae", (vector, matrix), {}),
             ("smooth_l1", (vector, matrix), {}), ("rmse", (vector, matrix), {}),
             ("norm_rmse", (vector, matrix), {}), ("gaussian_crps", (vector, vector, matrix), {}),
             ("gaussian_nll", (vector, matrix, vector), {}),
             ("empirical_crps", (vector, vector), {}), ("sampled_rmse", (vector, vector), {}),
             ("sampled_kl", (matrix,), {}), ("standard_kl_scale", (vector, matrix), {}),
-            ("supcr", (vector, matrix, vector), {}), ("temporal_pairwise_crps", (vector, matrix, vector), {}),
+            ("supcr", (vector, matrix, vector), {}),
             ("temporal_displacement_crps", (vector, matrix, index, index, vector[:0]), {"latent_dim": 2}),
             ("koopman_consistency", (vector, vector), {}), ("graph_smoothness", (vector, matrix, 1.), {}),
             ("kl_div", (vector, matrix), {}), ("evidential_nll", ((vector, vector, vector, matrix), vector), {}),
@@ -202,8 +187,6 @@ class LossParityTest(unittest.TestCase):
             ("gan_censored", (vector, matrix, vector, 1., matrix, matrix, matrix), {}),
             ("siamese_mae", (vector, vector, matrix, vector, vector), {}),
             ("similarity_reconstruction", (matrix, vector, vector, vector, None), {}),
-            ("proposal_ranking", (matrix, vector[:, None], []), {}),
-            ("sinkhorn", (matrix, matrix[:, :1]), {}),
         ]:
             with self.subTest(loss=name), self.assertRaises(ValueError):
                 build_loss(name, **options)(*args)
@@ -219,6 +202,20 @@ class LossParityTest(unittest.TestCase):
         objective = build_loss("temporal_displacement_crps", latent_dim=2)
         objective(mean, matrix.detach(), index, index, vector[:0]).backward()
         self.assertTrue(torch.equal(mean.grad, torch.zeros_like(mean)))
+
+    def test_cvae_kl_sums_latent_coordinates_at_each_step(self):
+        mean = torch.arange(30, dtype=torch.double).reshape(2, 5, 3).div(10.).requires_grad_()
+        logvar = mean.detach().div(2.).requires_grad_()
+        prediction = torch.zeros(2, 5, 4, dtype=torch.double)
+        target = torch.ones_like(prediction)
+        elements = 0.5 * (mean.pow(2) + logvar.exp() - logvar - 1)
+        expected = 1. + elements.sum(dim=-1).mean()
+        config = load_config("cvae")
+        for stage in ("pretraining", "pretraining_validation"):
+            actual = stage_loss(config, stage)(prediction, target, mean, logvar)
+            self.compare(actual, expected, mean, logvar)
+        historical = build_loss("variational_mse", kl_dim=1)(prediction, target, mean, logvar)
+        self.compare(historical, 1. + elements.sum(dim=1).mean(), mean, logvar)
 
     def test_stage_config_and_independent_objects(self):
         for method in ACTIVE_MODELS:

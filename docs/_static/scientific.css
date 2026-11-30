@@ -1,0 +1,72 @@
+.model-architecture {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.25rem auto;
+}
+
+.catalog-dropdown {
+    border: 1px solid var(--docs-border, #8794a0);
+    border-radius: 4px;
+    padding: 0.65rem 0.85rem;
+    margin: 0.75rem 0 1.25rem;
+}
+
+.catalog-dropdown[open] > summary {
+    margin-bottom: 0.7rem;
+}
+
+table.docutils td {
+    vertical-align: top;
+}
+
+.math.notranslate.nohighlight {
+    overflow-x: auto;
+}
+
+/* Keep contents readable in browsers without the theme's modern CSS. */
+@supports not (color: oklch(50% 0.1 240)) {
+    #lumina-header svg, .lumina-logo {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+    #lumina-sidebar-drawer, dialog, [data-theme-toggle],
+    [data-sidebar-toggle], .lumina-page-actions, .lumina-mobile-outline {
+        display: none;
+    }
+    .lumina-wrapper {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin: 1rem auto;
+        max-width: 90rem;
+        padding: 0 1rem;
+    }
+    #lumina-sidebar, #lumina-toc {
+        flex: 0 0 14rem;
+        max-height: 90vh;
+        overflow: auto;
+    }
+    #lumina-content {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+    #lumina-content pre {
+        overflow: auto;
+    }
+    @media (max-width: 65rem) {
+        #lumina-toc {
+            display: none;
+        }
+    }
+    @media (max-width: 48rem) {
+        .lumina-wrapper {
+            display: block;
+        }
+        #lumina-sidebar {
+            max-height: 12rem;
+            border-bottom: 1px solid #8794a0;
+        }
+    }
+}

@@ -1,0 +1,208 @@
+# Parameter name (or Class.name) | type | implementation-specific meaning and restrictions
+K|int|Number or order of graph propagation filters.
+activation|str|Activation for the configured feature layers.
+alpha_A|float|Weight on labelled anchor regression during pair refinement.
+alpha_E|float|Weight supplied to the relational pretraining configuration.
+attention_multiplier|int|Width multiplier for the additive attention decoder.
+attention_size|int|Attention projection width.
+base_filters|int|Initial convolutional channel width.
+batch_size|int|Training batch size. Supply a positive integer.
+beta|float|Weight on the conditional reconstruction KL term.
+beta_huber|float|Transition point for the configured Smooth-L1 pair objective.
+bias|bool|Include a bias in the configured affine layers.
+bins|int or None|Positive time-bin count for finite-grid survival formulations. Use None when the formulation has no grid.
+bottleneck_size|int|Width of the Inception convolution bottleneck.
+channels_first|bool|Generator/discriminator layout flag for the internal sensor tensors.
+checkpoint_warmup|int|Epochs before allowing a validation checkpoint.
+cnn_dropout|float|Dropout probability in temporal feature preprocessing.
+cnn_kernel|int|Temporal CNN kernel width.
+control_dim|int|Width of the conditioned Koopman operator's control representation.
+convolution_layers|int|Number of convolutional layers.
+convolution_width|int|Channel width of the convolutional stack.
+d1|int|Width of the first dense readout layer.
+d2|int|Width of the second dense readout layer.
+d_ff|sequence of int|Feed-forward widths for the two graph Transformer views.
+d_model|sequence of int|Embedding widths for the two graph Transformer views.
+decay|float|Distance-dependent attenuation in moving graph message passing.
+decoder|str, mapping, torch.nn.Module or None|Decoder selection. Match the model's latent and target geometry. See the architecture contract for when the decoder participates in fitting and whether it can be omitted.
+decoder_dims|sequence of int|Hidden widths of the per-step variational decoder.
+decoder_dropout|float|Reconstruction decoder dropout probability.
+decoder_hidden_dim|int|Hidden width for the recurrent/latent decoder variant.
+delta_T|int|Tolerance on reference subsequence length in trajectory matching.
+dense_dim|int|Teacher readout feature width.
+dense_dims|sequence of int|Dense readout widths.
+dense_size1|int|Width of the first dense layer.
+dense_size2|int|Width of the second dense layer.
+dense_widths|sequence of int|Dense feature widths in order.
+depth|int|Number of stacked architecture blocks.
+device|str, torch.device or None|PyTorch execution device. None selects through the library device policy.
+domain_tradeoff|float|Weight on the optional domain objective in pretraining.
+draws|int|Number of stochastic prediction draws.
+dropout|float|Dropout probability in the configured architecture.
+early_stopping|int or None|Patience for the configured main-stage validation criterion.
+embed_dim|int|Embedding width.
+embedding_dim|int|Node embedding width.
+enc_dropout|float|Recurrent encoder dropout probability.
+enc_hidden_dim|int|Recurrent encoder hidden width.
+enc_layers|int|Number of recurrent encoder layers.
+encoder|str, mapping, torch.nn.Module or None|Optional encoder selection. Match the window and consumer contracts.
+encoder_conv_kernel|int|Kernel width used for temporal patch feature extraction.
+encoder_dropout|float|Encoder dropout probability.
+encoder_hidden_dim|int|Hidden width of the configured encoder.
+encoder_out_dim|int or None|Configured graph encoder output width. Some variants infer it from window geometry.
+encoder_time_out|int|Temporal extent expected by the patch embedding affine layer.
+ensemble_size|int|Number of independently initialized deep ensemble members.
+epochs|int|Maximum main training epochs. Survival constructors require a positive integer.
+evaluation_batch_size|int or None|Batch size for held-out or prediction passes where selected by the sampler.
+evidential|bool|Enable the Normal–Inverse-Gamma RUL training head.
+evidential_regularization|float|Weight of the residual-dependent evidential penalty.
+ewc_clip|sequence of float|Lower and upper bounds of the calibrated Fisher penalty weight.
+exponential_smoothing|bool|Apply the configured smoothing to input trajectories.
+feature_attention_size|int|Projection width of sensor-feature attention.
+feature_dim|int|Width of deterministic intermediate features in the variational branch.
+feature_extractor|torch.nn.Module or None|Optional external sensor representation preprocessing. Follow the model's shape contract, including output_shape where used.
+gamma|float|Model-specific decay coefficient. See the formulation for its use.
+gating_kernel|int|Kernel width of the convolutional Transformer gate.
+generator_hidden_sizes|sequence of int|Hidden widths of the optional conditional generator.
+grad_clip|float|Gradient norm clipping threshold for adversarial optimizer updates.
+gru_hidden_dim|int|Temporal GRU hidden width after sensor pooling.
+h1|int|Width of the first recurrent layer in the anchor model.
+h2|int|Width of the second recurrent layer in the anchor model.
+head_hidden|int|Hidden width of the gated Transformer feature readout.
+head_output|int|Output width of the gated Transformer feature readout.
+hidden_dim|int|Configured hidden representation width.
+hidden_dims|sequence of int|Hidden layer widths in the configured readout.
+hidden_sizes|sequence of int|Hidden widths of the RUL discriminator.
+inception_number|int|Number of convolutional branches in an Inception block.
+initial_rho|float|Initial unconstrained Flipout weight scale before softplus.
+initial_scale|float|Initial positive posterior scale.
+initialize_from_weights|bool|Initialize the weight posterior location from deterministic mean pretraining.
+input_dim|int|Configured input width of the graph temporal preprocessing.
+k_neighbors|int|Positive maximum nearest-neighbour count for censored matching.
+kernel_size|int|Temporal convolution kernel width.
+kl_epsilon|float|Stabilizer added to sampled latent variance.
+kl_weight|float|Weight on the model's KL regularization term.
+koopman_dim|int|Width of the projected Koopman observable state.
+koopman_weight|float|Coefficient of latent dynamics consistency in the joint loss.
+lam|float|Weighting parameter in trajectory distance matching.
+lambda_ft|float|Weight on within-trajectory failure-time consistency.
+lambda_generated|float|Weight on the generated-feature term in censored regression.
+lambda_matching|float|Weight on censored/reference mean-feature matching.
+lambda_neighbor|float|Weight on the neighbour-consistency term.
+lambda_param|float|Interpolation coefficient between graph and attention information.
+lambda_pen|float|Weight on the paired RUL-gap discrepancy.
+lambda_st|float|Weight on predicted failures that precede censoring.
+lambda_u|float|Weight on the optional unlabelled reconstruction ELBO.
+latent_dim|int|Number of latent coordinates.
+likelihood_weight|float|Weight of the PMF likelihood in (0, 1]. The ranking term receives its complement.
+lr|float|Optimizer learning rate. Survival models require a finite positive value.
+max_grad_norm|float or None|Gradient norm clipping threshold.
+max_heads|int|Upper limit on the number of attention heads.
+max_positions|int|Length of the positional encoding buffer.
+milestones|sequence of int|Training epochs for learning-rate drops.
+min_dim|int|Minimum attention feature width.
+min_std|float|Positive floor of the Gaussian head's standard deviation.
+moving_window|sequence of int|Number of patches in each moving graph branch's subwindow.
+nb_filters|int|Number of filters per Inception branch.
+noise_dim|int|Number of Gaussian generator noise coordinates.
+normalization|str|Common divisor convention for the Bayesian weight ELBO.
+normalize_rul|bool|Use the configured training-derived target normalization.
+num_blocks|int|Number of temporal/spatial graph Transformer block pairs.
+num_heads|int|Number of attention heads. Match the implementation's per-head geometry.
+num_hidden2_lstm|int|Output width of the Gaussian recurrent latent representation.
+num_hidden_1_lstm|int|Hidden width of the initial recurrent encoder.
+num_hidden_lstm|int|Reconstruction LSTM hidden width.
+num_layers|int|Number of layers in the configured encoder.
+num_layers_1_lstm|int|Number of layers of the initial recurrent encoder.
+num_layers_lstm|int|Number of layers in the reconstruction LSTM.
+num_node|int or None|Number of sensor nodes. None allows inference where the adapter supports it.
+num_nodes|int or None|Number of sensor nodes. Match the prepared sensor channels.
+num_nodes_out|int|Number of pooled graph nodes.
+num_patch|int|Number of patches in the fitted window. Its product with patch size must match prepared length.
+num_sequential|int|Nonlinear convolution stack depth in the patch encoder.
+num_windows|int|Configured number of moving graph windows.
+obsdim|int|Width of the projected Koopman observables.
+omega_1|float|Weight on masked sensor reconstruction.
+omega_2|float|Weight on masked health-indicator supervision.
+optimizer|{'adam', 'sgd'} or None|Select the survival optimizer. None selects the formulation default.
+optimizer_betas|pair of float|Adam exponential averaging coefficients.
+optimizer_eps|float|Adam denominator stabilizer.
+output_dim|int|Output feature width of the corresponding encoder block.
+patch_size|int or None|Number of time steps per patch on the prepared window.
+pool_nodes|sequence of int|Ordered HAGCN pooling node counts. Supply three stages.
+pooling_choice|str|Moving-graph pooling operator.
+positional_dropout|float|Dropout probability after adding patch position information.
+prediction_input|str|Representation fed to the conditional variational RUL branch.
+predictive_samples|int or None|Number of optional generated draws from the predictive Gaussian mixture.
+pretrain_epochs|int|Maximum epochs in the preparation stage.
+pretrain_lr|float|Preparation-stage learning rate.
+pretrain_patience|int|Validation patience in the preparation stage.
+pretrain_weight_decay|float|Optimizer weight decay in the preparation stage.
+prior_loc|float|Location of the Gaussian weight prior.
+prior_scale|float|Positive standard deviation of the Gaussian weight prior.
+prior_std|float|Positive standard deviation of the Flipout weight prior.
+proj_dim|int|Contrastive projection width.
+proj_mlp_hidden|int|Hidden width in the contrastive projection.
+projection_shape|pair of int|Shape of the convolution-to-recurrence projection.
+projector|str, mapping, sequence, torch.nn.Module or None|Original readout, explicit ordered transformation or bypass. Match the downstream representation contract.
+radial_kl|str|Estimation rule for the radial posterior KL.
+readout_hidden_dim|int|Hidden width of the RVE point readout.
+reconstruction_weight|float|Coefficient of sensor MSE in the recurrent variational joint objective.
+recurrent_widths|sequence of int|Hidden widths of successive recurrent layers.
+reduction_factor|float|Factor that decreases attention feature dimensions.
+reg_act|str|Regression readout activation.
+reg_dropout|float|Dropout probability in the configured regression or dynamics module.
+reg_hidden_dim|int|Regression head hidden width.
+regression_lr|float|Learning rate for downstream regression or refinement.
+regressor|str, mapping, torch.nn.Module or None|Optional prediction head. Match output semantics to the fitted objective.
+regressor_dropout|float|Dropout probability in the latent dynamics RUL readout.
+representation_size|int or None|Positive vector width after projection. When supplied, it must agree with declared component geometry.
+rul_dense_dim|int|Dense readout width on the RUL branch.
+rul_hidden_dim|int|Recurrent hidden width on the RUL branch.
+scheduler_factor|float|Multiplicative learning-rate reduction.
+scheduler_gamma|float|Multiplicative learning-rate decay.
+scheduler_min_lr|float|Scheduler learning-rate floor.
+scheduler_patience|int|Number of plateau checks before reducing the learning rate.
+scheduler_step_size|int|Step scheduler period in epochs.
+seed|int or None|Seed for reproducible sampling and initialization where used.
+sensor_adjacency|nested sequence of float or None|Square prior indexed by sensors in their supplied order.
+sigma|float|Model-specific positive scale. See the formulation for its use.
+smoothing_span|int|Span of the optional exponential smoother.
+step|int|Sampling stride for the configured preprocessing.
+stride|sequence of int|Patch stride of the two moving graph branches.
+student_hidden_dim|int|Student recurrent hidden width.
+student_num_layers|int|Number of student recurrent layers.
+subsampling_step|int|Spacing of windows in the latent dynamics sampler.
+target_ratio|float|Target relative Fisher penalty magnitude at its first update.
+tau|float|Temperature in the supervised contrastive objective.
+tcn_kernel|int|Temporal convolution kernel width in the gated sensor encoder.
+teacher_epochs|int|Optimization budget of the teacher stage.
+teacher_hidden_dim|int|Teacher recurrent hidden width.
+teacher_lr|float|Teacher learning rate.
+teacher_num_layers|int|Number of teacher recurrent layers.
+theta|float|Weight on graph smoothness in LOGO training.
+threshold|float|Threshold for the STAGNN adjacency.
+time_length|int or None|Prepared window length. Match the feature geometry.
+top_k|int|Maximum retained neighbours or matches in the corresponding operator.
+training_draws|int|Number of stochastic forward draws in the training objective.
+unfreeze_epoch|int or None|Epoch at which downstream fitting may begin updating the pretrained encoder.
+use_bottleneck|bool|Enable the Inception bottleneck.
+use_generator|bool|Enable the conditional generator path during fit.
+use_residual|bool|Enable residual connections between groups of Inception blocks.
+validation_draws|int|Number of stochastic passes in validation.
+variance_convention|{'population', 'sample'}|Between-draw variance convention used in uncertainty summaries.
+variant|str|BayesRUL uncertainty variant. See the training strategy for the accepted canonical names.
+weight_decay|float|Weight decay for the main-stage optimizer.
+window_size|int or None|Number of rows per window when converting unwindowed trajectories.
+LSTM.hidden_dim|int, sequence of int or None|Positive uniform recurrent width or explicit sequence of layer widths. Supply either explicit widths or num_layers. With both geometry options omitted, use preset widths.
+LSTM.num_layers|int or None|Positive layer count. Incompatible with an explicit width sequence or a supplied encoder.
+DeepHit.sigma|float|Finite positive temperature of the exponential ranking loss.
+HAGCN.alpha|float|Weight of the sum of three pooling KL terms.
+RGCNU.alpha|float|Scale inside the tanh transformations used to construct the learned adjacency.
+StatisticalPseudoLabels.alpha|float|Mixing coefficient on the teacher-target term.
+Similarity.alpha|float|Similarity matching parameter. See the trajectory inference procedure.
+LOGO.gamma|float|Multiplicative learning-rate decay at milestones.
+Similarity.autoencoder|torch.nn.Module, callable or None|Complete autoencoder module or callable receiving ``input_dim`` and ``feature_extractor``. Its forward pass returns reconstruction and a scalar health indicator per step. The default uses the attention autoencoder. A module instance takes its own feature extractor.
+KoopmanVAE.observable_projector|str, mapping, module, sequence or None|Projection of sampled Gaussian latents into Koopman observables. Use the original affine projection or supply stages whose output is a vector of known width. The output width sets the Koopman operator and RUL readout dimensions.
+StatisticalPseudoLabels.teacher_encoder|str, mapping or torch.nn.Module|Encoder for the teacher. The original selection retains the teacher LSTM and configured readout.
+StatisticalPseudoLabels.teacher_regressor|str, mapping or torch.nn.Module|Point prediction head for the teacher. The original selection retains the configured dense scalar head.

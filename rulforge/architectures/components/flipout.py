@@ -1,5 +1,5 @@
 """Linear layers with Flipout perturbations and Gaussian weight posteriors."""
-from rulforge.losses.variational import flipout_kl
+from rulforge.losses.regularization.gaussian import flipout_kl
 
 import torch
 from torch import nn

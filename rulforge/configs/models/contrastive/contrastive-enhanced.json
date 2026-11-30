@@ -1,0 +1,70 @@
+{
+  "h1": 48,
+  "h2": 64,
+  "d1": 48,
+  "d2": 32,
+  "dropout": 0.15916945091004642,
+  "lr": 0.0012730055821159243,
+  "batch_size": 128,
+  "pretrain_epochs": 400,
+  "alpha_A": 39.204837121196036,
+  "target_ratio": 0.325181070197332,
+  "beta_huber": 0.07544483960658377,
+  "pretrain_patience": 400,
+  "epochs": 400,
+  "early_stopping": 100,
+  "regression_lr": 0.001,
+  "alpha_E": 10.0,
+  "max_grad_norm": 1.0,
+  "ewc_clip": [
+    0.1,
+    2000.0
+  ],
+  "architectures": {
+    "model": "recurrent_rul",
+    "encoder": "stacked_lstm",
+    "regressor": {"name": "recurrent_mlp", "hyperparameters": {"output_activation": "sigmoid"}}
+  },
+  "losses": {
+    "supervised": {
+      "name": "mse"
+    },
+    "validation": {
+      "name": "rmse"
+    },
+    "pretraining": {
+      "name": "mse"
+    },
+    "pretraining_validation": {
+      "name": "rmse"
+    },
+    "fisher": {
+      "name": "mse",
+      "hyperparameters": {
+        "reduction": "sum"
+      }
+    },
+    "pair": {
+      "name": "smooth_l1",
+      "hyperparameters": {
+        "beta": "$beta_huber"
+      }
+    },
+    "regularization": {
+      "name": "ewc"
+    }
+  },
+  "training": {
+    "trainer": "relational",
+    "sampling": "contrastive_enhanced",
+    "builder": "contrastive_anchor",
+    "representation_loss": "pair",
+    "auxiliary_losses": [
+      "pretraining",
+      "pretraining_validation",
+      "fisher",
+      "regularization"
+    ],
+    "validation_loader": "first"
+  }
+}

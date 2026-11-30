@@ -18,8 +18,27 @@ venv/
 
 # Generated artifacts
 *.log
-/reports/
+/reports/*
+!/reports/architecture_consolidation/
+!/reports/architecture_refactoring/
+!/reports/architecture_review.md
+!/reports/encoder_decoupling/
+!/reports/loss_consolidation/
+!/reports/library_simplification/
+!/reports/bayesrul_split.md
+!/reports/ceruleo_split.md
+!/reports/model_catalog.json
+!/reports/model_catalog_validation.md
+!/reports/module_organization.md
+!/reports/vae_consolidation/
+!/reports/survival_rul_integration/
+/reports/survival_rul_integration/checkpoints/
+/reports/survival_rul_integration/.source_path
 /unused_code/
 /docs/_build/
 /experiments/quantum_rul/results/
 /experiments/
+
+!/reports/documentation_refactoring/
+!/reports/docs_sync.md
+!/reports/docs_current.md

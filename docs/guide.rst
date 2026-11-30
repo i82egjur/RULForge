@@ -1,6 +1,13 @@
-:orphan:
+User Guide
+==========
 
-Experiments
-===========
+One model-ready window contains observations available at its endpoint.
+Construct windows and split data by asset before fitting. Then keep
+training-derived preprocessing, target units and the evaluation landmarks
+consistent when comparing methods.
 
-The experiment workflows are covered in :doc:`getting-started`.
+.. toctree::
+   :maxdepth: 1
+
+   data
+   architectures/composition

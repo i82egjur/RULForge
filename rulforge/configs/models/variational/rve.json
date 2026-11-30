@@ -1,0 +1,54 @@
+{
+  "epochs": 100,
+  "lr": 0.0001,
+  "early_stopping": 30,
+  "architecture": {
+    "hidden_dim": 300,
+    "latent_dim": 2,
+    "readout_hidden_dim": 200
+  },
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 0.0001
+  },
+  "kl_weight": 1.0,
+  "max_grad_norm": 1.0,
+  "inference": {
+    "draws": 50
+  },
+  "preprocessing": {
+    "exponential_smoothing": false,
+    "smoothing_span": 40,
+    "seed": 42
+  },
+  "architectures": {
+    "model": "rve",
+    "encoder": "masked_variational_lstm",
+    "regressor": "dense_column"
+  },
+  "losses": {
+    "supervised": {
+      "name": "variational_mse",
+      "hyperparameters": {
+        "kl_weight": "$kl_weight"
+      }
+    },
+    "validation": {
+      "name": "variational_mse",
+      "hyperparameters": {
+        "kl_weight": "$kl_weight"
+      }
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "lstm",
+    "builder": "recurrent_variational",
+    "protocol": "variational_readout",
+    "objective": "variational_rul",
+    "prediction": "rve"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Sequential, resumable QDR-RUL benchmark using the RULForge experiment API."""
+"""Parallel, resumable QDR-RUL benchmark using the RULForge experiment API."""
 import argparse
 import csv
 import hashlib
@@ -10,6 +10,7 @@ import math
 import os
 from pathlib import Path
 import resource
+import signal
 import subprocess
 import sys
 import tempfile
@@ -115,11 +116,11 @@ def run_record(dataset, model, config_id, selection, seed, suite):
 
 def load_data(dataset, seed, smoke):
     import numpy as np
-    from rulforge.configs import dataset_reader_config
-    from rulforge.data.loading import get_sliding_split, load_partitions
+    from benchmarks.datasets.configuration import dataset_reader_config
+    from benchmarks.datasets.loading import get_sliding_split, load_partitions
     from rulforge.data.partitions import SensorPartitions
-    from rulforge.data.readers.cmapss import CmapssReader
-    from rulforge.data.readers.xjtu_sy import XjtuSyReader
+    from benchmarks.datasets.readers.cmapss import CmapssReader
+    from benchmarks.datasets.readers.xjtu_sy import XjtuSyReader
 
     options = dataset_reader_config(dataset)["options"]
     if dataset.startswith("FD"):
@@ -139,7 +140,7 @@ def load_data(dataset, seed, smoke):
             x, y, vx, vy = ([v[:32] for v in arrays] for arrays in (x, y, vx, vy))
             tx, ty = vx, vy
             split_ids["test"] = split_ids["validation"]
-        data = SensorPartitions((x, y), (vx, vy), (tx, ty), dataset, 0., False)
+        data = SensorPartitions((x, y), (vx, vy), (tx, ty), dataset=dataset)
         normalizer = {key: getattr(scaler, key).tolist() for key in ("scale_", "min_", "data_min_", "data_max_")}
     else:
         reader = XjtuSyReader(**options)
@@ -156,7 +157,7 @@ def load_data(dataset, seed, smoke):
         if smoke:
             train = tuple([run[:16] for run in runs] for runs in data.train)
             valid = tuple([run[:16] for run in runs] for runs in data.validation)
-            data = SensorPartitions(train, valid, valid, dataset, 0., False)
+            data = SensorPartitions(train, valid, valid, dataset=dataset)
             split_ids["test"] = split_ids["validation"]
     return data, split_ids, dict(reader=reader.hparams, normalizer=normalizer)
 
@@ -170,12 +171,12 @@ def distribution(loc, scale):
 def worker(record):
     import numpy as np
     import torch
-    from rulforge import experiment
+    from tools._benchmark import experiment
     from rulforge.data import FeatureExtractor
-    from rulforge.configs import load_config
-    from rulforge.evaluation.deterministic import DeterministicMetrics as D
-    from rulforge.evaluation.probabilistic import ProbabilisticMetrics as P, normal_absolute
-    from rulforge.trainers.base import BaseTrainer
+    from benchmarks.datasets.configuration import load_config
+    from rulforge.evaluation.metrics.deterministic import DeterministicMetrics as D
+    from rulforge.evaluation.metrics.probabilistic import ProbabilisticMetrics as P, normal_absolute
+    from rulforge.training.base import BaseTrainer
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     torch.set_num_threads(1)
@@ -435,6 +436,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--worker")
+    parser.add_argument("--jobs", type=int, default=1, help="maximum concurrent training processes")
     parser.add_argument("--suite", choices=("smoke", "primary", "sweep", "ablations", "all"), default="all")
     parser.add_argument("--quantum-python")
     parser.add_argument("--classical-python", default=sys.executable)
@@ -443,6 +445,8 @@ def main():
     if args.worker:
         worker(json.loads(args.worker))
         return
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
     conda = os.environ.get("CONDA_EXE")
     if not conda or not Path(conda).is_file():
         parser.error("CONDA_EXE must point to the Conda executable")
@@ -500,24 +504,25 @@ def main():
                             BACKBONES.index(row["config_id"]) if row["config_id"] in BACKBONES else 0,
                             row["model"], row["seed"])
                 rows.sort(key=priority)
-            for row in rows:
+            active = {}
+            def launch(row):
                 result = validated.get(row["metrics_path"])
                 if result is not None:
                     row.update(status="succeeded", reason="")
-                    continue
+                    return
                 if row["status"] == "succeeded":
                     row.update(status="failed", reason="Previously completed artifact failed validation")
                 if row["attempts"] >= 2 or (row["status"] == "failed" and not args.retry_failed):
-                    continue
+                    return
                 if row["config_id"] == "conv" and row["dataset"].startswith("FD"):
                     row.update(status="blocked", reason="BayesRUL Conv requires >=18 features, C-MAPSS uses 14")
-                    continue
+                    return
                 quantum = row["backend"] == "torchquantum_statevector"
                 interpreter = (args.quantum_python if quantum or
                                (suite == "sweep" and args.quantum_python) else args.classical_python)
                 if not interpreter or not Path(interpreter).is_file():
                     row.update(status="blocked", reason="Validated Conda interpreter unavailable")
-                    continue
+                    return
                 row.update(status="running", reason="", attempts=row["attempts"] + 1)
                 prefix = Path(interpreter).parent.parent
                 payload = {key: value for key, value in row.items() if key not in ("command", "interruptions")}
@@ -531,14 +536,12 @@ def main():
                 env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONHASHSEED=str(row["seed"]),
                            OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
                 with log.open("a") as stream:
-                    try:
-                        proc = subprocess.run(row["command"], cwd=str(ROOT), stdout=stream, stderr=stream,
-                                              env=env, pass_fds=(lock.fileno(),))
-                    except KeyboardInterrupt:
-                        row.update(status="queued" if row["attempts"] < 2 else "failed",
-                                   reason="Worker interrupted before verified artifacts")
-                        publish()
-                        raise
+                    proc = subprocess.Popen(row["command"], cwd=str(ROOT), stdout=stream, stderr=stream,
+                                            env=env, pass_fds=(lock.fileno(),), start_new_session=True)
+                active[proc] = row
+
+            def finish(proc, row):
+                log = Path(row["log_path"])
                 result = verified(row) if proc.returncode == 0 else None
                 if result:
                     validated[row["metrics_path"]] = result
@@ -548,6 +551,38 @@ def main():
                     details = error[-1] if error else "Empty worker log"
                     row.update(status="failed", reason="Exit {}. {}".format(proc.returncode, details))
                 publish()
+
+            pending = iter(rows)
+            try:
+                while True:
+                    if len(active) < args.jobs:
+                        row = next(pending, None)
+                        if row is not None:
+                            launch(row)
+                            continue
+                    if not active:
+                        break
+                    for proc, row in list(active.items()):
+                        if proc.poll() is not None:
+                            finish(proc, row)
+                            del active[proc]
+                    if active:
+                        time.sleep(0.5)
+            except KeyboardInterrupt:
+                for proc in active:
+                    if proc.poll() is None:
+                        try:
+                            os.killpg(proc.pid, signal.SIGINT)
+                        except ProcessLookupError:
+                            pass
+                for proc, row in active.items():
+                    if proc.wait() == 0:
+                        finish(proc, row)
+                    else:
+                        row.update(status="queued" if row["attempts"] < 2 else "failed",
+                                   reason="Worker interrupted before verified artifacts")
+                publish()
+                raise
             publish()
             analysis = ROOT / "scripts" / "analyze_quantum_benchmark.py"
             if analysis.exists():

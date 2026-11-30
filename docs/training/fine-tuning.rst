@@ -1,65 +1,44 @@
-Fine-tuning policies
-====================
+Parameter selection and optimization
+====================================
 
-Generic modular composition accepts ``joint`` and ``frozen`` in
-``training.fine_tuning``. Presets select the other policies together with
-the stage plans and optimizers that use them.
+Joint training
+--------------
 
-.. _policy-joint:
+The ordinary parameter selection includes the prediction path. End-to-end
+objectives such as :doc:`/catalogs/models/rvae` additionally update the
+reconstruction path. A stage with a restricted selection updates only the
+parameters assigned to its optimizer. Freezing also matters for dropout and
+normalization behaviour during a training stage.
 
-Joint — ``joint``
--------------------
+Transfer and readout training
+-----------------------------
 
-The downstream optimizer receives all currently trainable predictor
-parameters. After modular reconstruction this updates the shared encoder
-and RUL head together. The reconstruction decoder lies outside that predictor.
+* :doc:`/catalogs/models/cnn_autoencoder` copies the encoder from paired
+  reconstruction into the point predictor. :doc:`/catalogs/models/ssl`
+  shares its pretrained encoder with the supervised stage.
+* :doc:`/catalogs/models/cvae` copies the reconstruction encoder into the
+  labelled branch and trains the downstream recurrent head with both
+  representations frozen.
+* :doc:`/catalogs/models/rbm` transfers only the first convolutional
+  filters and hidden biases from the RBM.
+* :doc:`/catalogs/models/contrastive_loss` rebuilds the downstream readout
+  and uses a scheduled transition from a frozen encoder to joint updating.
+* :doc:`/catalogs/models/statistical-pseudo-labels` trains a teacher and
+  then uses its predictions as targets for an independently initialized
+  student.
 
-.. _policy-frozen:
+Optimizer steps
+---------------
 
-Frozen encoder — ``frozen``
-----------------------------
+Standard optimization clears gradients, differentiates the stage loss, clips
+gradients when configured and steps the optimizer. Scheduler timing depends
+on the configured policy. A scheduled head/encoder strategy can give each
+component an independent optimizer without changing the representation
+contract. The :doc:`adversarial protocol <protocols/adversarial_censoring>`
+alternates component-specific updates for the discriminator and optional
+generator.
 
-Disable encoder gradients and select only the head parameters for
-downstream optimization. Modular reconstruction also keeps the frozen
-encoder in evaluation mode during head fit. The original CVAE variant
-copies the unlabelled encoder into the labelled branch and trains its GRU
-readout on frozen intermediate features.
-
-.. _policy-selected:
-
-Selected modules — ``selected``
---------------------------------
-
-Use the modules selected by the preset and freeze modules explicitly
-designated by the stage. In the revised CVAE, downstream fitting updates the
-labelled encoder and LSTM head after transfer. The decoder and unlabelled
-encoder stay outside the regression optimization.
-
-.. _policy-progressive:
-
-Progressive unfreezing — ``progressive``
-------------------------------------------
-
-Start each epoch by freezing encoder parameters, then enable the blocks whose
-one-based milestones have been reached. The optimizer already holds the
-model parameters. The ordinal procedure supplies the schedule for its final
-regression stage.
-
-.. _policy-contrastive_readout:
-
-Contrastive readout — ``contrastive_readout``
-----------------------------------------------
-
-Start with a fresh head and a frozen encoder. Once the one-based epoch
-exceeds ``unfreeze_epoch`` the encoder enters training mode and can receive
-gradients. The existing optimizer still contains only the readout, so
-downstream updates remain head-only.
-
-.. _policy-scheduled_readout:
-
-Scheduled readout — ``scheduled_readout``
--------------------------------------------
-
-Use separate readout and encoder optimizers. The encoder first remains
-frozen. After ``unfreeze_epoch`` it can update and its learning rate follows
-the configured step and decay, capped by the readout learning rate.
+Risk-set methods and DeepHit differentiate cohort objectives.
+``batch_size`` limits a forward chunk in that path. Marginal survival
+likelihoods optimize batches of windows with asset weights. See
+:doc:`/survival` for sampling and normalization.

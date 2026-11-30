@@ -1,0 +1,61 @@
+$title
+$underline
+
+$signature
+
+Overview
+--------
+
+$overview
+
+Architecture
+------------
+
+$diagram
+
+$architecture
+
+Mathematical formulation
+------------------------
+
+$formulation
+
+Training strategy
+-----------------
+
+$training
+
+Parameters
+----------
+
+$parameters
+
+Input and output
+----------------
+
+$contract
+
+Public methods
+--------------
+
+$methods
+
+Examples
+--------
+
+$example
+
+Notes and limitations
+---------------------
+
+$limitations
+
+References
+----------
+
+$references
+
+See also
+--------
+
+$related

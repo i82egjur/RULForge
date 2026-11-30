@@ -12,8 +12,8 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import torch
 
-from rulforge import experiment, load_model
-from rulforge.data.loading import load_partitions
+from tools._benchmark import experiment, load_model
+from benchmarks.datasets.loading import load_partitions
 
 
 def _subsample(split):
@@ -72,10 +72,6 @@ def smoke(model, dataset, output, device, seed=0):
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report = run.evaluate(prediction=prediction, output_path=report_path)
     assert json.loads(report_path.read_text())["sample_count"] == len(expected)
-    if model == "MultiTaskRUL":
-        failure = report["auxiliary"]["failure"]
-        assert failure["sample_count"] == len(expected)
-        assert all(metric["status"] == "ok" for metric in failure["metrics"].values())
     for entry in report["metrics"]["probabilistic"].values():
         assert entry["value"] is None
     deterministic = report["metrics"]["deterministic"]

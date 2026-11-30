@@ -3,7 +3,8 @@ import csv
 import json
 from pathlib import Path
 
-from rulforge import available_methods, component_catalog, model_catalog
+from rulforge import component_catalog, model_catalog
+from tools._benchmark import available_methods
 from rulforge.configs._model_names import PRESET_SELECTIONS
 from rulforge.losses import stage_group
 from rulforge.models._modular import GAUSSIAN, _check_contracts
@@ -90,7 +91,7 @@ def _compatibility(catalog, models):
 def main():
     """Write the seven component tables, model reference and catalog exports."""
     catalog, models = component_catalog(), model_catalog()
-    from tools.sphinx_catalog import main as generate_sphinx
+    from scripts.generate_model_catalog import main as generate_sphinx
 
     reports = ROOT / "reports" / "modular_catalog"
     reports.mkdir(parents=True, exist_ok=True)

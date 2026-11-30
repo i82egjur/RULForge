@@ -1,0 +1,44 @@
+{
+  "epochs": 1000,
+  "early_stopping": 200,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "architecture": {
+    "num_layers": 2,
+    "hidden_dim": 8,
+    "attention_multiplier": 2,
+    "feature_attention_size": 4
+  },
+  "scheduler": {
+    "factor": 0.5,
+    "patience": 5,
+    "min_lr": 0.0001
+  },
+  "preprocessing": {
+    "exponential_smoothing": false,
+    "smoothing_span": 40,
+    "seed": 42
+  },
+  "architectures": {
+    "model": "seq2seq",
+    "encoder": "lstm_state",
+    "decoder": "seq2seq_lstm",
+    "regressor": "linear"
+  },
+  "losses": {
+    "supervised": {
+      "name": "mse"
+    },
+    "validation": {
+      "name": "rmse"
+    }
+  },
+  "training": {
+    "trainer": "supervised",
+    "sampling": "lstm",
+    "builder": "seq2seq",
+    "objective": "point",
+    "scheduler": "plateau",
+    "validation": "batch_mean"
+  }
+}

@@ -1,10 +1,11 @@
 """Compatibility adapters for historical benchmark scripts."""
 import torch
 
-from rulforge.configs import apply_overrides, load_config
+from benchmarks.datasets.configuration import load_config
+from rulforge.configs import apply_overrides
 from rulforge.evaluation import Evaluator
-from rulforge.trainers.prediction import label_scale, prediction_inputs
-from rulforge.trainers.prediction import point_validation_score
+from rulforge.inference.prediction import label_scale, prediction_inputs
+from rulforge.training.validation import point_validation_score
 
 
 def train_method(train_loader, val_loader, test_loader, method,
@@ -16,8 +17,8 @@ def train_method(train_loader, val_loader, test_loader, method,
     supplied, feature_extractor = resolve_training_options(
         method, dataset, config, batch_size, early_stopping, lr, comb, feature_extractor, random_seed)
 
-    from rulforge.models._assembly import make_trainer
-    from rulforge.trainers.strategies.sampling import LoaderPartitions
+    from tools._benchmark import make_trainer
+    from rulforge.data.sampling import LoaderPartitions
 
     data = LoaderPartitions(train_loader, val_loader, test_loader, scaler_RUL)
     trainer = make_trainer(method, supplied, data, device, feature_extractor, random_seed, dataset)
@@ -55,11 +56,15 @@ def preprocess_data_method(x_train, y_train, x_val, y_val, x_test, y_test,
                            method, censored_prop=None, batch_size=None, early_stopping=10,
                            validation_labels_known=False, seed_offset=0, dataset=None, config=None):
     from rulforge.data.partitions import SensorPartitions
-    from rulforge.trainers.strategies.sampling import build_sampling
+    from rulforge.data.sampling import build_sampling
 
     resolved = load_config(method, dataset, config)
     data = SensorPartitions((x_train, y_train), (x_val, y_val), (x_test, y_test),
-                            dataset, censored_prop, validation_labels_known)
+                            dataset, validation_labels_known=validation_labels_known)
+    from benchmarks.datasets.censoring import simulated_variational_censoring
+
+    proportion = 0.99 if censored_prop is None else censored_prop
+    data = simulated_variational_censoring(data, method, proportion, resolved.get("preprocessing", {}).get("seed", 42) + seed_offset)
     strategy = build_sampling(resolved["training"]["sampling"], resolved, data, batch_size, seed_offset)
     result = strategy(data)
     return result.train, result.validation, result.test, result.scale
@@ -94,10 +99,10 @@ def eval_method(method, test_loader, model, train_loader=None, scaler_RUL=None,
 def fit_supervised(model, train_loader, validate, batch_loss, optimizer, device, epochs,
                    patience, scheduler=None, max_grad_norm=None, skip_singletons=False):
     """Compatibility entry for callers that supply an assembled optimizer."""
-    from rulforge.trainers.base import BaseTrainer, Stage
-    from rulforge.trainers.strategies.fine_tuning import Joint
-    from rulforge.trainers.strategies.optimization import Standard
-    from rulforge.trainers.strategies.sampling import LoaderPartitions
+    from rulforge.training.base import BaseTrainer, Stage
+    from rulforge.training.strategies.fine_tuning import Joint
+    from rulforge.training.strategies.optimization import Standard
+    from rulforge.data.sampling import LoaderPartitions
 
     joint = Joint()
     strategy = Standard(lambda _: optimizer, lambda _: scheduler, max_grad_norm, skip_singletons)

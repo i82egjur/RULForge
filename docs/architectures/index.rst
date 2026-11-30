@@ -1,23 +1,21 @@
 Architectures
 =============
 
-An encoder maps a prepared sensor window to a latent representation. A
-regressor maps that representation to RUL, predictive distribution parameters
-or related targets. A decoder reconstructs a signal, generates a conditioned
-window or participates in prediction, depending on the protocol.
+An encoder produces features from the sensor window. A projector can change
+their geometry or select a readout. Regressors use the resulting features
+for prediction. Decoders produce reconstructed signals, or a task-specific
+readout where the model explicitly uses an encoder–decoder architecture.
 
-The tables and constructor signatures follow :func:`rulforge.component_catalog`.
-A matching representation is necessary. Input geometry, stage operands and
-prediction semantics must also agree. ``B`` is batch size, ``T`` is time,
-``C`` is the number of sensor channels and ``D`` is latent width.
-The standalone builders accept a registry name or a mapping with ``name``
-and ``hyperparameters``. In an experiment, the assembler supplies runtime
-geometry from the data and preceding components.
+The shared layers under ``rulforge.architectures.components`` implement
+attention, dense projections, layout and initialization primitives, and
+Flipout. Model-owned components implement specialized operations such as
+graph message passing, sequential latent inference, and Koopman transitions.
+Their roles are described in the corresponding model pages.
 
 .. toctree::
    :maxdepth: 1
 
    encoders
+   projectors
    regressors
    decoders
-   auxiliary

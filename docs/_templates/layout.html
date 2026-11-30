@@ -1,0 +1,19 @@
+{% extends "!layout.html" %}
+{% block extrahead %}{% endblock %}
+{% block content %}
+<a class="docs-skip" href="#docs-content">Skip to content</a>
+<header class="docs-header">
+  <a class="docs-brand" href="{{ pathto(master_doc) }}">RULForge</a>
+  <nav aria-label="Quick links">
+    <a href="{{ pathto('getting-started') }}">Get started</a>
+    <a href="{{ pathto('catalogs/models') }}">Models</a>
+    <a href="{{ pathto('api') }}">API</a>
+    <a href="{{ pathto('search') }}">Search</a>
+  </nav>
+</header>
+{{ super() }}
+{% endblock %}
+{% block document %}
+<div id="docs-content" tabindex="-1"></div>
+{{ super() }}
+{% endblock %}

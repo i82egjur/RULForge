@@ -1,74 +1,66 @@
 Evaluation
 ==========
 
-Use ``run.evaluate()`` to score the experiment's test split, or pass the
-result of ``run.predict()`` as ``prediction=`` to reuse the same forecast.
-Set ``validation=True`` to select the validation split. Select metrics
-through ``evaluation.metrics`` in the experiment configuration or
-``metrics=`` at evaluation time. To score external predictions, call
-:func:`rulforge.evaluate_predictions`.
+Supply observed test RUL to ``predict``, then pass its result to the evaluator.
 
 .. code-block:: python
 
    from rulforge import evaluate_predictions
 
-   report = evaluate_predictions(
-       [10, 25],
-       distribution={"kind": "gaussian", "mean": [11, 23], "std": [1.5, 2.0]},
-       metrics=["rmse", "nll", "picp", "triplet_accuracy"],
-   )
-   assert report["metrics"]["deterministic"]["rmse"]["status"] == "ok"
-   assert report["metrics"]["representation"]["triplet_accuracy"]["value"] is None
+   forecasts = model.predict(X_test, y_test)
+   report = evaluate_predictions(**forecasts, metrics=["rmse"])
 
-Prediction inputs
------------------
+The :doc:`metric-catalog` describes point, probabilistic, and
+representation metrics. Select a metric that matches the model's outputs.
 
-Pass aligned targets in dataset units with shape ``(N,)`` or ``(N, 1)``.
-An available predictive mean takes precedence over an explicit point
-prediction. A probabilistic forecast may expose only ``distribution`` alongside
-``y_true``. Use ``distribution`` with one of these formats.
+MSE, RMSE and MAE use the same point-error computations as the training
+losses. RMSE takes the square root after aggregating all residuals in the
+split. Gaussian and empirical CRPS reuse the training score definitions.
+Gaussian NLL shares the Gaussian density calculation, including the
+variance-floor option used by the BayesRUL reference score. The Gaussian
+mixture NLL scores the marginal density across equally weighted components.
+See :ref:`loss-mse`, :ref:`loss-mae`, :ref:`loss-gaussian_crps` and
+:ref:`loss-gaussian_nll`.
 
-.. list-table::
-   :header-rows: 1
+.. dropdown:: Metric details
 
-   * - Kind
-     - Fields
-   * - ``gaussian``
-     - ``mean`` and positive ``std`` with one entry per observation.
-   * - ``gaussian_mixture``
-     - Aligned ``loc`` and positive ``scale`` arrays shaped (components, N). Components have equal weight.
-   * - ``samples``
-     - ``samples`` shaped (draws, N).
-   * - ``quantiles``
-     - Increasing ``levels`` and noncrossing ``quantiles`` shaped (levels, N). A supplied ``mean`` can support point scores. Otherwise the evaluator integrates the quantile curve when endpoints are 0 and 1.
-   * - ``interval``
-     - Aligned ``lower``, ``upper`` and the supplied ``confidence``. An optional ``mean`` supports point scores.
+   .. autofunction:: rulforge.evaluate_predictions
+      :noindex:
 
-Representation metrics use a ``(N, latent_features)`` matrix. They use
-timestamps or observed RUL as reference coordinates and exclude rows marked
-censored. Supply trajectory IDs for intra- and inter-trajectory scopes.
-Trustworthiness requires enough eligible neighbours. These metrics describe
-the geometry of latent representations, including the representation
-concordance index.
+.. dropdown:: Event-time evaluation
 
-Reports and availability
-------------------------
+   :doc:`survival` describes support for survival concordance, IPCW integrated
+   Brier score, censored NLL and observed-failure metrics. Pass the prediction
+   dictionary directly to ``evaluate_predictions`` to keep the censoring mask
+   and landmark metadata.
 
-Each requested metric reports a value, status and reason. Unsupported
-prediction formats, missing operands, dataset protocol requirements or
-degenerate data can make a metric unavailable. Such entries use ``None``
-in Python and ``null`` in strict JSON. An invalid input shape, unknown metric
-or invalid setting raises an error. The shared evaluator also reports
-accuracy and Brier score for named binary auxiliary predictions when
-aligned event labels and probabilities are supplied.
+Benchmark scores
+----------------
 
-Use ``output_path=`` with a new file path to write a report. Choose
-``evaluation_parameters`` for interval confidence, calibration and latent
-pairing, or set the corresponding experiment parameters under
-``evaluation.parameters``. The default confidence is 0.90. An explicit
-interval is used at its supplied confidence. Predictive quantiles must
-cover the requested interval levels. A Gaussian approximation is opt-in
-at the evaluator level; individual presets can enable it in their default
-settings. See :doc:`training/uncertainty` for mixture moments.
+NASA and PHM 2012 metrics require an explicit scoring protocol in dataset
+metadata, for example ``dataset={"name": "FD001", "protocol": "nasa"}``. A dataset name alone
+provides a report label.
 
-.. include:: _generated/metrics.inc
+
+Aggregation and unavailable values
+----------------------------------
+
+Training scores reduce on each optimizer batch using the selected objective
+and any training normalization. Reporting MSE and RMSE reduce over aligned
+observations in original units. In particular, RMSE roots the global mean
+squared residual. An arithmetic mean of per-batch roots generally differs.
+Point, interval and ordinary survival CRPS metrics score the observed
+failures where applicable. Censored survival NLL and IPCW metrics use
+follow-up and event information.
+
+The evaluator records unavailable or undefined results as NaN with status and
+reason. The JSON interface converts non-finite values to null. Use the
+registered input contracts to interpret coverage, width, calibration and
+representation scores. Reporting metrics can use NumPy, sorting, rank
+comparisons and censoring estimates, and do not provide a differentiable
+training interface.
+
+.. toctree::
+   :maxdepth: 1
+
+   metric-catalog

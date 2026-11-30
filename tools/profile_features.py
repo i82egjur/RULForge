@@ -8,9 +8,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import torch
 
-from rulforge.data.femto import load_femto
+from benchmarks.datasets.femto import load_femto
 from rulforge.data.features import FeatureExtractor
-from rulforge.models.lstm import RecurrentRUL
+from rulforge.models.direct_regression.lstm import RecurrentRUL
 
 
 def main():

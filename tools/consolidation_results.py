@@ -52,7 +52,7 @@ def compare_previous(record):
     """Compare only matching executed smoke workloads, allowing a renamed entry."""
     dataset = record["dataset"].lower()
     directory = REPORTS / (dataset + "_runs")
-    old_model = {"cnn_autoencoder": "lightning_vae"}.get(record["model"], record["model"])
+    old_model = {"cnn_autoencoder": "lightning_vae", "rve": "rvae_nahuel"}.get(record["model"], record["model"])
     for phase in ("code_cleanup_" + dataset, "code_cleanup_followup_" + dataset,
                   "code_cleanup_epoch_parity_" + dataset, "consolidation_final_" + dataset,
                   "consolidation_" + dataset):
@@ -65,7 +65,7 @@ def compare_previous(record):
                 "hyperparameters")
         old_settings = {key: previous.get(key) for key in keys}
         actual_settings = {key: record.get(key) for key in keys}
-        if record["model"] == "rvae_nahuel":
+        if record["model"] == "rve":
             # The historical signature exposed unused optimizer and schedule
             # arguments. Source inspection verifies the effective settings.
             old_settings.pop("hyperparameters")

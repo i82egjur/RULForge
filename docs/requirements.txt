@@ -1,2 +1,2 @@
-Sphinx==5.3.0
-myst-parser==0.18.1
+Sphinx==8.2.3
+sphinx-lumina-theme==2.19.1

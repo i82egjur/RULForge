@@ -96,10 +96,10 @@ class FeatureExtractionTest(unittest.TestCase):
         self.assertTrue(torch.equal(patch_end, torch.tensor([2, 5, 7])))
 
     def test_multi_stage_models_extract_once(self):
-        from rulforge.architectures.encoders.bayesian_lstm import BayesianRUL
-        from rulforge.models.cvae import CVAERUL
-        from rulforge.models.gan import SRGANRUL
-        from rulforge.models.lstm import RecurrentRUL
+        from rulforge.models.bayesian.flipout_lstm.flipout_lstm import BayesianRUL
+        from rulforge.models.variational.cvae.cvae import CVAERUL
+        from rulforge.models.adversarial.gan.gan import SRGANRUL
+        from rulforge.models.direct_regression.lstm.lstm import RecurrentRUL
 
         extractor = FeatureExtractor(["mean"], patch_size=4)
         calls = []
@@ -126,7 +126,7 @@ class FeatureExtractionTest(unittest.TestCase):
         self.assertEqual(calls, [(3, 3, 2)])
 
     def test_gan_generated_features_skip_extraction_and_keep_gradients(self):
-        from rulforge.models.gan import SRGANRUL
+        from rulforge.models.adversarial.gan.gan import SRGANRUL
 
         for channels_first in (True, False):
             with self.subTest(channels_first=channels_first):

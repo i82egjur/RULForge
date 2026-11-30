@@ -1,0 +1,99 @@
+#models:has(> #fully-supervised-learning):has(> #semi-supervised-learning) {
+    --tree-line: #a2b6c7;
+    --tree-indent: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.25rem;
+}
+
+#models:has(> #fully-supervised-learning) > h1 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+#models > :is(#fully-supervised-learning, #semi-supervised-learning) {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--docs-border, #d7e2eb);
+    border-radius: .75rem;
+    background: var(--docs-panel, #f1f6fa);
+}
+
+#models > :is(#fully-supervised-learning, #semi-supervised-learning) > h2 {
+    margin: 0 0 .75rem;
+    padding: 0 0 .55rem;
+    font-size: 1.25rem;
+}
+
+:is(#models :is(#fully-supervised-learning, #semi-supervised-learning), .component-taxonomy) .catalog-dropdown {
+    position: relative;
+    margin: 0 0 0 var(--tree-indent);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+:is(#models :is(#fully-supervised-learning, #semi-supervised-learning), .component-taxonomy) .catalog-dropdown > summary {
+    position: relative;
+    margin: 0;
+    padding: .35rem .25rem;
+    background: transparent;
+    font-size: .95rem;
+}
+
+:is(#models :is(#fully-supervised-learning, #semi-supervised-learning), .component-taxonomy) .catalog-dropdown::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(-1 * var(--tree-indent));
+    border-left: 1px solid var(--tree-line);
+    content: "";
+}
+
+:is(#models :is(#fully-supervised-learning, #semi-supervised-learning), .component-taxonomy) .catalog-dropdown:last-child::before {
+    bottom: auto;
+    height: 1.1rem;
+}
+
+:is(#models :is(#fully-supervised-learning, #semi-supervised-learning), .component-taxonomy) .catalog-dropdown > summary::before {
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * var(--tree-indent));
+    width: var(--tree-indent);
+    border-top: 1px solid var(--tree-line);
+    content: "";
+}
+
+:is(#models :is(#fully-supervised-learning, #semi-supervised-learning), .component-taxonomy) .catalog-dropdown > summary:hover,
+:is(#models :is(#fully-supervised-learning, #semi-supervised-learning), .component-taxonomy) .catalog-dropdown[open] > summary {
+    color: var(--docs-accent, #075d79);
+}
+
+:is(#models :is(#fully-supervised-learning, #semi-supervised-learning), .component-taxonomy) .catalog-dropdown > :is(ul, p) {
+    margin: 0 0 .4rem var(--tree-indent);
+    padding: .15rem 0 .15rem .65rem;
+    border-left: 1px solid var(--tree-line);
+}
+
+:is(#models :is(#fully-supervised-learning, #semi-supervised-learning), .component-taxonomy) .catalog-dropdown > ul {
+    list-style: none;
+}
+
+@media (max-width: 1050px) {
+    #models:has(> #fully-supervised-learning):has(> #semi-supervised-learning) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.component-taxonomy {
+    --tree-line: #a2b6c7;
+    --tree-indent: 1rem;
+    max-width: 42rem;
+    padding: 1rem;
+    border: 1px solid var(--docs-border, #d7e2eb);
+    border-radius: .75rem;
+    background: var(--docs-panel, #f1f6fa);
+}

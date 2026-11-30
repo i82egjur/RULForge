@@ -6,14 +6,14 @@ import time
 import numpy as np
 import torch
 
-from rulforge.configs import experiment_config
+from benchmarks.datasets.configuration import experiment_config
 
-from rulforge.data.loading import load_data
-from rulforge.data.censoring import apply_incremental_censoring
+from benchmarks.datasets.loading import load_data
+from benchmarks.datasets.censoring import apply_incremental_censoring
 from rulforge.data.partitions import SensorPartitions
 from tools._legacy import resolve_training_options
-from rulforge.trainers._state import select_device
-from rulforge.models._assembly import make_trainer
+from rulforge.core.device import select_device
+from tools._benchmark import make_trainer
 
 
 def run_experiment(method, x_train, y_train, x_val, y_val, x_test, y_test, censored_prop,
@@ -26,14 +26,17 @@ def run_experiment(method, x_train, y_train, x_val, y_val, x_test, y_test, censo
     validation_known = bool(dataset_name and dataset_name.startswith("FEMTO"))
     profile = resolved["training"]
     if validation_known and profile.get("prediction") == "similarity" and len(x_test[0]) == 1:
-        from rulforge.data.femto import load_femto
+        from benchmarks.datasets.femto import load_femto
         _, _, _, _, x_test, y_test, _ = load_femto(int(dataset_name[-1]), test_history=True)
     if profile.get("graph_contract") == "STFA" and validation_known:
-        from rulforge.data.femto import FEMTO_SENSOR_ADJACENCY
+        from benchmarks.datasets.femto import FEMTO_SENSOR_ADJACENCY
         resolved["sensor_adjacency"] = resolved["sensor_adjacency"] or FEMTO_SENSOR_ADJACENCY
 
     data = SensorPartitions((x_train, y_train), (x_val, y_val), (x_test, y_test),
-                            dataset_name, censored_prop, validation_known)
+                            dataset_name, validation_labels_known=validation_known)
+    from benchmarks.datasets.censoring import simulated_variational_censoring
+
+    data = simulated_variational_censoring(data, method, censored_prop)
     started = time.monotonic()
     trainer = make_trainer(method, resolved, data, select_device(device), extractor, random_seed, dataset_name)
     trainer.fit()

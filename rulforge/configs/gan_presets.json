@@ -1,9 +1,0 @@
-{
-  "variants": {
-    "LSTM": {"use_generator": false, "bearing_hidden_sizes": [30, 20, 10]},
-    "SRGAN": {"use_generator": true, "bearing_hidden_sizes": [30, 20, 10]},
-    "LSTM-S": {"use_generator": false, "bearing_hidden_sizes": [150, 80, 50]},
-    "SRGAN-S": {"use_generator": true, "bearing_hidden_sizes": [100, 60, 20]}
-  },
-  "cmapss_hidden_sizes": [30, 10]
-}

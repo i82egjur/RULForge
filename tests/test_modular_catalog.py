@@ -1,4 +1,5 @@
 """Public component workflow checks on small, disjoint sensor partitions."""
+from dataclasses import replace
 import json
 import tempfile
 import unittest
@@ -8,6 +9,8 @@ import numpy as np
 import torch
 
 import rulforge
+from benchmarks.datasets.configuration import load_config
+from tools._benchmark import available_architectures, available_methods, experiment, load_model
 from rulforge.data import SensorPartitions
 
 
@@ -58,7 +61,7 @@ class ModularWorkflowTest(unittest.TestCase):
 
     def test_a_supervised_encoder_and_mlp_update(self):
         options = predictor_options({"name": "mlp", "hyperparameters": {"hidden_dims": [6]}})
-        run = rulforge.experiment("modular", partitions=self.data, overrides=options, device="cpu")
+        run = experiment("modular", partitions=replace(self.data, pretraining=None), overrides=options, device="cpu")
         self.assertIsNone(run.pretraining_components)
         self.assertNotIn("decoder", run.hyperparameters["architectures"])
         encoder, head = weights(run.encoder), weights(run.regressor)
@@ -79,7 +82,7 @@ class ModularWorkflowTest(unittest.TestCase):
         }
         options["losses"]["pretraining"] = "mse"
         options["pretrain_epochs"] = 1
-        run = rulforge.experiment("modular", partitions=self.data, overrides=options, device="cpu")
+        run = experiment("modular", partitions=self.data, overrides=options, device="cpu")
         decoder = run.pretraining_components
         before, decoder_before, head_before = weights(run.encoder), weights(decoder), weights(run.regressor)
         self.assertTrue(torch.is_tensor(next(iter(run.loaders.pretraining))))
@@ -108,7 +111,7 @@ class ModularWorkflowTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "modular.pt"
             run.save_checkpoint(path)
-            restored = rulforge.load_model(path, device="cpu", partitions=self.data)
+            restored = load_model(path, device="cpu", partitions=self.data)
             self.assertUnchanged(pretrained, restored.encoder)
             self.assertUnchanged(decoded, restored.pretraining_components)
             self.assertEqual(restored.history, run.history)
@@ -123,7 +126,7 @@ class ModularWorkflowTest(unittest.TestCase):
                 if head == "positive_gaussian":
                     options["losses"]["supervised"] = "gaussian_nll"
                     options["evaluation"]["metrics"].append("nll")
-                run = rulforge.experiment("modular", partitions=self.data, overrides=options, device="cpu")
+                run = experiment("modular", partitions=replace(self.data, pretraining=None), overrides=options, device="cpu")
                 self.assertEqual(type(run.encoder).__name__, "StackedLSTM")
                 before = weights(run.regressor)
                 run.fit()
@@ -137,18 +140,45 @@ class ModularWorkflowTest(unittest.TestCase):
                     self.assertEqual(run.evaluate(prediction=forecast)["metrics"]["probabilistic"]["nll"]["status"], "ok")
 
     def test_d_reject_incompatible_head_decoder_and_loss(self):
+        options = predictor_options()
+        options["architectures"]["encoder"] = "convolutional"
+        with self.assertRaisesRegex(ValueError, "convolutional.*window layout adapter"):
+            load_config("modular", overrides=options)
         options = predictor_options("gru")
         with self.assertRaisesRegex(ValueError, "Regression stage.*stacked_lstm.*vector.*gru.*sequence"):
-            rulforge.load_config("modular", overrides=options)
+            load_config("modular", overrides=options)
         options = predictor_options()
         options["training"]["protocol"] = "window_reconstruction"
         options["architectures"]["decoder"] = "seq2seq_lstm"
         with self.assertRaisesRegex(ValueError, "Reconstruction stage.*stacked_lstm.*vector.*seq2seq_lstm.*lstm_state"):
-            rulforge.load_config("modular", overrides=options)
+            load_config("modular", overrides=options)
         options = predictor_options()
         options["losses"]["supervised"] = "gaussian_nll"
         with self.assertRaisesRegex(ValueError, "Regression stage.*mlp.*point_column.*gaussian_nll.*gaussian.*point"):
-            rulforge.load_config("modular", overrides=options)
+            load_config("modular", overrides=options)
+
+    def test_joint_fine_tuning_with_canonical_lstm_and_vector_mlp(self):
+        options = predictor_options({"name": "mlp_vector", "hyperparameters": {"hidden_dims": [6]}})
+        options["architectures"].update(
+            encoder={"name": "lstm", "hyperparameters": {"hidden_dim": 4, "num_layers": 1}},
+            decoder={"name": "recurrent", "hyperparameters": {"num_layers_lstm": 1, "num_hidden_lstm": 5}},
+        )
+        options["training"] = {"protocol": "window_reconstruction", "fine_tuning": "joint"}
+        options["losses"]["pretraining"] = "mse"
+        options["pretrain_epochs"] = 1
+        run = experiment("modular", partitions=self.data, overrides=options, device="cpu")
+        run.pretrain()
+        encoder, decoder = weights(run.encoder), weights(run.pretraining_components)
+        head = weights(run.regressor)
+        run.fine_tune()
+        self.assertChanged(encoder, run.encoder)
+        self.assertChanged(head, run.regressor)
+        self.assertUnchanged(decoder, run.pretraining_components)
+        x, _ = next(iter(run.loaders.train))
+        prediction, representation = run.model.predict_with_representation(x)
+        self.assertEqual(tuple(prediction.shape), (4,))
+        self.assertEqual(tuple(representation.shape), (4, 4))
+        self.assertPointReport(run)
 
 
 class PublicCatalogTest(unittest.TestCase):
@@ -157,42 +187,42 @@ class PublicCatalogTest(unittest.TestCase):
         from rulforge.losses import build_loss
 
         catalog = rulforge.component_catalog()
-        self.assertEqual(set(catalog), {"encoders", "decoders", "regressors", "training_protocols",
+        self.assertEqual(set(catalog), {"encoders", "projectors", "decoders", "regressors", "training_protocols",
                                         "pretraining_losses", "regression_losses", "evaluation_metrics"})
-        for category, discovery in (("encoders", rulforge.available_architectures("encoder")),
-                                    ("decoders", rulforge.available_architectures("decoder")),
-                                    ("regressors", rulforge.available_architectures("regressor")),
+        for category, discovery in (("encoders", available_architectures("encoder")),
+                                    ("projectors", available_architectures("projector")),
+                                    ("decoders", available_architectures("decoder")),
+                                    ("regressors", available_architectures("regressor")),
                                     ("pretraining_losses", rulforge.available_pretraining_losses()),
                                     ("regression_losses", rulforge.available_regression_losses()),
                                     ("evaluation_metrics", rulforge.available_metrics()),
                                     ("training_protocols", rulforge.available_training_protocols())):
             self.assertEqual(set(catalog[category]), set(discovery))
             self.assertEqual(catalog[category], rulforge.component_catalog(category))
-        for category in ("encoders", "decoders", "regressors"):
+        for category in ("encoders", "projectors", "decoders", "regressors"):
             for entry in catalog[category].values():
                 module, symbol = entry["implementation"].rsplit(".", 1)
                 self.assertTrue(callable(getattr(import_module(module), symbol)))
         objectives = set(catalog["pretraining_losses"]) | set(catalog["regression_losses"])
         self.assertEqual(objectives, set(rulforge.available_losses()))
         for name in objectives:
-            options = {"rgcnu_mean_std": {"mix": 0.5},
-                       "temporal_displacement_crps": {"latent_dim": 4}}.get(name, {})
+            options = {"temporal_displacement_crps": {"latent_dim": 4}}.get(name, {})
             self.assertTrue(callable(build_loss(name, **options)))
         self.assertEqual(catalog["pretraining_losses"]["mse"], catalog["regression_losses"]["mse"])
         self.assertEqual(set(rulforge.available_training_protocols(modular_only=True)),
                          {"supervised", "window_reconstruction"})
-        self.assertTrue(set(rulforge.available_methods()).isdisjoint(catalog["training_protocols"]))
+        self.assertTrue(set(available_methods()).isdisjoint(catalog["training_protocols"]))
         self.assertIs(rulforge.Evaluator.available_metrics, rulforge.available_metrics)
 
-    def test_families_variants_and_historical_aliases_resolve(self):
+    def test_families_and_variants_resolve(self):
         models = rulforge.model_catalog()
         self.assertEqual(set(models), set(rulforge.available_models()))
         self.assertEqual(models["gcu-transformer"]["name"], "GCU-Transformer")
         self.assertEqual(models["lstm-attention"]["name"], "LSTM encoder-decoder with attention")
         self.assertEqual(models["stacked-lstm-mlp"]["name"], "Stacked LSTM with MLP regressor")
         self.assertEqual(models["cnn-regression"]["variants"]["default"]["encoder"], "convolutional")
-        self.assertEqual(len(models["rvae"]["variants"]), 2)
-        self.assertEqual(len(models["cvae"]["variants"]), 2)
+        self.assertEqual(tuple(models["rvae"]["variants"]), ("joint-reconstruction",))
+        self.assertEqual(tuple(models["cvae"]["variants"]), ("feature-gru-frozen",))
         self.assertEqual(len(models["bayesrul"]["variants"]), 6)
         configurations = set()
         protocols = set(rulforge.available_training_protocols())
@@ -202,52 +232,33 @@ class PublicCatalogTest(unittest.TestCase):
                     old = entry["historical_identifier"]
                     configurations.add(old)
                     self.assertIn(entry["protocol"], protocols)
-                    self.assertEqual(entry["default_config"], rulforge.load_config(old))
-                    expected = rulforge.load_config(old, "FD001")
-                    self.assertEqual(expected, rulforge.load_config(family, "FD001", variant=variant))
-                    self.assertEqual(expected, rulforge.load_config(entry["selector"], "FD001"))
-        self.assertEqual(configurations, set(rulforge.available_methods()))
+                    self.assertEqual(entry["default_config"], load_config(old))
+                    expected = load_config(old, "FD001")
+                    self.assertEqual(expected, load_config(family, "FD001", variant=variant))
+                    self.assertEqual(expected, load_config(entry["selector"], "FD001"))
+        self.assertEqual(configurations, set(available_methods()))
+        self.assertNotIn("cvae_corrected", available_methods())
+        self.assertNotIn("rvae_nahuel", available_methods())
+        self.assertEqual(rulforge.model_catalog("rve")["name"], "RVE")
         with self.assertRaisesRegex(ValueError, "Unknown variant.*rvae"):
-            rulforge.load_config("rvae", variant="missing")
+            load_config("rvae", variant="missing")
 
-    def test_hidden_presets_can_still_resolve_and_restore(self):
-        hidden = {"temporal_loss", "temporal_legacy_experimental", "proposal"}
-        public = set(rulforge.available_methods())
-        historical = set(rulforge.available_methods(include_hidden=True))
-        self.assertEqual(historical - public, hidden)
-        self.assertTrue(hidden.isdisjoint(rulforge.available_models()))
-        for name in hidden:
-            self.assertIn("training", rulforge.load_config(name))
-        data = sensor_data()
-        complete = [np.arange(7, -1, -1, dtype=np.float32)]
-        data = SensorPartitions((data.train[0], complete), data.validation, data.test)
-        run = rulforge.experiment("temporal_legacy_experimental", partitions=data, device="cpu")
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "legacy.pt"
-            run.save_checkpoint(path)
-            restored = rulforge.load_model(path, partitions=data, device="cpu")
-            before, after = run.model.state_dict(), restored.model.state_dict()
-            self.assertEqual(before.keys(), after.keys())
-            for name in before:
-                self.assertTrue(torch.equal(before[name], after[name]), name)
-            np.testing.assert_allclose(run.predict()["y_pred"], restored.predict()["y_pred"],
-                                       rtol=1e-6, atol=1e-6)
 
     def test_configuration_precedence_and_saved_json(self):
         family = "ASTGCNN"
-        default = rulforge.load_config(family)
-        dataset = rulforge.load_config(family, "CMAPSS-FD001")
+        default = load_config(family)
+        dataset = load_config(family, "CMAPSS-FD001")
         self.assertNotEqual(default["architecture"], dataset["architecture"])
-        updated = rulforge.load_config(family, "FD001", {"lr": 0.007, "epochs": 2})
+        updated = load_config(family, "FD001", {"lr": 0.007, "epochs": 2})
         self.assertEqual(updated["graph_training"]["num_epochs"], 2)
-        custom = rulforge.load_config("modular", overrides=predictor_options())
+        custom = load_config("modular", overrides=predictor_options())
 
         with tempfile.TemporaryDirectory() as tmp:
             for name, config in ((family, updated), ("modular", custom)):
                 path = Path(tmp) / (name + ".json")
                 path.write_text(json.dumps(config))
                 dataset = "FD001" if name == family else None
-                self.assertEqual(config, rulforge.load_config(name, dataset, path))
+                self.assertEqual(config, load_config(name, dataset, path))
 
     def test_injected_components_use_same_modular_training(self):
         from torch import nn
@@ -266,7 +277,7 @@ class PublicCatalogTest(unittest.TestCase):
         head = nn.Linear(2, 1)
         head.input_kind, head.prediction_kind = "vector", "point_column"
         encoder = MeanEncoder()
-        run = rulforge.experiment("modular", device="cpu", partitions=sensor_data(), encoder=encoder, regressor=head,
+        run = experiment("modular", device="cpu", partitions=replace(sensor_data(), pretraining=None), encoder=encoder, regressor=head,
                                   overrides=predictor_options(), loss=nn.L1Loss())
         run.fit()
         self.assertIs(run.model.encoder, encoder)
@@ -277,6 +288,6 @@ class PublicCatalogTest(unittest.TestCase):
             run.save_checkpoint(path)
             replacement = nn.Linear(2, 1)
             replacement.input_kind, replacement.prediction_kind = "vector", "point_column"
-            restored = rulforge.load_model(path, device="cpu", partitions=sensor_data(),
+            restored = load_model(path, device="cpu", partitions=sensor_data(),
                                            encoder=MeanEncoder(), regressor=replacement, loss=nn.L1Loss())
             np.testing.assert_array_equal(run.predict()["y_pred"], restored.predict()["y_pred"])

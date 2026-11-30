@@ -10,14 +10,14 @@ sys.path.insert(0, os.environ.get("RUL_VALIDATION_SOURCE", str(Path(__file__).re
 
 import numpy as np
 import torch
-from rulforge import available_methods, experiment, load_model
-from rulforge.configs import load_config
+from tools._benchmark import available_methods, experiment, load_model
+from benchmarks.datasets.configuration import load_config
 from rulforge.configs._model_names import resolve_method
-from rulforge.models._catalog import ACTIVE_GRAPHS
+from rulforge.models.catalog import ACTIVE_GRAPHS
 from tools._legacy import train_method
-from rulforge.data.censoring import apply_incremental_censoring
+from benchmarks.datasets.censoring import apply_incremental_censoring
 from tools._legacy import preprocess_data_method
-from rulforge.data.femto import FEMTO_SENSOR_ADJACENCY, load_femto
+from benchmarks.datasets.femto import FEMTO_SENSOR_ADJACENCY, load_femto
 from tools._legacy import eval_method
 from rulforge.data.features import FeatureExtractor
 from tools.fd001_audit import bound, capped_config, data_for, monitor_optimizers
@@ -48,7 +48,7 @@ def main():
         try:
             torch.manual_seed(0)
             np.random.seed(0)
-            from rulforge.models._graph import fix_randomness
+            from rulforge.training.graph import fix_randomness
             fix_randomness(0)
             torch.optim.Adam.step, torch.optim.RMSprop.step = originals
             row["mode"] = "smoke"
@@ -71,7 +71,7 @@ def main():
                 return step
             torch.optim.Adam.step, torch.optim.RMSprop.step = map(trace_step, (torch.optim.Adam.step, torch.optim.RMSprop.step))
             use = graph_data if name in ACTIVE_GRAPHS else data
-            censor = .25 if name in {"cvae", "cvae_corrected", "gan"} else 0.
+            censor = .25 if name in {"cvae", "gan"} else 0.
             if dataset == "FEMTO1" and name == "similarity":
                 use = load_femto(test_history=True)
             train_x, train_y = use[:2]
@@ -95,9 +95,7 @@ def main():
             if os.environ.get("RUL_EXERCISE_UNFREEZING") == "1":
                 if "unfreeze_epoch" in config:
                     config["unfreeze_epoch"] = 0
-                if name == "proposal" and mode != "legacy":
-                    config["training"]["unfreeze"] = dict.fromkeys(config["training"]["unfreeze"], 1)
-            if name not in {"proposal", "temporal_loss"}:
+            if name != "temporal_loss":
                 config["batch_size"] = 4
             if mode == "legacy":
                 tr, va, te, scale = preprocess_data_method(train_x, train_y, *use[2:6], method=name,
@@ -113,12 +111,15 @@ def main():
                 torch.manual_seed(100)
                 result = eval_method(name, te, model, tr, scale, dataset, metrics=["rmse"])
             else:
-                from rulforge.models._assembly import make_trainer
-                from rulforge.trainers.strategies.sampling import build_sampling
+                from tools._benchmark import make_trainer
+                from rulforge.data.sampling import build_sampling
                 from rulforge.data.partitions import SensorPartitions
 
                 partitions = SensorPartitions((train_x, train_y), tuple(use[2:4]), tuple(use[4:6]),
-                                              dataset, censor, dataset == "FEMTO1")
+                                              dataset, validation_labels_known=dataset == "FEMTO1")
+                from benchmarks.datasets.censoring import simulated_variational_censoring
+
+                partitions = simulated_variational_censoring(partitions, name, censor)
                 sampler = build_sampling(config["training"]["sampling"], config, partitions)
                 def sampling(data):
                     batches = sampler(data)
@@ -167,13 +168,6 @@ def main():
                 row["checkpoint"] = True
                 row["stage_history"] = trainer.history
                 row["frozen_parameters"] = [key for key, param in model.named_parameters() if not param.requires_grad]
-                if os.environ.get("RUL_EXERCISE_UNFREEZING") == "1":
-                    if name == "proposal":
-                        for module in config["training"]["unfreeze"]:
-                            assert all(p.requires_grad for p in getattr(model.encoder, module).parameters())
-                        assert not model.encoder.norm.weight.requires_grad
-                    else:
-                        assert all(param.requires_grad for param in model.encoder.parameters())
                 with torch.no_grad():
                     torch.manual_seed(100)
                     pred = trainer.predict()

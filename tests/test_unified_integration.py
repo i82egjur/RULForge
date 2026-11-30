@@ -5,8 +5,9 @@ import unittest
 import numpy as np
 import torch
 
-from rulforge import experiment
-from rulforge.data import SensorPartitions, load_partitions
+from tools._benchmark import experiment
+from rulforge.data import SensorPartitions
+from benchmarks.datasets.loading import load_partitions
 
 
 @unittest.skipUnless(os.environ.get("RUL_DATASET_SMOKE") == "1", "requires local FD001 and FEMTO1")
@@ -19,7 +20,7 @@ class UnifiedIntegrationTest(unittest.TestCase):
         small = SensorPartitions(
             ([run[-8:] for run in x_train[:2]], [run[-8:] for run in y_train[:2]]),
             ([run[-4:] for run in x_val[:2]], [run[-4:] for run in y_val[:2]]),
-            data.test, data.dataset, data.censored_proportion, data.validation_labels_known)
+            data.test, data.dataset, validation_labels_known=data.validation_labels_known)
         run = experiment("lstm", name, partitions=small, overrides={"epochs": 1}, device="cpu")
         run.fit()
         report = run.evaluate(metrics=["rmse", score, "kruskal_stress", "crps"])

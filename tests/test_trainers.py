@@ -9,11 +9,12 @@ import torch
 from torch import nn
 
 from rulforge.data import FeatureExtractor, SensorPartitions, TrajectoryMetadata
-from rulforge import experiment, load_model
-from rulforge.trainers import BaseTrainer, available_trainers, build_trainer
-from rulforge.trainers.strategies.fine_tuning import Frozen
-from rulforge.trainers.strategies.optimization import Standard
-from rulforge.trainers.strategies.sampling import LoaderPartitions
+from tools._benchmark import experiment, load_model
+from rulforge.training import BaseTrainer
+from rulforge.learning.plans.supervised import point_plan
+from rulforge.training.strategies.fine_tuning import Frozen
+from rulforge.training.strategies.optimization import Standard
+from rulforge.data.sampling import LoaderPartitions
 
 
 class TrainerComponentTest(unittest.TestCase):
@@ -24,15 +25,14 @@ class TrainerComponentTest(unittest.TestCase):
         batches = [(inputs, targets)]
         partitions = LoaderPartitions(batches, batches, batches, 1.)
         encoder, regressor = nn.Linear(3, 2), nn.Linear(2, 1)
-        trainer = build_trainer(
-            "supervised", encoder=encoder, regressor=regressor,
+        trainer = BaseTrainer(
+            stages=point_plan, encoder=encoder, regressor=regressor,
             regression_loss=nn.MSELoss(), validation_loss=nn.MSELoss(),
             fine_tuning_strategy=Frozen(encoder, regressor),
             optimization_strategy=Standard(lambda parameters: torch.optim.SGD(parameters, lr=.05)),
             hyperparameters={"epochs": 2, "early_stopping": 1}, data=partitions,
             random_seed=3, device="cpu")
         self.assertIsInstance(trainer, BaseTrainer)
-        self.assertEqual(len(available_trainers()), 6)
         encoder_before, head_before = encoder.weight.detach().clone(), regressor.weight.detach().clone()
         trainer.fit()
         self.assertTrue(torch.equal(encoder_before, encoder.weight))

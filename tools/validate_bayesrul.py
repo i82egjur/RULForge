@@ -9,14 +9,15 @@ import tempfile
 import numpy as np
 import torch
 
-from rulforge import experiment, load_model
-from rulforge.data import FeatureExtractor, SensorPartitions, load_partitions
+from tools._benchmark import experiment, load_model
+from rulforge.data import FeatureExtractor, SensorPartitions
+from benchmarks.datasets.loading import load_partitions
 from rulforge.configs import feature_config
-from rulforge.data.readers.ncmapss_benchmark import load_benchmark_partitions
+from benchmarks.datasets.readers.ncmapss_benchmark import load_benchmark_partitions
 
 
 METHODS = ("hnn", "mcd", "de", "lrt", "fo", "rad")
-BACKBONES = ("linear", "conv", "conv2", "inception")
+BACKBONES = ("inception",)
 SEED = 12345
 
 
@@ -37,7 +38,7 @@ def _partitions(dataset):
         return load_benchmark_partitions(subsets=(1,), max_windows_per_unit=8)
     data = load_partitions(dataset)
     return SensorPartitions(_small_split(data.train, 8, 4), _small_split(data.validation, 4, 4),
-                            data.test, dataset, data.censored_proportion, data.validation_labels_known)
+                            data.test, dataset, validation_labels_known=data.validation_labels_known)
 
 
 def _evaluation(run, forecast):
@@ -68,12 +69,8 @@ def _checkpoint(run, data, reference, workspace):
     np.testing.assert_array_equal(reference["y_pred"], forecast["y_pred"])
 
 
-def _expected_rejection(backbone, method, geometry):
-    time, features = geometry
-    if backbone == "conv" and (time < 11 or features < 18):
-        return "BayesRUL Conv requires time >= 11 and sensors >= 18"
-    if backbone == "conv2" and min(time, features) < (8 if method == "mcd" else 4):
-        return "BayesRUL Conv2 requires time and sensors"
+def _expected_rejection(backbone, geometry):
+    _, features = geometry
     if backbone == "inception" and features != 18:
         return "BayesRUL Inception benchmark requires exactly 18 input features"
 
@@ -81,7 +78,7 @@ def _expected_rejection(backbone, method, geometry):
 def _run_case(dataset, data, backbone, method, geometry, device, workspace):
     adapted = backbone == "inception_adapted"
     name = "bayesrul_" + method
-    encoder = dict(name="bayesrul_inception", hyperparameters=dict(require_18_sensors=False)) if adapted else "bayesrul_" + backbone
+    encoder = dict(name="inception_conv2d", hyperparameters=dict(require_18_sensors=False)) if adapted else "inception_conv2d"
     options = dict(epochs=1, batch_size=8, evaluation_batch_size=25,
                    architectures=dict(encoder=encoder),
                    inference=dict(draws=3, predictive_samples=3))
@@ -91,7 +88,7 @@ def _run_case(dataset, data, backbone, method, geometry, device, workspace):
         options["ensemble"] = dict(size=2)
     row = dict(dataset=dataset, backbone=backbone, method=method, device=str(device),
                time_steps=geometry[0], features=geometry[1])
-    rejection = _expected_rejection(backbone, method, geometry)
+    rejection = _expected_rejection(backbone, geometry)
     try:
         run = experiment(name, dataset, partitions=data, overrides=options, seed=SEED, device=device)
     except ValueError as exc:

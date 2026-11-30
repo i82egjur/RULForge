@@ -1,132 +1,113 @@
-Scientific references and provenance
-=====================================
+References
+==========
 
-The :doc:`catalogs/models` gives each configuration's scientific source and
-implementation provenance separately. A citation may describe a backbone
-or objective that the local recipe adapts. Paper-level parity requires the
-same data, preprocessing, optimization and evaluation protocol.
+Model pages identify their attributed publication, local changes and upstream
+code where established. The following sources cover objectives and methods
+shared by multiple components.
 
-.. _reference-bayesrul:
+Prediction, scoring and representation
+---------------------------------------
 
-BayesRUL
---------
+.. _reference-scores:
 
-Basora et al., *A benchmark on uncertainty quantification for deep learning
-prognostics*. The local native PyTorch implementation was developed against
-the behavior and architecture specifications of the pinned upstream revision
-``2943f4d85a1bb71910c100c956b32c3f6b595ceb``. The prior integration audit
-could not establish a source license for that revision. The benchmark
-configuration and runtime recipe are separately inspectable.
-`Publication <https://doi.org/10.1016/j.ress.2024.110513>`__ ·
-`Upstream repository <https://github.com/lbasora/bayesrul>`__
+* Tilmann Gneiting and Adrian E. Raftery (2007). Strictly Proper Scoring
+  Rules, Prediction, and Estimation. `Journal article <https://doi.org/10.1198/016214506000001437>`__.
+  Christopher A. T. Ferro (2014). Fair scores for ensemble forecasts.
+  `Journal article <https://doi.org/10.1002/qj.2270>`__.
 
-.. _reference-ceruleo:
+.. _reference-huber:
 
-CeRULEo
--------
+* Peter J. Huber (1964). Robust Estimation of a Location Parameter.
+  `Journal article <https://doi.org/10.1214/aoms/1177703732>`__.
 
-The native PyTorch port adapts the Keras architecture catalog at revision
-``1ad630c0cfcbe23f7dd184e5abbefe8e0a0cb1fc``. The predefined model pages
-record the individual architecture publications. The port preserves the
-CeRULEo MIT notice.
-`CeRULEo publication <https://joss.theoj.org/papers/10.21105/joss.05294>`__ ·
-:download:`Bundled MIT notice <../third_party/licenses/CeRULEo-MIT.txt>` ·
-`Upstream repository <https://github.com/lucianolorenti/ceruleo>`__
+.. _reference-vae:
 
-.. _reference-providence:
-
-Providence
-----------
-
-Providence is a source of context for survival-based RUL prediction. The
-current RULForge registries have point, Gaussian, evidential and multitask
-readouts, plus censor-aware training recipes. They contain no registered
-Providence survival readout or standalone survival likelihood.
-`Upstream Providence project <https://github.com/rtx-corp-open-source/providence>`__
-
-Architectural and mathematical antecedents
-------------------------------------------
-
-The links below describe building blocks. See the model catalog for the
-specific model-level publications and unresolved associations.
+* Diederik P. Kingma and Max Welling (2014). Auto-Encoding Variational
+  Bayes. `Conference paper <https://arxiv.org/abs/1312.6114>`__.
 
 .. _reference-lstm:
 
-* Hochreiter and Schmidhuber, `Long Short-Term Memory <https://doi.org/10.1162/neco.1997.9.8.1735>`__.
+* Sepp Hochreiter and Jürgen Schmidhuber (1997). Long Short-Term Memory.
+  `Journal article <https://doi.org/10.1162/neco.1997.9.8.1735>`__.
 
-.. _reference-gru:
+.. _reference-blundell:
 
-* Cho et al., `Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation <https://arxiv.org/abs/1406.1078>`__.
-
-.. _reference-transformer:
-
-* Vaswani et al., `Attention Is All You Need <https://arxiv.org/abs/1706.03762>`__.
-
-.. _reference-attention:
-
-* Bahdanau, Cho and Bengio, `Neural Machine Translation by Jointly Learning to Align and Translate <https://arxiv.org/abs/1409.0473>`__.
-
-.. _reference-inception-time:
-
-* Ismail Fawaz et al., `InceptionTime <https://doi.org/10.1007/s10618-020-00710-y>`__.
-
-.. _reference-variational:
-
-* Kingma and Welling, `Auto-Encoding Variational Bayes <https://arxiv.org/abs/1312.6114>`__.
-
-.. _reference-koopman:
-
-* Lusch, Kutz and Brunton, `Deep learning for universal linear embeddings of nonlinear dynamics <https://doi.org/10.1038/s41467-018-07210-0>`__.
-
-.. _reference-rbm:
-
-* Hinton, `Training Products of Experts by Minimizing Contrastive Divergence <https://doi.org/10.1162/089976602760128018>`__.
-
-.. _reference-scoring:
-
-* Gneiting and Raftery, `Strictly Proper Scoring Rules, Prediction, and Estimation <https://doi.org/10.1198/016214506000001437>`__. Ferro, `Fair scores for ensemble forecasts <https://empslocal.ex.ac.uk/people/staff/ferro/Publications/ferro2013.pdf>`__.
+* Charles Blundell, Julien Cornebise, Koray Kavukcuoglu and Daan Wierstra
+  (2015). Weight Uncertainty in Neural Networks.
+  `Conference paper <https://proceedings.mlr.press/v37/blundell15.html>`__.
+  Yeming Wen et al. (2018). Flipout.
+  `Conference paper <https://openreview.net/forum?id=rJNpifWAb>`__.
+  Sebastian Farquhar, Michael A. Osborne and Yarin Gal (2020).
+  Radial Bayesian Neural Networks. `Conference paper <https://proceedings.mlr.press/v108/farquhar20a.html>`__.
 
 .. _reference-evidential:
 
-* Amini et al., `Deep Evidential Regression <https://arxiv.org/abs/1910.02600>`__.
+* Alexander Amini, Wilko Schwarting, Ava Soleimany and Daniela Rus (2020).
+  Deep Evidential Regression. `Conference paper <https://proceedings.neurips.cc/paper/2020/hash/aab085461de182608ee9f607f3f7d18f-Abstract.html>`__.
+
+.. _reference-cd:
+
+* Geoffrey E. Hinton (2002). Training Products of Experts by Minimizing
+  Contrastive Divergence. `Journal article <https://doi.org/10.1162/089976602760128018>`__.
+
+.. _reference-rankncontrast:
+
+* Kaiwen Zha et al. (2023). Rank-N-Contrast, learning continuous
+  representations for regression. `Conference paper <https://arxiv.org/abs/2210.01189>`__.
+  This is a methodological reference for ordering regression embeddings by label distance.
 
 .. _reference-ewc:
 
-* Kirkpatrick et al., `Overcoming catastrophic forgetting in neural networks <https://doi.org/10.1073/pnas.1611835114>`__.
+* James Kirkpatrick et al. (2017). Overcoming catastrophic forgetting in
+  neural networks. `Journal article <https://doi.org/10.1073/pnas.1611835114>`__.
 
-.. _reference-sinkhorn:
+.. _reference-garmaev:
 
-* Feydy et al., `Interpolating between Optimal Transport and MMD using Sinkhorn Divergences <https://proceedings.mlr.press/v89/feydy19a.html>`__.
+* Sergei Garmaev and Olga Fink (2024). Deep Koopman Operator-based
+  degradation modelling. `Journal article <https://doi.org/10.1016/j.ress.2024.110351>`__.
 
-.. _reference-supcr:
+.. _reference-bce:
 
-* `Contrastive BiLSTM-enabled Health Representation Learning for Remaining Useful Life Prediction <https://www.sciencedirect.com/science/article/pii/S0951832024002837>`__.
+* PyTorch. Binary cross-entropy with logits.
+  `API and source <https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html>`__.
 
-.. _reference-lrt:
+Survival analysis
+-----------------
 
-* Kingma, Salimans and Welling, `Variational Dropout and the Local Reparameterization Trick <https://arxiv.org/abs/1506.02557>`__.
+.. _reference-cox:
 
-.. _reference-flipout:
+* David R. Cox (1972). Regression Models and Life-Tables.
+  `Journal article <https://doi.org/10.1111/j.2517-6161.1972.tb00899.x>`__.
 
-* Wen et al., `Flipout <https://arxiv.org/abs/1803.04386>`__.
+.. _reference-pycox:
 
-.. _reference-radial:
+* Håvard Kvamme, Ørnulf Borgan and Ida Scheel (2019). Time-to-Event
+  Prediction with Neural Networks and Cox Regression.
+  `Journal article <https://jmlr.org/papers/v20/18-424.html>`__.
 
-* Farquhar, Osborne and Gal, `Radial Bayesian Neural Networks <https://proceedings.mlr.press/v108/farquhar20a.html>`__.
+.. _reference-continuous-discrete:
 
-.. _reference-dropout:
+* Håvard Kvamme and Ørnulf Borgan (2021). Continuous and discrete-time
+  survival prediction with neural networks.
+  `Journal article <https://doi.org/10.1007/s10985-021-09532-6>`__.
 
-* Gal and Ghahramani, `Dropout as a Bayesian Approximation <https://proceedings.mlr.press/v48/gal16.html>`__.
+.. _reference-deephit:
 
-.. _reference-ensemble:
+* Changhee Lee, William R. Zame, Jinsung Yoon and Mihaela van der Schaar
+  (2018). DeepHit. `Conference paper <https://cdn.aaai.org/ojs/11842/11842-13-15370-1-2-20201228.pdf>`__.
 
-* Lakshminarayanan, Pritzel and Blundell, `Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles <https://arxiv.org/abs/1612.01474>`__.
+.. _reference-wtte:
 
-Unresolved model attributions
------------------------------
+* Egil Martinsson (2017). WTTE-RNN.
+  `Thesis <https://hdl.handle.net/20.500.12380/253611>`__.
 
-The exact paper associations for the GCU-Transformer and LSTM–attention
-assemblies, joint RVAE, both CVAE variants, SAM-SVAE, the Siamese preset and
-the variational Koopman preset remain open. An antecedent citation describes
-the named mathematical or architectural technique. The RULForge composition
-and any local benchmark settings are given on the corresponding model page.
+.. _reference-brier:
+
+* Erika Graf, Claudia Schmoor, Willi Sauerbrei and Martin Schumacher (1999).
+  Assessment and comparison of prognostic classification schemes for survival
+  data. `Journal article <https://doi.org/10.1002/(SICI)1097-0258(19990915/30)18:17/18%3C2529::AID-SIM274%3E3.0.CO;2-5>`__.
+
+Documentation presentation follows the shape-first API style of
+`PyTorch <https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html>`_
+and the implementation-focused methodology guides of
+`scikit-learn <https://scikit-learn.org/stable/modules/gaussian_process.html>`__.
