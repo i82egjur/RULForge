@@ -228,6 +228,7 @@ def catalogue(site):
     direct_page = generated["models/direct_regression/deterministic/DirectRegression"]
     for key, row in architecture_catalog.items():
         page = architecture_pages[row["name"]]
+        assert row["documentation"] == page, row
         assert f"``{row['name']}``\n     - ``{key}``" in direct_page
         assert f":doc:`Architecture </{page}>`" in direct_page
         assert page not in generated["components/encoders/index"]

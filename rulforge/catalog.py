@@ -70,18 +70,17 @@ def complete_architectures():
     """
     from .methods.direct_regression.deterministic.direct_regression import _ARCHITECTURES, _ARCHITECTURE_IDS
 
-    # Keep the canonical scientific page names when they differ from the preset name.
-    page_names = {"attention": "lstm-attention", "lstm": "stacked-lstm-mlp",
-                  "transformer": "gcu-transformer", "vae": "cnn-regression"}
     architectures = {}
     for preset, identifier in sorted(_ARCHITECTURE_IDS.items(), key=lambda item: item[1]):
         network = _ARCHITECTURES[preset]
+        family = network.__module__.split(".")[-2]
         architectures[identifier] = dict(
             preset=preset, name=network.__name__,
-            family=network.__module__.split(".")[-2],
+            family=family,
             implementation=network.__module__ + "." + network.__name__,
             constructor="DirectRegression(model={!r})".format(identifier),
-            documentation="catalogs/models/" + page_names.get(preset, preset),
+            documentation="models/direct_regression/available_architectures/{}/{}".format(
+                family, network.__name__),
         )
     return architectures
 
