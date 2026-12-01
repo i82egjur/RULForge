@@ -1,5 +1,6 @@
 """Tools for estimating remaining useful life."""
 
+from ._version import __version__
 from .catalog import (
     available_methods, available_pretraining_losses, available_regression_losses,
     available_training_protocols, complete_architectures, component_catalog, method_catalog,

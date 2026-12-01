@@ -1,12 +1,13 @@
 """Build the RULForge package and its scientific model presets."""
 from pathlib import Path
+from runpy import run_path
 
 from setuptools import find_packages, setup
 
 
 setup(
     name="rulforge",
-    version="0.1.0",
+    version=run_path(str(Path(__file__).with_name("rulforge") / "_version.py"))["__version__"],
     description="Remaining useful life estimation with PyTorch",
     long_description=Path(__file__).with_name("README.md").read_text(encoding="utf-8"),
     long_description_content_type="text/markdown",

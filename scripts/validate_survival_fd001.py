@@ -30,8 +30,8 @@ def small_lstm():
 
 def chu_encoder():
     return dict(name="recurrent_projection", hyperparameters=dict(
-        n_conv_layers=1, initial_convolutional_size=4, layers_recurrent=[8],
-        hidden_size=[4, 4], dense_layer_size=8, dropout=0., kernel_size=3, pool_size=2,
+        convolution_layers=1, convolution_width=4, recurrent_widths=[8],
+        projection_shape=[4, 4], dense_widths=[8], dropout=0., kernel_size=3, pool_size=2,
         dense_activation="relu"))
 
 

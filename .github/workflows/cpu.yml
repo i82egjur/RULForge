@@ -1,0 +1,33 @@
+name: Python 3.7 CPU checks
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-22.04
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: rulforge-ci
+          environment-file: .github/k40-cpu.yml
+          auto-activate-base: false
+      - run: python -m unittest discover -s tests -v
+      - run: python -m pip wheel --no-build-isolation --no-deps . --wheel-dir dist
+      - run: python -m pip install --no-deps dist/rulforge-*.whl
+      - run: cd "${RUNNER_TEMP}" && python -m rulforge list methods
+      - run: PYTHONPATH=. python docs/getting-started/examples/direct_regression.py
+      - run: PYTHONPATH=. python docs/getting-started/examples/custom_components.py

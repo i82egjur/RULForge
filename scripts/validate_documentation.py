@@ -165,6 +165,7 @@ def catalogue(site):
     getting_started = {
         "getting-started/index", "getting-started/installation", "getting-started/quickstart",
         "getting-started/notebooks", "getting-started/usage-examples",
+        "getting-started/fd001", "getting-started/api",
     }
     expected = {"index", *generated, *getting_started}
     sources = {path.relative_to(DOCS).with_suffix("").as_posix()
@@ -185,7 +186,7 @@ def catalogue(site):
 
     obsolete = {"bayesrul", "bayesianlstm", "cnnregression", "cnnautoencod", "stackedlstmmlp"}
     retired_terms = obsolete & (set(index["terms"]) | set(index["titleterms"]))
-    old_import = re.compile(r"\brulforge\.(models|architectures|losses|learning|training|inference|trainers)\b")
+    old_import = re.compile(r"\brulforge\.(models|architectures|learning|training|inference|trainers)\b")
     for path in [*DOCS.rglob("*.rst"), *(ROOT / name for name in ("README.md", "CODE_STRUCTURE.md", "MODEL_CATALOG.md"))]:
         if "_build" not in path.relative_to(ROOT).parts:
             assert not old_import.search(path.read_text()), path

@@ -1,5 +1,4 @@
 """Sphinx settings for the in-repository RULForge documentation."""
-import ast
 import json
 import os
 import re
@@ -11,16 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "_ext"))
 
-from rulforge import available_methods, component_catalog
+from rulforge import __version__, available_methods, component_catalog
 
 project = "RULForge"
-package_setup = ast.parse((ROOT / "setup.py").read_text(encoding="utf-8"))
-setup_call = next(
-    statement.value for statement in package_setup.body
-    if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call)
-    and isinstance(statement.value.func, ast.Name) and statement.value.func.id == "setup"
-)
-release = ast.literal_eval(next(arg.value for arg in setup_call.keywords if arg.arg == "version"))
+release = __version__
 rst_prolog = f"""
 .. |rulforge-version| replace:: v{release}
 .. |method-count| replace:: {len(available_methods())}
