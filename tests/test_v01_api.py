@@ -40,14 +40,16 @@ class V01APITest(unittest.TestCase):
 
     def test_complete_architecture_presets_and_conflicts(self):
         catalogue = complete_architectures()
-        self.assertEqual(set(catalogue), set(_ARCHITECTURES))
+        self.assertEqual({row["preset"] for row in catalogue.values()}, set(_ARCHITECTURES))
+        self.assertTrue(all(key == key.lower() for key in catalogue))
         self.assertEqual(Counter(row["family"] for row in catalogue.values()),
                          dict(convolutional=3, recurrent=3, transformer=1, graph=12))
         self.assertEqual(len({row["documentation"] for row in catalogue.values()}), len(catalogue))
         for key, row in catalogue.items():
             with self.subTest(key=key):
-                self.assertEqual(methods.DirectRegression(model=key)._preset, key)
-                self.assertEqual(methods.DirectRegression(model=row["name"])._preset, key)
+                self.assertEqual(methods.DirectRegression(model=key)._preset, row["preset"])
+                self.assertEqual(methods.DirectRegression(model=row["preset"])._preset, row["preset"])
+                self.assertEqual(methods.DirectRegression(model=row["name"])._preset, row["preset"])
         for key, penalty in (("LOGO", "graph_smoothness"), ("HAGCN", "kl_div")):
             self.assertEqual(methods.DirectRegression(model=key)._config["losses"]["regularization"]["name"], penalty)
         with self.assertRaisesRegex(ValueError, "either model or backbone"):

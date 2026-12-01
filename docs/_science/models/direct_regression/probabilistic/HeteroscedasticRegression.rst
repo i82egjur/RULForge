@@ -31,11 +31,19 @@ Usage
 
 .. code-block:: python
 
+   import numpy as np
+
    from rulforge.methods import HeteroscedasticRegression
+
+   rng = np.random.RandomState(7)
+   X_train = rng.normal(size=(8, 11, 18)).astype(np.float32)
+   y_train = np.arange(8, 0, -1, dtype=np.float32)
+   X_test = rng.normal(size=(4, 11, 18)).astype(np.float32)
 
    model = HeteroscedasticRegression(epochs=1, device="cpu")
    model.fit(X_train, y_train)
    forecast = model.predict(X_test)
+   assert forecast["y_pred"].shape == (4,)
 
 Available Components
 --------------------

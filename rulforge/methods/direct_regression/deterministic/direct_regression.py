@@ -32,10 +32,15 @@ _ARCHITECTURES = {
     "lstm": LSTM, "vae": CNN, "attention": AttentionLSTM, "transformer": GCUTransformer,
     "CNLSTM": CNLSTM, "InceptionTime": InceptionTime, "MVCNN": MVCNN, **_GRAPH_NETWORKS,
 }
+_ARCHITECTURE_IDS = dict(
+    {preset: preset.lower() for preset in _ARCHITECTURES},
+    vae="cnn", InceptionTime="inception_time", HierCorrPool="hier_corr_pool",
+)
 _SELECTIONS = {name.casefold(): name for name in _ARCHITECTURES}
 _SELECTIONS.update({network.__name__.casefold(): name for name, network in _ARCHITECTURES.items()})
-_SELECTIONS.update(cnn="vae", cnnrul="vae", inception_time="InceptionTime",
-                   recurrentrul="lstm", encoderdecoder="attention", gcu_transformer="transformer")
+_SELECTIONS.update({identifier: preset for preset, identifier in _ARCHITECTURE_IDS.items()})
+_SELECTIONS.update(cnnrul="vae", recurrentrul="lstm", encoderdecoder="attention",
+                   gcu_transformer="transformer")
 
 
 class DirectRegression(_FittableModel):
@@ -103,7 +108,7 @@ class DirectRegression(_FittableModel):
             self._preset = _SELECTIONS.get(model.casefold())
             if self._preset is None:
                 raise ValueError("Unknown complete point architecture {!r}. Choose from {}".format(
-                    model, ", ".join(sorted(_ARCHITECTURES))))
+                    model, ", ".join(sorted(_ARCHITECTURE_IDS.values()))))
         elif self._complete_model is not None:
             self._preset = next((name for name, network in _GRAPH_NETWORKS.items()
                                  if isinstance(model, network)), "modular")

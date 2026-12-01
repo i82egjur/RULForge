@@ -39,7 +39,7 @@ The projection and pooling must match the effective window length.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='CNLSTM')``.
+Select with ``DirectRegression(model='cnlstm')``.
 
 
 API

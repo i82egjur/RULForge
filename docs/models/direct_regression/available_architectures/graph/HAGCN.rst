@@ -48,7 +48,7 @@ The default expects 50 steps. The fit uses the graph pooling KL penalty.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='HAGCN')``.
+Select with ``DirectRegression(model='hagcn')``.
 
 
 API

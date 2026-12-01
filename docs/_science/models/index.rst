@@ -50,15 +50,17 @@ sequences, the existing sampler reconstructs earlier targets at unit intervals.
 Evaluation
 ----------
 
-Supply observed test RUL to ``predict`` and pass the returned mapping to the
-evaluator. Choose metrics that match the available outputs.
+Use ``model.evaluate(X_test, y_test)`` to score a fitted estimator. If
+predictions are already available, pass them and the matching observations
+to the evaluator. Choose metrics that match the available outputs.
 
 .. code-block:: python
 
    from rulforge import evaluate_predictions
 
-   forecasts = model.predict(X_test, y_test)
-   report = evaluate_predictions(**forecasts, metrics=["rmse"])
+   y_test = [10.0, 25.0]
+   y_pred = [11.0, 23.0]
+   report = evaluate_predictions(y_true=y_test, y_pred=y_pred, metrics=["rmse"])
 
 Use ``rmse``, ``mae`` or ``mse`` for point estimates. Probabilistic
 forecasts support ``crps`` and other distribution-specific metrics.

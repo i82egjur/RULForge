@@ -48,7 +48,7 @@ The default expects 50 steps. The fit uses local–global graph smoothness.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='LOGO')``.
+Select with ``DirectRegression(model='logo')``.
 
 
 API

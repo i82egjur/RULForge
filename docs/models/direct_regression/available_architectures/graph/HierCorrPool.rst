@@ -37,7 +37,7 @@ The default expects 50 steps. The patch grid and temporal pooling widths must ag
 Configuration
 -------------
 
-Select with ``DirectRegression(model='HierCorrPool')``.
+Select with ``DirectRegression(model='hier_corr_pool')``.
 
 
 API

@@ -37,7 +37,7 @@ The default expects 50 steps in two patches. Moving graph windows must fit the p
 Configuration
 -------------
 
-Select with ``DirectRegression(model='FC_STGNN')``.
+Select with ``DirectRegression(model='fc_stgnn')``.
 
 
 API

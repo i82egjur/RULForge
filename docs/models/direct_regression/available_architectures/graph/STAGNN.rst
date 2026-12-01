@@ -37,7 +37,7 @@ The temporal and sensor dimensions must agree with the fixed graph input shape.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='STAGNN')``.
+Select with ``DirectRegression(model='stagnn')``.
 
 
 API

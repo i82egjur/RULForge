@@ -60,22 +60,30 @@ def available_methods():
 
 
 def complete_architectures():
-    """Describe every complete network available to DirectRegression by name."""
-    from .methods.direct_regression.deterministic.direct_regression import _ARCHITECTURES
+    """Describe complete point networks by their canonical architecture identifiers.
+
+    Returns
+    -------
+    dict
+        Metadata keyed by the names accepted by DirectRegression. The
+        preset field identifies the corresponding configuration on disk.
+    """
+    from .methods.direct_regression.deterministic.direct_regression import _ARCHITECTURES, _ARCHITECTURE_IDS
 
     # Keep the canonical scientific page names when they differ from the preset name.
     page_names = {"attention": "lstm-attention", "lstm": "stacked-lstm-mlp",
                   "transformer": "gcu-transformer", "vae": "cnn-regression"}
-    return {
-        preset: dict(
-            name=network.__name__,
+    architectures = {}
+    for preset, identifier in sorted(_ARCHITECTURE_IDS.items(), key=lambda item: item[1]):
+        network = _ARCHITECTURES[preset]
+        architectures[identifier] = dict(
+            preset=preset, name=network.__name__,
             family=network.__module__.split(".")[-2],
             implementation=network.__module__ + "." + network.__name__,
-            constructor="DirectRegression(model={!r})".format(preset),
+            constructor="DirectRegression(model={!r})".format(identifier),
             documentation="catalogs/models/" + page_names.get(preset, preset),
         )
-        for preset, network in sorted(_ARCHITECTURES.items())
-    }
+    return architectures
 
 
 def _configuration(preset, constructor, implementation, *, overrides=None):
@@ -100,7 +108,7 @@ def method_catalog(name=None):
 
     from . import methods
     from .components.direct_regression.variational.recurrent_network import BayesianRUL
-    from .methods.direct_regression.deterministic.direct_regression import _ARCHITECTURES
+    from .methods.direct_regression.deterministic.direct_regression import _ARCHITECTURES, _ARCHITECTURE_IDS
 
     slots = {"model", "backbone", "encoder", "projector", "regressor", "decoder",
              "autoencoder", "head", "teacher_encoder", "teacher_projector", "teacher_regressor",
@@ -127,8 +135,9 @@ def method_catalog(name=None):
         elif public_name == "DirectRegression":
             configurations["default"] = _configuration("modular", constructor, None)
             for preset, network in sorted(_ARCHITECTURES.items()):
-                configurations[preset] = _configuration(
-                    preset, "DirectRegression(model={!r})".format(preset), network)
+                identifier = _ARCHITECTURE_IDS[preset]
+                configurations[identifier] = _configuration(
+                    preset, "DirectRegression(model={!r})".format(identifier), network)
         elif public_name == "AE":
             configurations["default"] = _configuration(
                 "modular", constructor, None, overrides={"training": {"protocol": "window_reconstruction"}})
