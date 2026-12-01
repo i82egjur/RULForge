@@ -116,6 +116,10 @@ class ModelConfiguration:
                 return None
             if path.endswith("sensor_adjacency"):
                 return ModelConfiguration._validate([[0.]], value, path)
+            if path == "feature_extractor.sampling_rate":
+                return ModelConfiguration._validate(0., value, path)
+            if path == "feature_extractor.band":
+                return ModelConfiguration._validate([0., 0.], value, path)
             default = 0. if path == "max_grad_norm" else 0  # optional dimensions or gradient clipping
         if type(default) is float:
             valid = type(value) in (int, float) and math.isfinite(value)

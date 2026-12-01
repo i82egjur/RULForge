@@ -1,0 +1,123 @@
+{
+  "architecture": {
+    "activation": "relu",
+    "bias": true,
+    "dropout": 0.0
+  },
+  "architectures": {
+    "encoder": "inception_conv2d",
+    "model": "gaussian_rul",
+    "regressor": "positive_gaussian"
+  },
+  "batch_size": 250,
+  "bayesrul": {
+    "clip_kind": "norm",
+    "method": "de",
+    "posterior": {
+      "initial_scale": 1.0,
+      "initialize_from_weights": true,
+      "normalization": "input_elements",
+      "pretrain_epochs": 0,
+      "pretrain_lr": 0.001,
+      "pretrain_weight_decay": 0.001,
+      "prior_loc": 0.0,
+      "prior_scale": 1.0,
+      "radial_kl": "analytic",
+      "training_draws": 1
+    },
+    "seed": 12345
+  },
+  "early_stopping": 50,
+  "ensemble": {
+    "seed": 12345,
+    "size": 5
+  },
+  "epochs": 500,
+  "evaluation": {
+    "metrics": [
+      "mae",
+      "rmse",
+      "nll",
+      "bayesrul_nll",
+      "crps",
+      "picp",
+      "mpiw",
+      "nmpiw",
+      "rmsce",
+      "sharpness"
+    ],
+    "parameters": {
+      "calibration_bins": 100,
+      "calibration_type": "interval",
+      "confidence": 0.95,
+      "gaussian_approximation": true
+    }
+  },
+  "evaluation_batch_size": 10000,
+  "feature_extraction_enabled": false,
+  "feature_extractor": {
+    "band": [
+      100.0,
+      1000.0
+    ],
+    "ema_alpha": 0.3,
+    "features": [
+      "mean",
+      "std",
+      "msra",
+      "rms",
+      "peak_to_peak",
+      "skewness",
+      "kurtosis",
+      "crest_factor",
+      "clearance_factor",
+      "shape_factor",
+      "impulse_factor"
+    ],
+    "patch_size": 64,
+    "sampling_rate": 25600.0,
+    "spectral_band_width": 1,
+    "spectral_interval": 1,
+    "stft_frame": 16
+  },
+  "inference": {
+    "draws": 1,
+    "predictive_samples": 0,
+    "variance_convention": "population"
+  },
+  "losses": {
+    "supervised": {
+      "hyperparameters": {
+        "full": false,
+        "min_scale": 0.001
+      },
+      "name": "gaussian_nll"
+    }
+  },
+  "lr": 0.001574,
+  "max_grad_norm": null,
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08
+  },
+  "preprocessing": {
+    "complete_only": false,
+    "exponential_smoothing": false,
+    "normalize_rul": false,
+    "smoothing_span": 40,
+    "step": 1
+  },
+  "training": {
+    "builder": "gaussian_rul",
+    "fine_tuning": "joint",
+    "objective": "conditional_gaussian",
+    "optimization": "standard",
+    "prediction": "conditional_gaussian",
+    "sampling": "lstm",
+    "trainer": "supervised"
+  },
+  "weight_decay": 0.001
+}

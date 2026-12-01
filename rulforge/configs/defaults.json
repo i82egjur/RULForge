@@ -16,6 +16,8 @@
       "impulse_factor"
     ],
     "patch_size": 64,
+    "sampling_rate": null,
+    "band": null,
     "ema_alpha": 0.3,
     "stft_frame": 16,
     "spectral_interval": 1,

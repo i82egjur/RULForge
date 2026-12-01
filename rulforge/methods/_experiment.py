@@ -48,6 +48,7 @@ class BaseTrainer:
         self.random_seed = random_seed
         self.model_name = model_name
         self.dataset_name = dataset_name
+        self.dataset_info = dataset_name
         self.prediction_adapter = prediction_adapter
         self.forecast = forecast
         self.stage_plan = stages
@@ -212,7 +213,7 @@ class BaseTrainer:
         settings = self.hyperparameters.get("evaluation", {})
         options.setdefault("metrics", settings.get("metrics"))
         options.setdefault("evaluation_parameters", settings.get("parameters"))
-        options.setdefault("dataset", self.dataset_name)
+        options.setdefault("dataset", self.dataset_info)
         options.setdefault("model_name", self.model_name)
         options.setdefault("partition", "validation" if validation else "test")
         options.setdefault("random_seed", self.random_seed)

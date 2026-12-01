@@ -171,6 +171,10 @@ def experiment(method: str = "lstm", dataset: Optional[str] = None, *, overrides
     trainer = make_trainer(preset, config, partitions, device, extractor, seed, dataset,
                            sampling=sampling, encoder=encoder, regressor=regressor,
                            loss=loss, trainer_class=trainer_class)
+    if dataset in ("FD001", "FD002", "FD003", "FD004"):
+        trainer.dataset_info = {"name": dataset, "protocol": "nasa"}
+    elif dataset and dataset.startswith("FEMTO"):
+        trainer.dataset_info = {"name": dataset, "protocol": "phm2012"}
     trainer.experiment_settings = dict(method=preset, dataset=dataset, overrides=config, seed=seed,
                                        custom=tuple(custom), supplied_partitions=supplied_partitions)
     return trainer

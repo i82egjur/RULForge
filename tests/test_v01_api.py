@@ -110,15 +110,17 @@ class V01APITest(unittest.TestCase):
                 self.assertTrue(all(not p.requires_grad for p in model.network.decoder.parameters()))
 
     def test_bayesian_defaults_and_flipout_contract(self):
-        snapshots = Path(__file__).resolve().parents[1] / "reports/v0.1/bayesian-configs"
+        snapshots = Path(__file__).resolve().parent / "fixtures/bayesian-configs"
         for estimator in (methods.HeteroscedasticRegression(), methods.MCDropoutRegression(),
                           methods.DeepEnsembleRegression(), methods.LocalReparameterizationRegression(),
                           methods.FlipoutRegression(), methods.FlipoutRegression(backbone="lstm"),
                           methods.RadialVariationalRegression()):
             with self.subTest(preset=estimator._preset):
                 path = snapshots / (estimator._preset + ".json")
-                if path.is_file():
-                    self.assertEqual(estimator._config, json.loads(path.read_text())["effective_defaults"])
+                expected = json.loads(path.read_text())
+                # Physical settings belong to a measured signal.
+                expected["feature_extractor"].update(sampling_rate=None, band=None)
+                self.assertEqual(estimator._config, expected)
         recurrent = methods.FlipoutRegression(backbone="lstm", draws=2, **self.options).fit(self.x, self.y)
         self.assertEqual(recurrent.predict(self.x)["distribution"]["loc"].shape, (2, 18))
         with self.assertRaisesRegex(ValueError, "Flipout"):
