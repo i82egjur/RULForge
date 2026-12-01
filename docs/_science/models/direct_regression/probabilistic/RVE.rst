@@ -47,14 +47,7 @@ Example A. Original architecture
 
 .. code-block:: python
 
-   import numpy as np
-
    from rulforge.methods import RVE
-
-   rng = np.random.RandomState(7)
-   X_train = rng.normal(size=(8, 11, 18)).astype(np.float32)
-   y_train = np.arange(8, 0, -1, dtype=np.float32)
-   X_test = rng.normal(size=(4, 11, 18)).astype(np.float32)
 
    model = RVE()
 
@@ -86,7 +79,6 @@ Minimal fit and predict
    model = RVE(batch_size=4, device="cpu", epochs=1, hidden_dim=8, readout_hidden_dim=8, draws=3)
    model.fit(X_train, y_train)
    forecast = model.predict(X_test)
-   assert forecast["y_pred"].shape == (4,)
    rul = forecast["distribution"]["samples"].mean(axis=0)
 
 Notes and limitations
