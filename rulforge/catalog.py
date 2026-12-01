@@ -6,7 +6,18 @@ from rulforge.methods._protocols import PROTOCOLS
 
 
 def available_training_protocols(*, modular_only=False):
-    """List the learning procedures used by the library."""
+    """List the available learning procedures.
+
+    Parameters
+    ----------
+    modular_only : bool, optional
+        Include only protocols with modular configuration defaults.
+
+    Returns
+    -------
+    tuple of str
+        Sorted training protocol identifiers.
+    """
     return tuple(sorted(name for name, entry in PROTOCOLS.items()
                         if not modular_only or entry.modular_defaults is not None))
 
@@ -102,7 +113,20 @@ def _configuration(preset, constructor, implementation, *, overrides=None):
 
 
 def method_catalog(name=None):
-    """Describe public methods, their scientific configurations and components."""
+    """Describe public methods, their scientific configurations and components.
+
+    Parameters
+    ----------
+    name : str or None, optional
+        Public estimator class name. None selects all estimators.
+
+    Returns
+    -------
+    dict
+        Metadata for one estimator, or a mapping from estimator names to
+        their metadata. Each entry describes its constructor, component
+        slots and predefined configurations.
+    """
     from inspect import signature
 
     from . import methods

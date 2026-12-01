@@ -17,6 +17,28 @@ output. Model pages specify which outputs the next component accepts.
 
 .. autofunction:: rulforge.losses.build_loss
 
+Registry discovery
+------------------
+
+.. autofunction:: rulforge.available_methods
+
+.. autofunction:: rulforge.method_catalog
+
+.. autofunction:: rulforge.complete_architectures
+
+.. autofunction:: rulforge.component_catalog
+
+.. autofunction:: rulforge.available_training_protocols
+
+Evaluation and trajectory metadata
+----------------------------------
+
+.. autoclass:: rulforge.Evaluator
+   :members: evaluate, available_metrics
+
+.. autoclass:: rulforge.data.TrajectoryMetadata
+   :members: validate
+
 Implement a custom method
 -------------------------
 

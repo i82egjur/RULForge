@@ -50,8 +50,8 @@ class Evaluator:
                  trajectory_ids=None, timestamps=None, dataset=None, metrics=None,
                  output_path=None, evaluation_parameters=None, model_name=None,
                  partition=None, random_seed=None, config=None, censored=None, auxiliary=None,
-                          uncertainty=None, predictive_samples=None, evaluation_times=None):
-        """Evaluate.
+                 uncertainty=None, predictive_samples=None, evaluation_times=None):
+        """Score aligned RUL or survival forecasts and report metric applicability.
 
         Parameters
         ----------
@@ -61,8 +61,8 @@ class Evaluator:
         y_pred : array-like or None
             Point forecasts aligned with y_true and in the same units. An available
             predictive mean takes precedence. Default is ``None``.
-        distribution : mapping or None
-            Predictive format and parameters described in Notes, in target units.
+        distribution : mapping, SurvivalDistribution or None
+            Distribution parameters or a fitted residual survival forecast in target units.
             Default is ``None``.
         representations : array-like or None
             Floating latent vectors of shape (observations, latent_features).
@@ -73,14 +73,14 @@ class Evaluator:
         timestamps : array-like or None
             One time per observation for representation metrics. None uses target
             RUL. Default is ``None``.
-        dataset : str or None
+        dataset : str, mapping or None
             Dataset name or metadata with an explicit scoring protocol.
         metrics : sequence of str or None
             Metric names. None selects every metric. Default is ``None``.
         output_path : str or path-like or None
             Filesystem path for the operation. Default is ``None``.
         evaluation_parameters : mapping or None
-            Optional registry settings listed in Notes. Default is ``None``.
+            Optional evaluation registry settings. Default is ``None``.
         model_name : str or None
             Method name used for dispatch or report metadata, as applicable.
             Default is ``None``.
@@ -88,8 +88,7 @@ class Evaluator:
             Report split name. None uses the dataset metadata or defaults to
             'test'. Default is ``None``.
         random_seed : int or None
-            Seed for Python, NumPy and Torch random number generators. Default is
-            ``None``.
+            Experiment seed recorded in the report. Default is ``None``.
         config : mapping or None
             Resolved configuration containing the options for this operation.
             Default is ``None``.
