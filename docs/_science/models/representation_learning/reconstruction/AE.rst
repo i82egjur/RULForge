@@ -124,8 +124,15 @@ to control which parameters the downstream stage updates.
 
 .. code-block:: python
 
+   import numpy as np
+
    from rulforge.components import AttentionDecoder, LSTMEncoder
    from rulforge.methods import AE
+
+   rng = np.random.RandomState(4)
+   X_train = rng.normal(size=(8, 12, 3)).astype(np.float32)
+   y_train = np.arange(8, 0, -1, dtype=np.float32)
+   X_test = rng.normal(size=(5, 12, 3)).astype(np.float32)
 
    model = AE(
        encoder=LSTMEncoder(3, hidden_dim=8),
