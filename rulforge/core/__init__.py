@@ -1,1 +1,1 @@
-"""Shared runtime contracts and compatibility support."""
+"""Shared runtime contracts and numerical primitives."""

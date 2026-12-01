@@ -4,11 +4,11 @@ from rulforge.core.distances import absolute_difference
 from scipy.special import logsumexp, ndtr
 import torch
 
-from rulforge.inference.distributions import gaussian_moments as gaussian_moments
-from rulforge.inference.distributions import normal_cdf, prediction_interval
-from rulforge.losses.regression.crps import CRPSLoss, empirical_crps
-from rulforge.losses.regression.nll import NLLLoss, normal_nll_elements
-from rulforge.losses.regression.squared_error import root_mean_square
+from rulforge.components.generic.inference.distributions import gaussian_moments as gaussian_moments
+from rulforge.components.generic.inference.distributions import normal_cdf, prediction_interval
+from rulforge.components.generic.losses.crps import CRPSLoss, empirical_crps
+from rulforge.components.generic.losses.nll import NLLLoss, normal_nll_elements
+from rulforge.components.generic.losses.squared_error import root_mean_square
 
 
 def interval_coverage(target, lower, upper):

@@ -1,0 +1,12 @@
+Original snapshot comparison: identical
+Worktree copy comparison: identical
+worktree /home/regea/rul_lib
+HEAD 594f6670bebf0e1c730bfcf8a3df72acfd042dbb
+branch refs/heads/main
+
+worktree /home/regea/rul_lib-v0.1
+HEAD 594f6670bebf0e1c730bfcf8a3df72acfd042dbb
+branch refs/heads/v0.1
+
+/home/regea/rul_lib/.git/worktrees/rul_lib-v0.1 ro,nosuid,nodev,relatime
+/home/regea/rul_lib/.git/worktrees/rul_lib-v0.1 ro,nosuid,nodev,relatime

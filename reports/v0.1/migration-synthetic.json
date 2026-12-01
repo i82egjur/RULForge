@@ -1,0 +1,147 @@
+{
+  "ASTGCNN": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "CNLSTM": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "DVGTformer": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "FC_STGNN": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "GRU_CM": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "HierCorrPool": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "InceptionTime": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "MVCNN": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "RGCNU": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "STAGNN": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "STFA": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "STGNN": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "ST_Conv": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "attention": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "contrastive-enhanced": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "contrastive-loss": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "cvae": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "gan": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "kidm": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "koopman_vae": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "rbm": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "rvae": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "rve": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "sam_svae": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "siamese": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "ssl": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "statistical-pseudo-labels": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "transformer": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  },
+  "vae": {
+    "smoke": "PASS",
+    "equivalence": "NOT_RUN",
+    "restore": "NOT_RUN"
+  }
+}

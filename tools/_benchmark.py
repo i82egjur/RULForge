@@ -1,43 +1,94 @@
 """Preset and dataset adapters for historical benchmark scripts."""
+from types import SimpleNamespace
 from typing import Optional, Tuple
 
+import numpy as np
 import torch
 
-from rulforge.architectures.registry import AUXILIARIES, DECODERS, ENCODERS, REGRESSORS
-from rulforge.architectures.projector.pipeline import _NAMED_PROJECTORS
-from benchmarks.datasets.configuration import load_config, ncmapss_benchmark_config, normalize_dataset
-from rulforge.configs import BAYESRUL_METHODS, read_overrides
-from rulforge.configs._model_names import HISTORICAL_METHODS, PUBLIC_METHODS, resolve_method
+from rulforge.components._registry import AUXILIARIES, DECODERS, ENCODERS, REGRESSORS
+from rulforge.components.generic.projectors.pipeline import _NAMED_PROJECTORS
+from benchmarks.datasets.configuration import load_config, ncmapss_benchmark_config, normalize_dataset, resolve_method
+from rulforge import methods
+from rulforge.configs import BAYESRUL_METHODS, PRESET_NAMES, read_overrides
 from rulforge.data import FeatureExtractor, SensorPartitions
-from rulforge.training import BaseTrainer
+from rulforge.methods._experiment import BaseTrainer
+from rulforge.methods._prediction import gaussian_forecast, label_scale
 from rulforge.core.device import select_device
 
-from rulforge.training._assembly import make_trainer as _make_trainer
-from rulforge.models.catalog import ModelCatalog
+from rulforge.methods._assembly import make_trainer as _make_trainer
+from rulforge.methods.direct_regression import DirectRegression, FlipoutRegression
+from rulforge.methods.direct_regression.deterministic.direct_regression import _ARCHITECTURES
+from rulforge.methods.representation_learning import AE
 
 
-def make_trainer(name, config, data, *args, **kwargs):
-    """Attach benchmark settings to the model's normal training preparation."""
-    if name == "modular":
-        from rulforge.models._modular import component_predictor
-        initialize = component_predictor
-    elif name == "temporal_loss":
-        from rulforge.models.temporal.diffusion import _initialize_temporal_model
-        initialize = _initialize_temporal_model
+def benchmark_recipe(name, config):
+    """Select the concrete method for a historical benchmark identifier."""
+    if name == "modular" and (config or {}).get("training", {}).get("protocol") == "window_reconstruction":
+        recipe = AE(device="cpu")
+    elif name == "modular":
+        recipe = DirectRegression(device="cpu")
+    elif name in _ARCHITECTURES:
+        recipe = DirectRegression(model=name, device="cpu")
+    elif name == "cnn_autoencoder":
+        recipe = AE(preset="cnn_autoencoder", device="cpu")
+    elif name == "bayesian_lstm":
+        recipe = FlipoutRegression(backbone="lstm", device="cpu")
     else:
-        model = ModelCatalog._model_class(None, name)()
-        initialize = model._initialize_network
-    return _make_trainer(name, config, data, *args, initialize_network=initialize, **kwargs)
+        constructor = next((cls for cls in (getattr(methods, public) for public in methods.__all__)
+                            if getattr(cls, "_preset", None) == name), None)
+        if constructor is None:
+            raise ValueError("Unknown benchmark preset {!r}".format(name))
+        recipe = constructor(device="cpu")
+    return recipe
 
+
+def make_trainer(name, config, data, *args, trainer_class=None, **kwargs):
+    """Attach benchmark settings to the model's normal training preparation."""
+    if name == "temporal_loss":
+        from tools._temporal import initialize_temporal_model, stochastic_temporal_plan, temporal_sampling
+
+        if kwargs.get("sampling") is None:
+            kwargs["sampling"] = temporal_sampling(config)
+        return _make_trainer(name, config, data, *args, initialize_network=initialize_temporal_model,
+                             stages=stochastic_temporal_plan, trainer_class=trainer_class,
+                             forecast=lambda run, loader, validation: prediction_inputs(
+                                 name, loader, run.model, run.loaders.train, run.loaders.scale, run.device, validation),
+                             **kwargs)
+    recipe = benchmark_recipe(name, config)
+    return _make_trainer(name, config, data, *args, initialize_network=recipe._initialize_network,
+                         stages=recipe._stages, trainer_class=trainer_class or recipe._trainer_class,
+                         forecast=recipe._forecast_split, **kwargs)
+
+
+def predict_batches(method, model, loader, scale, device, official_targets=None):
+    forecast = (gaussian_forecast if method == "temporal_loss"
+                else benchmark_recipe(method, getattr(model, "rul_config", None))._forecast)
+    result = forecast(model, loader, scale, device)
+    if official_targets is not None:
+        targets = result["y_true"]
+        if targets.shape != official_targets.shape or not np.allclose(targets, official_targets, atol=1e-4):
+            raise ValueError("Evaluation samples do not match the official terminal RULs")
+        result["y_true"] = official_targets
+    return result
+
+
+def prediction_inputs(method, loader, model, train, scale, device, validation=False):
+    if method == "temporal_loss":
+        if isinstance(loader, (tuple, list)) and len(loader) == 2:
+            loader = loader[0]
+        return gaussian_forecast(model, loader, label_scale(scale), device)
+    recipe = benchmark_recipe(method, getattr(model, "rul_config", None))
+    context = SimpleNamespace(model=model, device=device, loaders=SimpleNamespace(train=train, scale=scale))
+    return recipe._forecast_split(context, loader, validation)
 
 def available_methods(*, include_hidden=False) -> Tuple[str, ...]:
-    return HISTORICAL_METHODS if include_hidden else PUBLIC_METHODS
+    return PRESET_NAMES + ("temporal_loss",) if include_hidden else PRESET_NAMES
 
 
 def available_architectures(role: Optional[str] = None):
     catalogs = dict(encoder=ENCODERS, regressor=REGRESSORS, decoder=DECODERS,
                     projector=_NAMED_PROJECTORS,
-                    auxiliary=AUXILIARIES, model=HISTORICAL_METHODS)
+                    auxiliary=AUXILIARIES, model=PRESET_NAMES)
     if role is None:
         return {name: tuple(sorted(catalog)) for name, catalog in catalogs.items()}
     if role not in catalogs:

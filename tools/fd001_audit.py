@@ -15,17 +15,17 @@ import traceback
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "reports" / "fd001_runs"
 sys.path.insert(0, str(ROOT))
-from rulforge.configs._model_names import preset_path, resolve_method
+from rulforge.configs import preset_path
+from benchmarks.datasets.configuration import resolve_method
 from benchmarks.datasets.configuration import load_config
 from rulforge.evaluation import Evaluator
 from tools._legacy_metrics import _legacy_distribution, phm2012_metrics, point_metrics
-from rulforge.inference.prediction import predict_batches
+from tools._benchmark import predict_batches
 from tools._legacy import train_method
 from tools.consolidation_results import REPORTS, update
 from rulforge.core.device import select_device
-from rulforge.models.catalog import (
-    ACTIVE_GRAPHS as GRAPH, ACTIVE_MODELS,
-)
+from rulforge.methods.direct_regression.deterministic.direct_regression import _GRAPH_NETWORKS as GRAPH
+from rulforge.configs import PRESET_NAMES as ACTIVE_MODELS
 os.environ.setdefault("MPLCONFIGDIR", str(ROOT / "reports" / ".mpl"))
 os.environ.setdefault("RUL_DATASETS_DATA_ROOT", "/home/regea/dataset")
 
@@ -114,10 +114,10 @@ def data_for(train_only_scale=True, window=30, seed=0):
 def graph_run(method, data, args, device, row, feature_extractor):
     import torch
     from tools._legacy import preprocess_data_method
-    from rulforge.training.graph import GraphAlgorithm
+    from rulforge.methods.direct_regression.deterministic._graph import GraphAlgorithm
     from tools._legacy import fit_graph
     from benchmarks.datasets.configuration import graph_direct_config
-    from rulforge.models.direct_regression.graph.components.feature_graph import graph_feature_config
+    from rulforge.components.direct_regression.architectures.graph.components.feature_graph import graph_feature_config
     from rulforge.data.sampling.gnn_preprocess import graph_loader
 
     tr_x = data[0]
@@ -159,7 +159,7 @@ def graph_run(method, data, args, device, row, feature_extractor):
         sensor_adjacency = FEMTO_SENSOR_ADJACENCY
     config = graph_feature_config(method, config, *tr_x[0].shape[1:], feature_extractor,
                                   sensor_adjacency=sensor_adjacency)
-    from rulforge.models import catalog
+    from rulforge.methods import _catalog as catalog
 
     network = catalog.ModelCatalog._model_class(None, method)._network
     algorithm = GraphAlgorithm(method, config, hp, device, feature_extractor, selections, loss_config, network).to(device)
@@ -355,7 +355,7 @@ def record_parameters(row, model):
 
 def save_checkpoint(model, directory, row):
     import torch
-    from rulforge.training.checkpoint import snapshot_state
+    from rulforge.core.training.checkpoint import snapshot_state
 
     filename = "checkpoint.pt"
     with (directory / filename).open("xb") as stream:
@@ -366,7 +366,10 @@ def save_checkpoint(model, directory, row):
 def run_similarity(args, row, official_targets, device):
     import numpy as np
     import pandas as pd
-    from rulforge.inference.similarity import eval_method_similarity, extract_hi_training
+    from rulforge.components.similarity.matching.trajectory import (
+        eval_method_similarity,
+        extract_hi_training,
+    )
 
     # This benchmark uses the original trajectory-based similarity preprocessor.
     from tools._similarity_data import preprocess_data_similarity

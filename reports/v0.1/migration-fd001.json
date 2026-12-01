@@ -1,0 +1,156 @@
+{
+  "bayesrul_hnn": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "PASS",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "distribution.mean": 0.0,
+      "distribution.std": 0.0,
+      "y_pred": 0.0,
+      "uncertainty.std": 0.0,
+      "uncertainty.aleatoric_variance": 0.0,
+      "uncertainty.epistemic_variance": 0.0,
+      "uncertainty.total_variance": 0.0,
+      "predictive_samples": 0.0
+    }
+  },
+  "bayesrul_de": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "PASS",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "distribution.loc": 0.0,
+      "distribution.scale": 0.0,
+      "y_pred": 0.0,
+      "uncertainty.std": 0.0,
+      "uncertainty.aleatoric_variance": 0.0,
+      "uncertainty.epistemic_variance": 0.0,
+      "uncertainty.total_variance": 0.0,
+      "predictive_samples": 0.0
+    }
+  },
+  "bayesrul_mcd": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "PASS",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "distribution.loc": 3.814697265625e-06,
+      "distribution.scale": 3.814697265625e-06,
+      "y_pred": 1.2715657540240954e-06,
+      "uncertainty.std": 1.931145217071162e-06,
+      "uncertainty.aleatoric_variance": 5.201277963351458e-05,
+      "uncertainty.epistemic_variance": 2.288915614911957e-05,
+      "uncertainty.total_variance": 7.490193576131787e-05,
+      "predictive_samples": 3.814697265625e-06
+    }
+  },
+  "bayesrul_fo": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "PASS",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "distribution.loc": 0.0,
+      "distribution.scale": 0.0,
+      "y_pred": 0.0,
+      "uncertainty.std": 0.0,
+      "uncertainty.aleatoric_variance": 0.0,
+      "uncertainty.epistemic_variance": 0.0,
+      "uncertainty.total_variance": 0.0,
+      "predictive_samples": 0.0
+    }
+  },
+  "bayesrul_lrt": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "PASS",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "distribution.loc": 0.0,
+      "distribution.scale": 0.0,
+      "y_pred": 0.0,
+      "uncertainty.std": 0.0,
+      "uncertainty.aleatoric_variance": 0.0,
+      "uncertainty.epistemic_variance": 0.0,
+      "uncertainty.total_variance": 0.0,
+      "predictive_samples": 0.0
+    }
+  },
+  "bayesrul_rad": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "PASS",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "distribution.loc": 0.0,
+      "distribution.scale": 0.0,
+      "y_pred": 0.0,
+      "uncertainty.std": 0.0,
+      "uncertainty.aleatoric_variance": 0.0,
+      "uncertainty.epistemic_variance": 0.0,
+      "uncertainty.total_variance": 0.0,
+      "predictive_samples": 0.0
+    }
+  },
+  "bayesian_lstm": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "PASS",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "distribution.loc": 1.3113021850585938e-06,
+      "distribution.scale": 6.556510925292969e-07
+    }
+  },
+  "HAGCN": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "PASS",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "y_pred": 7.867813110351562e-06
+    }
+  },
+  "LOGO": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "PASS",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "representations": 0.0,
+      "y_pred": 0.0
+    }
+  },
+  "lstm": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "PASS",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "y_pred": 8.195638656616211e-08
+    }
+  },
+  "cnn_autoencoder": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "NOT_RUN",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "representations": 1.9222497940063477e-06,
+      "y_pred": 4.7124922275543213e-07
+    }
+  },
+  "similarity": {
+    "smoke": "PASS",
+    "equivalence": "PASS",
+    "restore": "PASS",
+    "max_absolute_errors": {
+      "y_true": 0.0,
+      "y_pred": 0.0,
+      "representations": 0.0
+    }
+  }
+}

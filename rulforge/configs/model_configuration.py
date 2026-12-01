@@ -5,20 +5,19 @@ import math
 from collections.abc import Mapping
 from copy import deepcopy
 from pathlib import Path
-from ._model_names import FAMILIES, preset_path, resolve_method
+from ._presets import PRESET_NAMES, ROOT, preset_path
 
 
-ROOT = Path(__file__).resolve().parent
-BAYESRUL_METHODS = tuple(FAMILIES["bayesrul"].variants.values())
+BAYESRUL_METHODS = tuple(name for name in PRESET_NAMES if name.startswith("bayesrul_"))
 _CVAE_LATENT_GEOMETRY = dict(decoder_hidden_dim=20, rul_hidden_dim=32, rul_dense_dim=8)
 
 
-class ModelConfiguration:
-    @staticmethod
-    def _read(path):
-        with path.open() as stream:
-            return json.load(stream)
+def _read(path):
+    with path.open() as stream:
+        return json.load(stream)
 
+
+class ModelConfiguration:
     @staticmethod
     def apply_overrides(defaults, overrides, location=""):
         """Merge and validate against the keys and types in the supplied defaults.
@@ -66,7 +65,7 @@ class ModelConfiguration:
 
             return ModelConfiguration.apply_overrides(DEFAULT_PARAMETERS, value, path + ".") if value else {}
         if path.startswith("architectures.") and path.count(".") == 1:
-            from rulforge.architectures.registry import selection_name
+            from rulforge.components._registry import selection_name
 
             if path == "architectures.projector":
                 if value is None or value == "original":
@@ -86,7 +85,7 @@ class ModelConfiguration:
                                                     **selection.get("hyperparameters", {}))
             return selection
         if path.startswith("losses.") and path.count(".") == 1:
-            from rulforge.losses.registry import loss_selection, stage_group
+            from rulforge.components._loss_registry import loss_selection, stage_group
 
             if isinstance(value, Mapping) and "name" not in value:
                 value = dict(value, name=default["name"])
@@ -145,7 +144,7 @@ class ModelConfiguration:
             User options, or an empty mapping when omitted.
         """
         if isinstance(overrides, (str, Path)):
-            overrides = ModelConfiguration._read(Path(overrides))
+            overrides = _read(Path(overrides))
         if overrides is None:
             return {}
         if not isinstance(overrides, Mapping):
@@ -153,20 +152,23 @@ class ModelConfiguration:
         return overrides
 
     @staticmethod
-    def load_config(model_name, overrides=None, *, variant=None):
+    def load_config(name, overrides=None):
         """Read a scientific model preset and apply model-specific overrides."""
-        name = resolve_method(model_name, variant)
+        return ModelConfiguration._load_preset(preset_path(name), overrides)
+
+    @staticmethod
+    def _load_preset(preset, overrides):
+        name = preset.stem
         modular = name == "modular"
-        preset = preset_path(name)
-        defaults = ModelConfiguration._read(ROOT / "defaults.json")
-        method_config = ModelConfiguration._read(preset)
+        defaults = _read(ROOT / "defaults.json")
+        method_config = _read(preset)
         overrides = ModelConfiguration.read_overrides(overrides)
         if modular:
-            from rulforge.models._modular import modular_defaults
+            from rulforge.methods._modular import modular_defaults
 
             method_config = modular_defaults(method_config, overrides)
         if name in BAYESRUL_METHODS:
-            common = ModelConfiguration._read(ROOT / "bayesrul.json")
+            common = _read(ROOT / "bayesrul.json")
             if "losses" in method_config:
                 common["losses"].update(method_config.pop("losses"))
             if "ensemble" in method_config:
@@ -200,7 +202,7 @@ class ModelConfiguration:
                     defaults["training"]["scheduler"] = "plateau"
         selections = overrides.get("architectures")
         if isinstance(selections, Mapping):
-            from rulforge.architectures.registry import _supports_readout
+            from rulforge.components._registry import _supports_readout
 
             if "projector" in selections and _supports_readout(defaults["training"]):
                 defaults["architectures"].setdefault("projector", "original")
@@ -209,35 +211,29 @@ class ModelConfiguration:
         for key in ("protocol", "builder", "trainer", "sampling", "prediction", "objective", "optimization",
                     "graph_contract", "representation_loss", "auxiliary_losses", "validation_loader"):
             if profile.get(key) != defaults["training"].get(key):
-                raise ValueError("training.{} is fixed by the {!r} preset".format(key, model_name))
-        from rulforge.architectures.registry import validate_selections
+                raise ValueError("training.{} is fixed by the {!r} preset".format(key, name))
+        from rulforge.components._registry import validate_selections
 
         validate_selections(config["architectures"])
         for role in ("model", "teacher", "student", "pretrainer"):
             if role in config["architectures"]:
-                from rulforge.architectures.registry import selection_name
+                from rulforge.components._registry import selection_name
 
                 current = selection_name(config["architectures"][role])
                 expected = selection_name(defaults["architectures"][role])
                 if current != expected:
                     raise ValueError("architectures.{} requires {!r} for preset {!r}, received {!r}".format(
-                        role, expected, model_name, current))
-        from rulforge.losses.registry import validate_stages
+                        role, expected, name, current))
+        from rulforge.components._loss_registry import validate_stages
 
         validate_stages(config)
         if modular:
-            from rulforge.models._modular import validate_composition
+            from rulforge.methods._modular import validate_composition
 
             validate_composition(config)
         for key, value in config.items():
             if (key == "lr" or key.endswith("_lr")) and value <= 0:
                 raise ValueError(key + " must be positive")
-        if config["training"]["builder"] == "stochastic_temporal":
-            pairing = config["temporal_objective"]
-            if pairing["fair_latent"]:
-                raise ValueError("Analytical temporal CRPS has no fair sample correction")
-            if not 0 <= pairing["min_delta"] < pairing["max_delta"] or pairing["max_pairs"] < 1:
-                raise ValueError("Temporal pairing requires 0 <= min_delta < max_delta and max_pairs >= 1")
         if profile["builder"] == "gaussian_rul":
             ModelConfiguration._validate_bayesrul(config, defaults["bayesrul"]["method"])
         return config
@@ -285,7 +281,7 @@ class ModelConfiguration:
         dict
             Resolved extractor settings.
         """
-        defaults = ModelConfiguration._read(ROOT / "defaults.json")["feature_extractor"]
+        defaults = _read(ROOT / "defaults.json")["feature_extractor"]
         return ModelConfiguration.apply_overrides(defaults, {} if overrides is None else overrides, "feature_extractor.")
 
 

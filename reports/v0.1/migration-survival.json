@@ -1,0 +1,168 @@
+{
+  "censored": {
+    "history": [
+      {
+        "train_loss": 1.696184287920058,
+        "validation_loss": 0.30189379973527053,
+        "max_abs_gradient": 0.17268873751163483
+      }
+    ],
+    "checks": {
+      "public_constructor": true,
+      "forward": true,
+      "finite_backward": true,
+      "fd001_fit": true,
+      "inference": true,
+      "evaluation": true,
+      "checkpoint_reload": true
+    },
+    "train": {
+      "unit_ids": [
+        52,
+        31,
+        94,
+        32,
+        30,
+        39,
+        20,
+        37,
+        62,
+        54,
+        51,
+        66,
+        11,
+        75,
+        64,
+        49,
+        43,
+        67,
+        9,
+        99,
+        26,
+        87,
+        91,
+        59
+      ],
+      "units": 24,
+      "windows": 24,
+      "observed_events": 11
+    },
+    "validation": {
+      "unit_ids": [
+        44,
+        69,
+        55,
+        21,
+        56,
+        12,
+        40,
+        88
+      ],
+      "units": 8,
+      "windows": 8,
+      "observed_events": 2
+    },
+    "test": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 7
+    }
+  },
+  "complete": {
+    "history": [
+      {
+        "train_loss": 2.3161452596657015,
+        "validation_loss": 1.3059131968482716,
+        "max_abs_gradient": 0.0902365893125534
+      }
+    ],
+    "checks": {
+      "public_constructor": true,
+      "forward": true,
+      "finite_backward": true,
+      "fd001_fit": true,
+      "inference": true,
+      "evaluation": true,
+      "checkpoint_reload": true
+    },
+    "train": {
+      "unit_ids": [
+        52,
+        31,
+        94,
+        32,
+        30,
+        39,
+        20,
+        37,
+        62,
+        54,
+        51,
+        66,
+        11,
+        75,
+        64,
+        49,
+        43,
+        67,
+        9,
+        99,
+        26,
+        87,
+        91,
+        59
+      ],
+      "units": 24,
+      "windows": 24,
+      "observed_events": 24
+    },
+    "validation": {
+      "unit_ids": [
+        44,
+        69,
+        55,
+        21,
+        56,
+        12,
+        40,
+        88
+      ],
+      "units": 8,
+      "windows": 8,
+      "observed_events": 8
+    },
+    "test": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    }
+  }
+}

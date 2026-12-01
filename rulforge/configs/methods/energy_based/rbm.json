@@ -1,0 +1,45 @@
+{
+  "num_layers": 6,
+  "base_filters": 16,
+  "latent_dim": 64,
+  "dropout": 0.2,
+  "kernel_size": 3,
+  "encoder": "cnn",
+  "lr": 0.0001,
+  "weight_decay": 1e-05,
+  "epochs": 1000,
+  "early_stopping": 100,
+  "pretrain_epochs": 20,
+  "pretrain_lr": 0.0001,
+  "pretrain_weight_decay": 0.0001,
+  "max_grad_norm": 1.0,
+  "scheduler": {
+    "factor": 0.5,
+    "patience": 10,
+    "min_lr": 1e-05
+  },
+  "architectures": {
+    "model": "cnn_baseline",
+    "encoder": "convolutional",
+    "regressor": "convolutional_mlp",
+    "pretrainer": "convolutional_rbm"
+  },
+  "losses": {
+    "supervised": {
+      "name": "mse"
+    },
+    "validation": {
+      "name": "rmse"
+    },
+    "pretraining": {
+      "name": "rbm_contrastive_divergence"
+    }
+  },
+  "training": {
+    "trainer": "generative",
+    "sampling": "rbm",
+    "builder": "rbm",
+    "representation_loss": "pretraining",
+    "auxiliary_losses": []
+  }
+}

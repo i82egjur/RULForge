@@ -4,8 +4,9 @@ import torch
 from benchmarks.datasets.configuration import load_config
 from rulforge.configs import apply_overrides
 from rulforge.evaluation import Evaluator
-from rulforge.inference.prediction import label_scale, prediction_inputs
-from rulforge.training.validation import point_validation_score
+from rulforge.methods._prediction import label_scale
+from tools._benchmark import prediction_inputs
+from rulforge.methods.direct_regression.validation import point_validation_score
 
 
 def train_method(train_loader, val_loader, test_loader, method,
@@ -99,15 +100,16 @@ def eval_method(method, test_loader, model, train_loader=None, scaler_RUL=None,
 def fit_supervised(model, train_loader, validate, batch_loss, optimizer, device, epochs,
                    patience, scheduler=None, max_grad_norm=None, skip_singletons=False):
     """Compatibility entry for callers that supply an assembled optimizer."""
-    from rulforge.training.base import BaseTrainer, Stage
-    from rulforge.training.strategies.fine_tuning import Joint
-    from rulforge.training.strategies.optimization import Standard
+    from rulforge.methods._experiment import BaseTrainer
+    from rulforge.core.training.stage import Stage
+    from rulforge.components.representation_learning.fine_tuning import Joint
+    from rulforge.components.generic.training.standard import Standard
     from rulforge.data.sampling import LoaderPartitions
 
     joint = Joint()
     strategy = Standard(lambda _: optimizer, lambda _: scheduler, max_grad_norm, skip_singletons)
     objective = lambda candidate, batch: batch_loss(candidate, *batch)
-    trainer = BaseTrainer(encoder=None, regressor=None, model=model, regression_loss=batch_loss,
+    trainer = BaseTrainer(model=model, regression_loss=batch_loss,
                                 fine_tuning_strategy=joint, hyperparameters={"epochs": epochs},
                                 data=LoaderPartitions(train_loader, None, None), optimization_strategy=strategy,
                                 device=device)

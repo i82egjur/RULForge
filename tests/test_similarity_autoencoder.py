@@ -8,8 +8,8 @@ import unittest
 import numpy as np
 import torch
 
-from rulforge.models import Similarity
-from rulforge.models.reconstruction import LSTMAutoencoder, SMSAE
+from rulforge.methods import Similarity
+from rulforge.components.similarity.autoencoders import LSTMAutoencoder, SMSAE
 
 
 class SimilarityAutoencoderTest(unittest.TestCase):

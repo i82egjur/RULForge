@@ -14,8 +14,8 @@ import torch
 from torch import nn
 
 from rulforge.configs import load_config
-from rulforge import models
-from rulforge.architectures.encoders.components.lstm import CatalogLSTM
+from rulforge.components.direct_regression import architectures
+from rulforge.components.generic.layers.lstm import CatalogLSTM
 
 
 def _load(path, name):
@@ -209,7 +209,7 @@ def main():
         if name == "XCM":
             reference, extras = reference
             explain = lambda window: upstream.explain(extras, window)
-        native = getattr(models, name)(shape, **arch)
+        native = getattr(architectures, name)(shape, **arch)
         if name == "MVCNN":
             native = native.double()
         compare(keras, tf, name, native, reference, shape, explain=explain)

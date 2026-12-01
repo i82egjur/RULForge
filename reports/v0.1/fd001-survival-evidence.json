@@ -1,0 +1,1034 @@
+[
+  {
+    "method": "cox_ph",
+    "mode": "censored",
+    "seed": 1701,
+    "device": "cpu",
+    "torch": "1.0.1",
+    "epochs": 1,
+    "batch_size": 8,
+    "lr": 0.003,
+    "window_size": 12,
+    "landmark": 30,
+    "train": {
+      "unit_ids": [
+        52,
+        31,
+        94,
+        32,
+        30,
+        39,
+        20,
+        37,
+        62,
+        54,
+        51,
+        66,
+        11,
+        75,
+        64,
+        49,
+        43,
+        67,
+        9,
+        99,
+        26,
+        87,
+        91,
+        59
+      ],
+      "units": 24,
+      "windows": 24,
+      "observed_events": 11
+    },
+    "validation": {
+      "unit_ids": [
+        44,
+        69,
+        55,
+        21,
+        56,
+        12,
+        40,
+        88
+      ],
+      "units": 8,
+      "windows": 8,
+      "observed_events": 2
+    },
+    "test": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 7
+    },
+    "held_out_truth": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "metrics": [
+      "rmse",
+      "mae",
+      "nasa_score",
+      "nll",
+      "crps",
+      "picp",
+      "nmpiw",
+      "survival_concordance",
+      "integrated_brier_score",
+      "rmsce"
+    ],
+    "history": [
+      {
+        "train_loss": 1.696184287920058,
+        "validation_loss": 0.30189379973527053,
+        "max_abs_gradient": 0.17268873751163483
+      }
+    ],
+    "outputs": [
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/cox_ph/censored/held_out_truth.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/cox_ph/censored/observed_outcomes.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/cox_ph/censored/model.pt"
+    ],
+    "checks": {
+      "public_constructor": true,
+      "forward": true,
+      "finite_backward": true,
+      "fd001_fit": true,
+      "inference": true,
+      "evaluation": true,
+      "checkpoint_reload": true
+    }
+  },
+  {
+    "method": "cox_ph",
+    "mode": "complete",
+    "seed": 1701,
+    "device": "cpu",
+    "torch": "1.0.1",
+    "epochs": 1,
+    "batch_size": 8,
+    "lr": 0.003,
+    "window_size": 12,
+    "landmark": 30,
+    "train": {
+      "unit_ids": [
+        52,
+        31,
+        94,
+        32,
+        30,
+        39,
+        20,
+        37,
+        62,
+        54,
+        51,
+        66,
+        11,
+        75,
+        64,
+        49,
+        43,
+        67,
+        9,
+        99,
+        26,
+        87,
+        91,
+        59
+      ],
+      "units": 24,
+      "windows": 24,
+      "observed_events": 24
+    },
+    "validation": {
+      "unit_ids": [
+        44,
+        69,
+        55,
+        21,
+        56,
+        12,
+        40,
+        88
+      ],
+      "units": 8,
+      "windows": 8,
+      "observed_events": 8
+    },
+    "test": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "held_out_truth": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "metrics": [
+      "rmse",
+      "mae",
+      "nasa_score",
+      "nll",
+      "crps",
+      "picp",
+      "nmpiw",
+      "survival_concordance",
+      "integrated_brier_score",
+      "rmsce"
+    ],
+    "history": [
+      {
+        "train_loss": 2.3161452596657015,
+        "validation_loss": 1.3059131968482716,
+        "max_abs_gradient": 0.0902365893125534
+      }
+    ],
+    "outputs": [
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/cox_ph/complete/held_out_truth.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/cox_ph/complete/observed_outcomes.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/cox_ph/complete/model.pt"
+    ],
+    "checks": {
+      "public_constructor": true,
+      "forward": true,
+      "finite_backward": true,
+      "fd001_fit": true,
+      "inference": true,
+      "evaluation": true,
+      "checkpoint_reload": true
+    }
+  },
+  {
+    "method": "deephit",
+    "mode": "censored",
+    "seed": 1701,
+    "device": "cpu",
+    "torch": "1.0.1",
+    "epochs": 1,
+    "batch_size": 8,
+    "lr": 0.003,
+    "window_size": 12,
+    "landmark": 30,
+    "train": {
+      "unit_ids": [
+        52,
+        31,
+        94,
+        32,
+        30,
+        39,
+        20,
+        37,
+        62,
+        54,
+        51,
+        66,
+        11,
+        75,
+        64,
+        49,
+        43,
+        67,
+        9,
+        99,
+        26,
+        87,
+        91,
+        59
+      ],
+      "units": 24,
+      "windows": 24,
+      "observed_events": 11
+    },
+    "validation": {
+      "unit_ids": [
+        44,
+        69,
+        55,
+        21,
+        56,
+        12,
+        40,
+        88
+      ],
+      "units": 8,
+      "windows": 8,
+      "observed_events": 2
+    },
+    "test": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 7
+    },
+    "held_out_truth": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "metrics": [
+      "rmse",
+      "mae",
+      "nasa_score",
+      "nll",
+      "crps",
+      "picp",
+      "nmpiw",
+      "survival_concordance",
+      "integrated_brier_score",
+      "rmsce"
+    ],
+    "history": [
+      {
+        "train_loss": 1.1500747585257272,
+        "validation_loss": 0.37513944818514405,
+        "max_abs_gradient": 0.14906840026378632
+      }
+    ],
+    "outputs": [
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/deephit/censored/held_out_truth.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/deephit/censored/observed_outcomes.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/deephit/censored/model.pt"
+    ],
+    "checks": {
+      "public_constructor": true,
+      "forward": true,
+      "finite_backward": true,
+      "fd001_fit": true,
+      "inference": true,
+      "evaluation": true,
+      "checkpoint_reload": true
+    }
+  },
+  {
+    "method": "deephit",
+    "mode": "complete",
+    "seed": 1701,
+    "device": "cpu",
+    "torch": "1.0.1",
+    "epochs": 1,
+    "batch_size": 8,
+    "lr": 0.003,
+    "window_size": 12,
+    "landmark": 30,
+    "train": {
+      "unit_ids": [
+        52,
+        31,
+        94,
+        32,
+        30,
+        39,
+        20,
+        37,
+        62,
+        54,
+        51,
+        66,
+        11,
+        75,
+        64,
+        49,
+        43,
+        67,
+        9,
+        99,
+        26,
+        87,
+        91,
+        59
+      ],
+      "units": 24,
+      "windows": 24,
+      "observed_events": 24
+    },
+    "validation": {
+      "unit_ids": [
+        44,
+        69,
+        55,
+        21,
+        56,
+        12,
+        40,
+        88
+      ],
+      "units": 8,
+      "windows": 8,
+      "observed_events": 8
+    },
+    "test": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "held_out_truth": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "metrics": [
+      "rmse",
+      "mae",
+      "nasa_score",
+      "nll",
+      "crps",
+      "picp",
+      "nmpiw",
+      "survival_concordance",
+      "integrated_brier_score",
+      "rmsce"
+    ],
+    "history": [
+      {
+        "train_loss": 1.65056522538224,
+        "validation_loss": null,
+        "max_abs_gradient": 0.11445164680480957
+      }
+    ],
+    "outputs": [
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/deephit/complete/held_out_truth.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/deephit/complete/observed_outcomes.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/deephit/complete/model.pt"
+    ],
+    "checks": {
+      "public_constructor": true,
+      "forward": true,
+      "finite_backward": true,
+      "fd001_fit": true,
+      "inference": true,
+      "evaluation": true,
+      "checkpoint_reload": true
+    }
+  },
+  {
+    "method": "weibull",
+    "mode": "censored",
+    "seed": 1701,
+    "device": "cpu",
+    "torch": "1.0.1",
+    "epochs": 1,
+    "batch_size": 8,
+    "lr": 0.003,
+    "window_size": 12,
+    "landmark": 30,
+    "train": {
+      "unit_ids": [
+        52,
+        31,
+        94,
+        32,
+        30,
+        39,
+        20,
+        37,
+        62,
+        54,
+        51,
+        66,
+        11,
+        75,
+        64,
+        49,
+        43,
+        67,
+        9,
+        99,
+        26,
+        87,
+        91,
+        59
+      ],
+      "units": 24,
+      "windows": 24,
+      "observed_events": 11
+    },
+    "validation": {
+      "unit_ids": [
+        44,
+        69,
+        55,
+        21,
+        56,
+        12,
+        40,
+        88
+      ],
+      "units": 8,
+      "windows": 8,
+      "observed_events": 2
+    },
+    "test": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 7
+    },
+    "held_out_truth": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "metrics": [
+      "rmse",
+      "mae",
+      "nasa_score",
+      "nll",
+      "crps",
+      "picp",
+      "nmpiw",
+      "survival_concordance",
+      "integrated_brier_score",
+      "rmsce"
+    ],
+    "history": [
+      {
+        "train_loss": 3.476973492717118,
+        "validation_loss": 2.335466618549761,
+        "max_abs_gradient": 0.5347737073898315
+      }
+    ],
+    "outputs": [
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull/censored/held_out_truth.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull/censored/observed_outcomes.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull/censored/model.pt"
+    ],
+    "checks": {
+      "public_constructor": true,
+      "forward": true,
+      "finite_backward": true,
+      "fd001_fit": true,
+      "inference": true,
+      "evaluation": true,
+      "checkpoint_reload": true
+    }
+  },
+  {
+    "method": "weibull",
+    "mode": "complete",
+    "seed": 1701,
+    "device": "cpu",
+    "torch": "1.0.1",
+    "epochs": 1,
+    "batch_size": 8,
+    "lr": 0.003,
+    "window_size": 12,
+    "landmark": 30,
+    "train": {
+      "unit_ids": [
+        52,
+        31,
+        94,
+        32,
+        30,
+        39,
+        20,
+        37,
+        62,
+        54,
+        51,
+        66,
+        11,
+        75,
+        64,
+        49,
+        43,
+        67,
+        9,
+        99,
+        26,
+        87,
+        91,
+        59
+      ],
+      "units": 24,
+      "windows": 24,
+      "observed_events": 24
+    },
+    "validation": {
+      "unit_ids": [
+        44,
+        69,
+        55,
+        21,
+        56,
+        12,
+        40,
+        88
+      ],
+      "units": 8,
+      "windows": 8,
+      "observed_events": 8
+    },
+    "test": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "held_out_truth": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "metrics": [
+      "rmse",
+      "mae",
+      "nasa_score",
+      "nll",
+      "crps",
+      "picp",
+      "nmpiw",
+      "survival_concordance",
+      "integrated_brier_score",
+      "rmsce"
+    ],
+    "history": [
+      {
+        "train_loss": 6.557422958879765,
+        "validation_loss": 6.596063902143368,
+        "max_abs_gradient": 0.6982591152191162
+      }
+    ],
+    "outputs": [
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull/complete/held_out_truth.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull/complete/observed_outcomes.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull/complete/model.pt"
+    ],
+    "checks": {
+      "public_constructor": true,
+      "forward": true,
+      "finite_backward": true,
+      "fd001_fit": true,
+      "inference": true,
+      "evaluation": true,
+      "checkpoint_reload": true
+    }
+  },
+  {
+    "method": "weibull_discrete",
+    "mode": "censored",
+    "seed": 1701,
+    "device": "cpu",
+    "torch": "1.0.1",
+    "epochs": 1,
+    "batch_size": 8,
+    "lr": 0.003,
+    "window_size": 12,
+    "landmark": 30,
+    "train": {
+      "unit_ids": [
+        52,
+        31,
+        94,
+        32,
+        30,
+        39,
+        20,
+        37,
+        62,
+        54,
+        51,
+        66,
+        11,
+        75,
+        64,
+        49,
+        43,
+        67,
+        9,
+        99,
+        26,
+        87,
+        91,
+        59
+      ],
+      "units": 24,
+      "windows": 24,
+      "observed_events": 11
+    },
+    "validation": {
+      "unit_ids": [
+        44,
+        69,
+        55,
+        21,
+        56,
+        12,
+        40,
+        88
+      ],
+      "units": 8,
+      "windows": 8,
+      "observed_events": 2
+    },
+    "test": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 7
+    },
+    "held_out_truth": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "metrics": [
+      "rmse",
+      "mae",
+      "nasa_score",
+      "nll",
+      "crps",
+      "picp",
+      "nmpiw",
+      "survival_concordance",
+      "integrated_brier_score",
+      "rmsce"
+    ],
+    "history": [
+      {
+        "train_loss": 3.47526725016696,
+        "validation_loss": 2.3344522856213787,
+        "max_abs_gradient": 0.5340306758880615
+      }
+    ],
+    "outputs": [
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull_discrete/censored/held_out_truth.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull_discrete/censored/observed_outcomes.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull_discrete/censored/model.pt"
+    ],
+    "checks": {
+      "public_constructor": true,
+      "forward": true,
+      "finite_backward": true,
+      "fd001_fit": true,
+      "inference": true,
+      "evaluation": true,
+      "checkpoint_reload": true
+    }
+  },
+  {
+    "method": "weibull_discrete",
+    "mode": "complete",
+    "seed": 1701,
+    "device": "cpu",
+    "torch": "1.0.1",
+    "epochs": 1,
+    "batch_size": 8,
+    "lr": 0.003,
+    "window_size": 12,
+    "landmark": 30,
+    "train": {
+      "unit_ids": [
+        52,
+        31,
+        94,
+        32,
+        30,
+        39,
+        20,
+        37,
+        62,
+        54,
+        51,
+        66,
+        11,
+        75,
+        64,
+        49,
+        43,
+        67,
+        9,
+        99,
+        26,
+        87,
+        91,
+        59
+      ],
+      "units": 24,
+      "windows": 24,
+      "observed_events": 24
+    },
+    "validation": {
+      "unit_ids": [
+        44,
+        69,
+        55,
+        21,
+        56,
+        12,
+        40,
+        88
+      ],
+      "units": 8,
+      "windows": 8,
+      "observed_events": 8
+    },
+    "test": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "held_out_truth": {
+      "unit_ids": [
+        80,
+        73,
+        3,
+        78,
+        83,
+        79,
+        42,
+        86,
+        8,
+        28,
+        93,
+        7
+      ],
+      "units": 12,
+      "windows": 12,
+      "observed_events": 12
+    },
+    "metrics": [
+      "rmse",
+      "mae",
+      "nasa_score",
+      "nll",
+      "crps",
+      "picp",
+      "nmpiw",
+      "survival_concordance",
+      "integrated_brier_score",
+      "rmsce"
+    ],
+    "history": [
+      {
+        "train_loss": 6.554340439719913,
+        "validation_loss": 6.59298561048441,
+        "max_abs_gradient": 0.698540985584259
+      }
+    ],
+    "outputs": [
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull_discrete/complete/held_out_truth.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull_discrete/complete/observed_outcomes.json",
+      "/tmp/rulforge-v01-qa.TALbLP/fd001-survival/weibull_discrete/complete/model.pt"
+    ],
+    "checks": {
+      "public_constructor": true,
+      "forward": true,
+      "finite_backward": true,
+      "fd001_fit": true,
+      "inference": true,
+      "evaluation": true,
+      "checkpoint_reload": true
+    }
+  }
+]

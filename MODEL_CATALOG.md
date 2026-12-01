@@ -1,107 +1,70 @@
-# RULForge model catalog
+# RULForge model catalogue
 
-The 40 estimators below are exported by `rulforge.models`. Instantiate a class directly, then call `fit` and `predict`.
+The 26 public estimators are imported from `rulforge.methods`.
+See the [Models documentation](docs/models/index.rst) for fitting, prediction and evaluation.
 
-## Adversarial
+## [Direct Regression / Deterministic](docs/models/direct_regression/deterministic/index.rst)
 
-| Name | Methodological description | Documentation |
+| Name | Description | Documentation |
 | --- | --- | --- |
-| `SRGAN` | Fits an RUL readout while constraining predictions on censored trajectories using their observation times. | [Details](docs/catalogs/models/gan.rst) |
+| `DirectRegression` | Fit point RUL predictions using a complete network or composable components. | [Details](docs/models/direct_regression/deterministic/DirectRegression.rst) |
 
-## Bayesian
+## [Direct Regression / Probabilistic](docs/models/direct_regression/probabilistic/index.rst)
 
-| Name | Methodological description | Documentation |
+| Name | Description | Documentation |
 | --- | --- | --- |
-| `BayesianLSTM` | Uses a Gaussian approximate posterior over recurrent and readout weights. | [Details](docs/catalogs/models/bayesian_lstm.rst) |
-| `BayesRUL` | Provides six uncertainty variants with a common conditional Gaussian output. | [Details](docs/catalogs/models/bayesrul.rst) |
+| `DeepEnsembleRegression` | Fit separately seeded Gaussian predictors. | [Details](docs/models/direct_regression/probabilistic/DeepEnsembleRegression.rst) |
+| `FlipoutRegression` | Fit a Flipout weight posterior and predict Gaussian mixtures. | [Details](docs/models/direct_regression/probabilistic/FlipoutRegression.rst) |
+| `HeteroscedasticRegression` | Learn conditional Gaussian location and scale. | [Details](docs/models/direct_regression/probabilistic/HeteroscedasticRegression.rst) |
+| `LocalReparameterizationRegression` | Fit a Gaussian weight posterior using local reparameterization. | [Details](docs/models/direct_regression/probabilistic/LocalReparameterizationRegression.rst) |
+| `MCDropoutRegression` | Integrate multiple conditional Gaussians sampled with dropout. | [Details](docs/models/direct_regression/probabilistic/MCDropoutRegression.rst) |
+| `RVE` | Recurrent variational encoder with empirical predictive RUL draws. | [Details](docs/models/direct_regression/probabilistic/RVE.rst) |
+| `RadialVariationalRegression` | Fit a radial weight posterior and integrate sampled conditional forecasts. | [Details](docs/models/direct_regression/probabilistic/RadialVariationalRegression.rst) |
 
-## Contrastive
+## [Pseudo-Labelling](docs/models/pseudo_label/index.rst)
 
-| Name | Methodological description | Documentation |
+| Name | Description | Documentation |
 | --- | --- | --- |
-| `USL` | Starts by fitting a point predictor on labelled anchors. | [Details](docs/catalogs/models/contrastive_enhanced.rst) |
-| `CBHRL` | Learns an embedding whose neighbourhood ordering reflects differences in observed RUL. | [Details](docs/catalogs/models/contrastive_loss.rst) |
-| `Siamese` | Uses weight sharing for pairs of sensor windows. | [Details](docs/catalogs/models/siamese.rst) |
-| `SSL` | Uses within-trajectory time gaps as pretraining targets for distances between embeddings. | [Details](docs/catalogs/models/ssl.rst) |
+| `StatisticalPseudoLabels` | Teacher-student distillation using RUL pseudo-labels. | [Details](docs/models/pseudo_label/StatisticalPseudoLabels.rst) |
 
-## Direct regression
+## [Survival](docs/models/survival/index.rst)
 
-| Name | Methodological description | Documentation |
+| Name | Description | Documentation |
 | --- | --- | --- |
-| `ASTGCNN` | Learns a graph from gated sensor traces for each window. | [Details](docs/catalogs/models/ASTGCNN.rst) |
-| `CNLSTM` | Combines short-range temporal convolutions with recurrent layers over a projected sequence. | [Details](docs/catalogs/models/CNLSTM.rst) |
-| `DVGTformer` | Uses two correlation views of the same window to model both changes through time and associations between sensors. | [Details](docs/catalogs/models/DVGTformer.rst) |
-| `FCSTGNN` | Represents sensor–patch pairs as nodes in moving spatial-temporal graphs. | [Details](docs/catalogs/models/FC_STGNN.rst) |
-| `GRUCM` | Models unordered sensor-node interactions separately at each time step, then uses a recurrent layer to learn temporal changes in the pooled signal. | [Details](docs/catalogs/models/GRU_CM.rst) |
-| `HAGCN` | Learns coarser graph summaries at successive pooling levels. | [Details](docs/catalogs/models/HAGCN.rst) |
-| `HierCorrPool` | Builds a sensor graph after temporal preprocessing, then reduces correlated node representations before scalar RUL regression. | [Details](docs/catalogs/models/HierCorrPool.rst) |
-| `InceptionTime` | Adapts InceptionTime's time-series feature extractor to RUL regression by replacing classification with a nonnegative scalar readout. | [Details](docs/catalogs/models/InceptionTime.rst) |
-| `LOGO` | Combines whole-window and patch-level sensor relationships. | [Details](docs/catalogs/models/LOGO.rst) |
-| `MVCNN` | Extracts convolutional views over different temporal widths and combines them before scalar RUL regression. | [Details](docs/catalogs/models/MVCNN.rst) |
-| `RGCNU` | Models sensor interactions and temporal dynamics before fusing features with the raw window. | [Details](docs/catalogs/models/RGCNU.rst) |
-| `STAGNN` | Combines thresholded sensor relationships with graph attention and temporal processing. | [Details](docs/catalogs/models/STAGNN.rst) |
-| `STFA` | Applies graph attention inside each sensor patch and combines patch features with an attention summary before recurrent readout. | [Details](docs/catalogs/models/STFA.rst) |
-| `STGNN` | Builds a separate graph per patch and follows each sensor through the resulting sequence of graph features. | [Details](docs/catalogs/models/STGNN.rst) |
-| `STConv` | Uses graph and causal temporal branches to encode spatial and temporal structure. | [Details](docs/catalogs/models/ST_Conv.rst) |
-| `CNN` | Learns a fixed-width convolutional representation for scalar RUL regression. | [Details](docs/catalogs/models/cnn-regression.rst) |
-| `GCUTransformer` | Encodes the window along its temporal and sensor axes before learned gated fusion. | [Details](docs/catalogs/models/gcu-transformer.rst) |
-| `AttentionLSTM` | Learns sensor relevance before recurrence and then attends to the resulting sequence using decoder state. | [Details](docs/catalogs/models/lstm-attention.rst) |
-| `LSTM` | Uses stacked recurrent layers to encode degradation trends within an observation window. | [Details](docs/catalogs/models/stacked-lstm-mlp.rst) |
+| `CoxPH` | Cox proportional hazards at one common landmark with a Breslow baseline. | [Details](docs/models/survival/CoxPH.rst) |
+| `DeepHit` | Single-event PMF and ranking loss with caller-supplied mixing and temperature. | [Details](docs/models/survival/DeepHit.rst) |
+| `DiscreteWeibullRUL` | Unit-interval Weibull time-to-event likelihood for integer durations. | [Details](docs/models/survival/DiscreteWeibullRUL.rst) |
+| `WeibullRUL` | Continuous Weibull time-to-event likelihood for residual life. | [Details](docs/models/survival/WeibullRUL.rst) |
 
-## Distillation
+## [Similarity](docs/models/similarity/index.rst)
 
-| Name | Methodological description | Documentation |
+| Name | Description | Documentation |
 | --- | --- | --- |
-| `StatisticalPseudoLabels` | Fits a teacher on observed labels, then fits a separately initialized student using both observed targets and teacher outputs. | [Details](docs/catalogs/models/statistical-pseudo-labels.rst) |
+| `Similarity` | Predict RUL by matching learned health trajectories. | [Details](docs/models/similarity/Similarity.rst) |
 
-## Energy based
+## [Representation Learning / Metric Learning](docs/models/representation_learning/metric_learning/index.rst)
 
-| Name | Methodological description | Documentation |
+| Name | Description | Documentation |
 | --- | --- | --- |
-| `RBM` | Uses contrastive divergence to initialize convolutional sensor features before supervised RUL fitting. | [Details](docs/catalogs/models/rbm.rst) |
+| `CBHRL` | Learn BiLSTM representations with RUL-supervised contrastive regression. | [Details](docs/models/representation_learning/metric_learning/CBHRL.rst) |
+| `KIDM` | Koopman-Inspired Degradation Model with an affine latent RUL readout. | [Details](docs/models/representation_learning/metric_learning/KIDM.rst) |
+| `KoopmanVAE` | Recurrent Gaussian encoder with Koopman consistency and sampled RUL regression. | [Details](docs/models/representation_learning/metric_learning/KoopmanVAE.rst) |
+| `SSL` | Learn CNN features from within-run time gaps, then regress on observed RUL. | [Details](docs/models/representation_learning/metric_learning/SSL.rst) |
+| `Siamese` | Convolutional RUL regression with a paired target-gap objective. | [Details](docs/models/representation_learning/metric_learning/Siamese.rst) |
+| `USL` | Fit a labelled LSTM anchor and refine it with temporal pairs and EWC. | [Details](docs/models/representation_learning/metric_learning/USL.rst) |
 
-## Health indicator
+## [Representation Learning / Reconstruction](docs/models/representation_learning/reconstruction/index.rst)
 
-| Name | Methodological description | Documentation |
+| Name | Description | Documentation |
 | --- | --- | --- |
-| `Similarity` | Learns a scalar health trajectory through supervised and reconstruction terms, then compares trajectories to historical references to estimate remaining life. | [Details](docs/catalogs/models/similarity.rst) |
+| `AE` | Reconstruct sensor windows, then train a RUL readout on the encoder. | [Details](docs/models/representation_learning/reconstruction/AE.rst) |
 
-## Reconstruction
+## [Representation Learning / Generative](docs/models/representation_learning/generative/index.rst)
 
-| Name | Methodological description | Documentation |
+| Name | Description | Documentation |
 | --- | --- | --- |
-| `CNNAutoencoder` | Learns convolutional features from sensor reconstruction before fitting scalar RUL. | [Details](docs/catalogs/models/cnn_autoencoder.rst) |
-
-## Survival
-
-| Name | Methodological description | Documentation |
-| --- | --- | --- |
-| `CoxPH` | Models covariate effects as multiplicative changes to a shared hazard. | [Details](docs/catalogs/models/cox_ph.rst) |
-| `DeepHit` | Models one terminal event with a finite-grid probability mass function. | [Details](docs/catalogs/models/deephit.rst) |
-| `WeibullRUL` | Fits a continuous Weibull distribution with shape and scale both conditioned on the sensor window. | [Details](docs/catalogs/models/weibull.rst) |
-| `DiscreteWeibullRUL` | Assumes continuous Weibull survival at interval boundaries and models the event as occurring inside a cycle interval. | [Details](docs/catalogs/models/weibull_discrete.rst) |
-
-## Temporal
-
-| Name | Methodological description | Documentation |
-| --- | --- | --- |
-| `KIDM` | Learns degradation observables through signal reconstruction with a conditioned latent dynamics operator. | [Details](docs/catalogs/models/kidm.rst) |
-| `KoopmanVAE` | Combines stochastic RUL regression with Gaussian latent regularization and Koopman observable coordinates. | [Details](docs/catalogs/models/koopman_vae.rst) |
-
-## Variational
-
-| Name | Methodological description | Documentation |
-| --- | --- | --- |
-| `CVAE` | Learns Gaussian sequence representations from sensor reconstruction, using a separate labelled branch for the downstream task. | [Details](docs/catalogs/models/cvae.rst) |
-| `RVAE` | Jointly learns sensor reconstruction and an empirical predictive RUL distribution. | [Details](docs/catalogs/models/rvae.rst) |
-| `RVE` | Uses a compact stochastic representation and a supervised RUL objective. | [Details](docs/catalogs/models/rve.rst) |
-| `SAMSVAE` | Uses attention-weighted recurrent contexts to build sequential latent priors and posteriors. | [Details](docs/catalogs/models/sam_svae.rst) |
-
-## Reconstruction modules
-
-These PyTorch modules expose sensor reconstruction and health-indicator operations.
-
-| Name | Methodological description | Documentation |
-| --- | --- | --- |
-| `LSTMAutoencoder` | Encode sensor sequences into scalar HI sequences and reconstruct them. | [Details](docs/catalogs/reconstruction/LSTMAutoencoder.rst) |
-| `SMSAE` | Learn a supervised health indicator with a self-attention autoencoder. | [Details](docs/catalogs/reconstruction/SMSAE.rst) |
+| `CVAE` | Conditional variational representation transfer with a recurrent point readout. | [Details](docs/models/representation_learning/generative/CVAE.rst) |
+| `RBM` | Pretrain a convolutional RBM and transfer its filters to a supervised CNN. | [Details](docs/models/representation_learning/generative/RBM.rst) |
+| `RVAE` | Joint recurrent variational reconstruction and sampled RUL regression. | [Details](docs/models/representation_learning/generative/RVAE.rst) |
+| `SAMSVAE` | Sequential variational model with Gaussian RUL and unlabelled reconstruction. | [Details](docs/models/representation_learning/generative/SAMSVAE.rst) |
+| `SRGAN` | Adversarial RUL regression with censor-aware training. | [Details](docs/models/representation_learning/generative/SRGAN.rst) |

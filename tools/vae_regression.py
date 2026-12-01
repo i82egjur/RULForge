@@ -13,7 +13,7 @@ import torch
 
 from tools._benchmark import experiment, load_model
 from rulforge.data import SensorPartitions
-from rulforge.losses.pretraining.variational import standard_kl_logvar
+from rulforge.components.generic.losses.variational import standard_kl_logvar
 
 # Keep baseline keys and filenames for the archived comparison.
 SELECTORS = {
@@ -124,9 +124,9 @@ def train(run):
                 return wrapped
 
             with ExitStack() as probes:
-                mse = probes.enter_context(patch("rulforge.losses.pretraining.variational.F.mse_loss",
+                mse = probes.enter_context(patch("rulforge.components.generic.losses.variational.F.mse_loss",
                                                  wraps=torch.nn.functional.mse_loss))
-                kl = probes.enter_context(patch("rulforge.losses.pretraining.variational.standard_kl_logvar",
+                kl = probes.enter_context(patch("rulforge.components.generic.losses.variational.standard_kl_logvar",
                                                 wraps=standard_kl_logvar))
                 if stage.name == "joint_reconstruction":
                     probes.enter_context(patch.object(run, "pretraining_loss",

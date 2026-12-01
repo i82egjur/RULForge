@@ -3,7 +3,10 @@ import numpy as np
 from rulforge.core.distances import absolute_difference
 from scipy.special import logsumexp
 
-from rulforge.losses.regression.squared_error import mean_squared_residual, root_mean_square
+from rulforge.components.generic.losses.squared_error import (
+    mean_squared_residual,
+    root_mean_square,
+)
 from .probabilistic import interval_coverage
 
 

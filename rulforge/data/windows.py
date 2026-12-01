@@ -1,7 +1,7 @@
 """Operations on pre-windowed run-to-failure data."""
 import numpy as np
 import torch
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, RandomSampler
 
 
 class WindowDataset(Dataset):
@@ -136,3 +136,12 @@ class WindowDataset(Dataset):
 regression_loaders = WindowDataset.regression_loaders
 smooth_windows = WindowDataset.smooth_windows
 normalized_windows = WindowDataset.normalized_windows
+
+
+def minimum_batch_loader(dataset, batch_size, shuffle=True, min_batches=30, num_workers=0):
+    """Use replacement sampling when there are too few examples for an epoch."""
+    min_samples = min_batches * batch_size
+    sampler = (RandomSampler(dataset, replacement=True, num_samples=min_samples)
+               if len(dataset) < min_samples else None)
+    return DataLoader(dataset, batch_size=batch_size, sampler=sampler,
+                      shuffle=shuffle if sampler is None else False, num_workers=num_workers, drop_last=True)

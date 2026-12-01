@@ -8,7 +8,7 @@ from torch.nn import functional as F
 
 from tools._legacy_metrics import distribution_metrics
 from rulforge.data.features import FeatureExtractor, hilbert_envelope
-from rulforge.architectures.encoders.energy_based.rbm import ConvolutionalRBM
+from rulforge.components.representation_learning.generative.energy_based.rbm import ConvolutionalRBM
 
 
 class SpectralTest(unittest.TestCase):

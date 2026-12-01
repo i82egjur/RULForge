@@ -10,7 +10,7 @@ import torch
 
 from benchmarks.datasets.femto import load_femto
 from rulforge.data.features import FeatureExtractor
-from rulforge.models.direct_regression.lstm import RecurrentRUL
+from rulforge.components.direct_regression.architectures.recurrent.lstm import LSTM
 
 
 def main():
@@ -18,9 +18,9 @@ def main():
     torch.manual_seed(0)
     raw = torch.from_numpy(load_femto()[0][0][:32].copy())
     extractor = FeatureExtractor()
-    model = RecurrentRUL(2, feature_extractor=extractor).eval()
+    model = LSTM(2, feature_extractor=extractor).eval()
     features = extractor(raw)
-    core = RecurrentRUL(features.shape[-1]).eval()
+    core = LSTM(features.shape[-1]).eval()
     core.load_state_dict(model.state_dict())
 
     calls = {

@@ -1,11 +1,5 @@
 :root {
     --docs-border: color-mix(in srgb, currentColor 20%, transparent);
-    --docs-panel: color-mix(in srgb, currentColor 4%, transparent);
-}
-
-#models:has(> #fully-supervised-learning),
-.component-taxonomy {
-    --tree-line: var(--docs-border);
 }
 
 .catalog-dropdown > summary {
@@ -16,12 +10,4 @@
 .catalog-dropdown > summary:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
-}
-
-:is(#models :is(#fully-supervised-learning, #semi-supervised-learning), .component-taxonomy)
-.catalog-dropdown > summary:is(:hover, :focus-visible),
-:is(#models :is(#fully-supervised-learning, #semi-supervised-learning), .component-taxonomy)
-.catalog-dropdown[open] > summary {
-    color: inherit;
-    text-decoration: underline;
 }

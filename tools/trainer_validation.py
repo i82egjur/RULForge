@@ -12,8 +12,8 @@ import numpy as np
 import torch
 from tools._benchmark import available_methods, experiment, load_model
 from benchmarks.datasets.configuration import load_config
-from rulforge.configs._model_names import resolve_method
-from rulforge.models.catalog import ACTIVE_GRAPHS
+from benchmarks.datasets.configuration import resolve_method
+from rulforge.methods.direct_regression.deterministic.direct_regression import _GRAPH_NETWORKS as ACTIVE_GRAPHS
 from tools._legacy import train_method
 from benchmarks.datasets.censoring import apply_incremental_censoring
 from tools._legacy import preprocess_data_method
@@ -48,7 +48,7 @@ def main():
         try:
             torch.manual_seed(0)
             np.random.seed(0)
-            from rulforge.training.graph import fix_randomness
+            from rulforge.methods.direct_regression.deterministic._graph import fix_randomness
             fix_randomness(0)
             torch.optim.Adam.step, torch.optim.RMSprop.step = originals
             row["mode"] = "smoke"

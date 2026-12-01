@@ -14,7 +14,7 @@ import torch
 from benchmarks.datasets.configuration import load_config
 from rulforge.evaluation import Evaluator
 from rulforge.evaluation.evaluator import REGISTRY
-from rulforge.models.catalog import ACTIVE_MODELS
+from rulforge.configs import PRESET_NAMES as ACTIVE_MODELS
 
 
 class ConfigTest(unittest.TestCase):

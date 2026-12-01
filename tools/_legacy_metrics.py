@@ -2,7 +2,7 @@
 import numpy as np
 
 from rulforge.evaluation import Evaluator
-from rulforge.inference.prediction import predict_batches
+from tools._benchmark import predict_batches
 
 
 def _flat(report, names):

@@ -10,14 +10,15 @@ import torch
 from torch import nn
 
 from tools._benchmark import experiment, load_model
-from rulforge.architectures.decoders.convolutional import Decoder
-from rulforge.architectures.encoders.convolutional import Encoder
+from rulforge.components.generic.decoders.convolutional import Decoder
+from rulforge.components.generic.encoders.convolutional import Encoder
 from rulforge.data import SensorPartitions
 from benchmarks.datasets.readers.cnc_milling import CNCMillingReader
 from benchmarks.datasets.readers.milling import MillingReader
-from rulforge.training import BaseTrainer, LoaderPartitions
-from rulforge.inference.prediction.prediction import point_validation_score
-from rulforge.learning.plans.supervised import batch_mean
+from rulforge.methods._experiment import BaseTrainer
+from rulforge.data.sampling.loader_partitions import LoaderPartitions
+from rulforge.methods.direct_regression.validation import point_validation_score
+from rulforge.core.training.validation import batch_mean
 
 
 class ScientificContractTest(unittest.TestCase):

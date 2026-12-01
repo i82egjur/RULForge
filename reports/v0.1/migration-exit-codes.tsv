@@ -1,0 +1,17 @@
+migration-fd001-ae	0
+migration-synthetic	0
+migration-survival	0
+regression-tests	1
+final-targeted-tests	1
+fd001-posterior-recheck	0
+v01-examples	1
+v01-sphinx	1
+v01-install	0
+v01-installed-import	1
+verified-targeted-tests	1
+v01-examples	0
+v01-sphinx	1
+v01-install	0
+v01-installed-import	0
+v01-references	1
+v01-references-recheck	0

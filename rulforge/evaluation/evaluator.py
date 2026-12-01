@@ -9,8 +9,8 @@ import time
 import numpy as np
 
 from .metrics.deterministic import DeterministicMetrics as D
-from rulforge.losses.regression.squared_error import mean_squared_residual
-from rulforge.inference.distributions import gaussian_moments
+from rulforge.components.generic.losses.squared_error import mean_squared_residual
+from rulforge.components.generic.inference.distributions import gaussian_moments
 
 from .metrics.probabilistic import ProbabilisticMetrics as P
 from .metrics.representation import RepresentationMetrics as R, temporal_reference_stress
@@ -132,7 +132,7 @@ class Evaluator:
         settings = Evaluator._settings(evaluation_parameters)
         info = Evaluator._dataset_info(dataset, partition)
         target = Evaluator._array(y_true, "y_true", 1)
-        from rulforge.inference.survival import SurvivalDistribution
+        from rulforge.components.survival.distributions.residual import SurvivalDistribution
 
         if isinstance(distribution, SurvivalDistribution):
             if uncertainty is not None or predictive_samples is not None:

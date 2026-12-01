@@ -184,7 +184,7 @@ class ModularWorkflowTest(unittest.TestCase):
 class PublicCatalogTest(unittest.TestCase):
     def test_discovery_uses_executable_registries(self):
         from importlib import import_module
-        from rulforge.losses import build_loss
+        from rulforge.components._loss_registry import build_loss
 
         catalog = rulforge.component_catalog()
         self.assertEqual(set(catalog), {"encoders", "projectors", "decoders", "regressors", "training_protocols",
@@ -215,31 +215,27 @@ class PublicCatalogTest(unittest.TestCase):
         self.assertIs(rulforge.Evaluator.available_metrics, rulforge.available_metrics)
 
     def test_families_and_variants_resolve(self):
-        models = rulforge.model_catalog()
-        self.assertEqual(set(models), set(rulforge.available_models()))
-        self.assertEqual(models["gcu-transformer"]["name"], "GCU-Transformer")
-        self.assertEqual(models["lstm-attention"]["name"], "LSTM encoder-decoder with attention")
-        self.assertEqual(models["stacked-lstm-mlp"]["name"], "Stacked LSTM with MLP regressor")
-        self.assertEqual(models["cnn-regression"]["variants"]["default"]["encoder"], "convolutional")
-        self.assertEqual(tuple(models["rvae"]["variants"]), ("joint-reconstruction",))
-        self.assertEqual(tuple(models["cvae"]["variants"]), ("feature-gru-frozen",))
-        self.assertEqual(len(models["bayesrul"]["variants"]), 6)
+        public = rulforge.method_catalog()
+        self.assertEqual(set(public), set(rulforge.available_methods()))
+        self.assertNotIn("BayesRUL", public)
+        self.assertEqual(len(public["DirectRegression"]["configurations"]), 20)
+        self.assertEqual(set(public["FlipoutRegression"]["configurations"]), {"convolutional", "recurrent"})
+        self.assertIn("cnn_autoencoder", public["AE"]["configurations"])
+
         configurations = set()
         protocols = set(rulforge.available_training_protocols())
-        for family, model in models.items():
-            for variant, entry in model["variants"].items():
-                with self.subTest(family=family, variant=variant):
-                    old = entry["historical_identifier"]
-                    configurations.add(old)
-                    self.assertIn(entry["protocol"], protocols)
-                    self.assertEqual(entry["default_config"], load_config(old))
-                    expected = load_config(old, "FD001")
-                    self.assertEqual(expected, load_config(family, "FD001", variant=variant))
-                    self.assertEqual(expected, load_config(entry["selector"], "FD001"))
+        for method, entry in public.items():
+            for profile, config in entry["configurations"].items():
+                with self.subTest(method=method, profile=profile):
+                    self.assertIn(config["protocol"], protocols)
+                    preset = config["preset"]
+                    if preset not in (None, "modular"):
+                        configurations.add(preset)
+                        self.assertEqual(config["default_config"], load_config(preset))
         self.assertEqual(configurations, set(available_methods()))
-        self.assertNotIn("cvae_corrected", available_methods())
-        self.assertNotIn("rvae_nahuel", available_methods())
-        self.assertEqual(rulforge.model_catalog("rve")["name"], "RVE")
+        self.assertNotIn("cvae_corrected", configurations)
+        self.assertNotIn("rvae_nahuel", configurations)
+        self.assertEqual(rulforge.method_catalog("RVE")["name"], "RVE")
         with self.assertRaisesRegex(ValueError, "Unknown variant.*rvae"):
             load_config("rvae", variant="missing")
 
@@ -277,7 +273,8 @@ class PublicCatalogTest(unittest.TestCase):
         head = nn.Linear(2, 1)
         head.input_kind, head.prediction_kind = "vector", "point_column"
         encoder = MeanEncoder()
-        run = experiment("modular", device="cpu", partitions=replace(sensor_data(), pretraining=None), encoder=encoder, regressor=head,
+        partitions = replace(sensor_data(), pretraining=None)
+        run = experiment("modular", device="cpu", partitions=partitions, encoder=encoder, regressor=head,
                                   overrides=predictor_options(), loss=nn.L1Loss())
         run.fit()
         self.assertIs(run.model.encoder, encoder)
@@ -288,6 +285,6 @@ class PublicCatalogTest(unittest.TestCase):
             run.save_checkpoint(path)
             replacement = nn.Linear(2, 1)
             replacement.input_kind, replacement.prediction_kind = "vector", "point_column"
-            restored = load_model(path, device="cpu", partitions=sensor_data(),
+            restored = load_model(path, device="cpu", partitions=partitions,
                                            encoder=MeanEncoder(), regressor=replacement, loss=nn.L1Loss())
             np.testing.assert_array_equal(run.predict()["y_pred"], restored.predict()["y_pred"])

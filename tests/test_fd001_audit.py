@@ -8,7 +8,7 @@ from torch.utils.data import DataLoader, TensorDataset
 
 from tools._legacy_metrics import distribution_metrics, evaluate_batches, point_metrics
 from rulforge.core.tensors import paired_vectors
-from rulforge.training.checkpoint import snapshot_state
+from rulforge.core.training.checkpoint import snapshot_state
 from tools._legacy import fit_supervised
 
 
@@ -75,7 +75,7 @@ class TrainingTest(unittest.TestCase):
         self.assertAlmostEqual(optimizer.param_groups[0]["lr"], 0.25 * 0.5 ** scheduler.last_epoch)
 
     def test_vae_rmse_has_a_finite_gradient_at_zero(self):
-        from rulforge.losses.regression.squared_error import SquaredErrorLoss
+        from rulforge.components.generic.losses.squared_error import SquaredErrorLoss
         predictions = torch.zeros(2, requires_grad=True)
         loss = SquaredErrorLoss(norm=True)(predictions, torch.zeros(2))
         loss.backward()
@@ -116,7 +116,8 @@ class TrainingTest(unittest.TestCase):
 class RegistryTest(unittest.TestCase):
     def test_registry_loads_all_active_entries_and_configs(self):
         from rulforge.configs import load_config
-        from rulforge.models.catalog import ACTIVE_GRAPHS, ACTIVE_MODELS
+        from rulforge.methods.direct_regression.deterministic.direct_regression import _GRAPH_NETWORKS as ACTIVE_GRAPHS
+        from rulforge.configs import PRESET_NAMES as ACTIVE_MODELS
         from rulforge.data.sampling import build_sampling
 
         removed = {"MSWRLRCN", "MultiScaleConvolutional", "MultiTaskRUL",

@@ -1,0 +1,7 @@
+"""Policy for selecting the trainable parameters during fine-tuning."""
+from rulforge.components.representation_learning.fine_tuning.joint import Joint
+from rulforge.components.representation_learning.fine_tuning.frozen import Frozen
+from rulforge.components.representation_learning.fine_tuning.parameter_selection import ParameterSelection
+from rulforge.components.representation_learning.fine_tuning.contrastive_readout import ReadoutAfterContrastive
+from rulforge.components.representation_learning.fine_tuning.progressive import Progressive
+from rulforge.components.representation_learning.fine_tuning.scheduled_readout import ScheduledReadout

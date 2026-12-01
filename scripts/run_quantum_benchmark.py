@@ -176,7 +176,8 @@ def worker(record):
     from benchmarks.datasets.configuration import load_config
     from rulforge.evaluation.metrics.deterministic import DeterministicMetrics as D
     from rulforge.evaluation.metrics.probabilistic import ProbabilisticMetrics as P, normal_absolute
-    from rulforge.training.base import BaseTrainer
+    from rulforge.methods._experiment import BaseTrainer
+    from rulforge.core.training.seed import seed_training
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     torch.set_num_threads(1)
@@ -187,7 +188,7 @@ def worker(record):
     smoke = record["suite"] == "smoke"
     method = record["model"].rsplit("_", 1)[-1]
     preset = "bayesrul_" + method
-    BaseTrainer.seed(seed)
+    seed_training(seed)
     data, split_ids, preprocessing = load_data(dataset, seed, smoke)
     selection = dict(record["selection"])
     draws = 4 if smoke else 100
@@ -291,7 +292,7 @@ def worker(record):
     if any(not torch.equal(left, right) for left, right in zip(before, after)):
         raise ValueError("Checkpoint reload changed predictions")
 
-    BaseTrainer.seed(seed + 70000)
+    seed_training(seed + 70000)
     start = time.monotonic()
     pred = trainer.predict(validation=smoke)
     inference_seconds = time.monotonic() - start

@@ -11,13 +11,21 @@ from torch import nn
 from rulforge import Evaluator, evaluate_predictions
 from rulforge.data import SurvivalTarget
 from rulforge.data.survival import survival_split
-from rulforge.inference.survival import SurvivalDistribution
-from rulforge.losses.survival import (
-    binary_survival_nll, cox_cc_nll, cox_ph_nll, cox_time_nll, deephit_ranking, discrete_indices,
-    discrete_log_mass, discrete_nll, piecewise_nll, weibull_nll,
+from rulforge.components.survival.distributions.residual import SurvivalDistribution
+from rulforge.components.survival.losses import (
+    binary_survival_nll,
+    cox_cc_nll,
+    cox_ph_nll,
+    cox_time_nll,
+    deephit_ranking,
+    discrete_indices,
+    discrete_log_mass,
+    discrete_nll,
+    piecewise_nll,
+    weibull_nll,
 )
-from rulforge.models import CoxPH, DeepHit, WeibullRUL
-from rulforge.training.survival import breslow_baseline, reverse_kaplan_meier
+from rulforge.methods import CoxPH, DeepHit, WeibullRUL
+from rulforge.components.survival.distributions.fitting import breslow_baseline, reverse_kaplan_meier
 
 
 def double(values, gradients=False):

@@ -4,19 +4,19 @@ import unittest
 import torch
 from torch import nn
 
-from rulforge.architectures.encoders.probabilistic.masked_gaussian import MaskedVariationalLSTM
-from rulforge.architectures.encoders.recurrent import LSTMEncoder
-from rulforge.architectures.projector import DenseProjection, ProjectorPipeline
+from rulforge.components.direct_regression.masked_gaussian import MaskedVariationalLSTM
+from rulforge.components.generic.encoders.recurrent import LSTMEncoder
+from rulforge.components.generic.projectors import DenseProjection, ProjectorPipeline
 from rulforge.configs import load_config
-from rulforge.models.encoded_regressor import EncodedRegressor
-from rulforge.models.direct_regression.lstm import RecurrentRUL
+from rulforge.components.generic.encoded_regressor import EncodedRegressor
+from rulforge.components.direct_regression.architectures.recurrent.lstm import LSTM
 
 
 class ProjectorPipelineTest(unittest.TestCase):
     def test_cvae_transfers_injected_instance_and_refits(self):
         import numpy as np
-        from rulforge.architectures.projector import GaussianProjection
-        from rulforge.models import CVAE
+        from rulforge.components.generic.projectors import GaussianProjection
+        from rulforge.methods import CVAE
 
         class SequenceEncoder(nn.Linear):
             input_size, output_size, output_kind = 3, 4, "sequence"
@@ -40,7 +40,7 @@ class ProjectorPipelineTest(unittest.TestCase):
 
     def test_cnn_autoencoder_decodes_raw_features_with_predictive_pooling(self):
         import numpy as np
-        from rulforge.models import CNNAutoencoder
+        from rulforge.methods import AE
 
         class SequenceEncoder(nn.Linear):
             input_size, output_size, output_kind = 3, 4, "sequence"
@@ -52,7 +52,7 @@ class ProjectorPipelineTest(unittest.TestCase):
         y = np.arange(7, -1, -1, dtype="float32")
         encoder = SequenceEncoder(3, 4)
         decoder = SequenceDecoder(4, 3)
-        estimator = CNNAutoencoder(encoder=encoder, projector=["attention", "dense"], decoder=decoder,
+        estimator = AE(preset="cnn_autoencoder", encoder=encoder, projector=["attention", "dense"], decoder=decoder,
                                    epochs=1, pretrain_epochs=1, batch_size=4, device="cpu")
         estimator.fit(x, y)
         self.assertIs(estimator.network.reconstruction_decoder, decoder)
@@ -62,8 +62,8 @@ class ProjectorPipelineTest(unittest.TestCase):
 
     def test_original_and_no_transform(self):
         x = torch.randn(3, 5, 3)
-        base = RecurrentRUL(3, 4, 5, dropout=0).eval()
-        explicit = RecurrentRUL(3, 4, 5, dropout=0, projector="original").eval()
+        base = LSTM(3, 4, 5, dropout=0).eval()
+        explicit = LSTM(3, 4, 5, dropout=0, projector="original").eval()
         explicit.load_state_dict(base.state_dict(), strict=True)
         self.assertTrue(torch.equal(base(x), explicit(x)))
         self.assertTrue(torch.equal(base(x), base.regressor(base.encode_features(x)[:, -1, :])))
@@ -75,7 +75,7 @@ class ProjectorPipelineTest(unittest.TestCase):
                 return encoded[1][0][-1, :, 0]
 
         for selection in (None, []):
-            model = RecurrentRUL(3, encoder=encoder, regressor=StateRegressor(), projector=selection)
+            model = LSTM(3, encoder=encoder, regressor=StateRegressor(), projector=selection)
             prediction, encoded = model.predict_with_representation(x)
             self.assertTrue(torch.equal(encoded[0], encoder(x)[0]))
             self.assertTrue(torch.equal(prediction, encoder(x)[1][0][-1, :, 0]))
@@ -86,7 +86,7 @@ class ProjectorPipelineTest(unittest.TestCase):
             {"name": "attention", "hyperparameters": {"attention_size": 3}},
         ]
         config = load_config("lstm", overrides={"architectures": {"projector": selections}})
-        model = RecurrentRUL(3, 4, 5, dropout=0, selections=config["architectures"])
+        model = LSTM(3, 4, 5, dropout=0, selections=config["architectures"])
         x = torch.randn(2, 4, 3)
         dense, attention = model.encoder.projector.stages
         sequence = model.encode_features(x)
@@ -112,7 +112,7 @@ class ProjectorPipelineTest(unittest.TestCase):
                 return x * self.gain
 
         scale = Scale()
-        model = RecurrentRUL(3, 4, 5, dropout=0, regressor=nn.Linear(5, 1),
+        model = LSTM(3, 4, 5, dropout=0, regressor=nn.Linear(5, 1),
                              projector=["mean_pooling", scale])
         self.assertEqual(scale.calls, 0)
         self.assertIs(model.encoder.projector.stages[1], scale)
@@ -131,7 +131,7 @@ class ProjectorPipelineTest(unittest.TestCase):
         self.assertNotEqual(scale.gain.item(), 2.)
 
     def test_bayesrul_preserves_external_affine_parameters(self):
-        from rulforge.models.bayesian.bayesrul.components.gaussian_rul import GaussianRUL
+        from rulforge.components.direct_regression.variational.gaussian_rul import GaussianRUL
 
         class WindowEncoder(nn.Module):
             output_kind = "vector"
@@ -161,7 +161,7 @@ class ProjectorPipelineTest(unittest.TestCase):
             self.assertIsNotNone(affine.weight.grad)
 
     def test_seq2seq_decoder_receives_raw_states_even_when_projection_changes(self):
-        from rulforge.models.direct_regression.seq2seq import EncoderDecoder
+        from rulforge.components.direct_regression.architectures.recurrent.attention_lstm import AttentionLSTM
 
         class StateDecoder(nn.Module):
             def forward(self, decoder_input, sequence, state):
@@ -171,8 +171,8 @@ class ProjectorPipelineTest(unittest.TestCase):
         encoder = LSTMEncoder(3, 4, 1, readout="state")
         decoder = StateDecoder()
         x = torch.randn(2, 5, 3)
-        original = EncoderDecoder(encoder, decoder, 3)
-        changed = EncoderDecoder(encoder, decoder, 3, projector=None)
+        original = AttentionLSTM(encoder, decoder, 3)
+        changed = AttentionLSTM(encoder, decoder, 3, projector=None)
         prediction, raw = changed.predict_with_representation(x)
         self.assertIs(raw[0], decoder.received[0])
         self.assertIs(raw[1], decoder.received[1])
@@ -180,11 +180,11 @@ class ProjectorPipelineTest(unittest.TestCase):
 
     def test_pipeline_reports_incompatible_stage_contracts(self):
         with self.assertRaisesRegex(ValueError, "Unknown.*missing.*attention.*last_state"):
-            RecurrentRUL(3, projector="missing")
+            LSTM(3, projector="missing")
         with self.assertRaisesRegex(ValueError, "stage 2.*last_step.*'vector'.*width 5.*DenseProjection.*width 8"):
-            RecurrentRUL(3, 4, 5, projector=["last_step", DenseProjection(8, 3)])
+            LSTM(3, 4, 5, projector=["last_step", DenseProjection(8, 3)])
         with self.assertRaisesRegex(ValueError, "stage 2.*last_step.*'vector'.*attention.*sequence"):
-            RecurrentRUL(3, 4, 5, projector=["last_step", "attention"])
+            LSTM(3, 4, 5, projector=["last_step", "attention"])
 
         class Narrow(nn.Module):
             def forward(self, x):

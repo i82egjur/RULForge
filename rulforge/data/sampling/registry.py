@@ -15,7 +15,7 @@ class SamplingRegistry:
             Registered component name.
         config : mapping
             Resolved configuration containing the options for this operation.
-        data : rulforge.data.SensorPartitions or rulforge.training.LoaderPartitions
+        data : rulforge.data.SensorPartitions or rulforge.data.sampling.loader_partitions.LoaderPartitions
             Data whose censoring and label metadata determine the relevant sampler
             options.
         batch_size : int or None
@@ -34,7 +34,7 @@ class SamplingRegistry:
         except KeyError:
             raise ValueError("Unknown training.sampling {!r}. Available: {}".format(name, ", ".join(sorted(SAMPLING)))) from None
         module, function = entry.rsplit(".", 1)
-        construct = getattr(import_module("." + module, __package__), function)
+        construct = getattr(import_module(module), function)
         options = dict(config.get("preprocessing", {}),
                        batch_size=config["batch_size"] if batch_size is None else batch_size)
         if config.get("training", {}).get("builder") in ("catalog_model", "gaussian_rul", "component_predictor"):
@@ -74,7 +74,8 @@ class SamplingRegistry:
                 from .lstm import unlabelled_batches
 
                 result.pretraining = unlabelled_batches(
-                    partitions.pretraining, result.train.dataset.x.shape[1:],
+                    partitions.pretraining if partitions.pretraining is not None else partitions.train[0],
+                    result.train.dataset.x.shape[1:],
                     batch_size=options["batch_size"], exponential_smoothing=options["exponential_smoothing"],
                     smoothing_span=options["smoothing_span"])
             if name == "preprocessing_similarity":
@@ -87,19 +88,18 @@ class SamplingRegistry:
 
 
 SAMPLING = {
-    'contrastive_enhanced': 'contrastive_enhanced.preprocess_contrastive_object',
-    'contrastive_loss': 'contrastive_loss.preprocess_contrastive_loss',
-    'cvae': 'cvae.preprocess_contrastive',
-    'gan': 'gan.preprocess_gan',
-    'graph': 'gnn_preprocess.preprocessing_fcstgnn',
-    'kidm': 'koopman.preprocess_koopman',
-    'koopman_vae': 'koopman_vae.preprocess_koopman',
-    'lstm': 'lstm.preprocess_lstm',
-    'preprocessing_similarity': 'preprocessing_similarity.preprocess_windowed_similarity',
-    'rbm': 'rbm.preprocessing_rbm',
-    'rvae': 'rvae.preprocess_rvae',
-    'sam_svae': 'sam_svae.preprocess_samsvae',
-    'siamese': 'siamese.preprocessing_siamese',
-    'temporal_loss': 'temporal_loss.preprocess_temporal_loss',
+    'contrastive_enhanced': 'rulforge.components.representation_learning.metric_learning.sampling.contrastive_enhanced.preprocess_contrastive_object',
+    'contrastive_loss': 'rulforge.components.representation_learning.metric_learning.sampling.contrastive_loss.preprocess_contrastive_loss',
+    'cvae': 'rulforge.data.sampling.cvae.preprocess_contrastive',
+    'gan': 'rulforge.components.representation_learning.generative.adversarial.sampling.preprocess_gan',
+    'graph': 'rulforge.data.sampling.gnn_preprocess.preprocessing_fcstgnn',
+    'kidm': 'rulforge.data.sampling.koopman.preprocess_koopman',
+    'koopman_vae': 'rulforge.data.sampling.koopman_vae.preprocess_koopman',
+    'lstm': 'rulforge.data.sampling.lstm.preprocess_lstm',
+    'preprocessing_similarity': 'rulforge.data.sampling.preprocessing_similarity.preprocess_windowed_similarity',
+    'rbm': 'rulforge.components.representation_learning.paired_windows.preprocessing_rbm',
+    'rvae': 'rulforge.data.sampling.rvae.preprocess_rvae',
+    'sam_svae': 'rulforge.data.sampling.sam_svae.preprocess_samsvae',
+    'siamese': 'rulforge.components.representation_learning.metric_learning.sampling.siamese.preprocessing_siamese',
 }
 build_sampling = SamplingRegistry.build_sampling

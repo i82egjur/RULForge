@@ -14,12 +14,11 @@ import warnings
 import numpy as np
 import torch
 
-from rulforge import model_catalog
+from rulforge import method_catalog
 from tools._benchmark import available_methods, experiment, load_model
 from benchmarks.datasets.configuration import load_config
 from rulforge.data import SensorPartitions
-from rulforge.architectures.registry import build_decoder, build_encoder, build_regressor
-from rulforge.learning.protocols import protocol_name
+from rulforge.components._registry import build_decoder, build_encoder, build_regressor
 
 # Reuse the public factory inputs and shape checks from the registry tests.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
@@ -216,11 +215,14 @@ def preset_cases(hidden):
     if hidden:
         for name in sorted(set(available_methods(include_hidden=True)) - set(available_methods())):
             config = load_config(name)
-            yield name, "FD001", config, protocol_name(config["training"])
+            yield name, "FD001", config, "diffusion_pretraining"
         return
-    for family in model_catalog().values():
-        for model in family["variants"].values():
-            yield model["selector"], ("NCMAPSS" if family["id"] == "bayesrul" else "FD001"), model["default_config"], model["protocol"]
+    for method in method_catalog().values():
+        for config in method["configurations"].values():
+            preset = config["preset"]
+            if preset not in (None, "modular"):
+                dataset = "NCMAPSS" if preset.startswith("bayesrul_") else "FD001"
+                yield preset, dataset, config["default_config"], config["protocol"]
 
 
 def preset(name, dataset, config, protocol, checkpoints, baseline):

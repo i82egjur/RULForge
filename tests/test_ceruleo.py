@@ -6,13 +6,14 @@ import numpy as np
 import torch
 from torch import nn
 
-from rulforge import models
+from rulforge.methods import DirectRegression
+from rulforge.methods.direct_regression.deterministic.direct_regression import _ARCHITECTURES
 from tools._benchmark import available_methods, experiment
 from benchmarks.datasets.configuration import load_config
-from rulforge.architectures.encoders.components.batch_norm import CatalogBatchNorm
-from rulforge.architectures.encoders.components.lstm import CatalogLSTM
-from rulforge.models.direct_regression._composition import _preset_regressor
-from rulforge.models.direct_regression.multiview import multiview_conv_regressor
+from rulforge.components.generic.layers.batch_norm import CatalogBatchNorm
+from rulforge.components.generic.layers.lstm import CatalogLSTM
+from rulforge.components.direct_regression.architectures.convolutional import InceptionTime, MVCNN
+from rulforge.components.direct_regression.architectures.recurrent import CNLSTM
 from rulforge.data.partitions import SensorPartitions
 from rulforge.evaluation import evaluate_predictions
 from types import SimpleNamespace
@@ -38,11 +39,11 @@ SHAPES = {
 
 class TestCeRULEo(unittest.TestCase):
     def test_canonical_assemblies_and_public_classes(self):
-        specialized = {"MVCNN": multiview_conv_regressor}
+        specialized = dict(CNLSTM=CNLSTM, InceptionTime=InceptionTime, MVCNN=MVCNN)
         for name in COUNTS:
             with self.subTest(model=name):
-                self.assertIsInstance(getattr(models, name)(device="cpu"), getattr(models, name))
-                self.assertIs(getattr(models, name)._network, specialized.get(name, _preset_regressor))
+                self.assertIsInstance(DirectRegression(model=name, device="cpu"), DirectRegression)
+                self.assertIs(_ARCHITECTURES[name], specialized[name])
 
     def test_catalog_defaults_initializers_and_dimensions(self):
         torch.manual_seed(0)
@@ -52,7 +53,7 @@ class TestCeRULEo(unittest.TestCase):
                 with self.subTest(model=name, dataset=dataset):
                     config = load_config(name, dataset)
                     self.assertEqual(config["architectures"]["model"], name)
-                    public_model = getattr(models, name)(device="cpu")
+                    public_model = DirectRegression(model=name, device="cpu")
                     loaders = SimpleNamespace(train=[(torch.randn(3, *shape), torch.ones(3))])
                     model, _ = public_model._initialize_network(config, loaders, torch.device("cpu"), None)
                     self.assertEqual(sum(p.numel() for p in model.parameters()), count)
@@ -120,14 +121,14 @@ class TestCeRULEo(unittest.TestCase):
 
         config = load_config("MVCNN", overrides={"architecture": {"dropout": 0.2}})
         self.assertEqual(config["architecture"], {"dropout": 0.2})
-        model = multiview_conv_regressor((30, 14), **config["architecture"])
+        model = MVCNN((30, 14), **config["architecture"])
         self.assertEqual(model.encoder[5].p, 0.2)
 
     def test_architecture_geometry_and_singleton_normalization(self):
         with self.assertRaisesRegex(ValueError, "at least 8"):
-            _preset_regressor((7, 2), preset="CNLSTM", **load_config("CNLSTM")["architecture"])
+            CNLSTM((7, 2), **load_config("CNLSTM")["architecture"])
         with self.assertRaisesRegex(ValueError, "remain positive"):
-            _preset_regressor((30, 2), preset="InceptionTime", kernel_size=2, inception_number=3)
+            InceptionTime((30, 2), kernel_size=2, inception_number=3)
         bn = CatalogBatchNorm(2)
         self.assertTrue(torch.equal(bn(torch.tensor([[2., 4.]])), torch.zeros(1, 2)))
         np.testing.assert_allclose(bn.running_mean.numpy(), [0.02, 0.04], atol=1e-6)

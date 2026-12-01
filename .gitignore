@@ -42,3 +42,15 @@ venv/
 !/reports/documentation_refactoring/
 !/reports/docs_sync.md
 !/reports/docs_current.md
+
+!/reports/v0.1/
+/reports/v0.1/.validation-directory
+!/reports/v01_cleanup/
+
+!/reports/training_refactoring/
+!/reports/direct_regression_taxonomy.md
+!/reports/docs_simplification.md
+!/reports/docs_homepage.md
+
+!/reports/docs_contextual.md
+!/reports/docs_flat_navigation.md

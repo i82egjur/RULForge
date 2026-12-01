@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rulforge import Evaluator, evaluate_predictions
 from rulforge.evaluation import native
 from rulforge.data import SurvivalTarget
-from rulforge.models import CoxPH, DeepHit, DiscreteWeibullRUL, WeibullRUL
+from rulforge.methods import CoxPH, DeepHit, DiscreteWeibullRUL, WeibullRUL
 
 
 SEED = 1701

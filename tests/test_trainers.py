@@ -10,10 +10,11 @@ from torch import nn
 
 from rulforge.data import FeatureExtractor, SensorPartitions, TrajectoryMetadata
 from tools._benchmark import experiment, load_model
-from rulforge.training import BaseTrainer
-from rulforge.learning.plans.supervised import point_plan
-from rulforge.training.strategies.fine_tuning import Frozen
-from rulforge.training.strategies.optimization import Standard
+from rulforge.methods._experiment import BaseTrainer
+from rulforge.methods.direct_regression.deterministic.direct_regression import DirectRegression
+from rulforge.components.generic.encoded_regressor import EncodedRegressor
+from rulforge.components.representation_learning.fine_tuning import Frozen
+from rulforge.components.generic.training.standard import Standard
 from rulforge.data.sampling import LoaderPartitions
 
 
@@ -26,11 +27,12 @@ class TrainerComponentTest(unittest.TestCase):
         partitions = LoaderPartitions(batches, batches, batches, 1.)
         encoder, regressor = nn.Linear(3, 2), nn.Linear(2, 1)
         trainer = BaseTrainer(
-            stages=point_plan, encoder=encoder, regressor=regressor,
+            stages=DirectRegression._stages, model=EncodedRegressor(encoder, regressor),
             regression_loss=nn.MSELoss(), validation_loss=nn.MSELoss(),
             fine_tuning_strategy=Frozen(encoder, regressor),
             optimization_strategy=Standard(lambda parameters: torch.optim.SGD(parameters, lr=.05)),
-            hyperparameters={"epochs": 2, "early_stopping": 1}, data=partitions,
+            hyperparameters={"epochs": 2, "early_stopping": 1,
+                             "training": {"sampling": "lstm", "objective": "point"}}, data=partitions,
             random_seed=3, device="cpu")
         self.assertIsInstance(trainer, BaseTrainer)
         encoder_before, head_before = encoder.weight.detach().clone(), regressor.weight.detach().clone()

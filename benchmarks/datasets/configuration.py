@@ -1,17 +1,56 @@
 """Load dataset-specific options for reproducing the benchmark protocols."""
-import json
 from pathlib import Path
 
-from rulforge.configs import load_config as _model_config, read_overrides
-from rulforge.configs._model_names import resolve_method
+from rulforge.configs import load_config as _model_config, preset_path, read_overrides
+from rulforge.configs.model_configuration import ModelConfiguration, _read
 
 
 ROOT = Path(__file__).resolve().parent / "presets"
 
 
-def _read(path):
-    with path.open() as stream:
-        return json.load(stream)
+_PRESET_ALIASES = {
+    "contrastive_enhanced": {"default": "contrastive-enhanced"},
+    "contrastive_loss": {"default": "contrastive-loss"},
+    "gcu-transformer": {"default": "transformer"},
+    "lstm-attention": {"default": "attention"},
+    "stacked-lstm-mlp": {"default": "lstm"},
+    "cnn-regression": {"default": "vae"},
+    "rvae": {
+        "joint-reconstruction": "rvae",
+    },
+    "cvae": {
+        "feature-gru-frozen": "cvae",
+    },
+    "bayesrul": {
+        "heteroscedastic": "bayesrul_hnn",
+        "mc-dropout": "bayesrul_mcd",
+        "deep-ensemble": "bayesrul_de",
+        "local-reparameterization": "bayesrul_lrt",
+        "flipout": "bayesrul_fo",
+        "radial": "bayesrul_rad",
+    },
+}
+
+def resolve_method(name, variant=None):
+    """Resolve the preset identifiers used by the benchmark command line."""
+    if not isinstance(name, str) or (variant is not None and not isinstance(variant, str)):
+        raise TypeError("Method and variant must be names")
+    if ":" in name:
+        if variant is not None:
+            raise ValueError("Give the benchmark variant once")
+        name, variant = name.split(":", 1)
+    if name in _PRESET_ALIASES:
+        choices = _PRESET_ALIASES[name]
+        variant = next(iter(choices)) if variant is None else variant
+        if variant not in choices:
+            raise ValueError("Unknown variant {!r} for {!r}. Choose from {}".format(
+                variant, name, ", ".join(choices)))
+        return choices[variant]
+    if variant is not None:
+        raise ValueError("Unknown benchmark family {!r}".format(name))
+    if name != "temporal_loss":
+        preset_path(name)
+    return name
 
 
 def _merge(base, updates):
@@ -41,7 +80,16 @@ def load_config(method, dataset=None, overrides=None, *, variant=None):
         options["graph_training"].pop("num_epochs", None)
     if "batch_size" in supplied:
         options.pop("graph_batch_size", None)
-    return _model_config(name, overrides=_merge(options, supplied))
+    merged = _merge(options, supplied)
+    if name == "temporal_loss":
+        config = ModelConfiguration._load_preset(ROOT / "temporal_loss.json", merged)
+        pairing = config["temporal_objective"]
+        if pairing["fair_latent"]:
+            raise ValueError("Analytical temporal CRPS has no fair sample correction")
+        if not 0 <= pairing["min_delta"] < pairing["max_delta"] or pairing["max_pairs"] < 1:
+            raise ValueError("Temporal pairing requires 0 <= min_delta < max_delta and max_pairs >= 1")
+        return config
+    return _model_config(name, overrides=merged)
 
 
 def ncmapss_benchmark_config():
@@ -77,7 +125,7 @@ def graph_direct_config(method, dataset, dataset_id, batch_size, lr, patience):
     ----------
     method : str
         Case-sensitive method preset name from
-        :func:`rulforge.available_models`.
+        :func:`rulforge.available_methods`.
     dataset : str or None
         Dataset identifier, such as ``'FD001'`` or ``'FEMTO1'``.
     dataset_id : str
@@ -98,7 +146,7 @@ def graph_direct_config(method, dataset, dataset_id, batch_size, lr, patience):
     if normal:
         overrides["graph_batch_size"] = direct["batch_size"] if batch_size is None else batch_size
         overrides["lr"] = direct["lr"] if lr is None else lr
-    return ModelConfiguration.load_config(method, preset, overrides)
+    return load_config(method, preset, overrides)
 
 
 def dataset_reader_config(dataset):

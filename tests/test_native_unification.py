@@ -4,9 +4,9 @@ import unittest
 import numpy as np
 import torch
 
-from rulforge.inference.prediction.prediction import fit_latent_readout
-from rulforge.models.variational.rvae import RecurrentVAE
-from rulforge.models.variational.rve import _rve_network
+from rulforge.components.representation_learning.metric_learning.least_squares import fit_latent_readout
+from rulforge.methods.representation_learning.generative.rvae import RecurrentVAE
+from rulforge.methods.direct_regression.probabilistic.rve import _rve_network
 
 
 class NativeReadoutTest(unittest.TestCase):
@@ -70,8 +70,8 @@ class RVETest(unittest.TestCase):
 class SharedObjectiveTest(unittest.TestCase):
     def test_gaussian_objectives_match_retired_expressions_and_gradients(self):
         import math
-        from rulforge.losses.regression.crps import gaussian_crps
-        from rulforge.losses.regression.nll import gaussian_nll
+        from rulforge.components.generic.losses.crps import gaussian_crps
+        from rulforge.components.generic.losses.nll import gaussian_nll
 
         mean = torch.tensor([0.3, -0.1, 0.8], requires_grad=True)
         std = torch.tensor([0.1, 0.5, 0.3], requires_grad=True)
@@ -92,18 +92,23 @@ class SharedObjectiveTest(unittest.TestCase):
 
 class EncoderCompositionTest(unittest.TestCase):
     def test_recurrent_rul_swaps_readout_components_and_validates_shapes(self):
-        from rulforge.architectures.projector import DenseProjection, LastState, LastStep, TemporalAverage
-        from rulforge.architectures.encoders.recurrent import LSTMEncoder
-        from rulforge.architectures.regressors.deterministic.mlp import MLPHead
-        from rulforge.models.direct_regression.lstm import RecurrentRUL
+        from rulforge.components.generic.projectors import (
+            DenseProjection,
+            LastState,
+            LastStep,
+            TemporalAverage,
+        )
+        from rulforge.components.generic.encoders.recurrent import LSTMEncoder
+        from rulforge.components.generic.regressors.deterministic.mlp import MLPHead
+        from rulforge.components.direct_regression.architectures.recurrent.lstm import LSTM
 
         encoder = LSTMEncoder(3, 4, 2, bidirectional=True, readout="state")
         regressor = MLPHead(2, squeeze=True)
         aggregator = LastState(bidirectional=True)
         projector = DenseProjection(8, 2)
-        base = RecurrentRUL(3, encoder=encoder, projector=[aggregator, projector], regressor=regressor)
-        pooled = RecurrentRUL(3, encoder=encoder, projector=[TemporalAverage(time_dim=1), projector], regressor=regressor)
-        mapped = RecurrentRUL(3, encoder=encoder, projector=[aggregator, DenseProjection(8, 2, (5,))], regressor=regressor)
+        base = LSTM(3, encoder=encoder, projector=[aggregator, projector], regressor=regressor)
+        pooled = LSTM(3, encoder=encoder, projector=[TemporalAverage(time_dim=1), projector], regressor=regressor)
+        mapped = LSTM(3, encoder=encoder, projector=[aggregator, DenseProjection(8, 2, (5,))], regressor=regressor)
         x = torch.randn(2, 5, 3)
         sequence, (hidden, cell) = base.encode_features(x)
         self.assertEqual(cell.shape, (4, 2, 4))
@@ -113,17 +118,17 @@ class EncoderCompositionTest(unittest.TestCase):
         self.assertEqual(mapped(x).shape, (2,))
         self.assertFalse(torch.allclose(aggregator((sequence, (hidden, cell))), LastStep()(sequence)))
         with self.assertRaisesRegex(ValueError, "bidirectionality"):
-            RecurrentRUL(3, encoder=encoder, projector=LastState())
+            LSTM(3, encoder=encoder, projector=LastState())
         with self.assertRaisesRegex(ValueError, "width"):
-            RecurrentRUL(3, encoder=encoder, projector=[aggregator, torch.nn.Linear(4, 2)])
+            LSTM(3, encoder=encoder, projector=[aggregator, torch.nn.Linear(4, 2)])
         with self.assertRaisesRegex(ValueError, "width"):
-            RecurrentRUL(3, encoder=encoder, projector=[aggregator, projector],
+            LSTM(3, encoder=encoder, projector=[aggregator, projector],
                          regressor=MLPHead(3, squeeze=True))
 
     def test_sequence_projector_is_optional_and_does_not_collapse_time(self):
-        from rulforge.architectures.encoders.recurrent import LSTMEncoder
-        from rulforge.architectures.regressors.deterministic.gru import GRUReadout
-        from rulforge.models.encoded_regressor import EncodedRegressor
+        from rulforge.components.generic.encoders.recurrent import LSTMEncoder
+        from rulforge.components.generic.regressors.deterministic.gru import GRUReadout
+        from rulforge.components.generic.encoded_regressor import EncodedRegressor
 
         encoder = LSTMEncoder(3, 4, 1, readout="sequence")
         x = torch.randn(2, 5, 3)
@@ -138,7 +143,7 @@ class EncoderCompositionTest(unittest.TestCase):
         self.assertTrue(torch.allclose(model.encode_features(x), encoder(x), atol=1e-6, rtol=1e-5))
 
     def test_masked_states_retain_alignment_and_lengths(self):
-        from rulforge.architectures.encoders.probabilistic.masked_gaussian import MaskedVariationalLSTM
+        from rulforge.components.direct_regression.masked_gaussian import MaskedVariationalLSTM
 
         encoder = MaskedVariationalLSTM(3, 5, 2).eval()
         x = torch.randn(3, 5, 3)
@@ -154,8 +159,8 @@ class EncoderCompositionTest(unittest.TestCase):
         self.assertTrue(torch.allclose(encoder(x)[0][0], encoder.projector(encoder.aggregator(clean))[0][0], atol=1e-6, rtol=1e-5))
 
     def test_cvae_reconstructs_full_projected_sequence_and_predicts_from_features(self):
-        from rulforge.architectures.projector.gaussian import GaussianProjection
-        from rulforge.models.variational.cvae import CVAERUL
+        from rulforge.components.generic.projectors.gaussian import GaussianProjection
+        from rulforge.methods.representation_learning.generative.cvae import CVAERUL
 
         projector = GaussianProjection(7, 7, input_kind="sequence")
         model = CVAERUL(3, projector=projector).eval()
@@ -174,10 +179,10 @@ class EncoderCompositionTest(unittest.TestCase):
         self.assertIsNotNone(projector.location.weight.grad)
 
     def test_fit_accepts_constructor_components_and_registry_selections(self):
-        from rulforge.architectures.projector.dense_layer import DenseProjection
-        from rulforge.architectures.encoders.recurrent import LSTMEncoder
+        from rulforge.components.generic.projectors.dense_layer import DenseProjection
+        from rulforge.components.generic.encoders.recurrent import LSTMEncoder
         from rulforge.configs import load_config
-        from rulforge.models import LSTM
+        from rulforge.methods import DirectRegression
 
         config = load_config("lstm", overrides={"architectures": {
             "projector": ["last_step", {"name": "dense_projection", "hyperparameters": {"output_dim": 2}}],
@@ -185,7 +190,7 @@ class EncoderCompositionTest(unittest.TestCase):
         self.assertEqual(config["architectures"]["projector"][0], "last_step")
         encoder = LSTMEncoder(3, 4, 1, readout="state")
         projector = DenseProjection(4, 2)
-        model = LSTM(encoder=encoder, projector=["last_step", projector],
+        model = DirectRegression(backbone=encoder, projector=["last_step", projector],
                      epochs=1, batch_size=4, device="cpu")
         x = np.random.RandomState(10).normal(size=(8, 5, 3)).astype(np.float32)
         y = np.arange(8, 0, -1, dtype=np.float32)
@@ -196,8 +201,8 @@ class EncoderCompositionTest(unittest.TestCase):
         self.assertFalse(torch.equal(before, projector[0].weight))
 
     def test_astgcnn_exposes_nodes_before_optional_readout_projection(self):
-        from rulforge.architectures.components import DenseProjection, TemporalAverage
-        from rulforge.models.direct_regression.graph.astgcnn import ASTGCNN
+        from rulforge.components.generic.layers import DenseProjection, TemporalAverage
+        from rulforge.components.direct_regression.architectures.graph.astgcnn import ASTGCNN
 
         model = ASTGCNN(4, 8, 8, 6, 2, tcn_kernel=3, projector=[TemporalAverage(time_dim=1), DenseProjection(6, 3)]).eval()
         x = torch.randn(2, 4, 8)

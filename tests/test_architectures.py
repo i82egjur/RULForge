@@ -5,9 +5,15 @@ import unittest
 import torch
 from torch.utils.data import DataLoader, TensorDataset
 
-from rulforge.models.temporal.diffusion import DiffusionRegressor
-from rulforge.architectures.registry import (
-    DECODERS, ENCODERS, REGRESSORS, build_decoder, build_encoder, build_regressor, selection_name,
+from rulforge.components.direct_regression.diffusion import DiffusionRegressor
+from rulforge.components._registry import (
+    DECODERS,
+    ENCODERS,
+    REGRESSORS,
+    build_decoder,
+    build_encoder,
+    build_regressor,
+    selection_name,
 )
 from rulforge.configs import load_config
 from rulforge.data.features import FeatureExtractor
@@ -257,7 +263,7 @@ class ArchitectureTest(unittest.TestCase):
         extractor.register_forward_hook(lambda *args: feature_calls.append(1))
         config = {"architectures": {
             "encoder": {"name": "bidirectional_lstm", "hyperparameters": {"hidden_dim": 5}},
-            "regressor": {"name": "contrastive_mlp", "hyperparameters": {"hidden_dim": 8, "dropout": 0.0}},
+            "regressor": {"name": "contrastive_mlp", "hyperparameters": {"hidden_dims": [8], "dropout": 0.0}},
         }}
         model = train_method(loader, loader, None, "lstm", config=config,
                              feature_extractor=extractor, load_architecture=True)

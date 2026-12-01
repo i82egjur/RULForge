@@ -10,13 +10,16 @@ from torch import nn
 from rulforge import evaluate_predictions
 from tools._benchmark import experiment, load_model
 from rulforge.configs import load_config
-from rulforge.models.bayesian.bayesrul.components.variational import VariationalAffine, WeightPosterior
+from rulforge.components.direct_regression.variational.variational import (
+    VariationalAffine,
+    WeightPosterior,
+)
 from rulforge.data.partitions import SensorPartitions
 from rulforge.evaluation.metrics.probabilistic import gaussian_moments
-from rulforge.losses import build_loss
-from rulforge.losses.pretraining.variational import negative_weight_elbo
-from rulforge.losses.regularization.gaussian import radial_gaussian_kl
-from rulforge.models.bayesian.bayesrul.components.gaussian_rul import GaussianRUL
+from rulforge.components._loss_registry import build_loss
+from rulforge.components.direct_regression.losses.variational import negative_weight_elbo
+from rulforge.components.direct_regression.losses.posterior import radial_gaussian_kl
+from rulforge.components.direct_regression.variational.gaussian_rul import GaussianRUL
 
 
 METHODS = ("hnn", "mcd", "de", "lrt", "fo", "rad")

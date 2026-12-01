@@ -6,9 +6,9 @@ import torch
 from torch.nn import functional as F
 
 from rulforge.configs import load_config
-from rulforge.losses import available_losses, build_loss, stage_loss
-from rulforge.losses.regularization.gaussian import flipout_kl
-from rulforge.models.catalog import ACTIVE_MODELS
+from rulforge.components._loss_registry import available_losses, build_loss, stage_loss
+from rulforge.components.direct_regression.losses.posterior import flipout_kl
+from rulforge.configs import PRESET_NAMES as ACTIVE_MODELS
 
 
 class LossParityTest(unittest.TestCase):
