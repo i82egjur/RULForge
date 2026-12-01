@@ -1,0 +1,973 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Projectors &#8212; RULForge 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/lumina.css?v=57f05a8c" />
+    <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../../_static/pygments_dark.css?v=0fc419ee" />
+    <link rel="stylesheet" type="text/css" href="../../_static/scientific.css?v=2264c855" />
+    <link rel="stylesheet" type="text/css" href="../../_static/homepage.css?v=60d59a14" />
+    <link rel="stylesheet" type="text/css" href="../../_static/lumina-catalog.css?v=de450407" />
+    <script defer="defer" src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script defer="defer" src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script defer="defer" src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="../../_static/sidebar-defaults.js?v=106418a0"></script>
+    <script defer="defer" src="../../_static/lumina.js?v=6596cdac"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="BaseProjector" href="BaseProjector.html" />
+    <link rel="prev" title="SimilarityEncoder" href="../../models/similarity/Similarity/SimilarityEncoder.html" />
+
+    
+        <meta data-pagefind-filter="section[content]"
+              content="Components">
+    
+    
+        <meta data-pagefind-meta="breadcrumb[content]"
+              content="Components">
+    
+    
+        
+            <link rel="icon"
+                  type="image/svg+xml"
+                  href="../../_static/favicon.svg">
+        
+    
+    
+    <link rel="preload"
+          as="font"
+          type="font/woff2"
+          href="../../_static/fonts/source-sans-3-regular-latin.woff2"
+          crossorigin>
+    
+    <script>
+(function() {
+  var stored = localStorage.getItem('lumina-theme');
+  
+  if (stored === 'dark' || stored === 'light') {
+    document.documentElement.setAttribute('data-theme', stored);
+    // Sphinx gates the dark highlight stylesheet on the OS color scheme only;
+    // a stored override must rewrite its media query before first paint.
+    var pygmentsDark = document.getElementById('pygments_dark_css');
+    if (pygmentsDark) {
+      pygmentsDark.media = stored === 'dark' ? 'screen' : 'not all';
+    }
+  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+  
+})();
+    </script>
+    
+    <meta name="lumina-search-backend" content="sphinx">
+    <meta name="lumina-base-url" content="../../">
+    
+    
+    
+    
+    
+    
+    
+        <style>
+            :root,[data-theme="light"]{--lumina-accent:#40677d;--lumina-link:color-mix(in srgb,#40677d 65%,#202624);--lumina-accent-light:color-mix(in srgb,#40677d 12%,var(--lumina-bg));}
+            [data-theme="dark"]{--lumina-accent:#40677d;--lumina-link:color-mix(in srgb,#40677d 55%,#e9eeeb);--lumina-accent-light:color-mix(in srgb,#40677d 15%,var(--lumina-bg));}
+            html:root,html[data-theme="dark"]{--sd-color-primary:color-mix(in srgb,#40677d 85%,black);--sd-color-primary-highlight:color-mix(in srgb,#40677d 70%,black);--sd-color-primary-text:#fff;--sd-color-primary-bg:color-mix(in srgb,#40677d 12%,transparent);}
+        </style>
+    
+    
+    
+    
+
+
+  </head><body>
+
+
+
+
+    <a href="#lumina-content" class="lumina-skip-link">Skip to content</a>
+
+    <div id="lumina-header">
+
+        <header class="fixed top-0 left-0 right-0 z-50 border-b border-lumina-border bg-lumina-bg/80 backdrop-blur-sm">
+
+    
+
+    <div class="lumina-header-inner mx-auto flex h-14 max-w-[90rem] items-center justify-between px-4 lg:px-6">
+        
+        <div class="flex items-center gap-3">
+            <a href="../../index.html"
+               class="flex items-center gap-2 text-lumina-text no-underline hover:opacity-80 transition-opacity">
+                
+                    
+                    <svg class="lumina-logo h-7 w-7"
+                         viewBox="0 0 32 32"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
+                        <path d="M16 3L28 27H4L16 3Z" stroke="var(--lumina-accent)" stroke-width="2" fill="none" />
+                        <path class="lumina-logo-facet-l" d="M16 10L8 27H16" fill="var(--lumina-accent)" />
+                        <path class="lumina-logo-facet-r" d="M16 10L24 27H16" fill="var(--lumina-accent)" />
+                        <line x1="16" y1="3" x2="16" y2="10" stroke="var(--lumina-accent)" stroke-width="2" />
+                    </svg>
+                
+                
+                    <span class="font-semibold text-base">RULForge</span>
+                
+            </a>
+
+            
+
+        </div>
+        
+        
+        
+        <div class="flex items-center gap-2">
+            
+            <button data-search-trigger
+                    class="flex items-center gap-2 rounded-lg border border-lumina-border bg-lumina-bg-secondary px-3 py-2 text-[0.8125rem] text-lumina-text-muted hover:border-lumina-accent transition-colors cursor-pointer lg:min-w-56"
+                    aria-label="Search documentation"
+                    aria-haspopup="dialog">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+                <span class="hidden lg:inline flex-1 text-start">Search docs...</span>
+                <kbd data-search-shortcut
+                     class="hidden lg:inline rounded border border-lumina-border bg-lumina-bg px-1.5 py-0.5 text-[0.6875rem] font-[family-name:var(--lumina-font-mono)] tracking-[0.02em]">⌘K</kbd>
+            </button>
+            
+            <button data-theme-toggle
+                    x-data="themeToggle()"
+                    @click="cycle()"
+                    class="relative flex h-9 w-9 items-center justify-center rounded-md text-lumina-text-muted hover:text-lumina-text hover:bg-lumina-bg-secondary transition-colors cursor-pointer"
+                    aria-label="Toggle color theme"
+                    title="Toggle color theme"
+                    :aria-label="mode === 'light' ? $t('Switch to dark mode') : mode === 'dark' ? $t('Switch to system theme') : $t('Switch to light mode')"
+                    :title="mode === 'light' ? $t('Switch to dark mode') : mode === 'dark' ? $t('Switch to system theme') : $t('Switch to light mode')">
+                
+                <svg x-show="mode === 'light'"
+                     x-transition:enter="transition ease-out duration-200"
+                     x-transition:enter-start="opacity-0 rotate-[-90deg] scale-0"
+                     x-transition:enter-end="opacity-100 rotate-0 scale-100"
+                     x-transition:leave="transition ease-in duration-150"
+                     x-transition:leave-start="opacity-100"
+                     x-transition:leave-end="opacity-0 scale-0"
+                     class="h-5 w-5 absolute"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+                
+                <svg x-show="mode === 'dark'"
+                     x-transition:enter="transition ease-out duration-200"
+                     x-transition:enter-start="opacity-0 rotate-90 scale-0"
+                     x-transition:enter-end="opacity-100 rotate-0 scale-100"
+                     x-transition:leave="transition ease-in duration-150"
+                     x-transition:leave-start="opacity-100"
+                     x-transition:leave-end="opacity-0 scale-0"
+                     class="h-5 w-5 absolute"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+                </svg>
+                
+                <svg x-show="mode === 'auto'"
+                     x-transition:enter="transition ease-out duration-200"
+                     x-transition:enter-start="opacity-0 scale-0"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     x-transition:leave="transition ease-in duration-150"
+                     x-transition:leave-start="opacity-100"
+                     x-transition:leave-end="opacity-0 scale-0"
+                     class="h-5 w-5 absolute"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" />
+                </svg>
+            </button>
+            
+            
+            
+            
+            
+                <button data-sidebar-toggle
+                        class="rounded-md p-2 text-lumina-text-muted hover:text-lumina-text hover:bg-lumina-bg-secondary transition-colors lg:hidden cursor-pointer"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false"
+                        aria-controls="lumina-sidebar-drawer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+            
+        </div>
+    </div>
+</header>
+
+    </div>
+    <div class="lumina-wrapper">
+        <aside id="lumina-sidebar">
+
+            <div x-data="sidebar()">
+    
+    <div class="lumina-sidebar-desktop hidden flex-col overflow-y-auto border-e border-lumina-border bg-lumina-bg px-4 py-6 lg:flex">
+
+        
+
+
+        
+            <nav class="lumina-sidebar-nav"
+                 aria-label="Main navigation"
+                 x-data="sidebarNav()">
+                <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../models/index.html">Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../models/direct_regression/index.html">Direct Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../models/survival/index.html">Survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../models/similarity/index.html">Similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../models/representation_learning/index.html">Representation Learning</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Components</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../encoders/index.html">Encoders</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Projectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        
+        
+    </div>
+    
+    <template x-teleport="body">
+        <div>
+            
+            <div x-show="mobileOpen"
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100"
+                 x-transition:leave-end="opacity-0"
+                 class="lumina-overlay-backdrop fixed inset-0 top-[var(--lumina-header-offset)] z-40 lg:hidden"
+                 @click="close()"></div>
+            
+            <div id="lumina-sidebar-drawer"
+                 x-show="mobileOpen"
+                 x-transition:enter="transition ease-out duration-250"
+                 x-transition:enter-start="-translate-x-full rtl:translate-x-full"
+                 x-transition:enter-end="translate-x-0"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="translate-x-0"
+                 x-transition:leave-end="-translate-x-full rtl:translate-x-full"
+                 @keydown.escape.window="close()"
+                 class="fixed inset-y-0 top-[var(--lumina-header-offset)] start-0 z-50 w-[min(280px,85vw)] overflow-y-auto border-e border-lumina-border bg-lumina-bg px-4 py-6 lg:hidden">
+
+                
+                
+
+                    
+
+
+                
+
+                
+                
+                
+                    <nav class="lumina-sidebar-nav"
+                         aria-label="Main navigation"
+                         x-data="sidebarNav()">
+                        <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../models/index.html">Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../models/direct_regression/index.html">Direct Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../models/survival/index.html">Survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../models/similarity/index.html">Similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../models/representation_learning/index.html">Representation Learning</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Components</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../encoders/index.html">Encoders</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Projectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
+</ul>
+</li>
+</ul>
+
+                    </nav>
+                
+                
+            </div>
+        </div>
+    </template>
+</div>
+
+        </aside>
+        <main id="lumina-content" role="main" data-pagefind-body>
+            
+            
+            <div class="lumina-content-toolbar"
+                 data-pagefind-ignore>
+                
+                    <div class="min-w-0 flex-1">
+
+                        <nav class="flex items-center gap-2 overflow-x-auto text-sm text-lumina-text-muted"
+     style="scrollbar-width:none"
+     aria-label="Breadcrumb">
+    
+    
+        
+            
+            
+            <a href="../index.html"
+               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Components</a>
+        
+    
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="shrink-0 whitespace-nowrap text-lumina-text"
+          aria-current="page">Projectors</span>
+</nav>
+
+                    </div>
+                
+
+                <details class="lumina-page-actions"
+         x-data
+         @click.outside="$el.open = false"
+         @keydown.escape.stop="$el.open = false; $el.querySelector('summary').focus()">
+    <summary aria-label="Page actions" title="Page actions">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg>
+    </summary>
+    <div class="lumina-page-action-list">
+        <button x-data="copyPage()"
+                @click="copy()"
+                type="button"
+                aria-label="Copy page as Markdown">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+            <span aria-live="polite"
+                  x-text="copied ? $t('Copied!') : $t('Copy as Markdown')">Copy as Markdown</span>
+        </button>
+        
+    </div>
+</details>
+
+            </div>
+            
+                <details class="lumina-mobile-outline" data-pagefind-ignore>
+                    <summary>On this page <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+                    <nav aria-label="Page outline">
+                        <ul>
+<li><a class="reference internal" href="#">Projectors</a><ul>
+<li><a class="reference internal" href="#generic-projectors">Generic Projectors</a><ul>
+<li><a class="reference internal" href="#pooling">Pooling</a></li>
+<li><a class="reference internal" href="#selection">Selection</a></li>
+<li><a class="reference internal" href="#attention">Attention</a></li>
+<li><a class="reference internal" href="#projection">Projection</a></li>
+<li><a class="reference internal" href="#composition">Composition</a></li>
+<li><a class="reference internal" href="#interfaces">Interfaces</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#method-specific-projectors">Method-specific Projectors</a><ul>
+<li><a class="reference internal" href="#representation-learning">Representation Learning</a><ul>
+<li><a class="reference internal" href="#metric-learning">Metric Learning</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#projector-configuration">Projector configuration</a></li>
+<li><a class="reference internal" href="#selection-and-pooling">Selection and pooling</a></li>
+<li><a class="reference internal" href="#attention-based-transformations">Attention-based transformations</a></li>
+<li><a class="reference internal" href="#dense-transformations">Dense transformations</a></li>
+<li><a class="reference internal" href="#probabilistic-latent-transformations">Probabilistic latent transformations</a></li>
+<li><a class="reference internal" href="#other-operations">Other operations</a></li>
+<li><a class="reference internal" href="#composition-in-python">Composition in Python</a></li>
+<li><a class="reference internal" href="#external-module-contract">External module contract</a></li>
+</ul>
+</li>
+</ul>
+
+                    </nav>
+                </details>
+            
+            <article class="lumina-article" x-data="headerLinks()">
+
+                
+
+    <section id="projectors">
+<h1 id="lumina-search-projectors">Projectors<a class="headerlink" href="#projectors" title="Link to this heading">¶</a></h1>
+<section id="generic-projectors">
+<h2 id="lumina-search-generic-projectors">Generic Projectors<a class="headerlink" href="#generic-projectors" title="Link to this heading">¶</a></h2>
+<section id="pooling">
+<h3 id="lumina-search-pooling">Pooling<a class="headerlink" href="#pooling" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TemporalAverage</span></code></p></td>
+<td><p>Average time over a channel-first map or batch-first sequence.</p></td>
+<td><p><a class="reference internal" href="pooling/TemporalAverage.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="selection">
+<h3 id="lumina-search-selection">Selection<a class="headerlink" href="#selection" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Identity</span></code></p></td>
+<td><p>Pass a representation through unchanged, including structured values.</p></td>
+<td><p><a class="reference internal" href="selection/Identity.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LastState</span></code></p></td>
+<td><p>Select the last recurrent layer’s terminal state.</p></td>
+<td><p><a class="reference internal" href="selection/LastState.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LastStep</span></code></p></td>
+<td><p>Select time index -1 from a batch-first sequence, including padding.</p></td>
+<td><p><a class="reference internal" href="selection/LastStep.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="attention">
+<h3 id="lumina-search-attention">Attention<a class="headerlink" href="#attention" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SelfAttentionPooling</span></code></p></td>
+<td><p>Pool time steps with learned additive attention.</p></td>
+<td><p><a class="reference internal" href="attention/SelfAttentionPooling.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="projection">
+<h3 id="lumina-search-projection">Projection<a class="headerlink" href="#projection" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DenseProjection</span></code></p></td>
+<td><p>Apply an affine map or MLP on the final axis of vectors or sequences.</p></td>
+<td><p><a class="reference internal" href="projection/DenseProjection.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Flatten</span></code></p></td>
+<td><p>Flatten all nonbatch axes into one feature vector.</p></td>
+<td><p><a class="reference internal" href="projection/Flatten.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GaussianProjection</span></code></p></td>
+<td><p>Map final-axis features to diagonal Gaussian or diffusion parameters.</p></td>
+<td><p><a class="reference internal" href="projection/GaussianProjection.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Linear</span></code></p></td>
+<td><p>Applies an affine linear transformation to the incoming data: <span class="math notranslate nohighlight">\(y = xA^T + b\)</span>.</p></td>
+<td><p><a class="reference internal" href="projection/Linear.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SequenceProjection</span></code></p></td>
+<td><p>Project a flat vector to a fixed time-by-channel sequence.</p></td>
+<td><p><a class="reference internal" href="projection/SequenceProjection.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="composition">
+<h3 id="lumina-search-composition">Composition<a class="headerlink" href="#composition" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProjectorPipeline</span></code></p></td>
+<td><p>Apply ordered modules to one representation at a time.</p></td>
+<td><p><a class="reference internal" href="ProjectorPipeline.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="interfaces">
+<h3 id="lumina-search-interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BaseProjector</span></code></p></td>
+<td><p>Transform one representation and optionally declare its geometry.</p></td>
+<td><p><a class="reference internal" href="BaseProjector.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="method-specific-projectors">
+<h2 id="lumina-search-method-specific-projectors">Method-specific Projectors<a class="headerlink" href="#method-specific-projectors" title="Link to this heading">¶</a></h2>
+<section id="representation-learning">
+<h3 id="lumina-search-representation-learning">Representation Learning<a class="headerlink" href="#representation-learning" title="Link to this heading">¶</a></h3>
+<section id="metric-learning">
+<h4 id="lumina-search-metric-learning">Metric Learning<a class="headerlink" href="#metric-learning" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LatentProjection</span></code></p></td>
+<td><p>Project latent states into observable Koopman coordinates.</p></td>
+<td><p><a class="reference internal" href="projection/LatentProjection.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProjectionHead</span></code></p></td>
+<td><p>Two-layer projection into the space used by a contrastive objective.</p></td>
+<td><p><a class="reference internal" href="projection/ProjectionHead.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="projector-configuration">
+<h2 id="lumina-search-projector-configuration">Projector configuration<a class="headerlink" href="#projector-configuration" title="Link to this heading">¶</a></h2>
+<p>Import representation transformations from
+<code class="docutils literal notranslate"><span class="pre">rulforge.components.generic.projectors</span></code>. The projector runs between the encoder
+and its consumer. Each stage receives the previous stage’s result and can
+change its type, axes, or width. Encoder self-attention and intermediate
+pooling used during feature extraction remain part of the encoder.</p>
+<p>Native transformations implement <a class="reference internal" href="BaseProjector.html#rulforge.components.generic.projectors.BaseProjector" title="rulforge.components.generic.projectors.BaseProjector"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseProjector</span></code></a>.
+A custom stage can use any <code class="docutils literal notranslate"><span class="pre">torch.nn.Module</span></code> that accepts the incoming
+representation. Optional <code class="docutils literal notranslate"><span class="pre">input_kind</span></code>, <code class="docutils literal notranslate"><span class="pre">input_size</span></code>, <code class="docutils literal notranslate"><span class="pre">output_kind</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">output_size</span></code> attributes let the pipeline check stage compatibility.</p>
+</section>
+<section id="selection-and-pooling">
+<h2 id="lumina-search-selection-and-pooling">Selection and pooling<a class="headerlink" href="#selection-and-pooling" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">last_step</span></code> selects the final time index, including padding.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">last_state</span></code> selects the last recurrent layer’s hidden state. It
+concatenates the forward and backward states for a bidirectional encoder
+and accepts the masked LSTM’s restored state.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">temporal_average</span></code> (alias <code class="docutils literal notranslate"><span class="pre">mean_pooling</span></code>) reduces time or graph nodes.
+It also supports adaptive averaging into a fixed number of bins.</p></li>
+</ul>
+<details class="catalog-dropdown"><summary>Selection and pooling parameters</summary><p><code class="docutils literal notranslate"><span class="pre">LastStep()</span></code> accepts batch-first sequences and unpacked recurrent outputs.
+<code class="docutils literal notranslate"><span class="pre">LastState(bidirectional=False)</span></code> accepts native LSTM and GRU output tuples
+and <code class="docutils literal notranslate"><span class="pre">MaskedLSTMOutput</span></code>. A registered stage infers the direction count
+from the encoder when available. For external <code class="docutils literal notranslate"><span class="pre">LastState</span></code> instances, set
+the flag to match the encoder.</p>
+<p><code class="docutils literal notranslate"><span class="pre">TemporalAverage(time_dim=-1,</span> <span class="pre">bins=None)</span></code> averages all entries, including
+padding. Use <code class="docutils literal notranslate"><span class="pre">time_dim=1</span></code> for batch-first sequences and graph nodes or
+<code class="docutils literal notranslate"><span class="pre">time_dim=-1</span></code> for channel-first sequences. A registered stage uses the
+declared layout when <code class="docutils literal notranslate"><span class="pre">time_dim</span></code> is omitted. Setting <code class="docutils literal notranslate"><span class="pre">bins</span></code> retains the
+time axis.</p>
+</details></section>
+<section id="attention-based-transformations">
+<h2 id="lumina-search-attention-based-transformations">Attention-based transformations<a class="headerlink" href="#attention-based-transformations" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">attention_pooling</span></code> (alias <code class="docutils literal notranslate"><span class="pre">attention</span></code>) learns an additive scorer and
+returns the weighted context vector.</p></li>
+</ul>
+<details class="catalog-dropdown"><summary>Attention pooling parameters</summary><p><code class="docutils literal notranslate"><span class="pre">SelfAttentionPooling(input_size,</span> <span class="pre">attention_size,</span> <span class="pre">return_weights=True)</span></code>
+uses the full unmasked sequence. The registered selector infers
+<code class="docutils literal notranslate"><span class="pre">input_size</span></code> when available, defaults <code class="docutils literal notranslate"><span class="pre">attention_size</span></code> to 4, and
+returns the vector alone. Pass <code class="docutils literal notranslate"><span class="pre">return_weights=False</span></code> when constructing
+an instance for a vector pipeline. The class can also return the
+singleton-time context and attention weights as a tuple.</p>
+</details></section>
+<section id="dense-transformations">
+<h2 id="lumina-search-dense-transformations">Dense transformations<a class="headerlink" href="#dense-transformations" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">linear</span></code> applies a PyTorch affine map on the final axis.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dense_projection</span></code> (alias <code class="docutils literal notranslate"><span class="pre">dense</span></code>) applies an affine map or MLP to
+vectors or independently to each step of a sequence.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sequence_projection</span></code> maps a vector to a fixed time-by-feature sequence.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">contrastive_projection</span></code> creates a contrastive embedding.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">koopman_projection</span></code> maps latent states into observable coordinates.</p></li>
+</ul>
+<details class="catalog-dropdown"><summary>Dense projection parameters</summary><p><code class="docutils literal notranslate"><span class="pre">linear</span></code> takes <code class="docutils literal notranslate"><span class="pre">input_dim</span></code>, <code class="docutils literal notranslate"><span class="pre">output_dim</span></code>, and <code class="docutils literal notranslate"><span class="pre">bias</span></code> in
+configuration. The public <code class="docutils literal notranslate"><span class="pre">Linear</span></code> class is PyTorch’s
+<a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html">nn.Linear</a>
+and uses <code class="docutils literal notranslate"><span class="pre">in_features</span></code> and <code class="docutils literal notranslate"><span class="pre">out_features</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">DenseProjection(input_dim,</span> <span class="pre">output_dim,</span> <span class="pre">hidden_dims=(),</span> <span class="pre">activation=&quot;relu&quot;,</span>
+<span class="pre">dropout=None)</span></code> also accepts bias, initialization, output activation,
+output dropout, and layer normalization options. A registered dense stage
+uses the incoming width for <code class="docutils literal notranslate"><span class="pre">output_dim</span></code> when omitted and known.</p>
+<p><code class="docutils literal notranslate"><span class="pre">SequenceProjection(input_size,</span> <span class="pre">hidden_size,</span> <span class="pre">dropout=None)</span></code> takes a
+<code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">features)</span></code> pair for <code class="docutils literal notranslate"><span class="pre">hidden_size</span></code>.
+<code class="docutils literal notranslate"><span class="pre">ProjectionHead(input_dim,</span> <span class="pre">proj_dim=32,</span> <span class="pre">hidden_dim=None)</span></code> uses a two-layer
+MLP. <code class="docutils literal notranslate"><span class="pre">LatentProjection(latent_dim=32,</span> <span class="pre">koopman_dim=32)</span></code> uses one affine
+map.</p>
+</details></section>
+<section id="probabilistic-latent-transformations">
+<h2 id="lumina-search-probabilistic-latent-transformations">Probabilistic latent transformations<a class="headerlink" href="#probabilistic-latent-transformations" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">gaussian_projection</span></code> returns diagonal latent parameters. It supports
+mean and log variance, location and positive scale, and location and a
+positive diffusion coefficient.</p></li>
+</ul>
+<details class="catalog-dropdown"><summary>Gaussian projection parameters</summary><p><code class="docutils literal notranslate"><span class="pre">GaussianProjection(input_dim,</span> <span class="pre">output_dim,</span> <span class="pre">parameter=&quot;logvar&quot;)</span></code> uses
+vector input by default. Set <code class="docutils literal notranslate"><span class="pre">input_kind=&quot;sequence&quot;</span></code> for per-step log
+variance. Choose <code class="docutils literal notranslate"><span class="pre">parameter=&quot;scale&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">parameter=&quot;diffusion&quot;</span></code> for
+vector input. Optional keywords are <code class="docutils literal notranslate"><span class="pre">bias</span></code>, <code class="docutils literal notranslate"><span class="pre">min_sigma</span></code>,
+<code class="docutils literal notranslate"><span class="pre">spectral</span></code>, and <code class="docutils literal notranslate"><span class="pre">glorot_init</span></code>. The consumer decides how to sample or
+propagate these moments. The regressor owns predictive RUL distributions.</p>
+</details></section>
+<section id="other-operations">
+<h2 id="lumina-search-other-operations">Other operations<a class="headerlink" href="#other-operations" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">flatten</span></code> flattens the nonbatch axes of a tensor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">identity</span></code> passes any representation through unchanged.</p></li>
+</ul>
+<details class="catalog-dropdown"><summary>Flattening parameters</summary><p><code class="docutils literal notranslate"><span class="pre">Flatten(output_size=None)</span></code> accepts the explicit flattened width when
+the next component needs that width at construction. It leaves the batch
+axis intact. <code class="docutils literal notranslate"><span class="pre">Identity()</span></code> preserves the same object and all its metadata.</p>
+</details></section>
+<section id="composition-in-python">
+<h2 id="lumina-search-composition-in-python">Composition in Python<a class="headerlink" href="#composition-in-python" title="Link to this heading">¶</a></h2>
+<p>An LSTM with a sequence readout produces a batch-first sequence. Supply
+ordered modules, registry selections, or a mix of both as the projector.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSTMEncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.projectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">DenseProjection</span><span class="p">,</span> <span class="n">SelfAttentionPooling</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectRegression</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">DirectRegression</span><span class="p">(</span>
+    <span class="n">backbone</span><span class="o">=</span><span class="n">LSTMEncoder</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">readout</span><span class="o">=</span><span class="s2">"sequence"</span><span class="p">),</span>
+    <span class="n">projector</span><span class="o">=</span><span class="p">[</span>
+        <span class="n">DenseProjection</span><span class="p">(</span><span class="n">input_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">output_dim</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">hidden_dims</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,)),</span>
+        <span class="n">SelfAttentionPooling</span><span class="p">(</span><span class="n">input_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">attention_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">return_weights</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The dense stage projects each time step. Attention then pools the projected
+sequence into one vector per window for the RUL head. The equivalent
+constructor option can be expressed with registered names and per-stage
+options.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSTMEncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectRegression</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">DirectRegression</span><span class="p">(</span>
+    <span class="n">backbone</span><span class="o">=</span><span class="n">LSTMEncoder</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">readout</span><span class="o">=</span><span class="s2">"sequence"</span><span class="p">),</span>
+    <span class="n">projector</span><span class="o">=</span><span class="p">[</span>
+        <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"dense_projection"</span><span class="p">,</span> <span class="s2">"hyperparameters"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"output_dim"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span> <span class="s2">"hidden_dims"</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">]}},</span>
+        <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"attention_pooling"</span><span class="p">,</span> <span class="s2">"hyperparameters"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"attention_size"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}},</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Omit <code class="docutils literal notranslate"><span class="pre">projector</span></code> or use <code class="docutils literal notranslate"><span class="pre">&quot;original&quot;</span></code> for the model’s default readout.
+Use <code class="docutils literal notranslate"><span class="pre">None</span></code> or <code class="docutils literal notranslate"><span class="pre">[]</span></code> to pass raw features to a compatible consumer.
+A vector-only regressor needs pooling or selection when the encoder
+produces a sequence or recurrent state. See <a class="reference internal" href="ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a>
+for the standalone transformation module.</p>
+</section>
+<section id="external-module-contract">
+<h2 id="lumina-search-external-module-contract">External module contract<a class="headerlink" href="#external-module-contract" title="Link to this heading">¶</a></h2>
+<p>Implement <code class="docutils literal notranslate"><span class="pre">forward(encoded)</span></code> on a PyTorch <code class="docutils literal notranslate"><span class="pre">nn.Module</span></code>. Its argument
+is the encoder’s raw feature representation or the previous stage’s return
+value. Return the representation expected by the following stage or
+consumer. Tuples and named tuples travel as one argument. For example,
+<code class="docutils literal notranslate"><span class="pre">MaskedLSTMOutput</span></code> carries the sequence, recurrent states, validity mask,
+lengths, and sorting metadata. A stage that transforms a masked sequence
+must preserve or update the metadata used by the next stage. The pipeline
+passes the value through as returned.</p>
+<p>Optional <code class="docutils literal notranslate"><span class="pre">input_kind</span></code> (a name or tuple of names) and <code class="docutils literal notranslate"><span class="pre">input_size</span></code>
+describe the input representation and feature width. <code class="docutils literal notranslate"><span class="pre">output_kind</span></code>
+describes the result, for example <code class="docutils literal notranslate"><span class="pre">&quot;vector&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;sequence&quot;</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">&quot;logvar_vector&quot;</span></code>. Use <code class="docutils literal notranslate"><span class="pre">&quot;same&quot;</span></code> when the representation type is unchanged.
+<code class="docutils literal notranslate"><span class="pre">output_size</span></code> declares the result’s feature width. Supply metadata when a
+subsequent stage needs it to initialize weights or distinguish structured
+representations with the same shape. A prebuilt consumer can work with an
+external stage that leaves its metadata unspecified. Construction preserves
+the supplied instance and weights. It does not execute the external
+<code class="docutils literal notranslate"><span class="pre">forward</span></code> to infer geometry.</p>
+<p>A known type or width mismatch reports the stage, producing component, and
+receiving contract. When metadata is unavailable, shape-dependent errors
+can surface at runtime with the input value’s shape.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+
+
+            </article>
+            
+
+                <div data-pagefind-ignore>
+
+                    <footer class="mt-10 border-t border-lumina-border pt-6">
+    
+    
+        <nav class="flex justify-between gap-4 mb-8"
+             aria-label="Page navigation">
+            
+                <a href="../../models/similarity/Similarity/SimilarityEncoder.html"
+                   class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
+                    <span class="text-xs text-lumina-text-muted">Previous</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> SimilarityEncoder</span>
+                </a>
+            
+            
+                <a href="BaseProjector.html"
+                   class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
+                    <span class="text-xs text-lumina-text-muted">Next</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">BaseProjector <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                </a>
+            
+        </nav>
+    
+    
+    
+    
+    
+</footer>
+
+                </div>
+
+
+            
+        </main>
+        
+            <aside id="lumina-toc">
+
+                
+    <div class="lumina-toc-container sticky top-[var(--lumina-header-offset)] hidden h-[calc(100vh-var(--lumina-header-offset))] w-[220px] shrink-0 py-6 pe-4 xl:block">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-lumina-text-muted">On this page</p>
+        <div class="lumina-toc-scroll">
+            
+            <nav class="lumina-toc-nav"
+                 aria-label="Table of contents"
+                 x-data="scrollspy()">
+                <ul>
+<li><a class="reference internal" href="#">Projectors</a><ul>
+<li><a class="reference internal" href="#generic-projectors">Generic Projectors</a><ul>
+<li><a class="reference internal" href="#pooling">Pooling</a></li>
+<li><a class="reference internal" href="#selection">Selection</a></li>
+<li><a class="reference internal" href="#attention">Attention</a></li>
+<li><a class="reference internal" href="#projection">Projection</a></li>
+<li><a class="reference internal" href="#composition">Composition</a></li>
+<li><a class="reference internal" href="#interfaces">Interfaces</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#method-specific-projectors">Method-specific Projectors</a><ul>
+<li><a class="reference internal" href="#representation-learning">Representation Learning</a><ul>
+<li><a class="reference internal" href="#metric-learning">Metric Learning</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#projector-configuration">Projector configuration</a></li>
+<li><a class="reference internal" href="#selection-and-pooling">Selection and pooling</a></li>
+<li><a class="reference internal" href="#attention-based-transformations">Attention-based transformations</a></li>
+<li><a class="reference internal" href="#dense-transformations">Dense transformations</a></li>
+<li><a class="reference internal" href="#probabilistic-latent-transformations">Probabilistic latent transformations</a></li>
+<li><a class="reference internal" href="#other-operations">Other operations</a></li>
+<li><a class="reference internal" href="#composition-in-python">Composition in Python</a></li>
+<li><a class="reference internal" href="#external-module-contract">External module contract</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+
+
+            </aside>
+        
+    </div>
+
+    
+        <button id="lumina-back-to-top"
+                x-data="backToTop()"
+                x-show="visible"
+                x-cloak
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 translate-y-2"
+                x-transition:enter-end="opacity-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 translate-y-0"
+                x-transition:leave-end="opacity-0 translate-y-2"
+                @click="scrollToTop()"
+                class="lumina-back-to-top z-40 hover:border-lumina-accent transition-colors"
+                aria-label="Back to top"
+                type="button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg></button>
+    
+
+    <dialog id="lumina-search-modal"
+        x-data="searchModal()"
+        @cancel.prevent="close()"
+        @keydown.escape.stop.prevent="close()"
+        @keydown.meta.k.window.prevent="toggle()"
+        @keydown.ctrl.k.window.prevent="toggle()"
+        @click.self="close()"
+        class="lumina-overlay-backdrop fixed inset-0 z-[100] m-0 h-full w-full max-h-none max-w-none border-0 p-0"
+        aria-modal="true"
+        aria-label="Search documentation">
+    
+    <div class="relative mx-auto mt-[5vh] flex max-h-[90dvh] w-[calc(100%-2rem)] max-w-xl flex-col sm:mt-[12vh] sm:max-h-[80dvh] cursor-auto rounded-xl border border-lumina-border bg-lumina-bg shadow-2xl">
+        
+        <div class="flex items-center border-b border-lumina-border px-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-lumina-text-muted" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+            <input type="search"
+                   x-ref="searchInput"
+                   x-model="query"
+                   @input.debounce.150ms="search()"
+                   @keydown.arrow-down.prevent="moveDown()"
+                   @keydown.arrow-up.prevent="moveUp()"
+                   @keydown.enter.prevent="goToSelected()"
+                   class="w-full border-0 bg-transparent px-3 py-4 text-lumina-text placeholder-lumina-text-muted outline-none"
+                   aria-label="Search documentation"
+                   placeholder="Search docs..."
+                   autocomplete="off">
+            <kbd class="rounded border border-lumina-border bg-lumina-bg-secondary px-1.5 py-0.5 text-xs text-lumina-text-muted">esc</kbd>
+        </div>
+        <template x-if="loaded && scopes.length > 1 && pagefind">
+            <div class="flex shrink-0 items-center gap-3 border-b border-lumina-border px-4 py-2">
+                <label for="lumina-search-scope"
+                       class="shrink-0 text-xs text-lumina-text-muted">Search in</label>
+                <select id="lumina-search-scope"
+                        x-model="scope"
+                        @change="search()"
+                        class="min-w-0 flex-1 rounded border border-lumina-border bg-lumina-bg px-2 py-2 text-sm text-lumina-text focus-visible:outline-2 focus-visible:outline-lumina-accent">
+                    <option value="">All docs</option>
+                    <template x-for="name in scopes" :key="name">
+                        <option :value="name" x-text="name"></option>
+                    </template>
+                </select>
+            </div>
+        </template>
+        
+        <div class="min-h-0 overflow-y-auto p-2" :aria-busy="searching">
+            <template x-if="!loaded || searching">
+                <p class="px-3 py-8 text-center text-sm text-lumina-text-muted">
+                    <span x-text="loaded ? $t('Searching…') : $t('Loading search index…')"></span>
+                </p>
+            </template>
+            <template x-if="loaded && !searching && !error && query.trim().length > 0 && results.length === 0">
+                <div class="px-3 py-8 text-center text-sm text-lumina-text-muted">
+                    <p x-text="scope ? $t('No results in {scope}.', { scope }) : $t('No results found.')"></p>
+                    <template x-if="scope">
+                        <button type="button"
+                                @click="searchAll()"
+                                class="mt-2 rounded px-3 py-2 text-lumina-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-lumina-accent">
+                            Search all docs
+                        </button>
+                    </template>
+                </div>
+            </template>
+            <template x-if="error">
+                <p class="px-3 py-8 text-center text-sm text-lumina-text-muted"
+                   x-text="error"></p>
+            </template>
+            <template x-for="(result, index) in results" :key="result.url">
+                <a :href="result.url"
+                   data-search-result
+                   class="flex flex-col gap-1 rounded-lg px-3 py-2.5 no-underline transition-colors focus-visible:outline-2 focus-visible:outline-lumina-accent"
+                   :class="[index === selectedIndex ? 'bg-lumina-accent-light text-lumina-accent' : 'hover:bg-lumina-bg-secondary text-lumina-text', result.isHeading ? 'ms-4 border-s border-lumina-border' : 'mt-1']"
+                   @mouseenter="selectedIndex = index"
+                   @focus="selectedIndex = index">
+                    <template x-if="result.breadcrumb">
+                        <span class="truncate text-xs text-lumina-text-muted"
+                              x-text="result.breadcrumb"></span>
+                    </template>
+                    <span class="break-words text-sm"
+                          :class="result.isSymbol ? 'font-mono' : result.isHeading ? '' : 'font-semibold'"
+                          x-text="result.title"></span>
+                    <span x-show="result.excerpt"
+                          class="line-clamp-2 text-xs text-lumina-text-muted"
+                          x-html="result.excerpt"></span>
+                </a>
+            </template>
+            <template x-if="loaded && !error && query.trim().length === 0">
+                <p class="px-3 py-8 text-center text-sm text-lumina-text-muted">Type to search...</p>
+            </template>
+        </div>
+        
+        <div class="sr-only"
+             role="status"
+             x-text="searching ? $t('Searching…') : loaded && query.trim().length > 0 ? (scope ? $t('{count} links in {scope}', { count: results.length, scope }) : $t('{count} links across all docs', { count: results.length })) : ''">
+        </div>
+        
+        <div class="flex shrink-0 items-center gap-3 border-t border-lumina-border px-4 py-2.5 text-xs text-lumina-text-muted">
+            <span class="flex items-center gap-1"><kbd class="rounded border border-lumina-border bg-lumina-bg-secondary px-1 py-0.5 font-mono text-[11px]">&uarr;&darr;</kbd> Navigate</span>
+            <span class="flex items-center gap-1"><kbd class="rounded border border-lumina-border bg-lumina-bg-secondary px-1 py-0.5 font-mono text-[11px]">&crarr;</kbd> Open</span>
+            <span class="flex items-center gap-1"><kbd class="rounded border border-lumina-border bg-lumina-bg-secondary px-1 py-0.5 font-mono text-[11px]">esc</kbd> Close</span>
+        </div>
+    </div>
+</dialog>
+
+    
+
+
+
+
+  </body>
+</html>

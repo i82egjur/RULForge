@@ -1,0 +1,929 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Siamese &#8212; RULForge 0.1.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/lumina.css?v=57f05a8c" />
+    <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../../../_static/pygments_dark.css?v=0fc419ee" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/scientific.css?v=2264c855" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/homepage.css?v=60d59a14" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/lumina-catalog.css?v=de450407" />
+    <script defer="defer" src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script defer="defer" src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script defer="defer" src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer="defer" src="../../../_static/sidebar-defaults.js?v=106418a0"></script>
+    <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="USL" href="USL.html" />
+    <link rel="prev" title="SSL" href="SSL.html" />
+
+    
+        <meta data-pagefind-filter="section[content]"
+              content="Models">
+    
+    
+        <meta data-pagefind-meta="breadcrumb[content]"
+              content="Models › Representation Learning › Metric Learning">
+    
+    
+        
+            <link rel="icon"
+                  type="image/svg+xml"
+                  href="../../../_static/favicon.svg">
+        
+    
+    
+    <link rel="preload"
+          as="font"
+          type="font/woff2"
+          href="../../../_static/fonts/source-sans-3-regular-latin.woff2"
+          crossorigin>
+    
+    <script>
+(function() {
+  var stored = localStorage.getItem('lumina-theme');
+  
+  if (stored === 'dark' || stored === 'light') {
+    document.documentElement.setAttribute('data-theme', stored);
+    // Sphinx gates the dark highlight stylesheet on the OS color scheme only;
+    // a stored override must rewrite its media query before first paint.
+    var pygmentsDark = document.getElementById('pygments_dark_css');
+    if (pygmentsDark) {
+      pygmentsDark.media = stored === 'dark' ? 'screen' : 'not all';
+    }
+  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+  
+})();
+    </script>
+    
+    <meta name="lumina-search-backend" content="sphinx">
+    <meta name="lumina-base-url" content="../../../">
+    
+    
+    
+    
+    
+    
+    
+        <style>
+            :root,[data-theme="light"]{--lumina-accent:#40677d;--lumina-link:color-mix(in srgb,#40677d 65%,#202624);--lumina-accent-light:color-mix(in srgb,#40677d 12%,var(--lumina-bg));}
+            [data-theme="dark"]{--lumina-accent:#40677d;--lumina-link:color-mix(in srgb,#40677d 55%,#e9eeeb);--lumina-accent-light:color-mix(in srgb,#40677d 15%,var(--lumina-bg));}
+            html:root,html[data-theme="dark"]{--sd-color-primary:color-mix(in srgb,#40677d 85%,black);--sd-color-primary-highlight:color-mix(in srgb,#40677d 70%,black);--sd-color-primary-text:#fff;--sd-color-primary-bg:color-mix(in srgb,#40677d 12%,transparent);}
+        </style>
+    
+    
+    
+    
+
+
+  </head><body>
+
+
+
+
+    <a href="#lumina-content" class="lumina-skip-link">Skip to content</a>
+
+    <div id="lumina-header">
+
+        <header class="fixed top-0 left-0 right-0 z-50 border-b border-lumina-border bg-lumina-bg/80 backdrop-blur-sm">
+
+    
+
+    <div class="lumina-header-inner mx-auto flex h-14 max-w-[90rem] items-center justify-between px-4 lg:px-6">
+        
+        <div class="flex items-center gap-3">
+            <a href="../../../index.html"
+               class="flex items-center gap-2 text-lumina-text no-underline hover:opacity-80 transition-opacity">
+                
+                    
+                    <svg class="lumina-logo h-7 w-7"
+                         viewBox="0 0 32 32"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
+                        <path d="M16 3L28 27H4L16 3Z" stroke="var(--lumina-accent)" stroke-width="2" fill="none" />
+                        <path class="lumina-logo-facet-l" d="M16 10L8 27H16" fill="var(--lumina-accent)" />
+                        <path class="lumina-logo-facet-r" d="M16 10L24 27H16" fill="var(--lumina-accent)" />
+                        <line x1="16" y1="3" x2="16" y2="10" stroke="var(--lumina-accent)" stroke-width="2" />
+                    </svg>
+                
+                
+                    <span class="font-semibold text-base">RULForge</span>
+                
+            </a>
+
+            
+
+        </div>
+        
+        
+        
+        <div class="flex items-center gap-2">
+            
+            <button data-search-trigger
+                    class="flex items-center gap-2 rounded-lg border border-lumina-border bg-lumina-bg-secondary px-3 py-2 text-[0.8125rem] text-lumina-text-muted hover:border-lumina-accent transition-colors cursor-pointer lg:min-w-56"
+                    aria-label="Search documentation"
+                    aria-haspopup="dialog">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+                <span class="hidden lg:inline flex-1 text-start">Search docs...</span>
+                <kbd data-search-shortcut
+                     class="hidden lg:inline rounded border border-lumina-border bg-lumina-bg px-1.5 py-0.5 text-[0.6875rem] font-[family-name:var(--lumina-font-mono)] tracking-[0.02em]">⌘K</kbd>
+            </button>
+            
+            <button data-theme-toggle
+                    x-data="themeToggle()"
+                    @click="cycle()"
+                    class="relative flex h-9 w-9 items-center justify-center rounded-md text-lumina-text-muted hover:text-lumina-text hover:bg-lumina-bg-secondary transition-colors cursor-pointer"
+                    aria-label="Toggle color theme"
+                    title="Toggle color theme"
+                    :aria-label="mode === 'light' ? $t('Switch to dark mode') : mode === 'dark' ? $t('Switch to system theme') : $t('Switch to light mode')"
+                    :title="mode === 'light' ? $t('Switch to dark mode') : mode === 'dark' ? $t('Switch to system theme') : $t('Switch to light mode')">
+                
+                <svg x-show="mode === 'light'"
+                     x-transition:enter="transition ease-out duration-200"
+                     x-transition:enter-start="opacity-0 rotate-[-90deg] scale-0"
+                     x-transition:enter-end="opacity-100 rotate-0 scale-100"
+                     x-transition:leave="transition ease-in duration-150"
+                     x-transition:leave-start="opacity-100"
+                     x-transition:leave-end="opacity-0 scale-0"
+                     class="h-5 w-5 absolute"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+                
+                <svg x-show="mode === 'dark'"
+                     x-transition:enter="transition ease-out duration-200"
+                     x-transition:enter-start="opacity-0 rotate-90 scale-0"
+                     x-transition:enter-end="opacity-100 rotate-0 scale-100"
+                     x-transition:leave="transition ease-in duration-150"
+                     x-transition:leave-start="opacity-100"
+                     x-transition:leave-end="opacity-0 scale-0"
+                     class="h-5 w-5 absolute"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+                </svg>
+                
+                <svg x-show="mode === 'auto'"
+                     x-transition:enter="transition ease-out duration-200"
+                     x-transition:enter-start="opacity-0 scale-0"
+                     x-transition:enter-end="opacity-100 scale-100"
+                     x-transition:leave="transition ease-in duration-150"
+                     x-transition:leave-start="opacity-100"
+                     x-transition:leave-end="opacity-0 scale-0"
+                     class="h-5 w-5 absolute"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" />
+                </svg>
+            </button>
+            
+            
+            
+            
+            
+                <button data-sidebar-toggle
+                        class="rounded-md p-2 text-lumina-text-muted hover:text-lumina-text hover:bg-lumina-bg-secondary transition-colors lg:hidden cursor-pointer"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false"
+                        aria-controls="lumina-sidebar-drawer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+            
+        </div>
+    </div>
+</header>
+
+    </div>
+    <div class="lumina-wrapper">
+        <aside id="lumina-sidebar">
+
+            <div x-data="sidebar()">
+    
+    <div class="lumina-sidebar-desktop hidden flex-col overflow-y-auto border-e border-lumina-border bg-lumina-bg px-4 py-6 lg:flex">
+
+        
+
+
+        
+            <nav class="lumina-sidebar-nav"
+                 aria-label="Main navigation"
+                 x-data="sidebarNav()">
+                <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Models</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../direct_regression/index.html">Direct Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pseudo_label/index.html">Pseudo-Labelling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../survival/index.html">Survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../similarity/index.html">Similarity</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Representation Learning</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../components/index.html">Components</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/encoders/index.html">Encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/projectors/index.html">Projectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        
+        
+    </div>
+    
+    <template x-teleport="body">
+        <div>
+            
+            <div x-show="mobileOpen"
+                 x-transition:enter="transition ease-out duration-200"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition ease-in duration-150"
+                 x-transition:leave-start="opacity-100"
+                 x-transition:leave-end="opacity-0"
+                 class="lumina-overlay-backdrop fixed inset-0 top-[var(--lumina-header-offset)] z-40 lg:hidden"
+                 @click="close()"></div>
+            
+            <div id="lumina-sidebar-drawer"
+                 x-show="mobileOpen"
+                 x-transition:enter="transition ease-out duration-250"
+                 x-transition:enter-start="-translate-x-full rtl:translate-x-full"
+                 x-transition:enter-end="translate-x-0"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="translate-x-0"
+                 x-transition:leave-end="-translate-x-full rtl:translate-x-full"
+                 @keydown.escape.window="close()"
+                 class="fixed inset-y-0 top-[var(--lumina-header-offset)] start-0 z-50 w-[min(280px,85vw)] overflow-y-auto border-e border-lumina-border bg-lumina-bg px-4 py-6 lg:hidden">
+
+                
+                
+
+                    
+
+
+                
+
+                
+                
+                
+                    <nav class="lumina-sidebar-nav"
+                         aria-label="Main navigation"
+                         x-data="sidebarNav()">
+                        <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Models</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../direct_regression/index.html">Direct Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../pseudo_label/index.html">Pseudo-Labelling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../survival/index.html">Survival</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../similarity/index.html">Similarity</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Representation Learning</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../components/index.html">Components</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/encoders/index.html">Encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/projectors/index.html">Projectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
+</ul>
+</li>
+</ul>
+
+                    </nav>
+                
+                
+            </div>
+        </div>
+    </template>
+</div>
+
+        </aside>
+        <main id="lumina-content" role="main" data-pagefind-body>
+            
+            
+            <div class="lumina-content-toolbar"
+                 data-pagefind-ignore>
+                
+                    <div class="min-w-0 flex-1">
+
+                        <nav class="flex items-center gap-2 overflow-x-auto text-sm text-lumina-text-muted"
+     style="scrollbar-width:none"
+     aria-label="Breadcrumb">
+    
+    
+        
+            
+            
+            <a href="../../index.html"
+               class="shrink-0 whitespace-nowrap hover:text-lumina-accent no-underline transition-colors">Models</a>
+        
+            
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            
+            
+            <a href="../index.html"
+               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Representation Learning</a>
+        
+            
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            
+            
+            <a href="index.html"
+               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Metric Learning</a>
+        
+    
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    <span class="shrink-0 whitespace-nowrap text-lumina-text"
+          aria-current="page">Siamese</span>
+</nav>
+
+                    </div>
+                
+
+                <details class="lumina-page-actions"
+         x-data
+         @click.outside="$el.open = false"
+         @keydown.escape.stop="$el.open = false; $el.querySelector('summary').focus()">
+    <summary aria-label="Page actions" title="Page actions">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg>
+    </summary>
+    <div class="lumina-page-action-list">
+        <button x-data="copyPage()"
+                @click="copy()"
+                type="button"
+                aria-label="Copy page as Markdown">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+            <span aria-live="polite"
+                  x-text="copied ? $t('Copied!') : $t('Copy as Markdown')">Copy as Markdown</span>
+        </button>
+        
+    </div>
+</details>
+
+            </div>
+            
+                <details class="lumina-mobile-outline" data-pagefind-ignore>
+                    <summary>On this page <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+                    <nav aria-label="Page outline">
+                        <ul>
+<li><a class="reference internal" href="#">Siamese</a><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+<li><a class="reference internal" href="#architecture">Architecture</a></li>
+<li><a class="reference internal" href="#mathematical-formulation">Mathematical formulation</a></li>
+<li><a class="reference internal" href="#training-strategy">Training strategy</a></li>
+<li><a class="reference internal" href="#input-and-output">Input and output</a></li>
+<li><a class="reference internal" href="#examples">Examples</a><ul>
+<li><a class="reference internal" href="#example-a-original-architecture">Example A. Original architecture</a></li>
+<li><a class="reference internal" href="#example-b-replace-one-component">Example B. Replace one component</a></li>
+<li><a class="reference internal" href="#minimal-fit-and-predict">Minimal fit and predict</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
+<li><a class="reference internal" href="#available-components">Available Components</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#component-references">Component References</a><ul>
+<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
+<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#api">API</a><ul>
+<li><a class="reference internal" href="#rulforge.methods.Siamese"><code class="docutils literal notranslate"><span class="pre">Siamese</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.fit"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>fit()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.history"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>history</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>load_checkpoint()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.network"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>network</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.predict"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>predict()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.save_checkpoint"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>save_checkpoint()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+                    </nav>
+                </details>
+            
+            <article class="lumina-article" x-data="headerLinks()">
+
+                
+
+    <section id="siamese">
+<span id="api-siamese"></span><h1 id="lumina-search-siamese">Siamese<a class="headerlink" href="#siamese" title="Link to this heading">¶</a></h1>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.methods</span> <span class="pre">import</span> <span class="pre">Siamese</span></code></p>
+<p><a class="reference download internal" download="" href="../../../_downloads/4718e819fabf993add34c7e1e0138194/siamese.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
+<section id="overview">
+<h2 id="lumina-search-overview">Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>Uses weight sharing for pairs of sensor windows. The gap error couples the endpoint predictions through their signed RUL difference while retaining ordinary regression supervision.</p>
+<p>Training uses observed RUL in sensor windows. The estimator shares the alignment and prediction conventions in <a class="reference internal" href="../../index.html"><span class="doc">Sensor inputs</span></a>.</p>
+</section>
+<section id="architecture">
+<h2 id="lumina-search-architecture">Architecture<a class="headerlink" href="#architecture" title="Link to this heading">¶</a></h2>
+<img alt="Sensor window. Shared CNN for each window → Two endpoint predictions;Paired gap output (fit) → Single point path at inference" class="model-architecture" src="../../../_images/siamese.svg" />
+<p>The original shared pooled CNN uses width 128, kernel 5 and global temporal averaging. The point head has a 128-wide Tanh hidden layer, dropout 0.2 and a ReLU before the output. The projected vector must support subtraction for the signed pair difference. The shared point head scores each endpoint and the difference. Inference scores a single endpoint.</p>
+<p>External components are supplied as initialized PyTorch modules. Declare the encoder’s <code class="docutils literal notranslate"><span class="pre">output_kind</span></code> and <code class="docutils literal notranslate"><span class="pre">output_size</span></code>, and the consumer’s input kind and width where available. Geometry is resolved from effective training windows at fit. <code class="docutils literal notranslate"><span class="pre">'original'</span></code> selects the preset architecture. An explicit projector pipeline uses the listed stages in order, and <code class="docutils literal notranslate"><span class="pre">None</span></code> passes the incoming representation through when it satisfies the receiving component’s contract.</p>
+</section>
+<section id="mathematical-formulation">
+<h2 id="lumina-search-mathematical-formulation">Mathematical formulation<a class="headerlink" href="#mathematical-formulation" title="Link to this heading">¶</a></h2>
+<p>The loss is <a class="reference internal" href="Siamese/siamese_mae.html#loss-siamese-mae"><span class="std std-ref">Overview</span></a> with coefficient <code class="docutils literal notranslate"><span class="pre">lambda_pen</span></code> on the gap. It requires observed RUL at both paired endpoints under the public training workflow.</p>
+<p>For endpoint predictions <span class="math notranslate nohighlight">\(p_i,p_j\)</span>, aligned targets <span class="math notranslate nohighlight">\(y_i,y_j\)</span> and the paired gap output <span class="math notranslate nohighlight">\(g\)</span>, minimize.</p>
+<div class="math notranslate nohighlight">
+\[L=E|p_i-y_i|+E|p_j-y_j|+\lambda E|g-(y_i-y_j)|.\]</div>
+<p>Objective definitions and reduction conventions are given in <a class="reference internal" href="Siamese/siamese_mae.html#loss-siamese-mae"><span class="std std-ref">Overview</span></a>.</p>
+</section>
+<section id="training-strategy">
+<h2 id="lumina-search-training-strategy">Training strategy<a class="headerlink" href="#training-strategy" title="Link to this heading">¶</a></h2>
+<p>Shared convolutional encoder and point head. Siamese MAE with gap penalty. Shared encoder and head. Single stage.</p>
+</section>
+<section id="input-and-output">
+<h2 id="lumina-search-input-and-output">Input and output<a class="headerlink" href="#input-and-output" title="Link to this heading">¶</a></h2>
+<p>Supply ordered <code class="docutils literal notranslate"><span class="pre">(N,T,C)</span></code> arrays (windows, steps, channels) and aligned RUL labels, or raw trajectories with <code class="docutils literal notranslate"><span class="pre">window_size</span></code>. See <a class="reference internal" href="../../index.html"><span class="doc">Sensor inputs</span></a> for window alignment. <code class="docutils literal notranslate"><span class="pre">predict</span></code> returns one result per eligible window. Let <code class="docutils literal notranslate"><span class="pre">M</span></code> denote the number of results. The point output is <code class="docutils literal notranslate"><span class="pre">y_pred</span></code> of shape <code class="docutils literal notranslate"><span class="pre">(M,)</span></code>.</p>
+</section>
+<section id="examples">
+<h2 id="lumina-search-examples">Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
+<section id="example-a-original-architecture">
+<h3 id="lumina-search-example-a-original-architecture">Example A. Original architecture<a class="headerlink" href="#example-a-original-architecture" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">Siamese</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">Siamese</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="example-b-replace-one-component">
+<h3 id="lumina-search-example-b-replace-one-component">Example B. Replace one component<a class="headerlink" href="#example-b-replace-one-component" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">Siamese</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.regressors.deterministic.mlp.mlp</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPHead</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">Siamese</span><span class="p">(</span><span class="n">regressor</span><span class="o">=</span><span class="n">MLPHead</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="p">(</span><span class="mi">24</span><span class="p">,),</span> <span class="n">squeeze</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="minimal-fit-and-predict">
+<h3 id="lumina-search-minimal-fit-and-predict">Minimal fit and predict<a class="headerlink" href="#minimal-fit-and-predict" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">Siamese</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">T</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">18</span>
+<span class="n">lengths</span> <span class="o">=</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">X_train</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">C</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">lengths</span><span class="p">]</span>
+<span class="n">y_train</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">lengths</span><span class="p">]</span>
+<span class="n">X_test</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">C</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">Siamese</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+<span class="n">forecast</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="n">rul</span> <span class="o">=</span> <span class="n">forecast</span><span class="p">[</span><span class="s2">"y_pred"</span><span class="p">]</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="notes-and-limitations">
+<h2 id="lumina-search-notes-and-limitations">Notes and limitations<a class="headerlink" href="#notes-and-limitations" title="Link to this heading">¶</a></h2>
+<p>No specific published training recipe has been established for the paired convolutional model.</p>
+</section>
+<section id="available-components">
+<h2 id="lumina-search-available-components">Available Components<a class="headerlink" href="#available-components" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Default.</strong> <a class="reference internal" href="../../../components/encoders/convolutional/PooledConv.html#api-pooledconv"><span class="std std-ref">PooledConv</span></a> (<code class="docutils literal notranslate"><span class="pre">pooled_conv</span></code>) with its original readout
+and <a class="reference internal" href="../../../components/regressors/deterministic/MLPHead.html#api-mlphead"><span class="std std-ref">MLPHead</span></a> (<code class="docutils literal notranslate"><span class="pre">siamese_mlp</span></code>).</p></li>
+<li><p><strong>Registered alternatives and custom components.</strong> A vector encoder such as
+<a class="reference internal" href="../../../components/encoders/recurrent/LSTMEncoder.html#api-lstmencoder"><span class="std std-ref">LSTMEncoder</span></a> (<code class="docutils literal notranslate"><span class="pre">lstm</span></code>) or a compatible custom encoder can be shared across
+the two inputs. The <a class="reference internal" href="../../../components/projectors/ProjectorPipeline.html#api-projectorpipeline"><span class="std std-ref">projector pipeline</span></a> must produce
+a known-width vector for the point-vector head.</p></li>
+<li><p><strong>Mandatory objective.</strong> <a class="reference internal" href="Siamese/siamese_mae.html#api-siamese-mae"><span class="std std-ref">siamese_mae</span></a> uses both endpoint labels and within-pair
+differences. Inference scores individual windows with the shared predictor.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2 id="lumina-search-references">References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<p>A model-specific publication has not been established.</p>
+</section>
+<section id="component-references">
+<h2 id="lumina-search-component-references">Component References<a class="headerlink" href="#component-references" title="Link to this heading">¶</a></h2>
+<p>These links cover configured components and the alternatives described above. Use the method’s component notes for shape and training requirements.</p>
+<section id="generic-components">
+<h3 id="lumina-search-generic-components">Generic Components<a class="headerlink" href="#generic-components" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component type</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Encoders</p></td>
+<td><p><a class="reference internal" href="../../../components/encoders/recurrent/LSTMEncoder.html"><span class="doc">LSTMEncoder</span></a>, <a class="reference internal" href="../../../components/encoders/convolutional/PooledConv.html"><span class="doc">PooledConv</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Projectors</p></td>
+<td><p><a class="reference internal" href="../../../components/projectors/ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Regressors</p></td>
+<td><p><a class="reference internal" href="../../../components/regressors/deterministic/MLPHead.html"><span class="doc">MLPHead</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="method-specific-components">
+<h3 id="lumina-search-method-specific-components">Method-specific Components<a class="headerlink" href="#method-specific-components" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component type</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Losses</p></td>
+<td><p><a class="reference internal" href="Siamese/siamese_mae.html"><span class="doc">siamese_mae</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="api">
+<h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="rulforge.methods.Siamese">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">Siamese</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluation_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">early_stopping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lambda_pen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_grad_norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">embed_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_patience</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_min_lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.Siamese" title="Link to this definition">¶</a></dt>
+<dd><p>Convolutional RUL regression with a paired target-gap objective.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="rulforge.methods.Siamese.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlabelled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.Siamese.fit" title="Link to this definition">¶</a></dt>
+<dd><p>Fit using aligned windows and remaining-life observations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>array-like</em><em>, </em><em>sequence</em><em> of </em><em>arrays</em><em>, or </em><a class="reference internal" href="../../index.html#rulforge.data.SensorPartitions" title="rulforge.data.SensorPartitions"><em>SensorPartitions</em></a>) – A pre-windowed array of shape (windows, time, channels), ordered
+arrays grouped by trajectory, or raw (time, channels) histories
+with a constructor window size. Temporal samplers need trajectory
+boundaries and chronological order. With SensorPartitions, supply
+all split information through that object.</p></li>
+<li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed RUL at window endpoints or at raw sensor rows.
+See the model’s input contract for step-wise targets and censoring.</p></li>
+<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
+observations for the validation score. Supplying test data enables
+prediction without passing X again.</p></li>
+<li><p><strong>test_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
+observations for the validation score. Supplying test data enables
+prediction without passing X again.</p></li>
+<li><p><strong>unlabelled</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Additional ordered sensor histories for models with an input-only
+training stream.</p></li>
+<li><p><strong>censored</strong> (<em>sequence</em><em> of </em><em>array-like</em><em>, </em><em>optional</em>) – Boolean masks, one per training trajectory, aligned to prepared
+windows. True marks censored RUL in models that use these masks.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>This estimator with the fitted model and training history.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>estimator</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="rulforge.methods.Siamese.history">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">history</span></span><a class="headerlink" href="#rulforge.methods.Siamese.history" title="Link to this definition">¶</a></dt>
+<dd><p>Training and validation scores for completed epochs.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="rulforge.methods.Siamese.load_checkpoint">
+<span class="sig-name descname"><span class="pre">load_checkpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.Siamese.load_checkpoint" title="Link to this definition">¶</a></dt>
+<dd><p>Load weights and training state into an initialized model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> or </em><em>path-like</em>) – Trusted checkpoint path. Use the same architecture and components.
+Window regression and similarity checkpoints include input geometry
+for restoring before fit. Older checkpoints need an initialized trainer.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>This estimator with the restored training state.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>estimator</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="rulforge.methods.Siamese.network">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">network</span></span><a class="headerlink" href="#rulforge.methods.Siamese.network" title="Link to this definition">¶</a></dt>
+<dd><p>The fitted PyTorch module, or None before fitting.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="rulforge.methods.Siamese.predict">
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.Siamese.predict" title="Link to this definition">¶</a></dt>
+<dd><p>Return forecasts in the original RUL units.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Model inputs with the same window and channel geometry as fit.
+Omit X to predict on an explicitly stored test split.</p></li>
+<li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed targets used for evaluation, not prediction.</p></li>
+<li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Select the final window of each trajectory. A trajectory matching
+estimator can still use the earlier windows to form its prediction.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Point or distributional outputs, plus representations and
+auxiliary forecasts where the model provides them. Supplying y
+includes aligned observations as y_true.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="rulforge.methods.Siamese.save_checkpoint">
+<span class="sig-name descname"><span class="pre">save_checkpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.Siamese.save_checkpoint" title="Link to this definition">¶</a></dt>
+<dd><p>Save the fitted network and its training state to a path.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> or </em><em>path-like</em>) – Destination checkpoint. Fit must have completed before saving.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+
+
+            </article>
+            
+
+                <div data-pagefind-ignore>
+
+                    <footer class="mt-10 border-t border-lumina-border pt-6">
+    
+    
+        <nav class="flex justify-between gap-4 mb-8"
+             aria-label="Page navigation">
+            
+                <a href="SSL.html"
+                   class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
+                    <span class="text-xs text-lumina-text-muted">Previous</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> SSL</span>
+                </a>
+            
+            
+                <a href="USL.html"
+                   class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
+                    <span class="text-xs text-lumina-text-muted">Next</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">USL <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                </a>
+            
+        </nav>
+    
+    
+    
+    
+    
+</footer>
+
+                </div>
+
+
+            
+        </main>
+        
+            <aside id="lumina-toc">
+
+                
+    <div class="lumina-toc-container sticky top-[var(--lumina-header-offset)] hidden h-[calc(100vh-var(--lumina-header-offset))] w-[220px] shrink-0 py-6 pe-4 xl:block">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-lumina-text-muted">On this page</p>
+        <div class="lumina-toc-scroll">
+            
+            <nav class="lumina-toc-nav"
+                 aria-label="Table of contents"
+                 x-data="scrollspy()">
+                <ul>
+<li><a class="reference internal" href="#">Siamese</a><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+<li><a class="reference internal" href="#architecture">Architecture</a></li>
+<li><a class="reference internal" href="#mathematical-formulation">Mathematical formulation</a></li>
+<li><a class="reference internal" href="#training-strategy">Training strategy</a></li>
+<li><a class="reference internal" href="#input-and-output">Input and output</a></li>
+<li><a class="reference internal" href="#examples">Examples</a><ul>
+<li><a class="reference internal" href="#example-a-original-architecture">Example A. Original architecture</a></li>
+<li><a class="reference internal" href="#example-b-replace-one-component">Example B. Replace one component</a></li>
+<li><a class="reference internal" href="#minimal-fit-and-predict">Minimal fit and predict</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
+<li><a class="reference internal" href="#available-components">Available Components</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+<li><a class="reference internal" href="#component-references">Component References</a><ul>
+<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
+<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#api">API</a><ul>
+<li><a class="reference internal" href="#rulforge.methods.Siamese"><code class="docutils literal notranslate"><span class="pre">Siamese</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.fit"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>fit()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.history"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>history</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>load_checkpoint()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.network"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>network</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.predict"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>predict()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.methods.Siamese.save_checkpoint"><code class="docutils literal notranslate"><span class="pre">Siamese.<wbr>save_checkpoint()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+
+
+            </aside>
+        
+    </div>
+
+    
+        <button id="lumina-back-to-top"
+                x-data="backToTop()"
+                x-show="visible"
+                x-cloak
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 translate-y-2"
+                x-transition:enter-end="opacity-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 translate-y-0"
+                x-transition:leave-end="opacity-0 translate-y-2"
+                @click="scrollToTop()"
+                class="lumina-back-to-top z-40 hover:border-lumina-accent transition-colors"
+                aria-label="Back to top"
+                type="button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg></button>
+    
+
+    <dialog id="lumina-search-modal"
+        x-data="searchModal()"
+        @cancel.prevent="close()"
+        @keydown.escape.stop.prevent="close()"
+        @keydown.meta.k.window.prevent="toggle()"
+        @keydown.ctrl.k.window.prevent="toggle()"
+        @click.self="close()"
+        class="lumina-overlay-backdrop fixed inset-0 z-[100] m-0 h-full w-full max-h-none max-w-none border-0 p-0"
+        aria-modal="true"
+        aria-label="Search documentation">
+    
+    <div class="relative mx-auto mt-[5vh] flex max-h-[90dvh] w-[calc(100%-2rem)] max-w-xl flex-col sm:mt-[12vh] sm:max-h-[80dvh] cursor-auto rounded-xl border border-lumina-border bg-lumina-bg shadow-2xl">
+        
+        <div class="flex items-center border-b border-lumina-border px-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-lumina-text-muted" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+            <input type="search"
+                   x-ref="searchInput"
+                   x-model="query"
+                   @input.debounce.150ms="search()"
+                   @keydown.arrow-down.prevent="moveDown()"
+                   @keydown.arrow-up.prevent="moveUp()"
+                   @keydown.enter.prevent="goToSelected()"
+                   class="w-full border-0 bg-transparent px-3 py-4 text-lumina-text placeholder-lumina-text-muted outline-none"
+                   aria-label="Search documentation"
+                   placeholder="Search docs..."
+                   autocomplete="off">
+            <kbd class="rounded border border-lumina-border bg-lumina-bg-secondary px-1.5 py-0.5 text-xs text-lumina-text-muted">esc</kbd>
+        </div>
+        <template x-if="loaded && scopes.length > 1 && pagefind">
+            <div class="flex shrink-0 items-center gap-3 border-b border-lumina-border px-4 py-2">
+                <label for="lumina-search-scope"
+                       class="shrink-0 text-xs text-lumina-text-muted">Search in</label>
+                <select id="lumina-search-scope"
+                        x-model="scope"
+                        @change="search()"
+                        class="min-w-0 flex-1 rounded border border-lumina-border bg-lumina-bg px-2 py-2 text-sm text-lumina-text focus-visible:outline-2 focus-visible:outline-lumina-accent">
+                    <option value="">All docs</option>
+                    <template x-for="name in scopes" :key="name">
+                        <option :value="name" x-text="name"></option>
+                    </template>
+                </select>
+            </div>
+        </template>
+        
+        <div class="min-h-0 overflow-y-auto p-2" :aria-busy="searching">
+            <template x-if="!loaded || searching">
+                <p class="px-3 py-8 text-center text-sm text-lumina-text-muted">
+                    <span x-text="loaded ? $t('Searching…') : $t('Loading search index…')"></span>
+                </p>
+            </template>
+            <template x-if="loaded && !searching && !error && query.trim().length > 0 && results.length === 0">
+                <div class="px-3 py-8 text-center text-sm text-lumina-text-muted">
+                    <p x-text="scope ? $t('No results in {scope}.', { scope }) : $t('No results found.')"></p>
+                    <template x-if="scope">
+                        <button type="button"
+                                @click="searchAll()"
+                                class="mt-2 rounded px-3 py-2 text-lumina-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-lumina-accent">
+                            Search all docs
+                        </button>
+                    </template>
+                </div>
+            </template>
+            <template x-if="error">
+                <p class="px-3 py-8 text-center text-sm text-lumina-text-muted"
+                   x-text="error"></p>
+            </template>
+            <template x-for="(result, index) in results" :key="result.url">
+                <a :href="result.url"
+                   data-search-result
+                   class="flex flex-col gap-1 rounded-lg px-3 py-2.5 no-underline transition-colors focus-visible:outline-2 focus-visible:outline-lumina-accent"
+                   :class="[index === selectedIndex ? 'bg-lumina-accent-light text-lumina-accent' : 'hover:bg-lumina-bg-secondary text-lumina-text', result.isHeading ? 'ms-4 border-s border-lumina-border' : 'mt-1']"
+                   @mouseenter="selectedIndex = index"
+                   @focus="selectedIndex = index">
+                    <template x-if="result.breadcrumb">
+                        <span class="truncate text-xs text-lumina-text-muted"
+                              x-text="result.breadcrumb"></span>
+                    </template>
+                    <span class="break-words text-sm"
+                          :class="result.isSymbol ? 'font-mono' : result.isHeading ? '' : 'font-semibold'"
+                          x-text="result.title"></span>
+                    <span x-show="result.excerpt"
+                          class="line-clamp-2 text-xs text-lumina-text-muted"
+                          x-html="result.excerpt"></span>
+                </a>
+            </template>
+            <template x-if="loaded && !error && query.trim().length === 0">
+                <p class="px-3 py-8 text-center text-sm text-lumina-text-muted">Type to search...</p>
+            </template>
+        </div>
+        
+        <div class="sr-only"
+             role="status"
+             x-text="searching ? $t('Searching…') : loaded && query.trim().length > 0 ? (scope ? $t('{count} links in {scope}', { count: results.length, scope }) : $t('{count} links across all docs', { count: results.length })) : ''">
+        </div>
+        
+        <div class="flex shrink-0 items-center gap-3 border-t border-lumina-border px-4 py-2.5 text-xs text-lumina-text-muted">
+            <span class="flex items-center gap-1"><kbd class="rounded border border-lumina-border bg-lumina-bg-secondary px-1 py-0.5 font-mono text-[11px]">&uarr;&darr;</kbd> Navigate</span>
+            <span class="flex items-center gap-1"><kbd class="rounded border border-lumina-border bg-lumina-bg-secondary px-1 py-0.5 font-mono text-[11px]">&crarr;</kbd> Open</span>
+            <span class="flex items-center gap-1"><kbd class="rounded border border-lumina-border bg-lumina-bg-secondary px-1 py-0.5 font-mono text-[11px]">esc</kbd> Close</span>
+        </div>
+    </div>
+</dialog>
+
+    
+
+
+
+
+  </body>
+</html>

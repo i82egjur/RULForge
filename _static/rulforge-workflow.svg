@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 290 232" role="img" aria-labelledby="title">
+  <title id="title">External data flows through the scientific method, configurable components, training and inference, and yields a RUL estimate.</title>
+  <style>
+    svg { --fill: #f0f5f8; --stroke: #527185; --text: #173747; }
+    @media (prefers-color-scheme: dark) {
+      svg { --fill: #1b2c37; --stroke: #8eacbd; --text: #e2edf2; }
+    }
+    rect { fill: var(--fill); stroke: var(--stroke); }
+    path { fill: none; stroke: var(--stroke); stroke-width: 1.5; }
+    text { fill: var(--text); font: 15px system-ui, sans-serif; text-anchor: middle; }
+  </style>
+  <defs>
+    <rect id="step" x="1" y="1" width="288" height="30" rx="4"/>
+    <path id="arrow" d="M145 33v14m-4-4 4 4 4-4"/>
+  </defs>
+  <use xlink:href="#step"/>
+  <use xlink:href="#step" y="50"/>
+  <use xlink:href="#step" y="100"/>
+  <use xlink:href="#step" y="150"/>
+  <use xlink:href="#step" y="200"/>
+  <use xlink:href="#arrow"/>
+  <use xlink:href="#arrow" y="50"/>
+  <use xlink:href="#arrow" y="100"/>
+  <use xlink:href="#arrow" y="150"/>
+  <text x="145" y="21">External data</text>
+  <text x="145" y="71">Scientific method</text>
+  <text x="145" y="121">Configurable components</text>
+  <text x="145" y="171">Training and inference</text>
+  <text x="145" y="221">RUL estimation</text>
+</svg>

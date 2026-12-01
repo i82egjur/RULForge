@@ -1,0 +1,13 @@
+:root {
+    --docs-border: color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.catalog-dropdown > summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.catalog-dropdown > summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}

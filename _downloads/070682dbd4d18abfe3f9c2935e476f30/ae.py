@@ -1,0 +1,84 @@
+"""Autoencoder pretraining followed by supervised RUL regression."""
+
+from torch import nn
+
+from rulforge.components.direct_regression.architectures.convolutional.cnn import CNN
+from rulforge.components.representation_learning.fine_tuning import Frozen, Joint
+from rulforge.methods._fitting import _FittableModel
+from rulforge.methods._prediction import gaussian_forecast
+from rulforge.methods._modular import component_predictor
+from .._paired_cnn import _initialize_paired_cnn
+from .._paired_plan import paired_reconstruction_plan
+from ._plan import window_reconstruction_plan
+
+
+class AE(_FittableModel):
+    """Reconstruct sensor windows, then train a RUL readout on the encoder.
+
+    The default uses independently batched reconstruction windows. The
+    cnn_autoencoder preset uses paired windows, encoder transfer, and optional
+    domain discrimination. Each loss accepts its registered name or a callable.
+    """
+
+    _network = CNN
+    _preset = "cnn_autoencoder"
+
+    def __init__(self, *, preset=None, encoder=None, projector=None, decoder=None, regressor=None,
+                 reconstruction_loss=None, regression_loss=None, fine_tuning=None,
+                 pretrain_epochs=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 window_size=None, feature_extractor=None, configuration=None):
+        if preset not in (None, "cnn_autoencoder"):
+            raise ValueError("Unknown autoencoder preset {!r}. Choose 'cnn_autoencoder'.".format(preset))
+        if isinstance(fine_tuning, str) and fine_tuning not in ("joint", "frozen"):
+            raise ValueError("AE fine_tuning must be 'joint', 'frozen' or a parameter selection callable")
+        if fine_tuning is not None and not isinstance(fine_tuning, str) and not callable(fine_tuning):
+            raise TypeError("fine_tuning must be a registered name or callable")
+        options = dict(configuration or {})
+        if preset is None:
+            self._preset = "modular"
+            options["training"] = dict(options.get("training", {}), protocol="window_reconstruction")
+        if pretrain_epochs is not None:
+            options["pretrain_epochs"] = pretrain_epochs
+        losses = dict(options.get("losses", {}))
+        self._objective_objects = {}
+        for slot, selection in (("pretraining", reconstruction_loss), ("supervised", regression_loss)):
+            if isinstance(selection, str):
+                losses[slot] = selection
+            elif selection is not None:
+                if not callable(selection):
+                    raise TypeError("{} loss must be a registered name or callable".format(slot))
+                key = "pretraining_loss" if slot == "pretraining" else "regression_loss"
+                self._objective_objects[key] = selection
+        if losses:
+            options["losses"] = losses
+        self._fine_tuning = fine_tuning
+        super().__init__(epochs=epochs, batch_size=batch_size, lr=lr, seed=seed, device=device,
+                         window_size=window_size, feature_extractor=feature_extractor, encoder=encoder,
+                         projector="original" if projector is None else projector, decoder=decoder,
+                         regressor=regressor, overrides=options)
+
+    def _stages(self, trainer):
+        if self._preset == "cnn_autoencoder":
+            return paired_reconstruction_plan(trainer)
+        return window_reconstruction_plan(trainer)
+
+    def _forecast(self, model, loader, scale, device):
+        config = getattr(model, "rul_config", self._config)
+        if config["training"].get("prediction") == "gaussian":
+            return gaussian_forecast(model, loader, scale, device)
+        return super()._forecast(model, loader, scale, device)
+
+    def _initialize_network(self, config, loaders, device, extractor):
+        if config["training"]["builder"] == "cnn_autoencoder":
+            model, options = _initialize_paired_cnn(config, loaders, device, extractor)
+        else:
+            model, options = component_predictor(config, loaders, device, extractor)
+        for role, objective in self._objective_objects.items():
+            options[role] = objective.to(device) if isinstance(objective, nn.Module) else objective
+        if self._fine_tuning == "frozen":
+            options["fine_tuning_strategy"] = Frozen()
+        elif self._fine_tuning == "joint":
+            options["fine_tuning_strategy"] = Joint()
+        elif self._fine_tuning is not None:
+            options["fine_tuning_strategy"] = self._fine_tuning
+        return model, options
