@@ -37,7 +37,7 @@ Convolution and readout geometry must match the effective window length.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='ST_Conv')``.
+Select with ``DirectRegression(model='st_conv')``.
 
 
 API

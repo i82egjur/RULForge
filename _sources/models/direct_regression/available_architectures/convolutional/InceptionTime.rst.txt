@@ -39,7 +39,7 @@ Fixed effective window shape and a vector-to-point head.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='InceptionTime')``.
+Select with ``DirectRegression(model='inception_time')``.
 
 
 API

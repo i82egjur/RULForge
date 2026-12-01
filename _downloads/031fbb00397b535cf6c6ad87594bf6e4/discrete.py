@@ -43,9 +43,26 @@ def interval_exposure(edges, duration):
 
 
 class DiscreteLikelihood:
+    """Likelihood and ranking operations for discretized event-time distributions."""
+
     @staticmethod
     def discrete_log_mass(output, kind):
-        """Return log masses at right edges, followed by log tail mass."""
+        """Return log masses at right edges, followed by log tail mass.
+
+        Parameters
+        ----------
+        output : torch.Tensor
+            Raw model logits of shape (observations, bins).
+        kind : str
+            Select conditional hazards, MTLR reverse cumulative logits, or
+            direct PMF logits.
+
+        Returns
+        -------
+        torch.Tensor
+            Normalized log masses of shape (observations, bins + 1), including a
+            tail column.
+        """
         if kind in ("logistic_hazard", "bce_survival"):
             return DiscreteLikelihood._hazard_log_mass(output, log_survival_from_logits(output))
         if kind == "mtlr":
@@ -59,14 +76,47 @@ class DiscreteLikelihood:
 
     @staticmethod
     def discrete_indices(edges, duration):
-        """Event rounds up to an edge; censoring contributes completed intervals."""
+        """Event rounds up to an edge; censoring contributes completed intervals.
+
+        Parameters
+        ----------
+        edges : numpy.ndarray
+            Ordered interval edges of shape (bins + 1,), beginning at zero.
+        duration : numpy.ndarray
+            Observed residual durations of shape (observations,).
+
+        Returns
+        -------
+        tuple of numpy.ndarray
+            Event-bin indices and numbers of fully completed intervals, each of
+            shape (observations,).
+        """
         event = np.maximum(0, np.searchsorted(edges, duration, side="left") - 1)
         censor = np.searchsorted(edges, duration, side="right") - 1
         return event, censor
 
     @staticmethod
     def discrete_nll(log_mass, event_bin, survived, event):
-        """Exact-bin event likelihood or probability of survival past completed bins."""
+        """Exact-bin event likelihood or probability of survival past completed bins.
+
+        Parameters
+        ----------
+        log_mass : torch.Tensor
+            Log mass matrix of shape (observations, bins + 1), including the
+            terminal tail column.
+        event_bin : torch.Tensor
+            Integer vector of event-bin indices, one per observation.
+        survived : torch.Tensor
+            Integer vector counting completed bins at the observed endpoint.
+        event : torch.Tensor
+            Event indicators of shape (observations,), with one for failure and
+            zero for right censoring.
+
+        Returns
+        -------
+        torch.Tensor
+            One negative log likelihood contribution per observation.
+        """
         log_tail = discrete_log_tail(log_mass)
         rows = torch.arange(len(event), device=log_mass.device)
         log_censor = torch.where(survived != 0, log_tail[rows, survived], torch.zeros_like(log_mass[:, 0]))
@@ -74,7 +124,26 @@ class DiscreteLikelihood:
 
     @staticmethod
     def binary_survival_nll(output, event_bin, survived, event):
-        """Censored per-time BCE with monotone survival induced by conditional hazards."""
+        """Censored per-time BCE with monotone survival induced by conditional hazards.
+
+        Parameters
+        ----------
+        output : torch.Tensor
+            Raw model logits of shape (observations, bins).
+        event_bin : torch.Tensor
+            Integer vector of event-bin indices, one per observation.
+        survived : torch.Tensor
+            Integer vector counting completed bins at the observed endpoint.
+        event : torch.Tensor
+            Event indicators of shape (observations,), with one for failure and
+            zero for right censoring.
+
+        Returns
+        -------
+        torch.Tensor
+            Per-observation binary cross entropy averaged over all grid
+            intervals, with unknown outcomes contributing zero.
+        """
         log_survival = log_survival_from_logits(output)
         log_mass = DiscreteLikelihood._hazard_log_mass(output, log_survival)
         log_event = log_cumulative_sum(log_mass[:, :-1].t()).t()
@@ -87,7 +156,25 @@ class DiscreteLikelihood:
 
     @staticmethod
     def piecewise_nll(output, edges, duration, event):
-        """Density contribution from the event interval and all observed exposure."""
+        """Density contribution from the event interval and all observed exposure.
+
+        Parameters
+        ----------
+        output : torch.Tensor
+            Raw model logits of shape (observations, bins).
+        edges : torch.Tensor
+            Ordered interval edges of shape (bins + 1,), beginning at zero.
+        duration : torch.Tensor
+            Observed residual durations of shape (observations,).
+        event : torch.Tensor
+            Event indicators of shape (observations,), with one for failure and
+            zero for right censoring.
+
+        Returns
+        -------
+        torch.Tensor
+            One negative log likelihood contribution per observation.
+        """
         rate = piecewise_rates(output)
         exposure = interval_exposure(edges, duration)
         masks = (duration[:, None] > edges[1:]).long()
@@ -102,6 +189,31 @@ class DiscreteLikelihood:
         Accumulate first derivatives from bounded pair blocks before connecting the
         scalar to the training graph. This computes the exact first-order gradient
         without retaining a graph or a matrix for the complete cohort of pairs.
+
+        Parameters
+        ----------
+        log_mass : torch.Tensor
+            Log mass matrix of shape (observations, bins + 1), including the
+            terminal tail column.
+        event_bin : numpy.ndarray
+            Integer vector of event-bin indices, one per observation.
+        survived : numpy.ndarray
+            Integer vector counting completed bins at the observed endpoint.
+        duration : numpy.ndarray
+            Observed residual durations of shape (observations,).
+        event : numpy.ndarray
+            Event indicators of shape (observations,), with one for failure and
+            zero for right censoring.
+        sigma : float
+            Positive temperature in the exponential pair penalty.
+        block : int
+            Maximum comparison-block length.
+
+        Returns
+        -------
+        torch.Tensor
+            Scalar loss averaged over comparable pairs, or differentiable zero
+            when none exist.
         """
         cumulative = log_mass[:, :-1].exp().cumsum(dim=1)
         values = cumulative.detach()

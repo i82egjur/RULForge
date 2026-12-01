@@ -5,7 +5,8 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="recurrent_projection — Public import: from rulforge.components.generic.encoders.recurrent.projected import recurrent_projection" />
 
     <title>recurrent_projection &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -238,10 +239,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -261,6 +261,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -310,10 +321,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -333,6 +343,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -447,6 +468,29 @@ and pooling, flatten it in time-major order, and project it to a new
 (time, channels) sequence. The configured convolution stages use SAME
 padding, double the filter count per stage and pool with VALID geometry.
 This path also applies dropout and flattening after the recurrent stack.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>input_shape</strong> (<em>tuple</em><em> of </em><em>int</em>) – Expected sensor window shape (time, channels).</p></li>
+<li><p><strong>recurrent_widths</strong> (<em>sequence</em><em> of </em><em>int</em>) – Output width of each recurrent stage.</p></li>
+<li><p><strong>dense_widths</strong> (<em>sequence</em><em> of </em><em>int</em>) – Output width of each dense stage.</p></li>
+<li><p><strong>dense_activation</strong> (<em>str</em><em> or </em><em>None</em>) – Activation applied after each dense affine operation.</p></li>
+<li><p><strong>recurrent_dropout</strong> (<em>float</em>) – Probability for dropout on Keras-style recurrent gates.</p></li>
+<li><p><strong>projection_shape</strong> (<em>tuple</em><em> of </em><em>int</em><em> or </em><em>None</em>) – Optional (time, channels) reshape of the learned sequence projection.</p></li>
+<li><p><strong>convolution_layers</strong> (<em>int</em>) – Number of convolution and pooling stages before sequence projection.</p></li>
+<li><p><strong>convolution_width</strong> (<em>int</em><em> or </em><em>None</em>) – Initial filter count, required when using convolution stages.</p></li>
+<li><p><strong>kernel_size</strong> (<em>int</em><em> or </em><em>None</em>) – Temporal convolution kernel width.</p></li>
+<li><p><strong>pool_size</strong> (<em>int</em><em> or </em><em>None</em>) – Max pooling kernel width and stride.</p></li>
+<li><p><strong>dropout</strong> (<em>float</em><em> or </em><em>None</em>) – Drop probability in the projected or dense feature stages.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Configured window encoder returning a vector for each observation.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>torch.nn.Module</p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>

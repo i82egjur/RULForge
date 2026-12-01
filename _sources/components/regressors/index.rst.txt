@@ -111,7 +111,7 @@ Metric Learning
      - Map latent location and diffusion to Gaussian RUL moments.
      - :doc:`API </models/representation_learning/metric_learning/specific_components/GaussianRegressionHead>`
    * - ``LeastSquaresReadout``
-     - Fit the inference-time linear readout used by conditioned dynamics.
+     - Fit a minimum-norm affine RUL readout from a latent design matrix.
      - :doc:`API </models/representation_learning/metric_learning/KIDM/LeastSquaresReadout>`
 
 Generative

@@ -28,6 +28,7 @@ https://doi.org/10.1016/j.ress.2024.110351
 
 """
 
+from rulforge.configs.model_configuration import resolve_option
 from rulforge.methods._fitting import _FittableModel
 from rulforge.methods._prediction import label_scale
 from rulforge.methods._prediction_data import prediction_loader
@@ -38,7 +39,66 @@ from .._conditioned_plan import koopman_plan
 
 
 class KIDM(_FittableModel):
-    """Koopman-Inspired Degradation Model with an affine latent RUL readout."""
+    """Koopman-Inspired Degradation Model with an affine latent RUL readout.
+
+    Parameters
+    ----------
+    evaluation_batch_size : int or None
+        Batch size for scoring or prediction.
+    weight_decay : float or None
+        Optimizer weight decay coefficient.
+    early_stopping : int or None
+        Patience for validation-driven early stopping, measured in epochs.
+    control_dim : int or None
+        Dimension of the operator-conditioning representation.
+    hidden_dim : int or None
+        Hidden width of the default network.
+    observable_dim : int or None
+        Dimension of the observable state on which the conditioned operator
+        acts.
+    obsdim : int or None
+        Compatibility alias for ``observable_dim``.
+    subsampling_step : int or None
+        Step between retained points of a sampled trajectory.
+    sigma : float or None
+        Scale used by the KIDM dynamics pipeline.
+    regressor_dropout : float or None
+        Dropout probability in the default RUL prediction head.
+    reg_dropout : float or None
+        Compatibility alias for ``regressor_dropout``.
+    scheduler_factor : float or None
+        Multiplicative reduction applied to the learning rate on a
+        validation plateau.
+    scheduler_patience : int or None
+        Number of epochs of stalled validation progress before reducing the
+        learning rate.
+    epochs : int or None
+        Maximum number of supervised training epochs.
+    batch_size : int or None
+        Maximum number of observations in a training mini-batch.
+    lr : float or None
+        Learning rate for the primary training stage.
+    seed : int
+        Random seed for initialization and fitting.
+    device : str or torch.device or None
+        PyTorch device used for training and prediction. None uses the
+        library's device selection.
+    window_size : int or None
+        Number of time steps in each window created from raw trajectories.
+    feature_extractor : FeatureExtractor or None
+        Sensor feature transformation applied to each window before learned
+        encoding.
+    encoder : str or torch.nn.Module
+        Built-in selection or initialized encoder with the output contract
+        specified for this estimator.
+    projector : str, torch.nn.Module, or sequence
+        Built-in selection, initialized transformation or ordered stages
+        that convert encoder output to the representation used by this
+        method.
+    decoder : str or torch.nn.Module
+        Built-in selection or initialized decoder satisfying the method's
+        reconstruction or generation contract.
+    """
 
     _stages = staticmethod(koopman_plan)
 
@@ -61,7 +121,10 @@ class KIDM(_FittableModel):
                  hidden_dim=None, obsdim=None, subsampling_step=None, sigma=None, reg_dropout=None,
                  scheduler_factor=None, scheduler_patience=None, epochs=None, batch_size=None, lr=None,
                  seed=0, device=None, window_size=None, feature_extractor=None, encoder="original",
-                 projector="original", decoder="original"):
+                 projector="original", decoder="original",
+                 observable_dim=None, regressor_dropout=None):
+        observable_dim = resolve_option(observable_dim, obsdim, "observable_dim", "obsdim")
+        regressor_dropout = resolve_option(regressor_dropout, reg_dropout, "regressor_dropout", "reg_dropout")
         if decoder is None:
             raise ValueError("KIDM requires a sensor decoder for reconstruction and transition validation")
         super().__init__(
@@ -76,10 +139,10 @@ class KIDM(_FittableModel):
                 architecture=dict(
                     control_dim=control_dim,
                     hidden_dim=hidden_dim,
-                    obsdim=obsdim,
+                    obsdim=observable_dim,
                     subsampling_step=subsampling_step,
                     sigma=sigma,
-                    reg_dropout=reg_dropout,
+                    reg_dropout=regressor_dropout,
                 ),
                 scheduler=dict(
                     factor=scheduler_factor,

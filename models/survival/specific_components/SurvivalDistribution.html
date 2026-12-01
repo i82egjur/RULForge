@@ -5,7 +5,8 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="SurvivalDistribution — Public import: from rulforge.components.survival.distributions.residual import SurvivalDistribution" />
 
     <title>SurvivalDistribution &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -21,6 +22,7 @@
     <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Data and Evaluation" href="../../../data-and-evaluation.html" />
     <link rel="prev" title="predict_health_indicator" href="../../similarity/Similarity/predict_health_indicator.html" />
 
     
@@ -237,10 +239,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -260,6 +261,17 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -309,10 +321,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -332,6 +343,17 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -451,28 +473,86 @@
 <p>Curves use shape (observations, times). A finite support horizon means the
 conditional tail past the horizon is unidentified. The surviving mass at
 that horizon is still available as <code class="docutils literal notranslate"><span class="pre">tail_mass</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>output</strong> (<em>torch.Tensor</em>) – Network outputs with one row per observation and columns defined by
+the estimator’s hazard or lifetime parameterization.</p></li>
+<li><p><strong>fitted</strong> (<em>dict</em>) – Fitted model metadata containing the likelihood kind, time scale,
+training horizon, landmark, censoring information, bin edges and
+baseline hazard as applicable.</p></li>
+</ul>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.cdf">
 <span class="sig-name descname"><span class="pre">cdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">times</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.cdf" title="Link to this definition">¶</a></dt>
 <dd><p>Return P(T &lt;= t) in original units.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>times</strong> (<em>array-like</em>) – Finite nonnegative query times in the original duration units.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Cumulative failure probabilities. Array with shape (observations, times). Times beyond fitted support yield NaN.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.crps">
 <span class="sig-name descname"><span class="pre">crps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">slice(None,</span> <span class="pre">None,</span> <span class="pre">None)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.crps" title="Link to this definition">¶</a></dt>
 <dd><p>Return ordinary CRPS where the full distribution is specified.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>duration</strong> (<em>array-like</em>) – One observed failure duration per selected row.</p></li>
+<li><p><strong>rows</strong> (<em>slice</em><em> or </em><em>array-like</em>) – Row selection that preserves the observation axis.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array with shape (observations,). Incomplete lifetime distributions yield NaN.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.cumulative_hazard">
 <span class="sig-name descname"><span class="pre">cumulative_hazard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">times</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.cumulative_hazard" title="Link to this definition">¶</a></dt>
 <dd><p>Return minus log survival, including jumps for discrete models.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>times</strong> (<em>array-like</em>) – Finite nonnegative query times in the original duration units.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Integrated hazard. Array with shape (observations, times). Times beyond fitted support yield NaN.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.density">
 <span class="sig-name descname"><span class="pre">density</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">times</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.density" title="Link to this definition">¶</a></dt>
 <dd><p>Return the continuous event density when the model has one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>times</strong> (<em>array-like</em>) – Finite nonnegative query times in the original duration units.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Density in inverse duration units. Array with shape (observations, times). Discrete distributions yield NaN.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py property">
@@ -487,48 +567,130 @@ that horizon is still available as <code class="docutils literal notranslate"><s
 <dd><p>Return continuous rates or discrete conditional failure probabilities.</p>
 <p>Discrete probabilities apply at the selected bin edge or Cox jump time.
 At times between jumps the point hazard of a step distribution is zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>times</strong> (<em>array-like</em>) – Finite nonnegative query times in the original duration units.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Event rates or discrete jump probabilities. Array with shape (observations, times).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.interval">
 <span class="sig-name descname"><span class="pre">interval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">confidence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.interval" title="Link to this definition">¶</a></dt>
 <dd><p>Return equal-tailed bounds in a (2, observations) array.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>confidence</strong> (<em>float</em>) – Central probability strictly between zero and one.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array with shape (2, observations), with lower bounds followed by upper bounds.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.mean">
 <span class="sig-name descname"><span class="pre">mean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.mean" title="Link to this definition">¶</a></dt>
 <dd><p>Return the unrestricted mean when the full tail is modeled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Array with shape (observations,). Models with unidentified tails yield NaN.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.median">
 <span class="sig-name descname"><span class="pre">median</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.median" title="Link to this definition">¶</a></dt>
 <dd><p>Return the median wherever identified.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Array with shape (observations,). Unidentified medians yield NaN.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.negative_log_likelihood">
 <span class="sig-name descname"><span class="pre">negative_log_likelihood</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.negative_log_likelihood" title="Link to this definition">¶</a></dt>
 <dd><p>Return row-wise full predictive likelihood scores in observation units.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>duration</strong> (<em>array-like</em>) – One observed follow-up duration per prediction row.</p></li>
+<li><p><strong>event</strong> (<em>array-like</em>) – One indicator per row. Use one for failure and zero for censoring.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array with shape (observations,). Cox models and unsupported observations yield NaN.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.point">
 <span class="sig-name descname"><span class="pre">point</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.point" title="Link to this definition">¶</a></dt>
 <dd><p>Return expected residual life, or fitted-horizon RMST when needed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Array with shape (observations,). Values are expressed in the original duration units.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.quantiles">
 <span class="sig-name descname"><span class="pre">quantiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">probabilities</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.quantiles" title="Link to this definition">¶</a></dt>
 <dd><p>Invert the CDF at probabilities strictly between zero and one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>probabilities</strong> (<em>array-like</em>) – Quantile levels strictly between zero and one.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array with shape (observations, levels). Unidentified quantiles yield NaN.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.restricted_mean">
 <span class="sig-name descname"><span class="pre">restricted_mean</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">horizon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.restricted_mean" title="Link to this definition">¶</a></dt>
 <dd><p>Integrate survival from zero through a known horizon.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>horizon</strong> (<em>float</em>) – Integration limit in original units within fitted support.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Array with shape (observations,). Each value represents expected lifetime truncated at the horizon.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py property">
@@ -541,6 +703,20 @@ At times between jumps the point hazard of a step distribution is zero.</p>
 <dt class="sig sig-object py" id="rulforge.components.survival.distributions.residual.SurvivalDistribution.survival">
 <span class="sig-name descname"><span class="pre">survival</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">times</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">slice(None,</span> <span class="pre">None,</span> <span class="pre">None)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.survival.distributions.residual.SurvivalDistribution.survival" title="Link to this definition">¶</a></dt>
 <dd><p>Return P(T &gt; t). Times past the identified horizon yield NaN.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>times</strong> (<em>array-like</em>) – Finite nonnegative query times in the original duration units.</p></li>
+<li><p><strong>rows</strong> (<em>slice</em><em> or </em><em>array-like</em>) – Row selection that preserves the observation axis.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Conditional survival probabilities for the selected rows. Array with shape (observations, times).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py property">
@@ -574,6 +750,12 @@ At times between jumps the point hazard of a step distribution is zero.</p>
                     <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> predict_health_indicator</span>
                 </a>
             
+            
+                <a href="../../../data-and-evaluation.html"
+                   class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
+                    <span class="text-xs text-lumina-text-muted">Next</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Data and Evaluation <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                </a>
             
         </nav>
     

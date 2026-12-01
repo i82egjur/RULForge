@@ -52,6 +52,11 @@ class _InceptionModule(nn.Module):
             Longest temporal kernel and number of progressively halved kernels.
         bottleneck_size : int
             Width of the pointwise channel reduction.
+
+        Returns
+        -------
+        torch.nn.Module
+            Inception feature network with the configured convolution and readout geometry.
         """
         shape = WindowShape(input_shape)
         channels = shape.input_shape[1]

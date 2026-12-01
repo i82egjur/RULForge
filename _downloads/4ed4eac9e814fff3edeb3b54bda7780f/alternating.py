@@ -4,7 +4,21 @@ from rulforge.components.generic.training.standard import Standard
 
 
 class Alternating:
-    """Configure a discriminator optimizer and an optional generator optimizer."""
+    """Configure a discriminator optimizer and an optional generator optimizer.
+
+    Parameters
+    ----------
+    factory : callable
+        Build each optimizer from its component parameters.
+    discriminator : torch.nn.Module
+        Discriminator optimized during alternating updates.
+    generator : torch.nn.Module or None
+        Optional generator with a separate optimizer.
+    scheduler : callable or None
+        Build a scheduler for the discriminator optimizer.
+    clip : float or None
+        Optional maximum gradient norm for either update.
+    """
 
     def __init__(self, factory, discriminator, generator, scheduler, clip):
         self.policy = Standard(factory, scheduler, clip)

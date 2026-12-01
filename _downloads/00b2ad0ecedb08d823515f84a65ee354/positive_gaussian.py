@@ -28,6 +28,17 @@ class PositiveGaussianHead(BaseRegressor):
         self.minimum = minimum
 
     def forward(self, x):
-        """Return two (batch, 1) tensors containing location and standard deviation."""
+        """Return two (batch, 1) tensors containing location and standard deviation.
+
+        Parameters
+        ----------
+        x : torch.Tensor
+            One encoder vector per observation, shaped (batch, input_dim).
+
+        Returns
+        -------
+        tuple of torch.Tensor
+            Positive location and scale columns, each shaped (batch, 1).
+        """
         output = F.softplus(self.linear(x)).clamp_min(self.minimum)
         return output.split(1, dim=-1)

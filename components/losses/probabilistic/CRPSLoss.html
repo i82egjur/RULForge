@@ -5,7 +5,8 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="CRPSLoss — Public import: from rulforge.components.generic.losses import CRPSLoss" />
 
     <title>CRPSLoss &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -239,10 +240,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -262,6 +262,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -311,10 +322,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -334,6 +344,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -501,6 +522,22 @@
 <p>By default <span class="math notranslate nohighlight">\(d=S^2\)</span>. With <code class="docutils literal notranslate"><span class="pre">fair=True</span></code> use <span class="math notranslate nohighlight">\(d=S(S-1)\)</span>,
 which requires at least two draws. Use <code class="docutils literal notranslate"><span class="pre">reduction=&quot;none&quot;</span></code> for one score
 per forecast, or <code class="docutils literal notranslate"><span class="pre">&quot;mean&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;sum&quot;</span></code> for a scalar.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>samples</strong> (<em>torch.Tensor</em>) – Forecast draws shaped (draws, batch).</p></li>
+<li><p><strong>target</strong> (<em>torch.Tensor</em>) – Observed scalar target for each batch item.</p></li>
+<li><p><strong>fair</strong> (<em>bool</em>) – Use the finite-ensemble correction described above.</p></li>
+<li><p><strong>reduction</strong> (<em>str</em>) – One of <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">mean</span></code> or <code class="docutils literal notranslate"><span class="pre">sum</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One score per forecast if unreduced, or a scalar tensor after reduction.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>torch.Tensor</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -512,36 +549,134 @@ per forecast, or <code class="docutils literal notranslate"><span class="pre">&q
 \[\sigma[z(2\Phi(z)-1)+2\phi(z)-1/\sqrt{\pi}].\]</div>
 <p><code class="docutils literal notranslate"><span class="pre">min_scale</span></code> optionally floors positive scales. Use <code class="docutils literal notranslate"><span class="pre">reduction=&quot;none&quot;</span></code>
 for per-forecast scores in target units, or <code class="docutils literal notranslate"><span class="pre">&quot;mean&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;sum&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mean</strong> (<em>torch.Tensor</em>) – Gaussian locations aligned with the targets.</p></li>
+<li><p><strong>std</strong> (<em>torch.Tensor</em>) – Strictly positive Gaussian standard deviations.</p></li>
+<li><p><strong>target</strong> (<em>torch.Tensor</em>) – Observed outcomes aligned with the Gaussian locations.</p></li>
+<li><p><strong>reduction</strong> (<em>str</em>) – One of <code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">mean</span></code> or <code class="docutils literal notranslate"><span class="pre">sum</span></code>.</p></li>
+<li><p><strong>min_scale</strong> (<em>float</em>) – Optional positive floor for the effective standard deviation.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One score per forecast if unreduced, or a scalar tensor after reduction.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>torch.Tensor</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.generic.losses.CRPSLoss.gaussian_mixture">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">gaussian_mixture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absolute_moment</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hypot</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.losses.CRPSLoss.gaussian_mixture" title="Link to this definition">¶</a></dt>
 <dd><p>Score an equally weighted Gaussian mixture via pairwise absolute moments.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> (<em>array-like</em>) – Observed outcomes aligned with the forecast axis.</p></li>
+<li><p><strong>loc</strong> (<em>array-like</em>) – Gaussian component locations of shape (components, observations).</p></li>
+<li><p><strong>scale</strong> (<em>array-like</em>) – Positive component standard deviations matching the location array.</p></li>
+<li><p><strong>absolute_moment</strong> (<em>callable</em>) – Gaussian absolute moment from a residual and scale.</p></li>
+<li><p><strong>hypot</strong> (<em>callable</em>) – Compute the combined scale of independent Gaussian variables.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One mixture score per observation.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>array-like</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.generic.losses.CRPSLoss.normal">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">normal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cdf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exp</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.losses.CRPSLoss.normal" title="Link to this definition">¶</a></dt>
 <dd><p>Return broadcast Gaussian CRPS from a location residual and scale.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>delta</strong> (<em>array-like</em>) – Difference between a location and an outcome or second location.</p></li>
+<li><p><strong>std</strong> (<em>array-like</em>) – Strictly positive Gaussian standard deviations.</p></li>
+<li><p><strong>cdf</strong> (<em>callable</em>) – Standard normal CDF for the input backend.</p></li>
+<li><p><strong>exp</strong> (<em>callable</em>) – Elementwise exponential compatible with the input array backend.</p></li>
+<li><p><strong>limit</strong> (<em>float</em><em> or </em><em>None</em>) – Optional absolute cap on the standardized residual in the CDF and density.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Scores in the broadcast shape and array backend of the inputs.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>array-like</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.generic.losses.CRPSLoss.normal_absolute">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">normal_absolute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cdf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exp</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.losses.CRPSLoss.normal_absolute" title="Link to this definition">¶</a></dt>
 <dd><p>Return the expected absolute value of a Gaussian with location delta.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>delta</strong> (<em>array-like</em>) – Difference between a location and an outcome or second location.</p></li>
+<li><p><strong>std</strong> (<em>array-like</em>) – Strictly positive Gaussian standard deviations.</p></li>
+<li><p><strong>cdf</strong> (<em>callable</em>) – Standard normal CDF for the input backend.</p></li>
+<li><p><strong>exp</strong> (<em>callable</em>) – Elementwise exponential compatible with the input array backend.</p></li>
+<li><p><strong>limit</strong> (<em>float</em><em> or </em><em>None</em>) – Optional absolute cap on the standardized residual in the CDF and density.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Expected absolute value in the broadcast shape of the inputs.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>array-like</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.generic.losses.CRPSLoss.normal_absolute_terms">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">normal_absolute_terms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cdf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exp</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.losses.CRPSLoss.normal_absolute_terms" title="Link to this definition">¶</a></dt>
 <dd><p>Return <span class="math notranslate nohighlight">\(2\Phi(z)-1\)</span> and <span class="math notranslate nohighlight">\(2\phi(z)\)</span> elementwise.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>z</strong> (<em>array-like</em>) – Standardized residuals.</p></li>
+<li><p><strong>cdf</strong> (<em>array-like</em>) – Standard normal CDF evaluated at z.</p></li>
+<li><p><strong>exp</strong> (<em>callable</em>) – Elementwise exponential compatible with the input array backend.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Two arrays containing signed CDF values and twice the normal density.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.generic.losses.CRPSLoss.quantiles">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">quantiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">levels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.losses.CRPSLoss.quantiles" title="Link to this definition">¶</a></dt>
 <dd><p>Twice the trapezoidal integral of pinball loss at supplied levels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>target</strong> (<em>array-like</em>) – Observed outcomes aligned with the forecast axis.</p></li>
+<li><p><strong>levels</strong> (<em>numpy.ndarray</em>) – Quantile probabilities in increasing order.</p></li>
+<li><p><strong>values</strong> (<em>numpy.ndarray</em>) – Quantile predictions shaped (levels, observations).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Approximate CRPS averaged across observations.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>

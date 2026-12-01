@@ -5,7 +5,8 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="MLPHead — Public import: from rulforge.components import MLPHead" />
 
     <title>MLPHead &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -238,10 +239,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -261,6 +261,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -310,10 +321,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -333,6 +343,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -483,6 +504,15 @@ Default is <code class="docutils literal notranslate"><span class="pre">None</sp
 <li><p><strong>out_dim</strong> (<em>int</em>) – Number of output features. Default is <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
 <li><p><strong>squeeze</strong> (<em>bool</em>) – Remove a singleton last output axis. Default is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 <li><p><strong>glorot_init</strong> (<em>bool</em><em>, </em><em>optional</em>) – Use Glorot uniform weights and zero biases for all affine layers.</p></li>
+<li><p><strong>named</strong> (<em>bool</em>) – Use named submodules in the checkpoint state dictionary.</p></li>
+<li><p><strong>inplace</strong> (<em>bool</em>) – Request in-place variants of activations that support them.</p></li>
+<li><p><strong>names</strong> (<em>sequence</em><em> of </em><em>str</em><em> or </em><em>None</em>) – Names of affine layers when building a named stack.</p></li>
+<li><p><strong>dropout_last</strong> (<em>bool</em>) – Apply hidden dropout after the last hidden layer as well.</p></li>
+<li><p><strong>after_dropout</strong> (<em>str</em><em> or </em><em>None</em>) – Optional activation applied after hidden dropout.</p></li>
+<li><p><strong>input_dropout</strong> (<em>float</em><em> or </em><em>None</em>) – Drop probability for the input feature vector.</p></li>
+<li><p><strong>input_batch_norm</strong> (<em>bool</em>) – Normalize input features across each training batch.</p></li>
+<li><p><strong>output_activation</strong> (<em>str</em><em> or </em><em>None</em>) – Activation applied after the output affine layer and optional squeeze.</p></li>
+<li><p><strong>container_name</strong> (<em>str</em><em> or </em><em>None</em>) – Optional submodule prefix for checkpoint keys.</p></li>
 </ul>
 </dd>
 </dl>

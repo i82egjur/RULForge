@@ -77,7 +77,7 @@ Similarity
      - Predict health indicator.
      - :doc:`API </models/similarity/Similarity/predict_health_indicator>`
    * - ``TrajectorySimilarity``
-     - Health-indicator extraction and similarity-based RUL estimation.
+     - Match observed health-indicator prefixes against complete reference trajectories.
      - :doc:`API </models/similarity/Similarity/TrajectorySimilarity>`
 
 .. include:: /_science/components/inference/index.rst

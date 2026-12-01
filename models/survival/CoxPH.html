@@ -5,7 +5,8 @@
 <html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="CoxPH — Public import: from rulforge.methods import CoxPH" />
 
     <title>CoxPH &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -239,10 +240,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -262,6 +262,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -311,10 +322,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -334,6 +344,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -423,6 +444,7 @@
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.CoxPH"><code class="docutils literal notranslate"><span class="pre">CoxPH</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.CoxPH.evaluate"><code class="docutils literal notranslate"><span class="pre">CoxPH.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.CoxPH.fit"><code class="docutils literal notranslate"><span class="pre">CoxPH.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.CoxPH.history"><code class="docutils literal notranslate"><span class="pre">CoxPH.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.CoxPH.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">CoxPH.<wbr>load_checkpoint()</span></code></a></li>
@@ -563,9 +585,58 @@ accepts <code class="docutils literal notranslate"><span class="pre">optimizer=&
 <dt class="sig sig-object py" id="rulforge.methods.CoxPH">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">CoxPH</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lstm'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">representation_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.CoxPH" title="Link to this definition">¶</a></dt>
 <dd><p>Cox proportional hazards at one common landmark with a Breslow baseline.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>epochs</strong> (<em>int</em>) – Maximum number of supervised training epochs.</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em>) – Maximum number of observations in a training mini-batch.</p></li>
+<li><p><strong>lr</strong> (<em>float</em>) – Learning rate for the primary training stage.</p></li>
+<li><p><strong>encoder</strong> (<em>str</em><em> or </em><em>torch.nn.Module</em>) – Built-in selection or initialized encoder with the output contract
+specified for this estimator.</p></li>
+<li><p><strong>projector</strong> (<em>str</em><em>, </em><em>torch.nn.Module</em><em>, or </em><em>sequence</em>) – Built-in selection, initialized transformation or ordered stages
+that convert encoder output to the representation used by this
+method.</p></li>
+<li><p><strong>head</strong> (<em>str</em><em> or </em><em>torch.nn.Module</em><em> or </em><em>None</em>) – Survival prediction head with the output width required by the
+likelihood. None builds a linear head.</p></li>
+<li><p><strong>representation_size</strong> (<em>int</em><em> or </em><em>None</em>) – Width of the default survival representation supplied to the
+prediction head.</p></li>
+<li><p><strong>feature_extractor</strong> (<a class="reference internal" href="../index.html#rulforge.data.FeatureExtractor" title="rulforge.data.FeatureExtractor"><em>FeatureExtractor</em></a><em> or </em><em>None</em>) – Sensor feature transformation applied to each window before learned
+encoding.</p></li>
+<li><p><strong>window_size</strong> (<em>int</em><em> or </em><em>None</em>) – Number of time steps in each window created from raw trajectories.</p></li>
+<li><p><strong>bins</strong> (<em>None</em>) – This continuous-time formulation requires None.</p></li>
+<li><p><strong>optimizer</strong> (<em>str</em><em> or </em><em>None</em>) – Use Adam or SGD. None selects Adam.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed for initialization and fitting.</p></li>
+<li><p><strong>device</strong> (<em>str</em><em> or </em><em>torch.device</em><em> or </em><em>None</em>) – PyTorch device used for training and prediction. None uses the
+library’s device selection.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="rulforge.methods.CoxPH.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.CoxPH.evaluate" title="Link to this definition">¶</a></dt>
+<dd><p>Score residual survival predictions against observed outcomes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Evaluation trajectories with fitted window geometry.</p></li>
+<li><p><strong>y</strong> (<a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a>) – Observed endpoint, event indicator and landmark times per asset.</p></li>
+<li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Score each trajectory’s final window.</p></li>
+<li><p><strong>landmark</strong> (<em>float</em><em>, </em><em>optional</em>) – Select this common cohort landmark.</p></li>
+<li><p><strong>metrics</strong> (<em>sequence</em><em> of </em><em>str</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Metric identifiers. None uses the evaluator defaults.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Evaluation report with values and applicability status.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.CoxPH.fit">
-<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.CoxPH.fit" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.CoxPH.fit" title="Link to this definition">¶</a></dt>
 <dd><p>Fit survival parameters from observed durations and event status.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -576,10 +647,8 @@ arrays grouped by asset.</p></li>
 endpoint, including whether the endpoint is a failure.</p></li>
 <li><p><strong>landmark</strong> (<em>float</em><em>, </em><em>optional</em>) – Select each asset’s window ending at this common time. Required
 by cohort objectives when there are multiple landmarks.</p></li>
-<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs with matching geometry. Asset identifiers
-must be disjoint across all supplied splits.</p></li>
-<li><p><strong>test_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs with matching geometry. Asset identifiers
-must be disjoint across all supplied splits.</p></li>
+<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pair with matching geometry. Asset identifiers
+must be disjoint from the training cohort.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -624,13 +693,13 @@ prediction input after restoration.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.CoxPH.predict">
-<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.CoxPH.predict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.CoxPH.predict" title="Link to this definition">¶</a></dt>
 <dd><p>Return point RUL and a survival distribution in original units.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Windows with the fitted geometry, or raw histories if a window
-size was supplied. Omitting X uses the stored test split.</p></li>
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Windows with the fitted geometry, or raw histories if a window
+size was supplied.</p></li>
 <li><p><strong>y</strong> (<a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a><em>, </em><em>optional</em>) – Aligned observed durations and censoring metadata for evaluation.</p></li>
 <li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Score the final prepared window for each trajectory.</p></li>
 <li><p><strong>landmark</strong> (<em>float</em><em>, </em><em>optional</em>) – Select the supplied landmark. Requires aligned targets.</p></li>
@@ -653,6 +722,12 @@ returns observed durations, censoring indicators, IDs and times.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> or </em><em>path-like</em>) – Destination checkpoint for a fitted estimator.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Write weights and fitted survival state to the supplied path.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -731,6 +806,7 @@ returns observed durations, censoring indicators, IDs and times.</p>
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.CoxPH"><code class="docutils literal notranslate"><span class="pre">CoxPH</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.CoxPH.evaluate"><code class="docutils literal notranslate"><span class="pre">CoxPH.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.CoxPH.fit"><code class="docutils literal notranslate"><span class="pre">CoxPH.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.CoxPH.history"><code class="docutils literal notranslate"><span class="pre">CoxPH.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.CoxPH.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">CoxPH.<wbr>load_checkpoint()</span></code></a></li>

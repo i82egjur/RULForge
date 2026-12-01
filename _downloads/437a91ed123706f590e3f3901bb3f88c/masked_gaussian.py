@@ -47,7 +47,13 @@ class MaskedVariationalLSTM(BaseEncoder):
 
 
     def initialize_weights(self):
-        """Initialize the network weights."""
+        """Initialize the network weights.
+
+        Returns
+        -------
+        None
+            Recurrent and projection parameters are initialized in place.
+        """
         hidden_dim = self.hidden_dim
         for suffix in ("", "_reverse"):
             kernel = getattr(self.lstm, "weight_ih_l0" + suffix)
@@ -67,7 +73,18 @@ class MaskedVariationalLSTM(BaseEncoder):
             nn.init.zeros_(layer.bias)
 
     def encode_features(self, sequence):
-        """Return recurrent outputs, states and the original validity metadata."""
+        """Return recurrent outputs, states and the original validity metadata.
+
+        Parameters
+        ----------
+        sequence : torch.Tensor
+            Input of shape (batch, time, channels), using -99 in every channel at masked times.
+
+        Returns
+        -------
+        tuple
+            Recurrent sequence, states, validity mask, lengths and optional sort order.
+        """
         valid = (sequence != -99.).any(dim=2)
         lengths = valid.long().sum(dim=1)
         if valid.all().item():

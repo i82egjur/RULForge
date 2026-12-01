@@ -57,6 +57,8 @@ class ASTGCNN(nn.Module):
     regressor : str or mapping or None
         Registered scalar regressor selection. A mapping may include name and
         hyperparameters. None uses the model default. Default is ``None``.
+    projector : str, mapping, torch.nn.Module, sequence or None
+        Transform graph node features before the RUL head. The default averages across nodes.
     """
     def __init__(self, num_nodes, time_length, encoder_out_dim, output_dim, K, tcn_kernel=6, regressor=None, *,
                  projector="original"):
@@ -111,7 +113,18 @@ class ASTGCNN(nn.Module):
         return self.fc(features), features
 
     def encode_features(self, X):
-        """Return the graph node feature tensor of shape (batch, nodes, features)."""
+        """Return the graph node feature tensor of shape (batch, nodes, features).
+
+        Parameters
+        ----------
+        X : torch.Tensor
+            Sensor windows arranged as (batch, nodes, time).
+
+        Returns
+        -------
+        torch.Tensor
+            Graph node features of shape (batch, nodes, output_dim).
+        """
         gated = self.gate(X, self.tcn(X))
         adjacency = self.distance_module(gated)
         return self.chebnet(gated, adjacency)

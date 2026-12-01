@@ -5,7 +5,8 @@
 <html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Quickstart — After Installation, run either example as a standalone script." />
 
     <title>Quickstart &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
@@ -21,7 +22,7 @@
     <script defer="defer" src="../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Notebooks" href="notebooks.html" />
+    <link rel="next" title="User Guide" href="../user-guide.html" />
     <link rel="prev" title="Installation" href="installation.html" />
 
     
@@ -238,10 +239,9 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Getting Started</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -261,6 +261,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -310,10 +321,9 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Getting Started</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -333,6 +343,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -414,7 +435,7 @@
 
     <section id="quickstart">
 <h1 id="lumina-search-quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading">¶</a></h1>
-<p>After <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>, run the examples below in the same Python session.</p>
+<p>After <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>, run either example as a standalone script.</p>
 <section id="fit-and-evaluate-a-point-estimator">
 <h2 id="lumina-search-fit-and-evaluate-a-point-estimator">Fit and evaluate a point estimator<a class="headerlink" href="#fit-and-evaluate-a-point-estimator" title="Link to this heading">¶</a></h2>
 <p>Each synthetic asset has a feature array with shape
@@ -422,7 +443,6 @@
 to the end of each window. Training and evaluation use separate assets.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate_predictions</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectRegression</span>
 
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
@@ -433,22 +453,30 @@ to the end of each window. Training and evaluation use separate assets.</p>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">DirectRegression</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"lstm"</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">)</span>
 <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
-<span class="n">forecast</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
-<span class="n">report</span> <span class="o">=</span> <span class="n">evaluate_predictions</span><span class="p">(</span><span class="o">**</span><span class="n">forecast</span><span class="p">,</span> <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"rmse"</span><span class="p">])</span>
+<span class="n">forecast</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">forecast</span><span class="p">[</span><span class="s2">"y_pred"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">6</span><span class="p">,)</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"rmse"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">][</span><span class="s2">"deterministic"</span><span class="p">][</span><span class="s2">"rmse"</span><span class="p">][</span><span class="s2">"value"</span><span class="p">])</span>
 </pre></div>
 </div>
 <p><a class="reference internal" href="../models/direct_regression/deterministic/DirectRegression.html#rulforge.methods.DirectRegression" title="rulforge.methods.DirectRegression"><code class="xref py py-class docutils literal notranslate"><span class="pre">DirectRegression</span></code></a> returns the predicted RUL under
-<code class="docutils literal notranslate"><span class="pre">y_pred</span></code>. Passing observed targets to <code class="docutils literal notranslate"><span class="pre">predict</span></code> aligns them with
-the predictions for <a class="reference internal" href="../models/index.html#rulforge.evaluate_predictions" title="rulforge.evaluate_predictions"><code class="xref py py-func docutils literal notranslate"><span class="pre">evaluate_predictions()</span></code></a>.</p>
+<code class="docutils literal notranslate"><span class="pre">y_pred</span></code>. Call <code class="docutils literal notranslate"><span class="pre">predict(X_test)</span></code> for point forecasts and
+<code class="docutils literal notranslate"><span class="pre">evaluate(X_test,</span> <span class="pre">y_test)</span></code> for a metric report.</p>
 </section>
 <section id="inject-components">
 <span id="quickstart-injection"></span><h2 id="lumina-search-inject-components">Inject components<a class="headerlink" href="#inject-components" title="Link to this heading">¶</a></h2>
 <p>The <a class="reference internal" href="../components/encoders/recurrent/LSTMEncoder.html#rulforge.components.LSTMEncoder" title="rulforge.components.LSTMEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">LSTMEncoder</span></code></a> emits an eight-element vector
 per window. Use a <a class="reference internal" href="../components/regressors/deterministic/MLPHead.html#rulforge.components.MLPHead" title="rulforge.components.MLPHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">MLPHead</span></code></a> that accepts that
 width and returns one RUL estimate per window.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSTMEncoder</span><span class="p">,</span> <span class="n">MLPHead</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSTMEncoder</span><span class="p">,</span> <span class="n">MLPHead</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectRegression</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">X_train</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">y_train</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">X_test</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">DirectRegression</span><span class="p">(</span>
     <span class="n">backbone</span><span class="o">=</span><span class="n">LSTMEncoder</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">),</span>
@@ -487,10 +515,10 @@ For probabilistic forecasts and other methods, see <a class="reference internal"
                 </a>
             
             
-                <a href="notebooks.html"
+                <a href="../user-guide.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Notebooks <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">User Guide <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>

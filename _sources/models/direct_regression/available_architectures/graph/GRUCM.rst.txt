@@ -37,7 +37,7 @@ The shared graph fit uses fixed window length and sensor count.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='GRU_CM')``.
+Select with ``DirectRegression(model='gru_cm')``.
 
 
 API

@@ -8,6 +8,15 @@ class LSTMAutoencoder(nn.Module):
     Pass this class, or a partial with a chosen hidden size, as
     ``Similarity(autoencoder=...)`` to train it with joint reconstruction and
     health-indicator supervision.
+
+    Parameters
+    ----------
+    input_dim : int
+        Number of raw sensor channels.
+    hidden_dim : int
+        Width of both recurrent networks.
+    feature_extractor : FeatureExtractor or None
+        Optional transformation applied before encoding and reconstruction.
     """
 
     def __init__(self, input_dim, hidden_dim=32, feature_extractor=None):
@@ -21,7 +30,25 @@ class LSTMAutoencoder(nn.Module):
         self.reconstruction = nn.Linear(hidden_dim, input_dim)
 
     def forward(self, x, mask=None, return_context=False):
-        """Return reconstruction and HI, plus signal and mask in context mode."""
+        """Reconstruct the sensor sequence and estimate its health indicator.
+
+        Parameters
+        ----------
+        x : torch.Tensor
+            Sensor sequences of shape (batch, time, channels).
+        mask : torch.Tensor or None
+            Validity mask of shape (batch, time), with zero marking padding.
+        return_context : bool
+            Include the transformed input and aligned mask in the result.
+
+        Returns
+        -------
+        tuple
+            Reconstruction of shape (batch, encoded_time, encoded_channels)
+            and indicator of shape (batch, encoded_time, 1). In context mode
+            the tuple also includes the reconstruction target and the mask
+            aligned to encoded time, or None when no mask was supplied.
+        """
         if self.feature_extractor is not None:
             x = self.feature_extractor(x)
             if mask is not None:

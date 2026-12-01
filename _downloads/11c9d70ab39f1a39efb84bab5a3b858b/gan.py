@@ -41,7 +41,89 @@ from ._trainer import AdversarialTrainer
 
 
 class SRGAN(_FittableModel):
-    """Adversarial RUL regression with censor-aware training."""
+    """Adversarial RUL regression with censor-aware training.
+
+    Parameters
+    ----------
+    evaluation_batch_size : int or None
+        Batch size for scoring or prediction.
+    weight_decay : float or None
+        Optimizer weight decay coefficient.
+    early_stopping : int or None
+        Patience for validation-driven early stopping, measured in epochs.
+    use_generator : bool or None
+        Enable the conditional generator and its training objective.
+    evidential : bool or None
+        Use the evidential regression objective and its distributional
+        readout.
+    dropout : float or None
+        Dropout probability in the default network.
+    channels_first : bool or None
+        Use channel-first input layout in the configured adversarial
+        network.
+    hidden_sizes : sequence of int or None
+        Widths of the default adversarial discriminator or regression
+        network.
+    generator_hidden_sizes : sequence of int or None
+        Widths of the hidden layers of the conditional generator.
+    noise_dim : int or None
+        Dimension of the noise vector supplied to the optional generator.
+    k_neighbors : int or None
+        Number of labelled nearest neighbours sought for each censored
+        history.
+    lambda_ft : float or None
+        Weight on the failure-time consistency term in the censored
+        objective.
+    lambda_st : float or None
+        Weight on the right-censoring penalty.
+    lambda_matching : float or None
+        Weight on feature matching in the censored objective.
+    lambda_generated : float or None
+        Weight on matching generated features in the censored objective.
+    evidential_regularization : float or None
+        Coefficient penalizing evidence for inaccurate predictions.
+    lambda_neighbor : float or None
+        Weight on the neighbour objective in generator training.
+    grad_clip : float or None
+        Maximum gradient norm used for adversarial-stage gradient clipping.
+    scheduler_factor : float or None
+        Multiplicative reduction applied to the learning rate on a
+        validation plateau.
+    scheduler_patience : int or None
+        Number of epochs of stalled validation progress before reducing the
+        learning rate.
+    scheduler_min_lr : float or None
+        Lower bound on the scheduled learning rate.
+    epochs : int or None
+        Maximum number of supervised training epochs.
+    batch_size : int or None
+        Maximum number of observations in a training mini-batch.
+    lr : float or None
+        Learning rate for the primary training stage.
+    seed : int
+        Random seed for initialization and fitting.
+    device : str or torch.device or None
+        PyTorch device used for training and prediction. None uses the
+        library's device selection.
+    window_size : int or None
+        Number of time steps in each window created from raw trajectories.
+    feature_extractor : FeatureExtractor or None
+        Sensor feature transformation applied to each window before learned
+        encoding.
+    encoder : str or torch.nn.Module
+        Built-in selection or initialized encoder with the output contract
+        specified for this estimator.
+    projector : str, torch.nn.Module, or sequence
+        Built-in selection, initialized transformation or ordered stages
+        that convert encoder output to the representation used by this
+        method.
+    regressor : str or torch.nn.Module
+        Built-in selection or initialized prediction head that consumes the
+        method's representation.
+    decoder : str or torch.nn.Module
+        Built-in selection or initialized decoder satisfying the method's
+        reconstruction or generation contract.
+    """
 
     _trainer_class = AdversarialTrainer
     _stages = None

@@ -27,6 +27,11 @@ class ScheduledReadout(ReadoutAfterContrastive):
         ----------
         epoch : int
             One-based epoch index in the current stage.
+
+        Returns
+        -------
+        None
+            Update the encoder flags and the learning rate in the selected optimizer.
         """
         super().start_epoch(epoch)
         if epoch > self.unfreeze_epoch:

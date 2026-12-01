@@ -5,7 +5,8 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="DirectRegression — Public import: from rulforge.methods import DirectRegression" />
 
     <title>DirectRegression &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -238,10 +239,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Models</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -261,6 +261,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -310,10 +321,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Models</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -333,6 +343,17 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -430,6 +451,7 @@
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.DirectRegression"><code class="docutils literal notranslate"><span class="pre">DirectRegression</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.DirectRegression.evaluate"><code class="docutils literal notranslate"><span class="pre">DirectRegression.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DirectRegression.fit"><code class="docutils literal notranslate"><span class="pre">DirectRegression.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DirectRegression.history"><code class="docutils literal notranslate"><span class="pre">DirectRegression.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DirectRegression.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">DirectRegression.<wbr>load_checkpoint()</span></code></a></li>
@@ -570,20 +592,20 @@ reconstruction pretraining workflow.</p></li>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">InceptionTime</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">InceptionTime</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CNN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cnn</span></code></p></td>
+<td><p>Learns a fixed-width convolutional representation for scalar RUL regression.</p></td>
+<td><p><a class="reference internal" href="../available_architectures/convolutional/CNN.html"><span class="doc">Architecture</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">InceptionTime</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">inception_time</span></code></p></td>
 <td><p>Adapts InceptionTime’s time-series feature extractor to RUL regression by replacing classification with a nonnegative scalar readout.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/convolutional/InceptionTime.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MVCNN</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MVCNN</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MVCNN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mvcnn</span></code></p></td>
 <td><p>Extracts convolutional views over different temporal widths and combines them before scalar RUL regression.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/convolutional/MVCNN.html"><span class="doc">Architecture</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CNN</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">vae</span></code></p></td>
-<td><p>Learns a fixed-width convolutional representation for scalar RUL regression.</p></td>
-<td><p><a class="reference internal" href="../available_architectures/convolutional/CNN.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -605,7 +627,7 @@ reconstruction pretraining workflow.</p></li>
 <td><p><a class="reference internal" href="../available_architectures/recurrent/AttentionLSTM.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CNLSTM</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CNLSTM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cnlstm</span></code></p></td>
 <td><p>Combines short-range temporal convolutions with recurrent layers over a projected sequence.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/recurrent/CNLSTM.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
@@ -648,62 +670,62 @@ reconstruction pretraining workflow.</p></li>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ASTGCNN</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ASTGCNN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">astgcnn</span></code></p></td>
 <td><p>Learns a graph from gated sensor traces for each window.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/ASTGCNN.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DVGTformer</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">DVGTformer</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dvgtformer</span></code></p></td>
 <td><p>Uses two correlation views of the same window to model both changes through time and associations between sensors.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/DVGTformer.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FCSTGNN</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">FC_STGNN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fc_stgnn</span></code></p></td>
 <td><p>Represents sensor–patch pairs as nodes in moving spatial-temporal graphs.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/FCSTGNN.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GRUCM</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">GRU_CM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gru_cm</span></code></p></td>
 <td><p>Models unordered sensor-node interactions separately at each time step, then uses a recurrent layer to learn temporal changes in the pooled signal.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/GRUCM.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HAGCN</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">HAGCN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hagcn</span></code></p></td>
 <td><p>Learns coarser graph summaries at successive pooling levels.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/HAGCN.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HierCorrPool</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">HierCorrPool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hier_corr_pool</span></code></p></td>
 <td><p>Builds a sensor graph after temporal preprocessing, then reduces correlated node representations before scalar RUL regression.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/HierCorrPool.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LOGO</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">LOGO</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logo</span></code></p></td>
 <td><p>Combines whole-window and patch-level sensor relationships.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/LOGO.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RGCNU</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">RGCNU</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rgcnu</span></code></p></td>
 <td><p>Models sensor interactions and temporal dynamics before fusing features with the raw window.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/RGCNU.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STConv</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ST_Conv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">st_conv</span></code></p></td>
 <td><p>Uses graph and causal temporal branches to encode spatial and temporal structure.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/STConv.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STAGNN</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">STAGNN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stagnn</span></code></p></td>
 <td><p>Combines thresholded sensor relationships with graph attention and temporal processing.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/STAGNN.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STFA</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">STFA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stfa</span></code></p></td>
 <td><p>Applies graph attention inside each sensor patch and combines patch features with an attention summary before recurrent readout.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/STFA.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STGNN</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">STGNN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">stgnn</span></code></p></td>
 <td><p>Builds a separate graph per patch and follows each sensor through the resulting sequence of graph features.</p></td>
 <td><p><a class="reference internal" href="../available_architectures/graph/STGNN.html"><span class="doc">Architecture</span></a></p></td>
 </tr>
@@ -722,9 +744,57 @@ A custom model is a PyTorch module mapping time-major windows to one point
 per window. A registered graph module supplied by object retains its graph
 input layout and regularization. With separate components, the default
 backbone is a stacked LSTM and the default regressor is an MLP.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> (<em>str</em><em> or </em><em>torch.nn.Module</em><em>, </em><em>optional</em>) – Complete point architecture, supplied by preset name or as an
+initialized network. Use this independently of the component options.</p></li>
+<li><p><strong>backbone</strong> (<em>str</em><em>, </em><em>mapping</em><em> or </em><em>torch.nn.Module</em><em>, </em><em>optional</em>) – Representation network for the composed point predictor.</p></li>
+<li><p><strong>projector</strong> (<em>str</em><em>, </em><em>sequence</em><em> or </em><em>torch.nn.Module</em><em>, </em><em>optional</em>) – Representation selection or transformation before the regressor.
+None preserves the backbone’s original readout.</p></li>
+<li><p><strong>regressor</strong> (<em>str</em><em>, </em><em>mapping</em><em> or </em><em>torch.nn.Module</em><em>, </em><em>optional</em>) – Compatible head producing one point estimate per eligible window.</p></li>
+<li><p><strong>epochs</strong> (<em>int</em><em>, </em><em>optional</em>) – Maximum epochs for the supervised stage.</p></li>
+<li><p><strong>batch_size</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of observations per training batch.</p></li>
+<li><p><strong>lr</strong> (<em>float</em><em>, </em><em>optional</em>) – Optimizer learning rate when using the preset’s optimization policy.</p></li>
+<li><p><strong>seed</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Random seed for initialization and sampling.</p></li>
+<li><p><strong>device</strong> (<em>str</em><em> or </em><em>torch.device</em><em>, </em><em>optional</em>) – Device on which to fit and predict.</p></li>
+<li><p><strong>window_size</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of rows per window when supplying raw sensor histories.</p></li>
+<li><p><strong>feature_extractor</strong> (<em>torch.nn.Module</em><em>, </em><em>optional</em>) – Transform applied to incoming windows before a compatible backbone.</p></li>
+<li><p><strong>configuration</strong> (<em>mapping</em><em>, </em><em>optional</em>) – Overrides for the selected preset’s settings.</p></li>
+<li><p><strong>optimization</strong> (<em>object</em><em>, </em><em>optional</em>) – Optimization policy providing configure and update methods.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This is a supervised estimator with architecture-specific objectives.
+The input consists of float windows shaped (batch, time, channels) or
+ordered per-asset arrays. Prediction returns one estimate per eligible
+window in the original RUL units under the y_pred key.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="rulforge.methods.DirectRegression.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DirectRegression.evaluate" title="Link to this definition">¶</a></dt>
+<dd><p>Score observed RUL against predictions on supplied windows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Evaluation inputs with fitted window geometry.</p></li>
+<li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Observed RUL in original dataset units.</p></li>
+<li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Score each trajectory’s final window.</p></li>
+<li><p><strong>metrics</strong> (<em>sequence</em><em> of </em><em>str</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Metric identifiers. None uses the evaluator defaults.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Evaluation report with values and applicability status.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.DirectRegression.fit">
-<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlabelled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DirectRegression.fit" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlabelled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DirectRegression.fit" title="Link to this definition">¶</a></dt>
 <dd><p>Fit using aligned windows and remaining-life observations.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -736,12 +806,9 @@ boundaries and chronological order. With SensorPartitions, supply
 all split information through that object.</p></li>
 <li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed RUL at window endpoints or at raw sensor rows.
 See the model’s input contract for step-wise targets and censoring.</p></li>
-<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
-observations for the validation score. Supplying test data enables
-prediction without passing X again.</p></li>
-<li><p><strong>test_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
-observations for the validation score. Supplying test data enables
-prediction without passing X again.</p></li>
+<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pair. Without it, validation scoring, early
+stopping, best-weight selection and validation-driven scheduling
+are disabled.</p></li>
 <li><p><strong>unlabelled</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Additional ordered sensor histories for models with an input-only
 training stream.</p></li>
 <li><p><strong>censored</strong> (<em>sequence</em><em> of </em><em>array-like</em><em>, </em><em>optional</em>) – Boolean masks, one per training trajectory, aligned to prepared
@@ -790,13 +857,12 @@ for restoring before fit. Older checkpoints need an initialized trainer.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.DirectRegression.predict">
-<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DirectRegression.predict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DirectRegression.predict" title="Link to this definition">¶</a></dt>
 <dd><p>Return forecasts in the original RUL units.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Model inputs with the same window and channel geometry as fit.
-Omit X to predict on an explicitly stored test split.</p></li>
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Model inputs with the same window and channel geometry as fit.</p></li>
 <li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed targets used for evaluation, not prediction.</p></li>
 <li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Select the final window of each trajectory. A trajectory matching
 estimator can still use the earlier windows to form its prediction.</p></li>
@@ -904,6 +970,7 @@ includes aligned observations as y_true.</p>
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.DirectRegression"><code class="docutils literal notranslate"><span class="pre">DirectRegression</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.DirectRegression.evaluate"><code class="docutils literal notranslate"><span class="pre">DirectRegression.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DirectRegression.fit"><code class="docutils literal notranslate"><span class="pre">DirectRegression.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DirectRegression.history"><code class="docutils literal notranslate"><span class="pre">DirectRegression.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DirectRegression.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">DirectRegression.<wbr>load_checkpoint()</span></code></a></li>

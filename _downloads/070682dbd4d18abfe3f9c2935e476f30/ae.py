@@ -18,6 +18,53 @@ class AE(_FittableModel):
     The default uses independently batched reconstruction windows. The
     cnn_autoencoder preset uses paired windows, encoder transfer, and optional
     domain discrimination. Each loss accepts its registered name or a callable.
+
+    Parameters
+    ----------
+    preset : str or None
+        Name of the built-in reconstruction and regression configuration.
+    encoder : str or torch.nn.Module or None
+        Built-in selection or initialized encoder with the output contract
+        specified for this estimator.
+    projector : str, torch.nn.Module, or sequence or None
+        Built-in selection, initialized transformation or ordered stages
+        that convert encoder output to the representation used by this
+        method.
+    decoder : str or torch.nn.Module or None
+        Built-in selection or initialized decoder satisfying the method's
+        reconstruction or generation contract.
+    regressor : str or torch.nn.Module or None
+        Built-in selection or initialized prediction head that consumes the
+        method's representation.
+    reconstruction_loss : callable or None
+        Objective comparing a decoded window with its sensor target.
+    regression_loss : callable or None
+        Objective comparing predictions with observed RUL.
+    fine_tuning : callable or None
+        Selects the neural parameters to optimize during supervised fine-
+        tuning.
+    pretrain_epochs : int or None
+        Maximum number of epochs in the representation or initialization
+        stage.
+    epochs : int or None
+        Maximum number of supervised training epochs.
+    batch_size : int or None
+        Maximum number of observations in a training mini-batch.
+    lr : float or None
+        Learning rate for the primary training stage.
+    seed : int
+        Random seed for initialization and fitting.
+    device : str or torch.device or None
+        PyTorch device used for training and prediction. None uses the
+        library's device selection.
+    window_size : int or None
+        Number of time steps in each window created from raw trajectories.
+    feature_extractor : FeatureExtractor or None
+        Sensor feature transformation applied to each window before learned
+        encoding.
+    configuration : mapping or str or None
+        Configuration overrides or a supported saved configuration used to
+        assemble the method.
     """
 
     _network = CNN

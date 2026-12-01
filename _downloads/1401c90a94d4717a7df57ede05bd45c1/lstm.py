@@ -72,7 +72,18 @@ class LSTMEncoder(BaseEncoder):
             )
 
     def encode_recurrent(self, x):
-        """Return the complete LSTM sequence and (hidden, cell) states."""
+        """Return the complete LSTM sequence and (hidden, cell) states.
+
+        Parameters
+        ----------
+        x : torch.Tensor
+            Floating sensor windows of shape (batch, time, channels).
+
+        Returns
+        -------
+        tuple
+            Batch-first sequence and tuple of stacked hidden and cell states.
+        """
         if self.feature_extractor is not None:
             x = self.feature_extractor(x)
             if self.norm is not None:
@@ -80,7 +91,18 @@ class LSTMEncoder(BaseEncoder):
         return self.lstm(x)
 
     def encode_features(self, x):
-        """Return the native state tuple, or its sequence in sequence mode."""
+        """Return the native state tuple, or its sequence in sequence mode.
+
+        Parameters
+        ----------
+        x : torch.Tensor
+            Floating sensor windows of shape (batch, time, channels).
+
+        Returns
+        -------
+        torch.Tensor or tuple
+            Batch-first sequence in sequence mode, or the native recurrent result.
+        """
         encoded = self.encode_recurrent(x)
         return encoded[0] if self.readout == "sequence" else encoded
 

@@ -5,7 +5,17 @@ from rulforge.components.generic.projectors.base import BaseProjector
 
 
 class SequenceProjection(nn.Sequential, BaseProjector):
-    """Project a flat vector to a fixed time-by-channel sequence."""
+    """Project a flat vector to a fixed time-by-channel sequence.
+
+    Parameters
+    ----------
+    input_size : int
+        Width of the incoming feature vector.
+    hidden_size : tuple of int
+        Output time and channel widths.
+    dropout : float or None
+        Drop probability after dense activation.
+    """
 
     input_kind = "vector"
     output_kind = "sequence"
@@ -21,4 +31,16 @@ class SequenceProjection(nn.Sequential, BaseProjector):
         super().__init__(*layers.values())
 
     def forward(self, x):
+        """Transform the encoded representation.
+
+        Parameters
+        ----------
+        x : torch.Tensor
+            Feature vectors of shape (batch, input_size).
+
+        Returns
+        -------
+        torch.Tensor
+            Projected sequences of shape (batch, time, channels).
+        """
         return super().forward(x).reshape(x.size(0), *self.hidden_size)

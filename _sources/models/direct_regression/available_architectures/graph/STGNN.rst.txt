@@ -37,7 +37,7 @@ Set the neighbor count to fit the sensor graph. The default uses 10 neighbors be
 Configuration
 -------------
 
-Select with ``DirectRegression(model='STGNN')``.
+Select with ``DirectRegression(model='stgnn')``.
 
 
 API

@@ -30,11 +30,37 @@ class DeepEnsemble(nn.Module):
             raise ValueError("DeepEnsemble members must have independent parameter storage")
 
     def forward(self, x):
-        """Return the individual conditional Gaussian forecasts for the batch."""
+        """Return the individual conditional Gaussian forecasts for the batch.
+
+        Parameters
+        ----------
+        x : torch.Tensor
+            Floating sensor windows of shape (batch, time, channels).
+
+        Returns
+        -------
+        tuple of torch.Tensor
+            Gaussian locations and positive standard deviations in matching tensors.
+        """
         return self.predict_conditionals(x)
 
     def predict_conditionals(self, x, draws=None, stochastic=True):
-        """Return (members, batch, 1) tensors for location and scale."""
+        """Return (members, batch, 1) tensors for location and scale.
+
+        Parameters
+        ----------
+        x : torch.Tensor
+            Floating sensor windows of shape (batch, time, channels).
+        draws : int or None
+            Compatibility argument. Prediction uses one conditional per member.
+        stochastic : bool
+            Compatibility argument. Member forecasts use deterministic conditional parameters.
+
+        Returns
+        -------
+        tuple of torch.Tensor
+            Location and scale of shape (members, batch, 1).
+        """
         outputs = []
         for member in self.members:
             device = next(member.parameters()).device
@@ -50,7 +76,18 @@ class DeepEnsemble(nn.Module):
         return tuple(torch.cat(parts, dim=0) for parts in zip(*outputs))
 
     def save_members(self, directory):
-        """Save independently addressable torch state dictionaries for each member."""
+        """Save independently addressable torch state dictionaries for each member.
+
+        Parameters
+        ----------
+        directory : str or path-like
+            Directory for per-member state dictionaries.
+
+        Returns
+        -------
+        list
+            Checkpoint paths ordered by member index.
+        """
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
         files = [directory / ("member_{:03d}.pt".format(i)) for i in range(len(self.members))]
@@ -59,7 +96,18 @@ class DeepEnsemble(nn.Module):
         return files
 
     def load_members(self, paths):
-        """Load HNN member weights from standard trainer or member checkpoints."""
+        """Load HNN member weights from standard trainer or member checkpoints.
+
+        Parameters
+        ----------
+        paths : sequence of path-like
+            One distinct trusted checkpoint path per member, in member order.
+
+        Returns
+        -------
+        None
+            Parameters are restored in place after all checkpoints validate.
+        """
         paths = list(paths)
         if len(paths) != len(self.members) or len(set(map(str, paths))) != len(paths):
             raise ValueError("Provide one distinct checkpoint per ensemble member")

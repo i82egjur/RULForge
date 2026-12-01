@@ -37,7 +37,7 @@ Both view embedding widths must be divisible by the number of attention heads.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='DVGTformer')``.
+Select with ``DirectRegression(model='dvgtformer')``.
 
 
 API

@@ -54,7 +54,18 @@ class DenseVariationalEncoder(BaseEncoder):
         return super().__getattr__(name)
 
     def extract_features(self, x):
-        """Return the intermediate sequence used by feature-based readouts."""
+        """Return the intermediate sequence used by feature-based readouts.
+
+        Parameters
+        ----------
+        x : torch.Tensor
+            Floating input with sensor channels on the last axis.
+
+        Returns
+        -------
+        torch.Tensor
+            Intermediate features with the same leading axes and configured feature width.
+        """
         return getattr(self, self.feature_name)(x)
 
     encode_features = extract_features

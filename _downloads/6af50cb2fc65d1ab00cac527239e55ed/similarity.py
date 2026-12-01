@@ -14,6 +14,7 @@ https://doi.org/10.1016/j.aei.2023.101973
 import numpy as np
 from torch import nn
 
+from rulforge.configs.model_configuration import resolve_option
 from rulforge.components.similarity.autoencoders.lstm import LSTMAutoencoder
 
 from rulforge.methods._fitting import _FittableModel
@@ -39,6 +40,75 @@ class Similarity(_FittableModel):
     also returns the effective signal and the aligned validity mask. Pass a
     factory when the autoencoder should be initialized at each fit or use
     the estimator's feature extractor.
+
+    Parameters
+    ----------
+    evaluation_batch_size : int or None
+        Batch size for scoring or prediction.
+    omega_1 : float or None
+        Weight on health-indicator signal reconstruction.
+    omega_2 : float or None
+        Weight on supervised RUL prediction during health-indicator
+        training.
+    min_dim : int or None
+        Lower bound on the health-indicator attention width.
+    reduction_factor : int or None
+        Reduction factor for selecting the default health-indicator
+        attention width.
+    max_heads : int or None
+        Upper bound on the number of attention heads used by the health-
+        indicator encoder.
+    dropout : float or None
+        Dropout probability in the default network.
+    alpha : float or None
+        Health-indicator smoothing coefficient.
+    time_step : int or None
+        Time interval per step in a health trajectory, in the reported RUL
+        units.
+    delta_T : int or None
+        Compatibility alias for ``time_step``.
+    variance_penalty : float or None
+        Distance scale in the exponential similarity weight exp(-distance /
+        lam).
+    lam : float or None
+        Compatibility alias for ``variance_penalty``.
+    gamma : float or None
+        Minimum similarity relative to the best reference match.
+    top_k : int or None
+        Maximum number of reference trajectory matches combined into a
+        prediction.
+    epochs : int or None
+        Maximum number of supervised training epochs.
+    batch_size : int or None
+        Maximum number of observations in a training mini-batch.
+    lr : float or None
+        Learning rate for the primary training stage.
+    seed : int
+        Random seed for initialization and fitting.
+    device : str or torch.device or None
+        PyTorch device used for training and prediction. None uses the
+        library's device selection.
+    window_size : int or None
+        Number of time steps in each window created from raw trajectories.
+    feature_extractor : FeatureExtractor or None
+        Sensor feature transformation applied to each window before learned
+        encoding.
+    autoencoder : torch.nn.Module or None
+        Initialized health-indicator network implementing reconstruction and
+        RUL readout.
+    encoder : str or torch.nn.Module
+        Built-in selection or initialized encoder with the output contract
+        specified for this estimator.
+    projector : str, torch.nn.Module, or sequence
+        Built-in selection, initialized transformation or ordered stages
+        that convert encoder output to the representation used by this
+        method.
+    regressor : str or torch.nn.Module
+        Built-in selection or initialized prediction head that consumes the
+        method's representation.
+    decoder : str or torch.nn.Module
+        Built-in selection or initialized decoder satisfying the method's
+        reconstruction or generation contract.
     """
 
     _stages = staticmethod(similarity_plan)
@@ -65,7 +135,10 @@ class Similarity(_FittableModel):
                  reduction_factor=None, max_heads=None, dropout=None, alpha=None, delta_T=None, lam=None,
                  gamma=None, top_k=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, autoencoder=None,
-                 encoder="original", projector="original", regressor="original", decoder="original"):
+                 encoder="original", projector="original", regressor="original", decoder="original",
+                 time_step=None, variance_penalty=None):
+        time_step = resolve_option(time_step, delta_T, "time_step", "delta_T")
+        variance_penalty = resolve_option(variance_penalty, lam, "variance_penalty", "lam")
         if decoder is None:
             raise ValueError("Similarity requires a sensor decoder for joint health-indicator training")
         if isinstance(autoencoder, str):
@@ -95,8 +168,8 @@ class Similarity(_FittableModel):
                 ),
                 preprocessing=dict(alpha=alpha),
                 inference=dict(
-                    delta_T=delta_T,
-                    lam=lam,
+                    delta_T=time_step,
+                    lam=variance_penalty,
                     gamma=gamma,
                     top_k=top_k,
                 ),

@@ -43,6 +43,10 @@ class AutoencoderPretraining(nn.Module):
     selections : mapping or None
         Architecture specifications keyed by component role. Default is
         ``None``.
+    projector : str, mapping, torch.nn.Module, sequence or None
+        Transform the default reconstruction encoder output before the decoder.
+    reconstruction_encoder : torch.nn.Module or None
+        Inherit a compatible encoder when supplied.
     """
     def __init__(
         self,

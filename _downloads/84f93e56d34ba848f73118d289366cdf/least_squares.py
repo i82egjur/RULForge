@@ -3,6 +3,8 @@ import torch
 
 
 class LeastSquaresReadout:
+    """Fit a minimum-norm affine RUL readout from a latent design matrix."""
+
     @staticmethod
     def fit_latent_readout(latents, targets):
         """Fit a minimum-norm least-squares readout with a separate intercept.

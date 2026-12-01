@@ -1,3 +1,6 @@
+.. meta::
+   :description: RULForge is a PyTorch library for remaining useful life estimation from sensor windows and asset trajectories.
+
 .. container:: rulforge-wordmark
 
    .. raw:: html
@@ -22,6 +25,8 @@ Modular, Methodologically Diverse and Research-Oriented
 :doc:`Quickstart <getting-started/quickstart>`
 :doc:`Models <models/index>`
 :doc:`Components <components/index>`
+:doc:`API reference <getting-started/api>`
+`GitHub repository <https://github.com/i82egjur/RULForge>`_
 
 Welcome
 -------
@@ -79,32 +84,36 @@ environment.
 
 .. code-block:: bash
 
-   python -m pip install .
+   python -m pip install --no-deps --no-build-isolation .
 
 See :doc:`getting-started/installation` for dependencies, the Python requirement,
 and the environment used to verify these examples.
 
-Basic usage
------------
+First prediction
+----------------
 
-Fit a point estimator on synthetic sensor windows and score its predictions
-on a separate synthetic asset. The example uses one CPU epoch to demonstrate
-the API.
+The :doc:`quickstart <getting-started/quickstart>` fits a point estimator on
+synthetic sensor windows and shows how to supply an encoder and prediction
+head. For real data, follow the :doc:`FD001 walkthrough <getting-started/fd001>`.
+The :doc:`scientific benchmarks <scientific-benchmarks>` describe the
+comparison protocol and available evidence.
 
-.. literalinclude:: getting-started/examples/direct_regression.py
-   :language: python
+Citation
+--------
 
-To choose the network components explicitly, continue with the same data and
-pass an initialized :class:`~rulforge.components.LSTMEncoder` and
-:class:`~rulforge.components.MLPHead`.
+Cite the software version used in your experiment. The repository provides
+`Citation File Format metadata <https://github.com/i82egjur/RULForge/blob/main/CITATION.cff>`_.
 
-.. literalinclude:: getting-started/examples/custom_components.py
-   :language: python
+.. code-block:: bibtex
 
-See :class:`~rulforge.methods.DirectRegression` and
-:func:`~rulforge.evaluate_predictions` for the public API.
+   @software{rulforge,
+     author = {Egea, Rafael},
+     title = {RULForge},
+     version = {0.1.0},
+     url = {https://github.com/i82egjur/RULForge}
+   }
 
-.. include:: getting-started/tutorials.inc
+Public redistribution is pending license approval and a third-party code review.
 
 Library architecture
 --------------------
@@ -150,5 +159,12 @@ assumptions, objectives, and configurations of each method.
    :hidden:
 
    getting-started/index
+   user-guide
    models/index
    components/index
+   data-and-evaluation
+   tutorials
+   scientific-benchmarks
+   developer-guide
+   getting-started/api
+   release-notes

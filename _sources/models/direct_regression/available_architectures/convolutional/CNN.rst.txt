@@ -39,7 +39,7 @@ Fixed fitted window shape. Named selection configures CNN target alignment and i
 Configuration
 -------------
 
-Select with ``DirectRegression(model='vae')``.
+Select with ``DirectRegression(model='cnn')``.
 
 
 API

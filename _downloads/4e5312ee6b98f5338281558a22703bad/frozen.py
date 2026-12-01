@@ -6,6 +6,13 @@ class Frozen:
 
     Supply both modules to bind a specific encoder and regressor. Otherwise
     the fitted network must expose them as `encoder` and `regressor`.
+
+    Parameters
+    ----------
+    encoder : torch.nn.Module or None
+        Encoder whose parameters are frozen.
+    regressor : torch.nn.Module or None
+        Regressor whose parameters are optimized.
     """
     def __init__(self, encoder=None, regressor=None):
         if (encoder is None) != (regressor is None):

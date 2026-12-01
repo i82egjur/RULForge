@@ -67,7 +67,7 @@ Regularization
      - Description
      - Documentation
    * - ``GaussianKL``
-     - KL terms for variational latents, sampled embeddings and weight posteriors.
+     - Evaluate factorized Gaussian KL terms in the supplied parameterization.
      - :doc:`API </components/losses/regularization/GaussianKL>`
 
 Interfaces
@@ -118,13 +118,13 @@ Survival
      - Description
      - Documentation
    * - ``CoxLikelihood``
-     - CoxLikelihood component.
+     - Cox partial likelihoods with shared risk sets and time-dependent variants.
      - :doc:`API </models/survival/CoxPH/CoxLikelihood>`
    * - ``DiscreteLikelihood``
-     - DiscreteLikelihood component.
+     - Likelihood and ranking operations for discretized event-time distributions.
      - :doc:`API </models/survival/specific_components/DiscreteLikelihood>`
    * - ``WeibullLikelihood``
-     - Right-censored event-time objectives, in native PyTorch.
+     - Parameterize Weibull survival and score observed or right-censored follow-up.
      - :doc:`API </models/survival/specific_components/WeibullLikelihood>`
 
 Similarity

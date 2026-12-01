@@ -37,7 +37,7 @@ The estimator fits and returns point predictions. The network has an internal di
 Configuration
 -------------
 
-Select with ``DirectRegression(model='RGCNU')``.
+Select with ``DirectRegression(model='rgcnu')``.
 
 
 API

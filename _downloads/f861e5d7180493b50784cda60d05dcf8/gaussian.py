@@ -56,7 +56,18 @@ class GaussianProjection(BaseProjector):
             glorot(self.dispersion)
 
     def forward(self, x):
-        """Return location and dispersion, preserving all leading dimensions."""
+        """Return location and dispersion, preserving all leading dimensions.
+
+        Parameters
+        ----------
+        x : torch.Tensor
+            Vector or sequence with input_dim features on the last axis.
+
+        Returns
+        -------
+        tuple of torch.Tensor
+            Location and dispersion tensors, each with the input's leading dimensions and output_dim features.
+        """
         if self.pre_projection is not None:
             x = self.pre_projection(x)
         location, raw = self.location(x), self.dispersion(x)

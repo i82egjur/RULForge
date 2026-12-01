@@ -1,7 +1,13 @@
 from rulforge.components.generic.projectors.base import BaseProjector
 
 class Flatten(BaseProjector):
-    """Flatten all nonbatch axes into one feature vector."""
+    """Flatten all nonbatch axes into one feature vector.
+
+    Parameters
+    ----------
+    output_size : int or None
+        Declared flattened width for composition checks.
+    """
     input_kind = ("vector", "sequence", "sampled_sequence", "channel_first_sequence",
                   "transformer_vector", "graph_nodes", "feature_map")
     output_kind = "vector"
