@@ -1,5 +1,4 @@
 include README.md CHANGELOG.md CONTRIBUTING.md CITATION.cff
 recursive-include third_party/licenses *.txt
-recursive-include tests/fixtures *.json
 global-exclude codex_*.md
 prune reports

@@ -30,3 +30,14 @@ stage. The scores are integration checks for this exact configuration.
 
 .. literalinclude:: examples/fd001.py
    :language: python
+
+Repeated runs
+-------------
+
+Record a seed list and epoch limits before evaluating the official test
+set. The script accepts ``--seed``, ``--epochs`` and
+``--pretrain-epochs``. The pretraining limit applies to AE and SSL.
+Use ``--device cuda`` when running in a verified CUDA environment.
+Store each run's JSON output, including the source commit, data hashes
+and split identifiers. Summarize metrics and variability across the
+predeclared runs. Use validation outcomes for any model selection.

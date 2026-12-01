@@ -34,8 +34,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path, help="directory with the official FD001 text files")
     parser.add_argument("--method", choices=("lstm", "gaussian", "ae", "ssl"), default="lstm")
-    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--epochs", type=int, default=1)
+    parser.add_argument("--pretrain-epochs", type=int, default=1)
     args = parser.parse_args()
+    if args.epochs < 1 or args.pretrain_epochs < 1:
+        parser.error("epoch counts must be positive")
+    if args.device == "cuda" and not torch.cuda.is_available():
+        parser.error("CUDA is unavailable in this environment")
+    torch.set_num_threads(1)
     train_path = args.data / "train_FD001.txt"
     train_table = np.loadtxt(train_path)
     train_ids, valid_ids, unlabelled_ids = range(1, 71), range(71, 91), range(91, 101)
@@ -45,12 +53,12 @@ def main():
     train = runs(train_table, train_ids, center, scale)
     valid = runs(train_table, valid_ids, center, scale)
 
-    options = dict(epochs=1, batch_size=128, seed=7, device=args.device)
+    options = dict(epochs=args.epochs, batch_size=128, seed=args.seed, device=args.device)
     models = {
         "lstm": lambda: DirectRegression(model="lstm", **options),
         "gaussian": lambda: HeteroscedasticRegression(backbone="lstm", **options),
-        "ae": lambda: AE(pretrain_epochs=1, **options),
-        "ssl": lambda: SSL(pretrain_epochs=1, **options),
+        "ae": lambda: AE(pretrain_epochs=args.pretrain_epochs, **options),
+        "ssl": lambda: SSL(pretrain_epochs=args.pretrain_epochs, **options),
     }
     model = models[args.method]()
     fit_options = dict(validation_data=valid)
@@ -80,8 +88,10 @@ def main():
                                   dataset={"name": "FD001", "protocol": "nasa"})
     assert all(value["status"] == "ok" for group in scores["metrics"].values()
                for value in group.values())
+    protocol = ("one-epoch FD001 integration smoke"
+                if args.epochs == args.pretrain_epochs == 1 else "FD001 configured run")
     print(json.dumps(dict(
-        protocol="one-epoch FD001 integration smoke", method=args.method, seed=7,
+        protocol=protocol, method=args.method, seed=args.seed,
         commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         numpy=np.__version__, label_units="cycles",
         device=args.device, hardware=platform.machine() if args.device == "cpu" else
