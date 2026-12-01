@@ -16,10 +16,10 @@ Convolutional
      - Description
      - Documentation
    * - ``SameConv1d``
-     - Apply stride-one SAME convolution to (batch, channels, time).
+     - Apply stride-one SAME convolution.
      - :doc:`API </components/layers/convolution_attention/SameConv1d>`
    * - ``SameConv2d``
-     - Apply stride-one SAME convolution to (batch, channels, height, width).
+     - Apply stride-one SAME convolution.
      - :doc:`API </components/layers/convolution_attention/SameConv2d>`
 
 Attention
