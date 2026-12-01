@@ -5,6 +5,8 @@ from rulforge.components.similarity.health_indicators import predict_health_indi
 from rulforge.data.trajectory_windows import extract_windows
 
 class TrajectorySimilarity:
+    """Match observed health-indicator prefixes against complete reference trajectories."""
+
     @staticmethod
     def eval_method_similarity(test_loader, H_train_pred, model):
         """Convert test windows to health indicators and match them against training

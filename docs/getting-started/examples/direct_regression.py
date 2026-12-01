@@ -1,6 +1,5 @@
 import numpy as np
 
-from rulforge import evaluate_predictions
 from rulforge.methods import DirectRegression
 
 rng = np.random.RandomState(7)
@@ -11,6 +10,7 @@ y_test = np.arange(5, -1, -1, dtype="float32")
 
 model = DirectRegression(model="lstm", epochs=1, batch_size=4, device="cpu")
 model.fit(X_train, y_train)
-forecast = model.predict(X_test, y_test)
-report = evaluate_predictions(**forecast, metrics=["rmse"])
+forecast = model.predict(X_test)
+assert forecast["y_pred"].shape == (6,)
+report = model.evaluate(X_test, y_test, metrics=["rmse"])
 print(report["metrics"]["deterministic"]["rmse"]["value"])

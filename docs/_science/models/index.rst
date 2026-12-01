@@ -14,23 +14,10 @@ array is accepted as one trajectory. Supply one 2-D array per asset for
 raw sensor histories, and set ``window_size`` in the model constructor.
 The model aligns each window with the RUL at its endpoint.
 
-.. code-block:: python
-
-   from rulforge.methods import DirectRegression
-
-   # Each load_split call returns separate arrays for each asset.
-   X_train, y_train = reader.load_split("dev")
-   X_val, y_val = reader.load_split("val")
-   X_test, y_test = reader.load_split("test")
-
-   model = DirectRegression(model='lstm')
-   model.fit(X_train, y_train, validation_data=(X_val, y_val))
-   forecast = model.predict(X_test, y_test)
-
-The reader can come from `rul_datasets
-<https://github.com/tilman151/rul-datasets>`_ or your own data pipeline.
+See :doc:`the C-MAPSS FD001 walkthrough </getting-started/fd001>` for data
+loading, asset splits, training-only scaling, window construction, and scoring.
 Use the same window geometry and sensor ordering across splits. A single
-terminal test target per asset selects the asset's final window.
+terminal test target per asset selects the asset's final window for evaluation.
 
 For methods with an input-only stage, pass ordered sensor arrays through
 ``unlabelled``. Their time gaps use window indices where the original

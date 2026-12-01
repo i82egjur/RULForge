@@ -118,10 +118,10 @@ Survival
      - Description
      - Documentation
    * - ``CoxLikelihood``
-     - CoxLikelihood component.
+     - Cox partial likelihoods with shared risk sets and time-dependent variants.
      - :doc:`API </models/survival/CoxPH/CoxLikelihood>`
    * - ``DiscreteLikelihood``
-     - DiscreteLikelihood component.
+     - Likelihood and ranking operations for discretized event-time distributions.
      - :doc:`API </models/survival/specific_components/DiscreteLikelihood>`
    * - ``WeibullLikelihood``
      - Right-censored event-time objectives, in native PyTorch.

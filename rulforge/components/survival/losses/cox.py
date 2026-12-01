@@ -9,6 +9,8 @@ def cox_time_score(intercept, slope, scaled_time):
 
 
 class CoxLikelihood:
+    """Cox partial likelihoods with shared risk sets and time-dependent variants."""
+
     @staticmethod
     def cox_risk_sets(duration):
         """Sort times descending and return the final row of each tied risk set."""

@@ -16,3 +16,15 @@ output. Model pages specify which outputs the next component accepts.
 .. autofunction:: rulforge.losses.available_losses
 
 .. autofunction:: rulforge.losses.build_loss
+
+Implement a custom method
+-------------------------
+
+A baseline estimator can share the feature-only prediction and metric
+contracts without joining the internal trainer or registry. This example
+learns the mean training RUL and predicts that value for each input window.
+Its score gives a check against which a learned model can be compared under
+the same split.
+
+.. literalinclude:: examples/custom_method.py
+   :language: python

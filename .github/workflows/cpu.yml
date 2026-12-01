@@ -31,3 +31,5 @@ jobs:
       - run: cd "${RUNNER_TEMP}" && python -m rulforge list methods
       - run: PYTHONPATH=. python docs/getting-started/examples/direct_regression.py
       - run: PYTHONPATH=. python docs/getting-started/examples/custom_components.py
+      - run: PYTHONPATH=. python docs/getting-started/examples/custom_method.py
+      - run: PYTHONPATH=. python docs/getting-started/examples/censoring.py

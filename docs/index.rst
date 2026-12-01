@@ -99,7 +99,7 @@ the API.
 .. literalinclude:: getting-started/examples/direct_regression.py
    :language: python
 
-To choose the network components explicitly, continue with the same data and
+To choose the network components explicitly, use the next standalone example and
 pass an initialized :class:`~rulforge.components.LSTMEncoder` and
 :class:`~rulforge.components.MLPHead`.
 

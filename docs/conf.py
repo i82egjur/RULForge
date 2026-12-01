@@ -24,6 +24,7 @@ extensions = [
     "sphinx.ext.napoleon",
     "sphinx.ext.mathjax",
     "dropdown",
+    "notebook_code",
 ]
 exclude_patterns = ["_build", "_science", "_templates"]
 add_module_names = True
