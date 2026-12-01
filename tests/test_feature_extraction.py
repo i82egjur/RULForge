@@ -42,7 +42,7 @@ class FeatureExtractionTest(unittest.TestCase):
     def test_every_feature_random_and_constant(self):
         for name in AVAILABLE_FEATURES:
             with self.subTest(feature=name):
-                extractor = FeatureExtractor([name])
+                extractor = FeatureExtractor([name], sampling_rate=25600, band=(100, 1000))
                 for signal in (torch.randn(2, 130, 3), torch.ones(2, 130, 3), torch.zeros(2, 130, 3)):
                     signal.requires_grad_()
                     output = extractor(signal)
@@ -59,8 +59,8 @@ class FeatureExtractionTest(unittest.TestCase):
                       ("envelope_mean", "band_energy_ratio", "stft_magnitude"),
                       ("mean", "cumulative_mean", "log_rms", "spectral_energy_difference")):
             with self.subTest(features=names):
-                extractor = FeatureExtractor(names)
-                separate = [FeatureExtractor([name])(inputs).view(2, 3, 3, -1) for name in names]
+                extractor = FeatureExtractor(names, sampling_rate=25600, band=(100, 1000))
+                separate = [FeatureExtractor([name], sampling_rate=25600, band=(100, 1000))(inputs).view(2, 3, 3, -1) for name in names]
                 expected = torch.cat(separate, dim=-1).view_as(extractor(inputs))
                 self.assertTrue(torch.equal(extractor(inputs), expected))
         with self.assertRaises(ValueError):
@@ -73,7 +73,7 @@ class FeatureExtractionTest(unittest.TestCase):
             raw = self.rng.normal(size=(4, size, 2))
             x = torch.from_numpy(raw)
             names = ("spectral_centroid", "peak_frequency", "envelope_mean", "band_energy_ratio")
-            extractor = FeatureExtractor(names, patch_size=size)
+            extractor = FeatureExtractor(names, patch_size=size, sampling_rate=25600, band=(100, 1000))
             freqs = np.fft.rfftfreq(size, 1. / 25600.)
             mag = np.abs(np.fft.rfft(raw, axis=1))
             centroid = (mag * freqs[None, :, None]).sum(axis=1) / (mag.sum(axis=1) + 1e-8)
@@ -87,7 +87,8 @@ class FeatureExtractionTest(unittest.TestCase):
 
     def test_short_windows_and_patch_end_alignment(self):
         x = torch.zeros(1, 3, 2, requires_grad=True)
-        extractor = FeatureExtractor(["sample_std", "band_energy_ratio", "median"], patch_size=1)
+        extractor = FeatureExtractor(["sample_std", "band_energy_ratio", "median"], patch_size=1,
+                                     sampling_rate=25600, band=(100, 1000))
         y = extractor(x)
         self.assertEqual(tuple(y.shape), (1, 3, 6))
         y.sum().backward()

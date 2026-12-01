@@ -5,6 +5,7 @@ Beginner
 ~~~~~~~~
 
 - :doc:`Getting started with RULForge </getting-started/quickstart>`
+- :doc:`C-MAPSS FD001 end to end </getting-started/fd001>`
 - :doc:`Direct RUL regression </models/direct_regression/deterministic/DirectRegression>`
 - :download:`Preparing sensor data </getting-started/examples/preparing-sensor-data.ipynb>`
 

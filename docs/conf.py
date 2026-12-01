@@ -2,6 +2,7 @@
 import ast
 import json
 import os
+import re
 import sys
 from inspect import signature as inspect_signature
 from pathlib import Path
@@ -50,7 +51,7 @@ if html_theme == "alabaster":
     html_sidebars = {"**": ["searchbox.html", "rulforge-navigation.html"]}
     html_css_files.insert(0, "catalog.css")
 else:
-    html_baseurl = os.environ.get("RULFORGE_DOCS_BASE_URL", "http://127.0.0.1:8765/")
+    html_baseurl = os.environ.get("RULFORGE_DOCS_BASE_URL", "https://i82egjur.github.io/RULForge/")
     html_theme_options = {
         "disable_seo": True, "search_backend": "sphinx", "nav_depth": str(navigation_depth),
         "accent_color": "#40677d", "show_toc": "true", "show_attribution": "false",
@@ -68,7 +69,9 @@ nitpick_ignore = [
         "Tensor", "torch.Tensor", "torch.LongTensor", "torch.nn.Module", "numpy.ndarray",
         "torch.device", "torch.nn.modules.module.Module", "torch.nn.utils.rnn.PackedSequence",
         "torch.optim.Optimizer",
-        "{'mean'", "'sum'", "'none'}", "default='mean'",
+        "{'mean'", "'sum'", "'none'}", "default='mean'", "collection", "{'population'", "'sample'}", "'max'}",
+        "{None", "'mean'", "'weights'}", "{'lrt'", "'fo'", "'rad'}",
+        "TrajectoryMetadata", "rulforge.data.trajectory_metadata.TrajectoryMetadata",
         "{'last'", "'hidden'", "'state'", "'sequence'}",
     )
 ]
@@ -168,6 +171,12 @@ def refresh_sidebar(app, env, added, changed, removed):
     return ()
 
 
+def remove_duplicate_viewport(app, pagename, templatename, context, doctree):
+    """Keep the viewport tag supplied by the Sphinx theme."""
+    context["metatags"] = re.sub(
+        r'<meta name="viewport"[^>]*>', "", context.get("metatags", ""))
+
+
 def setup(app):
     if html_theme == "lumina":
         # Lumina 2.19 registers sitemap handlers even with SEO disabled.
@@ -177,6 +186,7 @@ def setup(app):
             for listener in tuple(app.events.listeners[event]):
                 if listener.handler.__module__ == "sphinx_sitemap":
                     app.disconnect(listener.id)
+    app.connect("html-page-context", remove_duplicate_viewport, priority=900)
     app.connect("autodoc-process-docstring", format_docstrings)
     app.connect("autodoc-process-signature", preserve_constructor_annotations)
     app.connect("missing-reference", resolve_annotation)

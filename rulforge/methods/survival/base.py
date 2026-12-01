@@ -63,7 +63,6 @@ class SurvivalRUL:
         self._device = select_device(device)
         self._window_size = window_size
         self._trainer = None
-        self._test = None
 
     @property
     def network(self):
@@ -101,7 +100,7 @@ class SurvivalRUL:
         head.input_kind = kind or head.input_kind
         return EncodedRegressor(encoder, head, self._feature_extractor)
 
-    def fit(self, X, y, *, landmark=None, validation_data=None, test_data=None):
+    def fit(self, X, y, *, landmark=None, validation_data=None):
         """Fit survival parameters from observed durations and event status.
 
         Parameters
@@ -115,9 +114,9 @@ class SurvivalRUL:
         landmark : float, optional
             Select each asset's window ending at this common time. Required
             by cohort objectives when there are multiple landmarks.
-        validation_data, test_data : tuple, optional
-            Held-out (X, y) pairs with matching geometry. Asset identifiers
-            must be disjoint across all supplied splits.
+        validation_data : tuple, optional
+            Held-out (X, y) pair with matching geometry. Asset identifiers
+            must be disjoint from the training cohort.
 
         Returns
         -------
@@ -126,34 +125,29 @@ class SurvivalRUL:
             baseline from the training split.
         """
         train = survival_split(X, y, self._window_size, landmark)
-        splits = [None if data is None else survival_split(*data, self._window_size, landmark)
-                  for data in (validation_data, test_data)]
+        validation = None
         shape = tuple(train["x"].shape[1:])
-        seen = set(train["asset_id"])
-        for data in splits:
-            if data is None:
-                continue
-            ids = set(data["asset_id"])
-            if seen.intersection(ids):
-                raise ValueError("Asset IDs must be disjoint across train, validation and test")
-            if tuple(data["x"].shape[1:]) != shape:
-                raise ValueError("Window geometry must match across all splits")
-            seen.update(ids)
+        if validation_data is not None:
+            validation = survival_split(*validation_data, self._window_size, landmark)
+            if set(train["asset_id"]).intersection(validation["asset_id"]):
+                raise ValueError("Asset IDs must be disjoint across train and validation")
+            if tuple(validation["x"].shape[1:]) != shape:
+                raise ValueError("Window geometry must match across train and validation")
         seed_training(self._options["seed"])
         trainer = SurvivalTrainer(self._build(shape), self._kind, self._objective, self._options,
-                                  self._device, train, splits[0])
+                                  self._device, train, validation)
         trainer.fit()
-        self._trainer, self._test = trainer, splits[1]
+        self._trainer = trainer
         return self
 
-    def predict(self, X=None, y=None, *, terminal=False, landmark=None):
+    def predict(self, X, y=None, *, terminal=False, landmark=None):
         """Return point RUL and a survival distribution in original units.
 
         Parameters
         ----------
-        X : array-like or sequence of arrays, optional
+        X : array-like or sequence of arrays
             Windows with the fitted geometry, or raw histories if a window
-            size was supplied. Omitting X uses the stored test split.
+            size was supplied.
         y : SurvivalTarget or sequence of SurvivalTarget, optional
             Aligned observed durations and censoring metadata for evaluation.
         terminal : bool, optional
@@ -170,11 +164,7 @@ class SurvivalRUL:
         if self._trainer is None:
             raise RuntimeError("Call fit() or load_checkpoint() before predict()")
         data = None
-        if X is None:
-            if self._test is None or y is not None or terminal or landmark is not None:
-                raise ValueError("Supply prediction features or use test_data from fit()")
-            data = self._test
-        elif y is not None:
+        if y is not None:
             data = survival_split(X, y, self._window_size, landmark, terminal)
         if data is None:
             if landmark is not None:
@@ -195,6 +185,32 @@ class SurvivalRUL:
             result.update(y_true=data["duration"], censored=data["event"] == 0,
                           trajectory_ids=data["asset_id"], timestamps=data["landmark"])
         return result
+
+    def evaluate(self, X, y, *, terminal=False, landmark=None, metrics=None):
+        """Score residual survival predictions against observed outcomes.
+
+        Parameters
+        ----------
+        X : array-like or sequence of arrays
+            Evaluation trajectories with fitted window geometry.
+        y : SurvivalTarget or sequence of SurvivalTarget
+            Observed endpoint, event indicator and landmark times per asset.
+        terminal : bool, optional
+            Score each trajectory's final window.
+        landmark : float, optional
+            Select this common cohort landmark.
+        metrics : sequence of str or None, optional
+            Metric identifiers. None uses the evaluator defaults.
+
+        Returns
+        -------
+        dict
+            Evaluation report with values and applicability status.
+        """
+        from rulforge.evaluation import evaluate_predictions
+
+        return evaluate_predictions(
+            **self.predict(X, y, terminal=terminal, landmark=landmark), metrics=metrics)
 
     def save_checkpoint(self, path):
         """Save weights and fitted survival state.
@@ -233,5 +249,5 @@ class SurvivalRUL:
                                   self._options, self._device)
         trainer._restore_checkpoint(state)
         trainer.model.eval()
-        self._trainer, self._test = trainer, None
+        self._trainer = trainer
         return self

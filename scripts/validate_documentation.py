@@ -107,7 +107,7 @@ def html(site):
     expected = [
         (1, "getting-started/index.html"),
         *((2, f"getting-started/{name}.html")
-          for name in ("installation", "quickstart", "notebooks", "usage-examples")),
+          for name in ("installation", "quickstart", "notebooks", "usage-examples", "fd001", "api")),
         (1, "models/index.html"),
         *((2, f"models/{family}/index.html") for family in FAMILIES),
         (1, "components/index.html"),

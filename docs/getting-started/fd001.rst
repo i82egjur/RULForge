@@ -1,0 +1,32 @@
+C-MAPSS FD001 end to end
+========================
+
+Download NASA C-MAPSS FD001 and unpack the three official files
+``train_FD001.txt``, ``test_FD001.txt`` and ``RUL_FD001.txt``. From the
+checkout root, run the integration exercise.
+
+.. code-block:: bash
+
+   PYTHONPATH=. OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python docs/getting-started/examples/fd001.py /path/to/CMAPSS --method lstm
+
+The input format is ``X.shape = (N, T, C)``, where ``N`` is the number of
+sensor windows, ``T`` is the number of cycles per window, and ``C`` is the
+number of sensor channels. This example uses 30 cycles and 14 channels. Each
+asset contributes a separate float32 window array and a matching float32
+target vector measured in cycles from each window endpoint until failure.
+
+Training uses development assets 1–70, validation uses 71–90, and the SSL
+example reserves 91–100 as input-only assets. Sensor standardization uses
+training assets 1–70. Frames never cross asset boundaries. The script reads
+the official test files after fitting and predicts from features alone. The
+first observed row supplies left padding when a test history is shorter than
+30 cycles.
+
+Use ``--method gaussian`` for a conditional Gaussian with an LSTM backbone,
+``--method ae`` for reconstruction pretraining, or ``--method ssl`` for
+pairwise time-gap pretraining. The Gaussian run reports CRPS and interval
+metrics where available. Each choice uses seed 7 and one epoch per active
+stage. The scores are integration checks for this exact configuration.
+
+.. literalinclude:: examples/fd001.py
+   :language: python

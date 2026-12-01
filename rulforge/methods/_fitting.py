@@ -1,5 +1,7 @@
 """Shared fit and prediction interface for predefined methods."""
 
+from dataclasses import replace
+
 import numpy as np
 import torch
 from torch import nn
@@ -59,7 +61,7 @@ class _FittableModel:
         """Training and validation scores for completed epochs."""
         return [] if self._trainer is None else self._trainer.history
 
-    def fit(self, X, y=None, *, validation_data=None, test_data=None, unlabelled=None,
+    def fit(self, X, y=None, *, validation_data=None, unlabelled=None,
             censored=None):
         """Fit using aligned windows and remaining-life observations.
 
@@ -74,10 +76,10 @@ class _FittableModel:
         y : array-like or sequence of arrays, optional
             Aligned observed RUL at window endpoints or at raw sensor rows.
             See the model's input contract for step-wise targets and censoring.
-        validation_data, test_data : tuple, optional
-            Held-out (X, y) pairs. If validation is omitted, fit uses training
-            observations for the validation score. Supplying test data enables
-            prediction without passing X again.
+        validation_data : tuple, optional
+            Held-out (X, y) pair. Without it, validation scoring, early
+            stopping, best-weight selection and validation-driven scheduling
+            are disabled.
         unlabelled : array-like or sequence of arrays, optional
             Additional ordered sensor histories for models with an input-only
             training stream.
@@ -93,11 +95,11 @@ class _FittableModel:
         from rulforge.methods._assembly import make_trainer
 
         if isinstance(X, SensorPartitions):
-            if any(value is not None for value in (y, validation_data, test_data, unlabelled,
-                                                   censored)):
+            if any(value is not None for value in (y, validation_data, unlabelled, censored)):
                 raise TypeError("Supply split options through SensorPartitions when using that input")
-            partitions = X
-            test_available = True
+            # Legacy samplers allocate a prediction stream during assembly.
+            # Use validation for that stream and leave test data with the caller.
+            partitions = replace(X, test=X.validation, test_metadata=None)
         else:
             censored = censoring_masks(censored)
             sequence_targets = self._sequence_targets
@@ -114,11 +116,8 @@ class _FittableModel:
                 validation = tuple(zip(*observed))
             else:
                 validation = train
-            test_available = test_data is not None
-            test = validation if test_data is None else supervised_split(
-                *test_data, self._window_size, terminal_only=True, sequence_targets=sequence_targets)
             partitions = SensorPartitions(
-                train, validation, test,
+                train, validation, validation,
                 validation_labels_known=validation_data is not None or censored is not None,
                 pretraining=None if unlabelled is None else sensor_runs(unlabelled, self._window_size),
                 training_censored=censored, shared_validation_runs=False)
@@ -143,6 +142,7 @@ class _FittableModel:
             trainer = make_trainer(self._preset, config, partitions, self._device, extractor, self._seed,
                                    initialize_network=self._initialize_network, stages=self._stages,
                                    trainer_class=self._trainer_class, forecast=self._forecast_split)
+            trainer._has_validation = isinstance(X, SensorPartitions) or validation_data is not None
             trainer.fit()
         except Exception:
             for parameter in trainable:
@@ -150,7 +150,6 @@ class _FittableModel:
             raise
         self._stage_frozen = tuple(parameter for parameter in trainable if not parameter.requires_grad)
         self._trainer = trainer
-        self._test_available = test_available
         self._shape = shape
         return self
 
@@ -166,14 +165,13 @@ class _FittableModel:
             config["ensemble"] = dict(config["ensemble"], seed=self._seed)
         return config
 
-    def predict(self, X=None, y=None, *, terminal=False):
+    def predict(self, X, y=None, *, terminal=False):
         """Return forecasts in the original RUL units.
 
         Parameters
         ----------
-        X : array-like or sequence of arrays, optional
+        X : array-like or sequence of arrays
             Model inputs with the same window and channel geometry as fit.
-            Omit X to predict on an explicitly stored test split.
         y : array-like or sequence of arrays, optional
             Aligned observed targets used for evaluation, not prediction.
         terminal : bool, optional
@@ -189,10 +187,6 @@ class _FittableModel:
         """
         if self._trainer is None:
             raise RuntimeError("Call fit() before predict()")
-        if X is None:
-            if y is not None or terminal or not self._test_available:
-                raise ValueError("Supply prediction features or provide test_data to fit()")
-            return self._trainer.predict()
         if y is None:
             runs = sensor_runs(X, self._window_size)
             targets = [np.zeros(len(run), dtype=np.float32) for run in runs]
@@ -209,6 +203,29 @@ class _FittableModel:
             for event in result.get("auxiliary", {}).values():
                 event.pop("y_true", None)
         return result
+
+    def evaluate(self, X, y, *, terminal=False, metrics=None):
+        """Score observed RUL against predictions on supplied windows.
+
+        Parameters
+        ----------
+        X : array-like or sequence of arrays
+            Evaluation inputs with fitted window geometry.
+        y : array-like or sequence of arrays
+            Observed RUL in original dataset units.
+        terminal : bool, optional
+            Score each trajectory's final window.
+        metrics : sequence of str or None, optional
+            Metric identifiers. None uses the evaluator defaults.
+
+        Returns
+        -------
+        dict
+            Evaluation report with values and applicability status.
+        """
+        from rulforge.evaluation import evaluate_predictions
+
+        return evaluate_predictions(**self.predict(X, y, terminal=terminal), metrics=metrics)
 
     def _prediction_data(self, trainer, runs, targets):
         return prediction_loader(trainer.hyperparameters, runs, targets, label_scale(trainer.loaders.scale))
@@ -281,7 +298,6 @@ class _FittableModel:
                         setattr(trainer.loaders, field, (context["references"], *split[1:]))
         if self._trainer is None:
             self._shape = tuple(context["shape"])
-            self._test_available = False
         self._trainer = trainer
         return self
 

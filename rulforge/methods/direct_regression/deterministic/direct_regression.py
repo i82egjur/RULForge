@@ -34,7 +34,7 @@ _ARCHITECTURES = {
 }
 _SELECTIONS = {name.casefold(): name for name in _ARCHITECTURES}
 _SELECTIONS.update({network.__name__.casefold(): name for name, network in _ARCHITECTURES.items()})
-_SELECTIONS.update(cnnrul="vae", recurrentrul="lstm", encoderdecoder="attention", gcu_transformer="transformer")
+_SELECTIONS.update(cnn="vae", cnnrul="vae", recurrentrul="lstm", encoderdecoder="attention", gcu_transformer="transformer")
 
 
 class DirectRegression(_FittableModel):

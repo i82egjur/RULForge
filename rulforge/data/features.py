@@ -42,11 +42,11 @@ class FeatureExtractor(nn.Module):
         Positive raw sample count per patch. None resolves to 64. Default is
         ``None``.
     sampling_rate : float or None
-        Positive sampling frequency in Hz. None resolves to 25600 Hz. Default
-        is ``None``.
+        Positive sampling frequency in Hz. Required for features using
+        physical frequency coordinates. Default is ``None``.
     band : sequence of float or None
-        Two increasing passband edges in Hz below Nyquist. None resolves to
-        (100, 1000). Default is ``None``.
+        Two increasing passband edges in Hz below Nyquist. Required for
+        band_energy_ratio. Default is ``None``.
     ema_alpha : float or None
         Coefficient in [0, 1] for cumulative features. None resolves to 0.3.
         Default is ``None``.
@@ -90,11 +90,11 @@ class FeatureExtractor(nn.Module):
             Positive raw sample count per patch. None resolves to 64. Default is
             ``None``.
         sampling_rate : float or None
-            Positive sampling frequency in Hz. None resolves to 25600 Hz. Default
-            is ``None``.
+            Positive sampling frequency in Hz. Required for features using
+            physical frequency coordinates. Default is ``None``.
         band : sequence of float or None
-            Two increasing passband edges in Hz below Nyquist. None resolves to
-            (100, 1000). Default is ``None``.
+            Two increasing passband edges in Hz below Nyquist. Required for
+            band_energy_ratio. Default is ``None``.
         ema_alpha : float or None
             Coefficient in [0, 1] for cumulative features. None resolves to 0.3.
             Default is ``None``.
@@ -125,8 +125,8 @@ class FeatureExtractor(nn.Module):
                        spectral_interval=spectral_interval, spectral_band_width=spectral_band_width)
         self.rul_config = feature_config({key: value for key, value in options.items() if value is not None})
         features = self.rul_config["features"]
-        patch_size, sampling_rate = self.rul_config["patch_size"], self.rul_config["sampling_rate"]
-        band, ema_alpha = self.rul_config["band"], self.rul_config["ema_alpha"]
+        patch_size, ema_alpha = self.rul_config["patch_size"], self.rul_config["ema_alpha"]
+        self.rul_config.update(sampling_rate=sampling_rate, band=band)
         stft_frame = self.rul_config["stft_frame"]
         spectral_interval = self.rul_config["spectral_interval"]
         spectral_band_width = self.rul_config["spectral_band_width"]
@@ -140,15 +140,22 @@ class FeatureExtractor(nn.Module):
             raise ValueError("Unknown features: {}".format(", ".join(sorted(unknown))))
         if not isinstance(patch_size, int) or patch_size < 1:
             raise ValueError("patch_size must be a positive integer")
-        if not math.isfinite(sampling_rate) or sampling_rate <= 0 or not 0 <= ema_alpha <= 1:
-            raise ValueError("Use a positive finite sampling rate and an EMA alpha in [0, 1]")
+        self._names = tuple(self._base_name(name) for name in self.features)
+        frequency_features = {"spectral_centroid", "peak_frequency", "power_mean_frequency",
+                              "power_median_frequency", "occupied_bandwidth",
+                              "max_amplitude_frequency", "band_energy_ratio"}
+        if sampling_rate is None and frequency_features.intersection(self._names):
+            raise ValueError("Supply sampling_rate in Hz for physical frequency features")
+        if sampling_rate is not None and (not math.isfinite(sampling_rate) or sampling_rate <= 0):
+            raise ValueError("sampling_rate must be positive and finite")
+        if not 0 <= ema_alpha <= 1:
+            raise ValueError("ema_alpha must be in [0, 1]")
         self.patch_size = patch_size
         self.sampling_rate = sampling_rate
         self.ema_alpha = ema_alpha
         self.stft_frame = stft_frame
         self.spectral_interval = spectral_interval
         self.spectral_band_width = spectral_band_width
-        self._names = tuple(self._base_name(name) for name in self.features)
         self._cumulative = any(name != base for name, base in zip(self.features, self._names))
         widths = {name: 1 for name in _SCALARS}
         if "stft_magnitude" in self._names:
@@ -259,7 +266,7 @@ class FeatureExtractor(nn.Module):
         from scipy.signal import butter, lfilter, lfilter_zi
 
         nyquist = self.sampling_rate / 2
-        if not 0 < band[0] < band[1] < nyquist:
+        if band is None or len(band) != 2 or not 0 < band[0] < band[1] < nyquist:
             raise ValueError("Band edges must be increasing and below Nyquist")
         b, a = butter(4, [band[0] / nyquist, band[1] / nyquist], btype="band")
         self.filter_pad = 3 * max(len(a), len(b))

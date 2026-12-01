@@ -138,13 +138,13 @@ def validate(name, specification, censor, data_path, directory, device):
     options = dict(epochs=1, batch_size=8, lr=.003, seed=SEED, device=device, encoder=small_lstm())
     options.update(options_factory())
     model = constructor(**options)
-    model.fit(*train, landmark=LANDMARK, validation_data=validation, test_data=test)
+    model.fit(*train, landmark=LANDMARK, validation_data=validation)
     assert np.isfinite(model.history[-1]["train_loss"])
     assert np.isfinite(model.history[-1]["max_abs_gradient"]) and model.history[-1]["max_abs_gradient"] > 0.
     with torch.no_grad():
         output = model.network(torch.from_numpy(test[0][0]).to(device))
         assert output.dim() == 2 and output.size(0) == 1 and torch.isfinite(output).all().item()
-    observed = model.predict()
+    observed = model.predict(*test, landmark=LANDMARK)
     forecast = model.predict(*truth)
     grid = assert_prediction(forecast["distribution"])
     effective = dict(metrics=METRICS, dataset="FD001", random_seed=SEED, model_name=name)

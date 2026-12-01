@@ -54,3 +54,7 @@ venv/
 
 !/reports/docs_contextual.md
 !/reports/docs_flat_navigation.md
+
+# Local distribution builds
+/build/
+/dist/

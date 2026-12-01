@@ -1,5 +1,7 @@
 """Shared RUL training lifecycle and model state."""
 
+from dataclasses import replace
+
 import torch
 from ..data import SensorPartitions
 from ..evaluation import evaluate_predictions
@@ -52,6 +54,7 @@ class BaseTrainer:
         self.history = []
         self._stage_state = {}
         self._seeded = False
+        self._has_validation = True
         self.loaders = None
 
     def _prepare_loss(self, loss):
@@ -71,6 +74,9 @@ class BaseTrainer:
         if not self._seeded:
             seed_training(self.random_seed)
             self._seeded = True
+        if not self._has_validation:
+            stages = (replace(stage, validate=None, patience=None, stopping_policy=None,
+                              restore_best=False) for stage in stages)
         fit_stages(stages, self.device, self.history, self._training_step)
         return self.model
 

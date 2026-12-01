@@ -71,7 +71,8 @@ def fit_stage(stage, device, history, step):
         LOGGER.info("%s epoch %d: training %.6f, validation %s", stage.name, epoch, mean_loss, score)
         if scheduler is not None and (stage.schedule_before_stop or not best.should_stop):
             if isinstance(scheduler, torch.optim.lr_scheduler.ReduceLROnPlateau):
-                scheduler.step(score)
+                if score is not None:
+                    scheduler.step(score)
             else:
                 scheduler.step()
         if best.should_stop or (stage.stopping_policy and stage.stopping_policy(score)):

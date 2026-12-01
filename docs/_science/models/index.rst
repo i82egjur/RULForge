@@ -47,10 +47,9 @@ windowing. Use ``SensorPartitions`` when supplying explicit split metadata.
 .. dropdown:: Advanced configuration
 
    ``validation_data=(X_val, y_val)`` provides a separate validation split.
-   When omitted, the fit uses the training observations for validation.
-   ``test_data=(X_test, y_test)`` stores a test split for ``predict()``.
-   For independent prediction, call ``predict(X_test)`` or
-   ``predict(X_test, y_test)``. Use ``terminal=True`` to score the last
+   When omitted, validation-driven selection and scheduling are disabled.
+   Call ``predict(X_test)`` for inference and ``evaluate(X_test, y_test)``
+   for scoring. Use ``terminal=True`` to score the last
    window of each supplied trajectory.
 
 SAM-SVAE accepts targets at every step of a pre-windowed sequence,

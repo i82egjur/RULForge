@@ -50,8 +50,9 @@ For prewindowed input, align one landmark with each window endpoint.
 
 Use unique asset identifiers across training, validation and test, including
 when ID numbers restart in different source files. Pass
-``validation_data=(X_val, y_val)`` or ``test_data=(X_test, y_test)`` to ``fit``
-to have the method verify disjoint IDs. ``predict(X)`` takes features alone.
+``validation_data=(X_val, y_val)`` to ``fit`` to have the method verify
+training and validation IDs. Supply test outcomes separately to
+``evaluate(X_test, y_test)``. ``predict(X)`` takes features alone.
 For raw trajectories at a common landmark, pass aligned targets and the
 landmark to select the correct window, or pass only the preselected windows.
 
@@ -169,9 +170,7 @@ Scientific references
 * `Dhada et al., Weibull recurrent neural networks (2023) <https://doi.org/10.1007/s00521-022-07667-7>`_
 * `Gerds and Schumacher, IPCW Brier estimation (2006) <https://doi.org/10.1002/bimj.200610301>`_
 
-The implementations were written from the mathematical formulations. Source
-revisions, license findings and protocol deviations are recorded in
-``reports/survival_rul_integration/SOURCE_AUDIT.md``.
+The implementations follow the mathematical formulations cited above.
 
 
 Survival targets
