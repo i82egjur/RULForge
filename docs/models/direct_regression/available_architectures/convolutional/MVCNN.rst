@@ -5,31 +5,11 @@
 MVCNN
 =====
 
-Public import: ``from rulforge.components.direct_regression.architectures.convolutional import MVCNN``
+Public import. ``from rulforge.components.direct_regression.architectures.convolutional import MVCNN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/convolutional/mvcnn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/convolutional/MVCNN.rst
-
-Component References
---------------------
-
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`multiview_cnn </components/encoders/convolutional/multiview_cnn>`
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`MAELoss </components/losses/regression/MAELoss>`
 
 Selection requirements
 ----------------------

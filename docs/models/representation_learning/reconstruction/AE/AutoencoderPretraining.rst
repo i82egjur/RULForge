@@ -5,9 +5,18 @@
 AutoencoderPretraining
 ======================
 
-Public import: ``from rulforge.components.representation_learning.reconstruction.cnn_autoencoder import AutoencoderPretraining``
+Public import. ``from rulforge.components.representation_learning.reconstruction.cnn_autoencoder import AutoencoderPretraining``
 
 :download:`Implementation source </../rulforge/components/representation_learning/reconstruction/cnn_autoencoder.py>`
+
+.. include:: /_science/models/representation_learning/reconstruction/AE/AutoencoderPretraining.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** reconstruction through a configured bottleneck.
 
 API
 ---

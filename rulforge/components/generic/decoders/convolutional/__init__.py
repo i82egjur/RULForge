@@ -1,2 +1,4 @@
 """Convolutional components."""
-from rulforge.components.generic.decoders.convolutional.cnn import Decoder
+from rulforge.components.generic.decoders.convolutional.cnn import TemporalConvDecoder
+
+Decoder = TemporalConvDecoder

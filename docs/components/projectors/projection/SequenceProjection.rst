@@ -5,11 +5,18 @@
 SequenceProjection
 ==================
 
-Public import: ``from rulforge.components.generic.layers import SequenceProjection``
+Public import. ``from rulforge.components.generic.layers import SequenceProjection``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/sequence.py>`
 
 .. include:: /_science/components/projectors/projection/SequenceProjection.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
 
 Configuration
 -------------

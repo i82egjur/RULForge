@@ -5,11 +5,30 @@
 GRUEncoder
 ==========
 
-Public import: ``from rulforge.components import GRUEncoder``
+Public import. ``from rulforge.components import GRUEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/recurrent/gru_layer.py>`
 
 .. include:: /_science/components/encoders/recurrent/GRUEncoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``gru``
+     - Sensor windows (B, T, C)
+     - ``gru_state``
+     - (B, T, D) and (layers × directions, B, H)
 
 Configuration
 -------------
@@ -20,4 +39,4 @@ API
 ---
 
 .. autoclass:: rulforge.components.GRUEncoder
-   :members: terminal
+   :members: encode_features, forward, terminal

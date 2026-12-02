@@ -9,7 +9,3 @@ based on the data and prediction task you are working with.
 
    installation
    quickstart
-   notebooks
-   usage-examples
-   fd001
-   api

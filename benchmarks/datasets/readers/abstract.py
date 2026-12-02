@@ -112,6 +112,17 @@ class AbstractReader(metaclass=abc.ABCMeta):
         self.percent_fail_runs = percent_fail_runs
         self.truncate_degraded_only = truncate_degraded_only
 
+    @staticmethod
+    def _validate_run_splits(splits):
+        seen = {}
+        for split, runs in splits.items():
+            for run in runs:
+                if run in seen:
+                    raise ValueError(
+                        "Asset {!r} occurs more than once in reader splits {!r} and {!r}"
+                        .format(run, seen[run], split))
+                seen[run] = split
+
     @property
     def hparams(self):
         """All information logged by the data modules as hyperparameters in PyTorch

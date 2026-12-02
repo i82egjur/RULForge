@@ -39,6 +39,7 @@ for selection rules.
        regressor=MLPHead(8, (4,)),
        **options,
    ).fit(X, y)
+   assert composed.predict(X, terminal=True)["y_pred"].shape == (2,)
 
 Training and prediction
 -----------------------
@@ -54,8 +55,8 @@ constructor. Point forecasts provide ``y_pred`` in the original target
 units. The :ref:`evaluation example <evaluate-models>` shows how to
 score predictions with aligned targets.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default composition.** :ref:`StackedLSTM <api-StackedLSTM>` (``stacked_lstm``) with its original
   readout, :ref:`MLPHead <api-MLPHead>` (``mlp``), squared-error training and RMSE validation.

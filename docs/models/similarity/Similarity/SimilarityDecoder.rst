@@ -5,11 +5,23 @@
 SimilarityDecoder
 =================
 
-Public import: ``from rulforge.components.similarity.autoencoders.decoder import SimilarityDecoder``
+Public import. ``from rulforge.components.similarity.autoencoders.decoder import SimilarityDecoder``
 
 :download:`Implementation source </../rulforge/components/similarity/autoencoders/decoder.py>`
 
 .. include:: /_science/models/similarity/Similarity/SimilarityDecoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** Similarity alignment and masked trajectory matching.
+
+Configured methods
+------------------
+
+:doc:`Similarity </models/similarity/Similarity>`.
 
 Configuration
 -------------

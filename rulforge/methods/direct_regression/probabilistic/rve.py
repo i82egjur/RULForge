@@ -18,7 +18,64 @@ from rulforge.components.representation_learning.generative.recurrent.recurrent_
 
 
 class RVE(_FittableModel):
-    """Recurrent variational encoder with empirical predictive RUL draws."""
+    """Recurrent variational encoder with empirical predictive RUL draws.
+
+    Parameters
+    ----------
+    evaluation_batch_size : int or None
+        Batch size for scoring or prediction.
+    early_stopping : int or None
+        Patience for validation-driven early stopping, measured in epochs.
+    kl_weight : float or None
+        Weight on the latent Gaussian Kullback–Leibler penalty.
+    max_grad_norm : float or None
+        Maximum gradient norm used for gradient clipping.
+    hidden_dim : int or None
+        Hidden width of the default network.
+    latent_dim : int or None
+        Dimension of the learned latent representation.
+    readout_hidden_dim : int or None
+        Hidden width of the recurrent estimator's default RUL readout.
+    exponential_smoothing : bool or None
+        Apply exponential smoothing separately within each input window.
+    smoothing_span : int or None
+        Span of exponential smoothing in time steps within each sensor
+        window.
+    draws : int or None
+        Number of stochastic forward draws used for each prediction.
+    optimizer_betas : sequence of float or None
+        First- and second-moment decay coefficients for Adam.
+    optimizer_eps : float or None
+        Small denominator stabilizer in Adam.
+    epochs : int or None
+        Maximum number of supervised training epochs.
+    batch_size : int or None
+        Maximum number of observations in a training mini-batch.
+    learning_rate : float or None
+        Learning rate for the primary training stage.
+    lr : float or None, optional
+        Historical spelling of learning_rate for existing callers.
+    seed : int
+        Random seed for initialization and fitting.
+    device : str or torch.device or None
+        PyTorch device used for training and prediction. None uses the
+        library's device selection.
+    window_size : int or None
+        Number of time steps in each window created from raw trajectories.
+    feature_extractor : FeatureExtractor or None
+        Sensor feature transformation applied to each window before learned
+        encoding.
+    backbone : str or torch.nn.Module or None
+        Built-in encoder selection or initialized network providing features
+        to the prediction readout.
+    projector : str, torch.nn.Module, or sequence
+        Built-in selection, initialized transformation or ordered stages
+        that convert encoder output to the representation used by this
+        method.
+    regressor : str or torch.nn.Module
+        Built-in selection or initialized prediction head that consumes the
+        method's representation.
+    """
 
     _preset = "rve"
 
@@ -45,10 +102,10 @@ class RVE(_FittableModel):
     def __init__(self, *, evaluation_batch_size=None, early_stopping=None, kl_weight=None, max_grad_norm=None,
                  hidden_dim=None, latent_dim=None, readout_hidden_dim=None, exponential_smoothing=None,
                  smoothing_span=None, draws=None, optimizer_betas=None, optimizer_eps=None, epochs=None,
-                 batch_size=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None,
+                 batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None,
                  backbone=None, projector="original", regressor="original"):
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=backbone, projector=projector,
             regressor=regressor,

@@ -11,40 +11,35 @@ Similarity
    * - :doc:`Similarity </models/similarity/Similarity>`
      - Predict RUL by matching learned health trajectories.
 
-Associated Components
----------------------
-
-See each method for the supported roles and input and output contracts.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Available architectures
+-----------------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Regressors
-     - :doc:`linear </components/regressors/deterministic/linear>`
+   * - Architecture
+     - Description
+     - Configuration
+   * - :doc:`LSTMAutoencoder </models/similarity/Similarity/LSTMAutoencoder>`
+     - Encode sensor sequences into scalar HI sequences and reconstruct them.
+     - ``lstm_autoencoder``
+   * - :doc:`SMSAE </models/similarity/Similarity/SMSAE>`
+     - Learn a supervised health indicator with a self-attention autoencoder.
+     - ``smsae``
 
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+Refer to each estimator's composition for its configured architecture, objectives and inference. The :doc:`component catalogue </components/index>` describes the functional roles.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
+   * - Component role
+     - Examples from configured methods
    * - Encoders
      - :doc:`SimilarityEncoder </models/similarity/Similarity/SimilarityEncoder>`
+   * - Regressors
+     - :doc:`linear </components/regressors/deterministic/linear>`
    * - Decoders
      - :doc:`SimilarityDecoder </models/similarity/Similarity/SimilarityDecoder>`
-   * - Layers
-     - :doc:`LSTMAutoencoder </models/similarity/Similarity/LSTMAutoencoder>`, :doc:`SMSAE </models/similarity/Similarity/SMSAE>`
-   * - Losses
-     - :doc:`similarity_reconstruction </models/similarity/Similarity/similarity_reconstruction>`
-   * - Inference Strategies
-     - :doc:`predict_health_indicator </models/similarity/Similarity/predict_health_indicator>`, :doc:`TrajectorySimilarity </models/similarity/Similarity/TrajectorySimilarity>`
 
 .. toctree::
    :hidden:

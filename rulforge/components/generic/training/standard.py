@@ -19,6 +19,19 @@ class Standard:
     `scheduler`, when supplied, builds a native scheduler for that optimizer.
     Set `clip` for gradient clipping by norm or by value (`clip_kind="value"`).
     `skip_singletons` skips batches with one observation.
+
+    Parameters
+    ----------
+    factory : callable
+        Build an optimizer from the trainable parameters.
+    scheduler : callable or None
+        Build a scheduler from the optimizer.
+    clip : float or None
+        Maximum gradient magnitude under the selected clipping mode.
+    skip_singletons : bool
+        Skip updates from batches with one observation.
+    clip_kind : str
+        Choose norm clipping with ``norm`` or elementwise clipping with ``value``.
     """
     def __init__(self, factory, scheduler=None, clip=None, skip_singletons=False, clip_kind="norm"):
         self.factory = factory
@@ -28,13 +41,54 @@ class Standard:
         self.skip_singletons = skip_singletons
 
     def configure(self, parameters):
+        """Build the optimizer and its optional learning-rate schedule.
+
+        Parameters
+        ----------
+        parameters : iterable
+            Trainable parameters or PyTorch optimizer parameter groups.
+
+        Returns
+        -------
+        tuple
+            Optimizer and scheduler, with None when scheduling is disabled.
+        """
         optimizer = self.factory(parameters)
         return optimizer, self.scheduler(optimizer) if self.scheduler is not None else None
 
     def accept_batch(self, batch):
+        """Check whether the leading observation axis is suitable for training.
+
+        Parameters
+        ----------
+        batch : sequence
+            Batch inputs followed by any targets or metadata, with observations
+            along the first axis of the input tensor.
+
+        Returns
+        -------
+        bool
+            False for one observation when singleton batches are disabled.
+        """
         return not self.skip_singletons or len(batch[0]) != 1
 
     def update(self, optimizer, objective, parameters):
+        """Backpropagate and take one optimizer step.
+
+        Parameters
+        ----------
+        optimizer : torch.optim.Optimizer
+            Optimizer whose parameters receive the update.
+        objective : callable
+            Zero-argument callable returning a finite scalar loss tensor.
+        parameters : iterable
+            Parameters selected for gradient clipping if clipping is enabled.
+
+        Returns
+        -------
+        float
+            Scalar loss before the parameter update.
+        """
         def clip_gradients():
             if self.clip_kind == "value":
                 for parameter in parameters:

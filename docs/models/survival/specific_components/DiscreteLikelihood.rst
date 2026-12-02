@@ -5,11 +5,23 @@
 DiscreteLikelihood
 ==================
 
-Public import: ``from rulforge.components.survival.losses import DiscreteLikelihood``
+Public import. ``from rulforge.components.survival.losses import DiscreteLikelihood``
 
 :download:`Implementation source </../rulforge/components/survival/losses/discrete.py>`
 
 .. include:: /_science/models/survival/specific_components/DiscreteLikelihood.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** survival likelihood or residual-life distribution.
+
+Configured methods
+------------------
+
+:doc:`DeepHit </models/survival/DeepHit>`.
 
 Configuration
 -------------

@@ -112,8 +112,8 @@ Notes and limitations
 
 The archived Chen et al. (2024) attribution lacks a resolved bibliographic record.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** Labelled and unlabelled :ref:`DenseVariationalEncoder <api-DenseVariationalEncoder>` branches
   use ``feature_sequence_mlp``, :ref:`MLPDecoder <api-MLPDecoder>` uses ``variational_mlp``,

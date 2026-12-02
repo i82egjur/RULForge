@@ -5,35 +5,48 @@ Probabilistic
 
 Predict RUL distributions and quantify uncertainty.
 
+.. include:: /_science/models/direct_regression/probabilistic/index.rst
+
 .. list-table::
    :header-rows: 1
 
    * - Name
      - Description
-   * - :doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`
-     - Fit separately seeded Gaussian predictors.
-   * - :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`
-     - Fit a Flipout weight posterior and predict Gaussian mixtures.
-   * - :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`
-     - Learn conditional Gaussian location and scale.
-   * - :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`
-     - Fit a Gaussian weight posterior using local reparameterization.
-   * - :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`
-     - Integrate multiple conditional Gaussians sampled with dropout.
-   * - :doc:`RVE </models/direct_regression/probabilistic/RVE>`
-     - Recurrent variational encoder with empirical predictive RUL draws.
-   * - :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
-     - Fit a radial weight posterior and integrate sampled conditional forecasts.
-
-.. include:: /_science/models/direct_regression/probabilistic/index.rst
+   * - :doc:`Conditional Gaussian regression </models/direct_regression/probabilistic/conditional_gaussian>`
+     - A network predicts the location and scale of a Gaussian for each input.
+   * - :doc:`Stochastic inference </models/direct_regression/probabilistic/stochastic_inference>`
+     - Prediction repeats a dropout-enabled network to form a distribution over forecasts.
+   * - :doc:`Ensembles </models/direct_regression/probabilistic/ensembles>`
+     - Independently fitted members contribute equally weighted conditional forecasts.
+   * - :doc:`Bayesian weights </models/direct_regression/probabilistic/bayesian_weights>`
+     - A variational weight posterior drives repeated forecasts. The methods differ in posterior sampling and gradient estimators.
+   * - :doc:`Latent variables </models/direct_regression/probabilistic/latent_variables>`
+     - An inferred distribution over latent window features drives empirical RUL draws.
 
 .. toctree::
    :hidden:
 
-   /models/direct_regression/probabilistic/DeepEnsembleRegression
-   /models/direct_regression/probabilistic/FlipoutRegression
-   /models/direct_regression/probabilistic/HeteroscedasticRegression
-   /models/direct_regression/probabilistic/LocalReparameterizationRegression
-   /models/direct_regression/probabilistic/MCDropoutRegression
-   /models/direct_regression/probabilistic/RVE
-   /models/direct_regression/probabilistic/RadialVariationalRegression
+   /models/direct_regression/probabilistic/conditional_gaussian
+   /models/direct_regression/probabilistic/stochastic_inference
+   /models/direct_regression/probabilistic/ensembles
+   /models/direct_regression/probabilistic/bayesian_weights
+   /models/direct_regression/probabilistic/latent_variables
+
+
+Available architectures
+-----------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Architecture
+     - Description
+     - Configuration
+   * - :doc:`GaussianRUL </models/direct_regression/specific_components/GaussianRUL>`
+     - Compose a vector encoder and conditional Gaussian regressor.
+     - Method configuration
+
+.. toctree::
+   :hidden:
+
+   /models/direct_regression/specific_components/GaussianRUL

@@ -5,9 +5,18 @@
 SMSAE
 =====
 
-Public import: ``from rulforge.components import SMSAE``
+Public import. ``from rulforge.components import SMSAE``
 
 :download:`Implementation source </../rulforge/components/similarity/autoencoders/attention.py>`
+
+.. include:: /_science/models/similarity/Similarity/SMSAE.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** masked scalar health trajectory.
 
 API
 ---

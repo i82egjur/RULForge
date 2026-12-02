@@ -58,3 +58,23 @@ venv/
 # Local distribution builds
 /build/
 /dist/
+
+# Release integration evidence
+!/reports/BASELINE.md
+!/reports/PROGRESS.md
+!/reports/BRANCH_COMPARISON.md
+!/reports/TASK_LEDGER.csv
+!/reports/COMPONENT_INVENTORY.csv
+!/reports/COMPONENT_DEPENDENCIES.csv
+!/reports/COMPATIBILITY_MATRIX.csv
+!/reports/ARCHITECTURE_CATALOG.csv
+!/reports/API_CHANGES.md
+!/reports/CONSOLIDATION_REPORT.md
+!/reports/SCIENTIFIC_EQUIVALENCE.md
+!/reports/REGRESSION_RESULTS.csv
+!/reports/DOCSTRING_AUDIT.csv
+!/reports/LICENSE_AUDIT.csv
+!/reports/THIRD_PARTY_REVIEW.md
+!/reports/PACKAGING_REPORT.md
+!/reports/RELEASE_READINESS.md
+!/reports/FINAL_REPORT.md

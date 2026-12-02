@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import platform
-import subprocess
+import os
 from time import perf_counter
 
 import numpy as np
@@ -92,7 +92,7 @@ def main():
                 if args.epochs == args.pretrain_epochs == 1 else "FD001 configured run")
     print(json.dumps(dict(
         protocol=protocol, method=args.method, seed=args.seed,
-        commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        commit=os.getenv("RULFORGE_SOURCE_SHA"),
         numpy=np.__version__, label_units="cycles",
         device=args.device, hardware=platform.machine() if args.device == "cpu" else
         torch.cuda.get_device_name(torch.cuda.current_device()),

@@ -13,7 +13,81 @@ from .._conditional_plan import conditional_plan
 
 
 class CVAE(_FittableModel):
-    """Conditional variational representation transfer with a recurrent point readout."""
+    """Conditional variational representation transfer with a recurrent point readout.
+
+    Parameters
+    ----------
+    evaluation_batch_size : int or None
+        Batch size for scoring or prediction.
+    weight_decay : float or None
+        Optimizer weight decay coefficient.
+    early_stopping : int or None
+        Patience for validation-driven early stopping, measured in epochs.
+    hidden_dim : int or None
+        Hidden width of the default network.
+    pretrain_epochs : int or None
+        Maximum number of epochs in the representation or initialization
+        stage.
+    pretrain_patience : int or None
+        Number of epochs without validation improvement before stopping
+        pretraining.
+    beta : float or None
+        Weight on the variational KL term.
+    latent_dim : int or None
+        Dimension of the learned latent representation.
+    encoder_hidden_dim : int or None
+        Hidden width of the default recurrent encoder.
+    feature_dim : int or None
+        Width of the input features used by the default variational
+        architecture.
+    decoder_dims : sequence of int or None
+        Widths of the dense layers of the default decoder.
+    dropout : float or None
+        Dropout probability in the default network.
+    prediction_input : str or None
+        Select the latent statistic supplied to the recurrent prediction
+        head.
+    decoder_hidden_dim : int or None
+        Hidden width of the default recurrent decoder.
+    rul_hidden_dim : int or None
+        Hidden width of the recurrent RUL readout.
+    rul_dense_dim : int or None
+        Width of the dense stage of the RUL readout.
+    epochs : int or None
+        Maximum number of supervised training epochs.
+    batch_size : int or None
+        Maximum number of observations in a training mini-batch.
+    learning_rate : float or None
+        Learning rate for the primary training stage.
+    lr : float or None, optional
+        Historical spelling of learning_rate for existing callers.
+    seed : int
+        Random seed for initialization and fitting.
+    device : str or torch.device or None
+        PyTorch device used for training and prediction. None uses the
+        library's device selection.
+    window_size : int or None
+        Number of time steps in each window created from raw trajectories.
+    feature_extractor : FeatureExtractor or None
+        Sensor feature transformation applied to each window before learned
+        encoding.
+    encoder : str or torch.nn.Module
+        Built-in selection or initialized encoder with the output contract
+        specified for this estimator.
+    projector : str, torch.nn.Module, or sequence
+        Built-in selection, initialized transformation or ordered stages
+        that convert encoder output to the representation used by this
+        method.
+    regressor : str or torch.nn.Module
+        Built-in selection or initialized prediction head that consumes the
+        method's representation.
+    decoder : str or torch.nn.Module
+        Built-in selection or initialized decoder satisfying the method's
+        reconstruction or generation contract.
+    fine_tuning : callable or None
+        Selects the neural parameters to optimize during supervised fine-
+        tuning.
+    """
 
     _stages = staticmethod(conditional_plan)
 
@@ -23,7 +97,7 @@ class CVAE(_FittableModel):
                  pretrain_epochs=None, pretrain_patience=None, beta=None, latent_dim=None,
                  encoder_hidden_dim=None, feature_dim=None, decoder_dims=None, dropout=None,
                  prediction_input=None, decoder_hidden_dim=None, rul_hidden_dim=None, rul_dense_dim=None,
-                 epochs=None, batch_size=None, lr=None, seed=0, device=None, window_size=None,
+                 epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None,
                  feature_extractor=None, encoder="original", projector="original", regressor="original",
                  decoder="original", fine_tuning=None):
         if fine_tuning is not None and fine_tuning not in ("joint", "frozen") and not callable(fine_tuning):
@@ -32,7 +106,7 @@ class CVAE(_FittableModel):
         if decoder is None:
             raise ValueError("CVAE requires a sensor decoder for variational pretraining")
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             regressor=regressor, decoder=decoder,

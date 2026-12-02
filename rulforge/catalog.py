@@ -1,5 +1,7 @@
 """Public discovery for independently selectable RULForge components."""
 from rulforge.components._catalog import architecture_catalog
+from rulforge.components._reconstruction import reconstruction_architectures
+from rulforge.components._reuse import reuse_metadata
 from rulforge.evaluation.catalog import metric_catalog
 from rulforge.components._loss_catalog import objective_catalog, objective_names
 from rulforge.methods._protocols import PROTOCOLS
@@ -23,12 +25,24 @@ def available_training_protocols(*, modular_only=False):
 
 
 def available_pretraining_losses():
-    """List registered preparation and representation objectives."""
+    """List registered preparation and representation objectives.
+
+    Returns
+    -------
+    tuple of str
+        Names of objectives available for pretraining.
+    """
     return objective_names("pretraining")
 
 
 def available_regression_losses():
-    """List registered downstream and joint prediction objectives."""
+    """List registered downstream and joint prediction objectives.
+
+    Returns
+    -------
+    tuple of str
+        Names of objectives available for supervised or joint regression.
+    """
     return objective_names("regression")
 
 
@@ -56,6 +70,10 @@ def component_catalog(category=None):
     result = dict(architecture_catalog(), training_protocols=procedures,
                   pretraining_losses=objective_catalog("pretraining"),
                   regression_losses=objective_catalog("regression"), evaluation_metrics=metric_catalog())
+    for role, rows in result.items():
+        if role not in ("training_protocols", "evaluation_metrics"):
+            for entry in rows.values():
+                entry.update(reuse_metadata(entry["implementation"]))
     if category is None:
         return result
     if category not in result:
@@ -64,7 +82,13 @@ def component_catalog(category=None):
 
 
 def available_methods():
-    """Return the names of public estimator classes."""
+    """Return the names of public estimator classes.
+
+    Returns
+    -------
+    tuple of str
+        Sorted names of public estimator classes.
+    """
     from . import methods
 
     return tuple(sorted(methods.__all__))
@@ -131,9 +155,10 @@ def method_catalog(name=None):
 
     from . import methods
     from .components.direct_regression.variational.recurrent_network import BayesianRUL
+    from .methods._catalog import method_taxonomy
     from .methods.direct_regression.deterministic.direct_regression import _ARCHITECTURES, _ARCHITECTURE_IDS
 
-    slots = {"model", "backbone", "encoder", "projector", "regressor", "decoder",
+    slots = {"model", "architecture", "backbone", "encoder", "projector", "regressor", "decoder",
              "autoencoder", "head", "teacher_encoder", "teacher_projector", "teacher_regressor",
              "observable_projector", "fine_tuning", "optimization", "member_factory", "reconstruction_loss", "regression_loss"}
     if name is not None and name not in methods.__all__:
@@ -165,7 +190,7 @@ def method_catalog(name=None):
             configurations["default"] = _configuration(
                 "modular", constructor, None, overrides={"training": {"protocol": "window_reconstruction"}})
             configurations["cnn_autoencoder"] = _configuration(
-                "cnn_autoencoder", 'AE(preset="cnn_autoencoder")', cls._network)
+                "cnn_autoencoder", 'AE(architecture="cnn_autoencoder")', cls._network)
         else:
             key = "convolutional" if public_name == "FlipoutRegression" else "default"
             configurations[key] = _configuration(cls._preset, constructor, cls._network)
@@ -177,5 +202,6 @@ def method_catalog(name=None):
             constructor=public_name + str(parameters),
             components=tuple(key for key in parameters.parameters if key in slots),
             configurations=configurations,
+            taxonomy=method_taxonomy(public_name, cls),
         )
     return entries if name is None else entries[name]

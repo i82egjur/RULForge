@@ -47,7 +47,13 @@ class LinearFlipout(nn.Module):
         self.reset_parameters()
 
     def reset_parameters(self):
-        """Reinitialize the learnable parameters."""
+        """Reinitialize the learnable parameters.
+
+        Returns
+        -------
+        None
+            Posterior parameters are initialized in place.
+        """
         nn.init.xavier_uniform_(self.weight_mu)
         nn.init.constant_(self.weight_rho, self.initial_rho)
         nn.init.zeros_(self.bias_mu)

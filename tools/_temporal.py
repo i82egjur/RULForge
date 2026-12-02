@@ -19,12 +19,14 @@ def temporal_sampling(config):
     def sample(partitions):
         if isinstance(partitions, LoaderPartitions):
             return partitions
-        if partitions.pretraining is not None or partitions.training_censored is not None:
-            raise ValueError("Temporal diffusion infers observation status from the supplied trajectories")
+        if partitions.training_censored is not None:
+            raise ValueError("Supply outcome-hidden trajectories through the unlabelled stream")
         test_x, test_y = partitions.test
         test_x = [run[-1:] if len(labels) == 1 else run for run, labels in zip(test_x, test_y)]
+        unlabelled = () if partitions.pretraining is None else partitions.pretraining
         return LoaderPartitions(*preprocess_temporal_loss(
-            *partitions.train, *partitions.validation, test_x, test_y, batch_size=config["batch_size"]))
+            *partitions.train, *partitions.validation, test_x, test_y,
+            batch_size=config["batch_size"], unlabelled=unlabelled))
 
     return sample
 

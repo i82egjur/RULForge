@@ -3,19 +3,15 @@
 Generative
 ==========
 
-Learn probabilistic, adversarial or energy-based representations.
+Learn representations with energy-based, sequential variational or adversarial objectives.
 
 .. list-table::
    :header-rows: 1
 
    * - Name
      - Description
-   * - :doc:`CVAE </models/representation_learning/generative/CVAE>`
-     - Conditional variational representation transfer with a recurrent point readout.
    * - :doc:`RBM </models/representation_learning/generative/RBM>`
      - Pretrain a convolutional RBM and transfer its filters to a supervised CNN.
-   * - :doc:`RVAE </models/representation_learning/generative/RVAE>`
-     - Joint recurrent variational reconstruction and sampled RUL regression.
    * - :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`
      - Sequential variational model with Gaussian RUL and unlabelled reconstruction.
    * - :doc:`SRGAN </models/representation_learning/generative/SRGAN>`
@@ -24,8 +20,28 @@ Learn probabilistic, adversarial or energy-based representations.
 .. toctree::
    :hidden:
 
-   /models/representation_learning/generative/CVAE
    /models/representation_learning/generative/RBM
-   /models/representation_learning/generative/RVAE
    /models/representation_learning/generative/SAMSVAE
    /models/representation_learning/generative/SRGAN
+
+Available architectures
+-----------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Architecture
+     - Description
+     - Configuration
+   * - :doc:`ConditionalGenerator </models/representation_learning/generative/SRGAN/ConditionalGenerator>`
+     - Generate a synthetic sensor feature window from Gaussian noise and a RUL condition.
+     - Method configuration
+   * - :doc:`RULDiscriminator </models/representation_learning/generative/SRGAN/RULDiscriminator>`
+     - Encode a feature window and produce point or evidential RUL.
+     - Method configuration
+
+.. toctree::
+   :hidden:
+
+   /models/representation_learning/generative/SRGAN/ConditionalGenerator
+   /models/representation_learning/generative/SRGAN/RULDiscriminator

@@ -2,6 +2,7 @@ import torch
 import torch.nn as nn
 from rulforge.components.generic.encoder_readout import (
     _select_projector,
+    _window_input,
     _with_encoder_readout,
 )
 from rulforge.components._registry import build_encoder, build_regressor, require_output
@@ -45,6 +46,8 @@ class CNN(nn.Module):
     normalize_embeddings : bool
         Mean-center and standardize the convolutional embedding through layer
         normalization. Default is ``False``.
+    projector : str, mapping, torch.nn.Module, sequence or None
+        Transform convolutional features before the scalar head.
     """
     def __init__(
         self,
@@ -145,15 +148,12 @@ class CNN(nn.Module):
         tuple of torch.Tensor
             Point RUL (batch,) and CNN state (batch, latent_dim).
         """
-        channel_first = getattr(self.encoder, "input_layout", "time_major") == "channel_first"
         if self.fd:
             inputs = self.norm(self.feature_extractor(inputs))
-            if channel_first:
-                inputs = inputs.transpose(1, 2)
-        elif channel_first and inputs.shape[1] != self.in_channels:
+        elif (tuple(inputs.shape[1:]) != (self.seq_len, self.in_channels)
+              and tuple(inputs.shape[1:]) == (self.in_channels, self.seq_len)):
             inputs = inputs.transpose(1, 2)
-
-        latent_code = self.encoder(inputs)
+        latent_code = self.encoder(_window_input(self.encoder, inputs))
         prediction = self.regressor(latent_code)
         return prediction, latent_code
 

@@ -5,9 +5,18 @@
 VariationalAffine
 =================
 
-Public import: ``from rulforge.components.direct_regression.variational.variational import VariationalAffine``
+Public import. ``from rulforge.components.direct_regression.variational.variational import VariationalAffine``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/variational.py>`
+
+.. include:: /_science/models/direct_regression/specific_components/VariationalAffine.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** variational Bayesian weights and KL.
 
 API
 ---

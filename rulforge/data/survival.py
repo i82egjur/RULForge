@@ -13,6 +13,17 @@ class SurvivalTarget:
     Use a scalar asset identifier and event indicator (1 failure, 0 censored).
     Landmark and duration are aligned vectors in the same time units. Every
     pair must sum to the same observed endpoint for this trajectory.
+
+    Parameters
+    ----------
+    asset_id : str or int
+        Stable asset identifier used to check partition boundaries.
+    landmark : numpy.ndarray
+        Strictly increasing observation times, one per raw row or window.
+    duration : numpy.ndarray
+        Time from each landmark to the observed endpoint, in landmark units.
+    event : int
+        One for observed failure or zero for right censoring.
     """
     asset_id: object
     landmark: np.ndarray
@@ -43,7 +54,24 @@ class SurvivalTarget:
 
     @classmethod
     def from_endpoint(cls, asset_id, landmark, endpoint, event):
-        """Compute durations from an observed failure or last observed time."""
+        """Compute durations from an observed failure or last observed time.
+
+        Parameters
+        ----------
+        asset_id : str or int
+            Asset identifier.
+        landmark : array-like
+            Increasing observation times in the same units as endpoint.
+        endpoint : float
+            Time of failure or last confirmed observation.
+        event : int
+            One for failure or zero for right censoring.
+
+        Returns
+        -------
+        SurvivalTarget
+            Target whose residual durations are endpoint minus landmark.
+        """
         landmark = np.asarray(landmark, dtype=np.float64)
         if not np.isscalar(endpoint):
             raise ValueError("Supply one observed endpoint")
@@ -51,7 +79,27 @@ class SurvivalTarget:
 
     @staticmethod
     def survival_split(features, targets, window_size, landmark=None, terminal=False):
-        """Align raw-row or prewindowed targets and optionally select one landmark."""
+        """Align observed survival outcomes with fitted sensor windows.
+
+        Parameters
+        ----------
+        features : array-like or sequence of arrays
+            Chronological sensor rows or prepared (windows, time, channels) arrays.
+        targets : SurvivalTarget or sequence of SurvivalTarget
+            One observed outcome per trajectory with landmarks aligned to rows or windows.
+        window_size : int or None
+            Width for forming windows from raw trajectories.
+        landmark : float or None, optional
+            Retain the window that ends at this observation time for each asset.
+        terminal : bool, optional
+            Retain only the final eligible window per asset.
+
+        Returns
+        -------
+        dict
+            Aligned windows, landmarks, residual durations, event indicators,
+            asset identifiers and per-window weights with mean one.
+        """
         features = list(_as_runs(features))
         runs = sensor_runs(features, window_size)
         if isinstance(targets, SurvivalTarget):
@@ -92,7 +140,18 @@ class SurvivalTarget:
 
     @staticmethod
     def fixed_landmark(split):
-        """Return the common landmark for a one-window-per-asset cohort."""
+        """Identify a cohort with one window per asset at a common landmark.
+
+        Parameters
+        ----------
+        split : mapping
+            Aligned asset identifiers and landmark times from survival_split.
+
+        Returns
+        -------
+        float or None
+            The common time, or None for a cohort lacking unique assets at one time.
+        """
         time = split["landmark"]
         if len(set(split["asset_id"])) != len(time) or not (time == time[0]).all():
             return None

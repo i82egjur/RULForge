@@ -13,6 +13,20 @@ from rulforge.components._registry import (
 )
 
 
+# Architecture and output representation are independent of trainable weight semantics.
+_ENCODER_ARCHITECTURES = {
+    "convolutional": ("devol_inception", "devol_inception_18", "inception_time",
+                      "multiview_cnn", "pooled_conv", "convolutional"),
+    "recurrent": ("recurrent_projection", "masked_variational_lstm", "lstm", "projected_state_lstm",
+                  "bayesian_lstm", "stacked_lstm", "bidirectional_lstm", "probabilistic_lstm",
+                  "diffusion_lstm", "lstm_state", "gru", "sam_bigru"),
+    "attention_transformer": ("gated_transformer", "similarity_attention"),
+    "energy_based": ("convolutional_rbm",),
+    "hybrid": ("qdr_temporal",),
+    "dense": ("variational_dense", "feature_sequence_mlp"),
+}
+_ENCODER_ARCHITECTURE = {name: kind for kind, names in _ENCODER_ARCHITECTURES.items() for name in names}
+
 # B: batch, T: time, C: channels, D: configured representation width.
 _ENCODER_OUTPUTS = {
     "vector": ("vector", "(B, output_size)", None),
@@ -33,18 +47,17 @@ _ENCODER_OUTPUTS = {
 }
 _ENCODER_DETAILS = {
     "qdr_temporal": "Output width equals qubits. The quantum bottleneck requires TorchQuantum. Classical controls share the front end.",
-    "inception_conv2d": "Fixed window with 18 sensors under the default benchmark guard.",
-    "recurrent_projection": "Uses Keras-compatible gate layout, bias initialization and recurrent dropout.",
-    "recurrent_projection": "Kernel and pooling geometry must leave a usable time axis.",
+    "devol_inception": "Fixed temporal window with a configurable sensor count.",
+    "devol_inception_18": "Historical selection with the 18-sensor guard enabled.",
+    "recurrent_projection": "Uses Keras-compatible recurrent dropout and projection. "
+                            "Kernel and pooling geometry must leave a usable time axis.",
     "inception_time": "Fixed input geometry and stacked Inception blocks.",
     "multiview_cnn": "The fixed window length and view kernels determine the flattened width.",
-    "recurrent_projection": "Uses the configured recurrent and dense widths or fallback width.",
     "gated_transformer": "Fixed input length and channels. The preset fuses time and sensor branches.",
-    "masked_variational_lstm": "Masks a time step when every channel equals -99.",
+    "masked_variational_lstm": "Masks a time step when every channel equals the configured sentinel.",
     "lstm": "Uses the final output or concatenated directional states, with optional projection.",
     "projected_state_lstm": "Projects the last recurrent state to the configured observable width.",
     "pooled_conv": "Global average pooling collapses the convolution time axis.",
-    "lstm": "Uses the final recurrent state of the unmasked input.",
     "bayesian_lstm": "Unrolls across the window. The enclosing predictor aggregates posterior draws.",
     "stacked_lstm": "Uses the final time step of the last LSTM on unmasked input.",
     "bidirectional_lstm": "The forward pass returns a vector. sequence() exposes the recurrent sequence.",
@@ -103,11 +116,13 @@ class ArchitectureCatalog:
                 sensor_input = "Prepared sensor windows (B, T, C) or label sequences (B, T, 1) in the SAM label branch"
             else:
                 sensor_input = "Sensor windows (B, C, T)" if layout == "channel_first" else "Sensor windows (B, T, C)"
-            mask = {"masked_variational_lstm": "Implicit mask for all-channel -99 at a time step",
+            mask = {"masked_variational_lstm": "All-channel sentinel equality (default -99.0)",
                     "similarity_attention": "Optional Boolean validity mask (B, T)"}.get(name)
             description = ArchitectureCatalog._describe(name, path)
             category = description["implementation"].split(".")[3]
             encoders[name] = dict(description, category=category, sensor_input=sensor_input, input_rank=3,
+                                  architecture=_ENCODER_ARCHITECTURE.get(name),
+                                  weights="bayesian" if kind == "sampled_sequence" else "deterministic",
                                   mask=mask, input_layout=layout, representation=kind, representation_type=family,
                                   output=shape, distribution=distribution,
                                   limitations=_ENCODER_DETAILS.get(encoder_ids[id(ENCODERS[name])],

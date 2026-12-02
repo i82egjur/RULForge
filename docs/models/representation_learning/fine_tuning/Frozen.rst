@@ -5,9 +5,18 @@
 Frozen
 ======
 
-Public import: ``from rulforge.components.representation_learning.fine_tuning import Frozen``
+Public import. ``from rulforge.components.representation_learning.fine_tuning import Frozen``
 
 :download:`Implementation source </../rulforge/components/representation_learning/fine_tuning/frozen.py>`
+
+.. include:: /_science/models/representation_learning/fine_tuning/Frozen.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** representation transfer with explicit module ownership.
 
 API
 ---

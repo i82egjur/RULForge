@@ -5,11 +5,18 @@
 Identity
 ========
 
-Public import: ``from rulforge.components import Identity``
+Public import. ``from rulforge.components import Identity``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/identity.py>`
 
 .. include:: /_science/components/projectors/selection/Identity.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
 
 Configuration
 -------------
@@ -20,3 +27,4 @@ API
 ---
 
 .. autoclass:: rulforge.components.Identity
+   :members: forward

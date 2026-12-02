@@ -80,10 +80,8 @@ class SensorPartitions:
         ----------
         observed : array-like
             Prediction targets in dataset units and in their reported order.
-        validation : tuple
-            Pair of feature trajectories and RUL trajectories. Each run contains
-            windows with shape (windows, time, channels). Test runs can supply a
-            single terminal target. Default is ``False``.
+        validation : bool
+            Align to the validation split when true. Otherwise align to test.
 
         Returns
         -------

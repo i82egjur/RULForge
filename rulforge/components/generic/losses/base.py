@@ -5,11 +5,23 @@ from torch import nn
 
 
 class BaseLoss(nn.Module, ABC):
-    """Evaluate an objective on the inputs required by its loss group."""
+    """Evaluate an objective on the inputs required by its loss group.
+    """
 
     @abstractmethod
     def forward(self, *inputs):
-        """Return the loss tensor."""
+        """Return the loss tensor.
+
+        Parameters
+        ----------
+        inputs : tuple
+            Inputs required by the concrete implementation in its declared layout.
+
+        Returns
+        -------
+        torch.Tensor
+            Objective values or a reduced scalar, according to the loss implementation.
+        """
 
     @staticmethod
     def matching(*values):
@@ -24,6 +36,11 @@ class BaseLoss(nn.Module, ABC):
         ------
         ValueError
             Tensors are empty or their shapes differ.
+
+        Returns
+        -------
+        None
+            Successful shape validation leaves the inputs unchanged.
         """
         if not values[0].numel() or any(x.shape != values[0].shape for x in values[1:]):
             raise ValueError("Expected nonempty tensors with matching shapes")

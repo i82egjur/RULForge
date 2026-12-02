@@ -5,11 +5,18 @@
 ProjectorPipeline
 =================
 
-Public import: ``from rulforge.components import ProjectorPipeline``
+Public import. ``from rulforge.components import ProjectorPipeline``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/pipeline.py>`
 
 .. include:: /_science/components/projectors/ProjectorPipeline.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
 
 API
 ---

@@ -108,7 +108,7 @@ def data_for(train_only_scale=True, window=30, seed=0):
         if not (root / filename).is_file():
             raise FileNotFoundError("Existing read-only FD001 input required: " + filename)
     return load_data("FD001", seed, fd001_train_only_scaling=train_only_scale or window != 30,
-                     window_size=window)
+                     window_size=window, preserve_reader_split=False)
 
 
 def graph_run(method, data, args, device, row, feature_extractor):

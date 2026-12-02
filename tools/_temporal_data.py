@@ -23,11 +23,15 @@ class SurvivalDataset(Dataset):
     observed_times : sequence of array-like or None
         Elapsed observation times aligned to the per-trajectory window data.
         Default is ``None``.
+    labelled_count : int or None
+        Number of leading trajectories with known failure times. None uses
+        all trajectories. Later trajectories use observed time coordinates.
     """
-    def __init__(self, x_list, y_list, max_rul=None, observed_times=None):
+    def __init__(self, x_list, y_list, max_rul=None, observed_times=None, *, labelled_count=None):
 
         """See the class documentation for initialization parameters."""
         targets = [np.asarray(y, dtype=np.float32).reshape(-1) for y in y_list]
+        labelled_count = len(targets) if labelled_count is None else labelled_count
 
         self.max_rul = float(max(max(float(y.max()) for y in targets), 1.0)
                             if max_rul is None else max_rul)
@@ -49,7 +53,7 @@ class SurvivalDataset(Dataset):
                 raise ValueError("Features and targets must be aligned and finite")
             self.x_data.append(torch.from_numpy(np.ascontiguousarray(x)))
             self.y_data.append(torch.from_numpy(y.copy()) / self.max_rul)
-            self.ttf_map[f_idx] = float(y[0])
+            self.ttf_map[f_idx] = float(y[0]) if f_idx < labelled_count else float("nan")
             self.time_map[f_idx] = time - time[0]
             self.indices.extend((f_idx, i) for i in range(len(y)))
 
@@ -75,8 +79,9 @@ class SurvivalDataset(Dataset):
         Returns
         -------
         tuple
-            Float32 window, normalized RUL, normalized initial time to failure,
-            normalized elapsed time, and trajectory ID.
+            Float32 window, normalized pair coordinate, normalized initial time
+            to failure (NaN for unlabelled runs), normalized elapsed time, and
+            trajectory ID.
         """
         f_idx, w_idx = self.indices[idx]
         return (
@@ -141,7 +146,7 @@ class SurvivalDataset(Dataset):
 
     @staticmethod
     def preprocess_temporal_loss(
-        x_train_in, y_train, x_val_in, y_val, x_test, y_test, batch_size=512
+        x_train_in, y_train, x_val_in, y_val, x_test, y_test, batch_size=512, *, unlabelled=()
         ):
 
 
@@ -169,30 +174,40 @@ class SurvivalDataset(Dataset):
             windows as required by the sampler.
         batch_size : int
             Positive number of examples per batch. Default is ``512``.
+        unlabelled : sequence of array-like
+            Sensor-only runs with unit-spaced observations. Their observed step
+            gaps support temporal pretraining without failure-time targets.
         """
         n_fails = len(x_train_in)
         idx = [i for i in range(n_fails) if y_train[i][-1] <= 1]
+        if not idx:
+            raise ValueError("Temporal regression requires a labelled complete training trajectory")
 
 
         step_data = 1
 
-        cicles_from_beginning_train = SurvivalDataset.derive_cicles_from_beginning(x_train_in, step_data)
+        temporal_features = [*x_train_in, *unlabelled]
+        cicles_from_beginning_train = SurvivalDataset.derive_cicles_from_beginning(temporal_features, step_data)
         cicles_from_beginning_val = SurvivalDataset.derive_cicles_from_beginning(x_val_in, step_data)
 
 
         max_observed_cycles = np.max([np.max(c) for c in cicles_from_beginning_train])
+        if max_observed_cycles <= 0:
+            raise ValueError("Temporal pretraining requires at least one multi-window trajectory")
 
-        train_ds = SurvivalDataset(x_train_in, y_train, max_rul=max_observed_cycles, observed_times=cicles_from_beginning_train)
+        # The temporal objective takes earlier minus later coordinates.
+        # A decreasing observation index yields elapsed steps without a failure time.
+        temporal_targets = [*y_train, *(-np.arange(len(run), dtype=np.float32) for run in unlabelled)]
+        train_ds = SurvivalDataset(temporal_features, temporal_targets, max_rul=max_observed_cycles,
+                                   observed_times=cicles_from_beginning_train, labelled_count=len(y_train))
         val_ds = SurvivalDataset(x_val_in, y_val, max_rul=max_observed_cycles, observed_times=cicles_from_beginning_val)
 
 
-        x_train_regress = list(np.asarray(x_train_in, dtype=object)[idx])
-        x_train_regress = np.concatenate(x_train_regress, axis=0)
+        x_train_regress = np.concatenate([x_train_in[i] for i in idx], axis=0)
         x_val = np.concatenate(x_val_in, axis=0)
         x_test = np.concatenate(x_test, axis=0)
 
-        y_train_regress = list(np.asarray(y_train, dtype=object)[idx])
-        y_train_regress = np.concatenate(y_train_regress, axis=0) / max_observed_cycles
+        y_train_regress = np.concatenate([y_train[i] for i in idx], axis=0) / max_observed_cycles
         y_val = np.concatenate(y_val, axis=0)  / max_observed_cycles
         y_test = np.concatenate(y_test, axis=0)   / max_observed_cycles
 

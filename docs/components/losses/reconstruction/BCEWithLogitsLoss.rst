@@ -5,9 +5,21 @@
 BCEWithLogitsLoss
 =================
 
-Public import: ``from torch.nn import BCEWithLogitsLoss``
+Public import. ``from torch.nn import BCEWithLogitsLoss``
 
 .. include:: /_science/components/losses/reconstruction/BCEWithLogitsLoss.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** classification logits and targets.
+
+Configured methods
+------------------
+
+:doc:`AE </models/representation_learning/reconstruction/AE>`.
 
 Configuration
 -------------

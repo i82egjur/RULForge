@@ -20,3 +20,29 @@ and strategies that their training and inference procedures accept.
 `scripts/generate_model_catalog.py` refreshes the documentation hierarchy and
 [model catalogue](MODEL_CATALOG.md) from live exports and registrations.
 Sphinx renders signatures and parameter docs from the checked-out Python code.
+
+An atomic layer performs one neural operation. `SameConv1d` and
+`SameConv2d` preserve spatial extent through padding, and `LinearFlipout`
+implements a stochastic affine transformation. `MultiHeadSelfAttention`
+combines projections, masked attention and output projection.
+`BayesianLSTMCell` combines gated recurrent transitions, and
+`LSTMAutoencoder` combines a recurrent encoder, scalar health-indicator
+projection and recurrent decoder.
+
+`WeightPosterior` parameterizes weight distributions and supplies samples
+and KL terms. `KoopmanOperator` transforms latent observables linearly.
+`ConditionedOperator` builds an observable-specific matrix from a KIDM
+representation, so it belongs with that method's components.
+`GaussianRUL` combines a vector encoder and conditional Gaussian head.
+
+`BaseRULModel` is the network interface for a prediction and its
+representation. `EncodedRegressor` implements it by preparing the input,
+encoding it, applying an optional projector and passing the result to
+the prediction head. Check the producer and consumer contracts for tensor
+layout, feature width and state structure at each composition boundary.
+
+The public import surfaces are `rulforge.methods` for estimators,
+`rulforge.components` for exported reusable modules, `rulforge.losses`
+for objective discovery and construction, `rulforge.data` for trajectory
+inputs, and `rulforge` for discovery and evaluation. Component references
+also describe method-specific implementations and registered selections.

@@ -14,7 +14,8 @@ https://doi.org/10.1016/j.aei.2023.101973
 import numpy as np
 from torch import nn
 
-from rulforge.components.similarity.autoencoders.lstm import LSTMAutoencoder
+from rulforge.configs.model_configuration import resolve_option
+from rulforge.components._reconstruction import select_reconstruction
 
 from rulforge.methods._fitting import _FittableModel
 from rulforge.components.similarity.autoencoders.attention import (
@@ -39,6 +40,83 @@ class Similarity(_FittableModel):
     also returns the effective signal and the aligned validity mask. Pass a
     factory when the autoencoder should be initialized at each fit or use
     the estimator's feature extractor.
+
+    Parameters
+    ----------
+    evaluation_batch_size : int or None
+        Batch size for scoring or prediction.
+    reconstruction_weight : float or None
+        Weight on health-indicator signal reconstruction.
+    supervision_weight : float or None
+        Weight on supervised RUL prediction during health-indicator training.
+    omega_1 : float or None
+        Compatibility alias for ``reconstruction_weight``.
+    omega_2 : float or None
+        Compatibility alias for ``supervision_weight``.
+    min_dim : int or None
+        Lower bound on the health-indicator attention width.
+    reduction_factor : int or None
+        Reduction factor for selecting the default health-indicator
+        attention width.
+    max_heads : int or None
+        Upper bound on the number of attention heads used by the health-
+        indicator encoder.
+    dropout : float or None
+        Dropout probability in the default network.
+    alpha : float or None
+        Health-indicator smoothing coefficient.
+    time_step : int or None
+        Time interval per step in a health trajectory, in the reported RUL
+        units.
+    delta_T : int or None
+        Compatibility alias for ``time_step``.
+    variance_penalty : float or None
+        Distance scale in the exponential similarity weight exp(-distance /
+        lam).
+    lam : float or None
+        Compatibility alias for ``variance_penalty``.
+    gamma : float or None
+        Minimum similarity relative to the best reference match.
+    top_k : int or None
+        Maximum number of reference trajectory matches combined into a
+        prediction.
+    epochs : int or None
+        Maximum number of supervised training epochs.
+    batch_size : int or None
+        Maximum number of observations in a training mini-batch.
+    learning_rate : float or None
+        Learning rate for the primary training stage.
+    lr : float or None, optional
+        Historical spelling of learning_rate for existing callers.
+    seed : int
+        Random seed for initialization and fitting.
+    device : str or torch.device or None
+        PyTorch device used for training and prediction. None uses the
+        library's device selection.
+    window_size : int or None
+        Number of time steps in each window created from raw trajectories.
+    feature_extractor : FeatureExtractor or None
+        Sensor feature transformation applied to each window before learned
+        encoding.
+    architecture : str or None
+        Registered complete health-indicator architecture. The available
+        selections are ``smsae`` and ``lstm_autoencoder``.
+    autoencoder : str, torch.nn.Module, callable or None
+        Initialized health-indicator network implementing reconstruction and
+        RUL readout.
+    encoder : str or torch.nn.Module
+        Built-in selection or initialized encoder with the output contract
+        specified for this estimator.
+    projector : str, torch.nn.Module, or sequence
+        Built-in selection, initialized transformation or ordered stages
+        that convert encoder output to the representation used by this
+        method.
+    regressor : str or torch.nn.Module
+        Built-in selection or initialized prediction head that consumes the
+        method's representation.
+    decoder : str or torch.nn.Module
+        Built-in selection or initialized decoder satisfying the method's
+        reconstruction or generation contract.
     """
 
     _stages = staticmethod(similarity_plan)
@@ -63,30 +141,38 @@ class Similarity(_FittableModel):
 
     def __init__(self, *, evaluation_batch_size=None, omega_1=None, omega_2=None, min_dim=None,
                  reduction_factor=None, max_heads=None, dropout=None, alpha=None, delta_T=None, lam=None,
-                 gamma=None, top_k=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 gamma=None, top_k=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, autoencoder=None,
-                 encoder="original", projector="original", regressor="original", decoder="original"):
+                 encoder="original", projector="original", regressor="original", decoder="original",
+                 time_step=None, variance_penalty=None, reconstruction_weight=None, supervision_weight=None,
+                 architecture=None):
+        reconstruction_weight = resolve_option(reconstruction_weight, omega_1, "reconstruction_weight", "omega_1")
+        supervision_weight = resolve_option(supervision_weight, omega_2, "supervision_weight", "omega_2")
+        time_step = resolve_option(time_step, delta_T, "time_step", "delta_T")
+        variance_penalty = resolve_option(variance_penalty, lam, "variance_penalty", "lam")
         if decoder is None:
             raise ValueError("Similarity requires a sensor decoder for joint health-indicator training")
-        if isinstance(autoencoder, str):
-            try:
-                autoencoder = {"smsae": SMSAE, "lstm": LSTMAutoencoder}[autoencoder]
-            except KeyError:
-                raise ValueError("Unknown Similarity autoencoder. Choose 'smsae' or 'lstm'.") from None
+        if architecture is not None and autoencoder is not None:
+            raise ValueError("Supply either architecture or autoencoder for Similarity")
+        if architecture is not None or isinstance(autoencoder, str):
+            selection = architecture if architecture is not None else autoencoder
+            if selection == "lstm":
+                selection = "lstm_autoencoder"
+            autoencoder = select_reconstruction(selection, "Similarity", "a masked scalar health-indicator sequence")
         if autoencoder is not None and not callable(autoencoder):
             raise TypeError("autoencoder must be a name, torch module or factory")
         if isinstance(autoencoder, nn.Module) and feature_extractor is not None:
             raise ValueError("Pass a factory to configure the estimator's feature extractor")
         self.autoencoder = autoencoder
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             regressor=regressor, decoder=decoder,
             overrides=dict(
                 evaluation_batch_size=evaluation_batch_size,
-                omega_1=omega_1,
-                omega_2=omega_2,
+                omega_1=reconstruction_weight,
+                omega_2=supervision_weight,
                 architecture=dict(
                     min_dim=min_dim,
                     reduction_factor=reduction_factor,
@@ -95,8 +181,8 @@ class Similarity(_FittableModel):
                 ),
                 preprocessing=dict(alpha=alpha),
                 inference=dict(
-                    delta_T=delta_T,
-                    lam=lam,
+                    delta_T=time_step,
+                    lam=variance_penalty,
                     gamma=gamma,
                     top_k=top_k,
                 ),

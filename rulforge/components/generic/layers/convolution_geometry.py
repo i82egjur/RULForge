@@ -5,7 +5,9 @@ from torch.nn import functional as F
 
 def alternating_convolution_length(seq_len, num_layers, kernel_size):
     """Compute the latent time axis of the alternating-pad CNN and decoder."""
-    return seq_len - num_layers // 2 * (kernel_size - kernel_size % 2)
+    # Layer zero and every even-indexed layer use valid convolution.
+    valid_layers = (num_layers + 1) // 2
+    return seq_len - valid_layers * (kernel_size - 1)
 
 
 def causal_padding(kernel_size):

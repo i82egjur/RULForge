@@ -5,9 +5,13 @@
 BayesianLSTMCell
 ================
 
-Public import: ``from rulforge.components.direct_regression.variational.recurrent import BayesianLSTMCell``
+Implementation import. ``from rulforge.components.direct_regression.variational.recurrent import BayesianLSTMCell``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/recurrent/bayesian_lstm_cell.py>`
+
+Architecture reference for an internal implementation detail.
+
+.. include:: /_science/models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell.rst
 
 API
 ---

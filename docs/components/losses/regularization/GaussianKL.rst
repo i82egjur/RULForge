@@ -5,11 +5,23 @@
 GaussianKL
 ==========
 
-Public import: ``from rulforge.components.generic.losses.gaussian import GaussianKL``
+Public import. ``from rulforge.components.generic.losses.gaussian import GaussianKL``
 
 :download:`Implementation source </../rulforge/components/generic/losses/gaussian.py>`
 
 .. include:: /_science/components/losses/regularization/GaussianKL.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** diagonal Gaussian latent parameters.
+
+Configured methods
+------------------
+
+:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`.
 
 Configuration
 -------------

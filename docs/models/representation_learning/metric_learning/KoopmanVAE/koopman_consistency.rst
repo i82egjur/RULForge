@@ -5,11 +5,23 @@
 koopman_consistency
 ===================
 
-Public import: ``from rulforge.components.representation_learning.metric_learning.losses.dynamics import koopman_consistency``
+Public import. ``from rulforge.components.representation_learning.metric_learning.losses.dynamics import koopman_consistency``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/losses/dynamics.py>`
 
 .. include:: /_science/models/representation_learning/metric_learning/KoopmanVAE/koopman_consistency.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** Koopman consistency constraint.
+
+Configured methods
+------------------
+
+:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`.
 
 Configuration
 -------------

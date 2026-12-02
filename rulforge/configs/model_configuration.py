@@ -12,6 +12,13 @@ BAYESRUL_METHODS = tuple(name for name in PRESET_NAMES if name.startswith("bayes
 _CVAE_LATENT_GEOMETRY = dict(decoder_hidden_dim=20, rul_hidden_dim=32, rul_dense_dim=8)
 
 
+def resolve_option(value, legacy, name, legacy_name):
+    """Resolve renamed constructor arguments before applying preset overrides."""
+    if value is not None and legacy is not None and value != legacy:
+        raise ValueError("{} and {} specify conflicting values".format(name, legacy_name))
+    return legacy if value is None else value
+
+
 def _read(path):
     with path.open() as stream:
         return json.load(stream)

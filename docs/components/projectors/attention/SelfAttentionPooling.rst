@@ -5,11 +5,18 @@
 SelfAttentionPooling
 ====================
 
-Public import: ``from rulforge.components.generic.layers import SelfAttentionPooling``
+Public import. ``from rulforge.components import SelfAttentionPooling``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/attention.py>`
 
 .. include:: /_science/components/projectors/attention/SelfAttentionPooling.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
 
 Configuration
 -------------
@@ -19,5 +26,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.layers.SelfAttentionPooling
+.. autoclass:: rulforge.components.SelfAttentionPooling
    :members: forward

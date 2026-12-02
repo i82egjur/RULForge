@@ -15,6 +15,11 @@ def predict_health_indicator(model, loader, device):
     device : str or torch.device or None
         Execution device. Where auto-selection is supported, None selects
         available CUDA or CPU.
+
+    Returns
+    -------
+    list of numpy.ndarray
+        One chronological health-indicator vector per trajectory.
     """
     model.eval()
     H_pred = []

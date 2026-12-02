@@ -5,50 +5,74 @@
 CVAE
 ====
 
-Public import: ``from rulforge.methods import CVAE``
+Public import. ``from rulforge.methods import CVAE``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/generative/cvae/cvae.py>`
 
 .. include:: /_science/models/representation_learning/generative/CVAE.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`GRUReadout </components/regressors/deterministic/GRUReadout>`
-   * - Decoders
-     - :doc:`MLPDecoder </components/decoders/dense/MLPDecoder>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`, :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
-   * - Training Strategies
-     - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`, :doc:`Joint </models/representation_learning/fine_tuning/Joint>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture
+     - ``cvae_rul``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder
+     - :doc:`feature_sequence_mlp </models/representation_learning/generative/CVAE/DenseVariationalEncoder>`
+     - —
+     - Sensor windows (B, T, C). Two (B, T, latent_dim) tensors
+   * - Decoder
+     - :doc:`variational_mlp </components/decoders/dense/MLPDecoder>`
+     - —
+     - sequence. Sensor sequence (B, T, output_dim)
+   * - Regressor
+     - :doc:`gru </components/regressors/deterministic/GRUReadout>`
+     - ``GRUReadout`` (Example B)
+     - sequence. (B, 1)
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (pretraining)
+     - :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
+     - —
+     - Point reconstruction or RUL with Gaussian latent parameters. Sensor signal or observed RUL. Latent mean and log variance
+   * - Objective (pretraining validation)
+     - :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
+     - —
+     - Point reconstruction or RUL with Gaussian latent parameters. Sensor signal or observed RUL. Latent mean and log variance
+   * - Objective (supervised)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Training strategy
+     - ``variational_reconstruction_transfer``
+     - —
+     - Complete and censored engine histories
+   * - Inference strategy
+     - point RUL
+     - —
+     - Use the estimator's documented prediction output.
 
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`DenseVariationalEncoder </models/representation_learning/generative/CVAE/DenseVariationalEncoder>`
+**Training objective** Semi-supervised Gaussian reconstruction and frozen-feature readout.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.CVAE
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

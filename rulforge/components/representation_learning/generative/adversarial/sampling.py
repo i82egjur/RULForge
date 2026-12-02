@@ -2,6 +2,7 @@
 
 import numpy as np
 import torch
+from rulforge.data.partitions import training_label_scale
 from rulforge.data.windows import WindowDataset
 from torch.utils.data import Dataset, DataLoader
 from sklearn.neighbors import NearestNeighbors
@@ -316,10 +317,6 @@ class CensoredRULDataset(Dataset):
         train_x, train_y = CensoredRULDataset._as_units(x_train_in, y_train)
         val_x, val_y = CensoredRULDataset._as_units(x_val_in, y_val)
         test_x, test_y = CensoredRULDataset._as_units(x_test, y_test)
-        max_rul = float(max(np.max(y) for y in train_y if len(y)))
-        if max_rul <= 0:
-            raise ValueError('max_rul debe ser positivo')
-
         # El umbral de 1 está en unidades originales, antes de normalizar.
         if censored_masks is None:
             train_complete, train_censored = CensoredRULDataset._partition(train_x, train_y)
@@ -343,7 +340,9 @@ class CensoredRULDataset(Dataset):
             raise ValueError('No se han encontrado trayectorias completas en validación')
 
         x_tr = np.concatenate([train_x[i] for i in train_complete])
-        y_tr = np.concatenate([train_y[i] for i in train_complete]) / max_rul
+        labelled = [train_y[i] for i in train_complete]
+        max_rul = training_label_scale(labelled)
+        y_tr = np.concatenate(labelled) / max_rul
         x_va = np.concatenate([val_x[i] for i in val_complete])
         y_va = np.concatenate([val_y[i] for i in val_complete]) / max_rul
         x_te = np.concatenate(test_x, axis=0)

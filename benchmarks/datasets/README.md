@@ -10,7 +10,7 @@ from rulforge.methods import DirectRegression
 data = load_partitions("FD001")
 model = DirectRegression(model="lstm", epochs=1, device="cpu")
 model.fit(*data.train, validation_data=data.validation)
-predictions = model.predict(*data.test)
+report = model.evaluate(*data.test)
 ```
 
 Dataset-specific readers may use pandas, scikit-learn, h5py, requests and

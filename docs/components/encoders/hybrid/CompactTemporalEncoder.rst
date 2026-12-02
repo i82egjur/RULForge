@@ -5,11 +5,32 @@
 CompactTemporalEncoder
 ======================
 
-Public import: ``from rulforge.components.generic.encoders.hybrid.qdr import CompactTemporalEncoder``
+Public import. ``from rulforge.components import CompactTemporalEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/hybrid/qdr/qdr.py>`
 
 .. include:: /_science/components/encoders/hybrid/CompactTemporalEncoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
+
+**Experimental.** The quantum configuration requires TorchQuantum. Classical controls use PyTorch.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``qdr_temporal``
+     - Sensor windows (B, T, C)
+     - ``vector``
+     - (B, output_size)
 
 Configuration
 -------------
@@ -19,5 +40,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder
+.. autoclass:: rulforge.components.CompactTemporalEncoder
    :members: encode_features, forward

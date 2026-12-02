@@ -5,11 +5,23 @@
 SigmoidColumnHead
 =================
 
-Public import: ``from rulforge.components.generic.regressors.deterministic.sigmoid_column import SigmoidColumnHead``
+Public import. ``from rulforge.components.generic.regressors.deterministic.sigmoid_column import SigmoidColumnHead``
 
 :download:`Implementation source </../rulforge/components/generic/regressors/deterministic/sigmoid_column.py>`
 
 .. include:: /_science/components/regressors/deterministic/SigmoidColumnHead.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** point regression on window representations.
+
+Configured methods
+------------------
+
+:doc:`SRGAN </models/representation_learning/generative/SRGAN>`.
 
 Configuration
 -------------

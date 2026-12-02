@@ -50,13 +50,28 @@ Examples
    forecast = model.predict([X_test])
    curve = forecast["distribution"].survival([0, 2, 4])
 
+Custom composition
+------------------
+
+Use a convolutional encoder whose pooled output supplies the survival head.
+Keep the same landmark and censoring contract as in the example above.
+
+.. code-block:: python
+
+   adapted = CoxPH(epochs=1, batch_size=2, lr=0.003, window_size=3, device="cpu",
+       encoder={"name": "pooled_conv", "hyperparameters": {"embed_dim": 8, "kernel_size": 3}},
+   )
+   adapted.fit(X_train, y_train, landmark=3)
+   distribution = adapted.predict([X_test])["distribution"]
+   assert distribution.survival([0, 2, 4]).shape == (1, 3)
+
 Notes and limitations
 ---------------------
 
 Fit and evaluate on disjoint assets. The fixed horizon limits point and tail summaries.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default and registered encoders.** :ref:`LSTMEncoder <api-LSTMEncoder>` (``lstm``) with its
   original readout. :ref:`PooledConv <api-PooledConv>` (``pooled_conv``) is another vector

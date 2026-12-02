@@ -5,11 +5,23 @@
 SmoothL1Loss
 ============
 
-Public import: ``from rulforge.components.generic.losses import SmoothL1Loss``
+Public import. ``from rulforge.components.generic.losses import SmoothL1Loss``
 
 :download:`Implementation source </../rulforge/components/generic/losses/smooth_l1.py>`
 
 .. include:: /_science/components/losses/regression/SmoothL1Loss.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** pointwise prediction error.
+
+Configured methods
+------------------
+
+:doc:`USL </models/representation_learning/metric_learning/USL>`.
 
 Configuration
 -------------

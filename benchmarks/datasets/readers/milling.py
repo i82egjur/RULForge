@@ -78,6 +78,7 @@ class MillingReader(AbstractReader):
         self.norm_rul = norm_rul
         # en milling: split fijo si no pasas run_split_dist
         self.run_split_dist = run_split_dist or  {"dev": list(range(1, 11)), "val": list(range(11, 13)), "test": list(range(13, 17))}
+        self._validate_run_splits(self.run_split_dist)
         self._preparator = MillingPreparator(self._MILLING_ROOT, self.run_split_dist)
 
     @property

@@ -5,9 +5,18 @@
 RULDiscriminator
 ================
 
-Public import: ``from rulforge.components.representation_learning.generative.adversarial.discriminator import RULDiscriminator``
+Public import. ``from rulforge.components.representation_learning.generative.adversarial.discriminator import RULDiscriminator``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/adversarial/discriminator.py>`
+
+.. include:: /_science/models/representation_learning/generative/SRGAN/RULDiscriminator.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** censored adversarial training.
 
 API
 ---

@@ -5,9 +5,18 @@
 dropout_inference
 =================
 
-Public import: ``from rulforge.components.generic.inference.mc_dropout import dropout_inference``
+Public import. ``from rulforge.components.generic.inference.mc_dropout import dropout_inference``
 
 :download:`Implementation source </../rulforge/components/generic/inference/mc_dropout.py>`
+
+.. include:: /_science/components/inference/dropout_inference.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** standard optimizer and validation lifecycle.
 
 API
 ---

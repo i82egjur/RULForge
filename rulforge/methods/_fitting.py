@@ -3,9 +3,9 @@
 from dataclasses import replace
 
 import numpy as np
-import torch
 from torch import nn
 
+from rulforge.core.training.checkpoint import load_trusted_checkpoint
 from rulforge.components.generic.projectors.pipeline import projector_stages
 from rulforge.configs.model_configuration import load_config
 from rulforge.core.device import select_device
@@ -13,6 +13,13 @@ from rulforge.data import SensorPartitions
 from rulforge.data._inputs import censoring_masks, sensor_runs, supervised_split
 from rulforge.methods._prediction import label_scale, point_forecast
 from rulforge.methods._prediction_data import prediction_loader
+
+
+def _resolve_learning_rate(learning_rate, lr):
+    """Resolve the public learning rate and historical spelling."""
+    if learning_rate is not None and lr is not None and learning_rate != lr:
+        raise ValueError("Supply one learning_rate")
+    return lr if learning_rate is None else learning_rate
 
 
 class _FittableModel:
@@ -24,9 +31,10 @@ class _FittableModel:
     _validation_loader_index = None
     _trainer_class = None
 
-    def __init__(self, *, epochs=None, batch_size=None, lr=None, seed=0, device=None,
+    def __init__(self, *, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, encoder=None, projector="original",
                  regressor=None, decoder=None, overrides=None):
+        lr = _resolve_learning_rate(learning_rate, lr)
         options = dict(overrides or {}, **self._supplied(dict(epochs=epochs, batch_size=batch_size, lr=lr)))
         self._config = load_config(self._preset, overrides=self._supplied(options))
         self._components = {role: value for role, value in (
@@ -165,15 +173,13 @@ class _FittableModel:
             config["ensemble"] = dict(config["ensemble"], seed=self._seed)
         return config
 
-    def predict(self, X, y=None, *, terminal=False):
+    def predict(self, X, *, terminal=False):
         """Return forecasts in the original RUL units.
 
         Parameters
         ----------
         X : array-like or sequence of arrays
             Model inputs with the same window and channel geometry as fit.
-        y : array-like or sequence of arrays, optional
-            Aligned observed targets used for evaluation, not prediction.
         terminal : bool, optional
             Select the final window of each trajectory. A trajectory matching
             estimator can still use the earlier windows to form its prediction.
@@ -182,9 +188,11 @@ class _FittableModel:
         -------
         dict
             Point or distributional outputs, plus representations and
-            auxiliary forecasts where the model provides them. Supplying y
-            includes aligned observations as y_true.
+            auxiliary forecasts where the model provides them.
         """
+        return self._predict(X, terminal=terminal)
+
+    def _predict(self, X, y=None, *, terminal=False):
         if self._trainer is None:
             raise RuntimeError("Call fit() before predict()")
         if y is None:
@@ -225,7 +233,7 @@ class _FittableModel:
         """
         from rulforge.evaluation import evaluate_predictions
 
-        return evaluate_predictions(**self.predict(X, y, terminal=terminal), metrics=metrics)
+        return evaluate_predictions(**self._predict(X, y, terminal=terminal), metrics=metrics)
 
     def _prediction_data(self, trainer, runs, targets):
         return prediction_loader(trainer.hyperparameters, runs, targets, label_scale(trainer.loaders.scale))
@@ -275,7 +283,7 @@ class _FittableModel:
         estimator
             This estimator with the restored training state.
         """
-        checkpoint = torch.load(str(path), map_location="cpu")
+        checkpoint = load_trusted_checkpoint(path, map_location="cpu")
         context = checkpoint.get("stage_state", {}).get("prediction")
         if context is not None and context["preset"] != self._preset:
             raise ValueError("Checkpoint recipe must match the estimator configuration")

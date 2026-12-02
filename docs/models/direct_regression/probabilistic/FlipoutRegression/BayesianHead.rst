@@ -5,11 +5,23 @@
 BayesianHead
 ============
 
-Public import: ``from rulforge.components.direct_regression.variational.bayesian_head import BayesianHead``
+Public import. ``from rulforge.components.direct_regression.variational.bayesian_head import BayesianHead``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/bayesian_head.py>`
 
 .. include:: /_science/models/direct_regression/probabilistic/FlipoutRegression/BayesianHead.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** variational Bayesian weights and KL.
+
+Configured methods
+------------------
+
+:doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`.
 
 Configuration
 -------------

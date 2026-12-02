@@ -9,6 +9,7 @@ import time
 import numpy as np
 
 from .metrics.deterministic import DeterministicMetrics as D
+from rulforge.core._numerics import trapezoid
 from rulforge.components.generic.losses.squared_error import mean_squared_residual
 from rulforge.components.generic.inference.distributions import gaussian_moments
 
@@ -445,7 +446,7 @@ class Evaluator:
                 np.diff(levels) <= 0).any() or (np.diff(values, axis=0) < 0).any():
                 raise ValueError("Quantiles require increasing levels and noncrossing values")
             if mean is None and levels[0] == 0 and levels[-1] == 1:
-                mean = np.trapz(values, x=levels, axis=0)
+                mean = trapezoid(values, x=levels, axis=0)
         return prediction, mean
 
     @staticmethod

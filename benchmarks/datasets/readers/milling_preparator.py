@@ -61,7 +61,8 @@ class MillingPreparator:
         return runs, labels
 
     def _get_scaler_path(self) -> str:
-        return os.path.join(self._data_root, "scaler_milling.pkl")
+        development = "-".join(map(str, self.run_split_dist["dev"]))
+        return os.path.join(self._data_root, f"scaler_milling_dev_{development}.pkl")
 
     @staticmethod
     def clean_df(df, fail_units_col):

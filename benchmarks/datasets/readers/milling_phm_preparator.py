@@ -38,6 +38,8 @@ class CNCMillingPreparator:
             Reader partition to load or prepare.
         """
         if not os.path.exists(self._get_scaler_path()):
+            if split != "dev":
+                raise RuntimeError("The PHM milling scaler must be fitted on the dev split first")
             features, _ = self.load_runs(split)
             flattened = [sequence for run in features for sequence in run]
             scaler = ReaderScaling.fit_scaler(flattened)
@@ -70,7 +72,8 @@ class CNCMillingPreparator:
         return runs, labels
 
     def _get_scaler_path(self) -> str:
-        return os.path.join(self._data_root, "scaler_cnc_milling.pkl")
+        development = "-".join(map(str, self.run_split_dist["dev"]))
+        return os.path.join(self._data_root, f"scaler_phm_milling_dev_{development}.pkl")
 
     @staticmethod
     def fix_sequence_length(seq, seq_len):

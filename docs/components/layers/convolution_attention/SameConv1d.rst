@@ -5,9 +5,18 @@
 SameConv1d
 ==========
 
-Public import: ``from rulforge.components.generic.layers.same_conv_1d import SameConv1d``
+Public import. ``from rulforge.components.generic.layers.same_conv_1d import SameConv1d``
 
 :download:`Implementation source </../rulforge/components/generic/layers/same_conv_1d.py>`
+
+.. include:: /_science/components/layers/convolution_attention/SameConv1d.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
 
 API
 ---

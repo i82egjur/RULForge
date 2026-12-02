@@ -3,6 +3,7 @@ import numpy as np
 import torch
 from torch import nn
 
+from rulforge.core.training.checkpoint import load_trusted_checkpoint
 from rulforge.core.training.seed import seed_training
 from rulforge.components.survival.heads.survival_head import SurvivalHead
 from rulforge.components._registry import build_encoder, build_regressor
@@ -13,13 +14,14 @@ from rulforge.components.survival.distributions.residual import SurvivalDistribu
 from rulforge.components.survival.losses.weibull import COX, DISCRETE_GRID
 from rulforge.components.generic.encoded_regressor import EncodedRegressor
 from rulforge.components.generic.encoder_readout import _with_encoder_readout
+from rulforge.methods._fitting import _resolve_learning_rate
 from rulforge.methods.survival._training import SurvivalTrainer
 
 
 class SurvivalRUL:
     """Fit a survival head with an interchangeable encoder and projector.
 
-    Supply ``epochs``, ``batch_size`` and ``lr`` for the optimization budget.
+    Supply ``epochs``, ``batch_size`` and ``learning_rate`` for the optimization budget.
     The default encoder is the registered LSTM. ``encoder`` also accepts a
     named component configuration or an external PyTorch module.
     ``projector`` has the standard RULForge selection semantics. External
@@ -33,7 +35,7 @@ class SurvivalRUL:
     _example_options = ""
     _default_optimizer = "adam"
 
-    def __init__(self, *, epochs, batch_size, lr, encoder="lstm", projector="original", head=None,
+    def __init__(self, *, epochs, batch_size, learning_rate=None, lr=None, encoder="lstm", projector="original", head=None,
                  representation_size=None, feature_extractor=None, window_size=None,
                  bins=None, optimizer=None, seed=0, device=None):
         if self._kind is None:
@@ -41,8 +43,9 @@ class SurvivalRUL:
         for name, size in (("epochs", epochs), ("batch_size", batch_size)):
             if type(size) is not int or size <= 0:
                 raise ValueError(name + " must be a positive integer")
-        if not np.isfinite(lr) or lr <= 0:
-            raise ValueError("lr must be finite and positive")
+        lr = _resolve_learning_rate(learning_rate, lr)
+        if lr is None or not np.isfinite(lr) or lr <= 0:
+            raise ValueError("learning_rate must be finite and positive")
         finite_grid = self._kind in DISCRETE_GRID
         if finite_grid and (type(bins) is not int or bins < 1):
             raise ValueError("Supply a positive integer bins for this formulation")
@@ -140,7 +143,7 @@ class SurvivalRUL:
         self._trainer = trainer
         return self
 
-    def predict(self, X, y=None, *, terminal=False, landmark=None):
+    def predict(self, X, *, terminal=False):
         """Return point RUL and a survival distribution in original units.
 
         Parameters
@@ -148,19 +151,17 @@ class SurvivalRUL:
         X : array-like or sequence of arrays
             Windows with the fitted geometry, or raw histories if a window
             size was supplied.
-        y : SurvivalTarget or sequence of SurvivalTarget, optional
-            Aligned observed durations and censoring metadata for evaluation.
         terminal : bool, optional
             Score the final prepared window for each trajectory.
-        landmark : float, optional
-            Select the supplied landmark. Requires aligned targets.
 
         Returns
         -------
         dict
-            A y_pred vector and a SurvivalDistribution. Supplying targets also
-            returns observed durations, censoring indicators, IDs and times.
+            A y_pred vector and a SurvivalDistribution.
         """
+        return self._predict(X, terminal=terminal)
+
+    def _predict(self, X, y=None, *, terminal=False, landmark=None):
         if self._trainer is None:
             raise RuntimeError("Call fit() or load_checkpoint() before predict()")
         data = None
@@ -210,7 +211,7 @@ class SurvivalRUL:
         from rulforge.evaluation import evaluate_predictions
 
         return evaluate_predictions(
-            **self.predict(X, y, terminal=terminal, landmark=landmark), metrics=metrics)
+            **self._predict(X, y, terminal=terminal, landmark=landmark), metrics=metrics)
 
     def save_checkpoint(self, path):
         """Save weights and fitted survival state.
@@ -219,6 +220,11 @@ class SurvivalRUL:
         ----------
         path : str or path-like
             Destination checkpoint for a fitted estimator.
+
+        Returns
+        -------
+        None
+            Write weights and fitted survival state to the supplied path.
         """
         if self._trainer is None:
             raise RuntimeError("Call fit() before save_checkpoint()")
@@ -238,7 +244,7 @@ class SurvivalRUL:
             This estimator with fitted survival state restored. Supply new
             prediction input after restoration.
         """
-        state = torch.load(str(path), map_location=self._device)
+        state = load_trusted_checkpoint(path, map_location=self._device)
         fitted = state["stage_state"]["survival"]
         if fitted["kind"] != self._kind:
             raise ValueError("Checkpoint formulation must match the current class")

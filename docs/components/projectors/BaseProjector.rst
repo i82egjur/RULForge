@@ -5,12 +5,21 @@
 BaseProjector
 =============
 
-Public import: ``from rulforge.components.generic.projectors import BaseProjector``
+Public import. ``from rulforge.components.contracts import BaseProjector``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/base.py>`
+
+.. include:: /_science/components/projectors/BaseProjector.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** declared public component protocol.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.projectors.BaseProjector
+.. autoclass:: rulforge.components.contracts.BaseProjector
    :members: forward, temporal_sequence

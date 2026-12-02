@@ -5,9 +5,18 @@
 predict_health_indicator
 ========================
 
-Public import: ``from rulforge.components.similarity.health_indicators import predict_health_indicator``
+Public import. ``from rulforge.components.similarity.health_indicators import predict_health_indicator``
 
 :download:`Implementation source </../rulforge/components/similarity/health_indicators/extract.py>`
+
+.. include:: /_science/models/similarity/Similarity/predict_health_indicator.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** Similarity alignment and masked trajectory matching.
 
 API
 ---

@@ -17,7 +17,68 @@ from ._plan import distillation_plan
 
 
 class StatisticalPseudoLabels(_FittableModel):
-    """Teacher-student distillation using RUL pseudo-labels."""
+    """Teacher-student distillation using RUL pseudo-labels.
+
+    Parameters
+    ----------
+    evaluation_batch_size : int or None
+        Batch size for scoring or prediction.
+    teacher_epochs : int or None
+        Maximum number of epochs for the teacher's supervised training.
+    teacher_lr : float or None
+        Learning rate for the supervised teacher.
+    alpha : float or None
+        Weight on the soft pseudo-label loss. The observed RUL loss receives one minus this weight.
+    teacher_hidden_dim : int or None
+        Hidden width of the teacher's recurrent layers.
+    teacher_num_layers : int or None
+        Number of recurrent layers in the teacher.
+    dense_dim : int or None
+        Width of the dense layers in the default distillation networks.
+    student_hidden_dim : int or None
+        Hidden width of the student's recurrent layers.
+    student_num_layers : int or None
+        Number of recurrent layers in the student.
+    exponential_smoothing : bool or None
+        Apply exponential smoothing separately within each input window.
+    smoothing_span : int or None
+        Span of exponential smoothing in time steps within each sensor
+        window.
+    batch_size : int or None
+        Maximum number of observations in a training mini-batch.
+    learning_rate : float or None
+        Learning rate for the primary training stage.
+    lr : float or None, optional
+        Historical spelling of learning_rate for existing callers.
+    seed : int
+        Random seed for initialization and fitting.
+    device : str or torch.device or None
+        PyTorch device used for training and prediction. None uses the
+        library's device selection.
+    window_size : int or None
+        Number of time steps in each window created from raw trajectories.
+    feature_extractor : FeatureExtractor or None
+        Sensor feature transformation applied to each window before learned
+        encoding.
+    encoder : str or torch.nn.Module
+        Built-in selection or initialized encoder with the output contract
+        specified for this estimator.
+    projector : str, torch.nn.Module, or sequence
+        Built-in selection, initialized transformation or ordered stages
+        that convert encoder output to the representation used by this
+        method.
+    regressor : str or torch.nn.Module
+        Built-in selection or initialized prediction head that consumes the
+        method's representation.
+    teacher_encoder : str or torch.nn.Module
+        Built-in selection or initialized encoder for the label-generating
+        teacher.
+    teacher_projector : str, torch.nn.Module, or sequence
+        Built-in selection, module or pipeline that transforms the teacher's
+        encoder output before its readout.
+    teacher_regressor : str or torch.nn.Module
+        Built-in selection or initialized prediction head for the teacher.
+    """
 
     _stages = staticmethod(distillation_plan)
 
@@ -26,11 +87,11 @@ class StatisticalPseudoLabels(_FittableModel):
     def __init__(self, *, evaluation_batch_size=None, teacher_epochs=None, teacher_lr=None, alpha=None,
                  teacher_hidden_dim=None, teacher_num_layers=None, dense_dim=None,
                  student_hidden_dim=None, student_num_layers=None, exponential_smoothing=None,
-                 smoothing_span=None, batch_size=None, lr=None, seed=0, device=None, window_size=None,
+                 smoothing_span=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None,
                  feature_extractor=None, encoder="original", projector="original", regressor="original",
                  teacher_encoder="original", teacher_projector="original", teacher_regressor="original"):
         super().__init__(
-            batch_size=batch_size, lr=lr, seed=seed,
+            batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed,
             device=device, window_size=window_size, feature_extractor=feature_extractor,
             encoder=encoder, projector=projector, regressor=regressor,
             overrides=dict(

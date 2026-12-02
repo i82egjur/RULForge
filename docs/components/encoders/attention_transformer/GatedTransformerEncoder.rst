@@ -5,11 +5,35 @@
 GatedTransformerEncoder
 =======================
 
-Public import: ``from rulforge.components.generic.encoders.attention.transformer.gated import GatedTransformerEncoder``
+Public import. ``from rulforge.components.generic.encoders.attention.transformer.gated import GatedTransformerEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/attention/transformer/gated.py>`
 
 .. include:: /_science/components/encoders/attention_transformer/GatedTransformerEncoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``gated_transformer``
+     - Sensor windows (B, T, C)
+     - ``transformer_vector``
+     - (B, head_output)
+
+Configured methods
+------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
 
 Configuration
 -------------

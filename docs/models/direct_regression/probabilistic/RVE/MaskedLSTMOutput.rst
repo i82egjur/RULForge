@@ -5,12 +5,16 @@
 MaskedLSTMOutput
 ================
 
-Public import: ``from rulforge.components.generic.projectors import MaskedLSTMOutput``
+Implementation import. ``from rulforge.components.generic.projectors import MaskedLSTMOutput``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/masked_lstm_output.py>`
+
+Architecture reference for an internal implementation detail.
+
+.. include:: /_science/models/direct_regression/probabilistic/RVE/MaskedLSTMOutput.rst
 
 API
 ---
 
 .. autoclass:: rulforge.components.generic.projectors.MaskedLSTMOutput
-   :members: aligned_sequence
+   :members: sequence, states, mask, lengths, sorted_indices, aligned_sequence

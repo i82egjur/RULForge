@@ -5,52 +5,70 @@
 KoopmanVAE
 ==========
 
-Public import: ``from rulforge.methods import KoopmanVAE``
+Public import. ``from rulforge.methods import KoopmanVAE``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/metric_learning/koopman_vae/koopman_vae.py>`
 
 .. include:: /_science/models/representation_learning/metric_learning/KoopmanVAE.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`ProbabilisticLSTM </components/encoders/probabilistic/ProbabilisticLSTM>`
-   * - Projectors
-     - :doc:`GaussianProjection </components/projectors/projection/GaussianProjection>`
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`CRPSLoss </components/losses/probabilistic/CRPSLoss>`, :doc:`GaussianKL </components/losses/regularization/GaussianKL>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Projectors
-     - :doc:`LatentProjection </components/projectors/projection/LatentProjection>`
-   * - Layers
-     - :doc:`KoopmanOperator </models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator>`
-   * - Losses
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Encoder
+     - :doc:`probabilistic_lstm </components/encoders/probabilistic/ProbabilisticLSTM>`
+     - —
+     - Sensor windows (B, T, C). Two (B, num_hidden2_lstm) tensors
+   * - Regressor
+     - :doc:`tanh_mlp </components/regressors/deterministic/MLPHead>`
+     - —
+     - vector. (B, 1)
+   * - Observable Projector
+     - :doc:`koopman_projection </components/projectors/projection/LatentProjection>`
+     - ``dense`` (Example B)
+     - Map sampled latent vectors to the same width used by the consistency objective.
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
+     - :doc:`empirical_crps </components/losses/probabilistic/CRPSLoss>`
+     - —
+     - Empirical predicted draws with leading draw axis. Observed RUL
+   * - Objective (validation)
+     - :doc:`sampled_rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Empirical predicted draws with leading draw axis. Observed RUL
+   * - Objective (consistency)
      - :doc:`koopman_consistency </models/representation_learning/metric_learning/KoopmanVAE/koopman_consistency>`
+     - —
+     - Predicted observable vector. Future observed encoder output. Aligned paired window and operator projection
+   * - Objective (kl)
+     - :doc:`standard_kl_scale </components/losses/regularization/GaussianKL>`
+     - —
+     - Gaussian latent location and scale. No labels. Standard normal prior
+   * - Training strategy
+     - ``variational_latent_dynamics``
+     - —
+     - Paired trajectory windows
+   * - Inference strategy
+     - empirical RUL draws
+     - —
+     - Use the estimator's documented prediction output.
+
+**Training objective** Variational representation and sampled RUL prediction.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.KoopmanVAE
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

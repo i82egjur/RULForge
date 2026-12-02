@@ -5,9 +5,18 @@
 DeepEnsemble
 ============
 
-Public import: ``from rulforge.components.direct_regression.ensemble.ensemble import DeepEnsemble``
+Public import. ``from rulforge.components.direct_regression.ensemble.ensemble import DeepEnsemble``
 
 :download:`Implementation source </../rulforge/components/direct_regression/ensemble/ensemble.py>`
+
+.. include:: /_science/models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** independent Gaussian ensemble members.
 
 API
 ---

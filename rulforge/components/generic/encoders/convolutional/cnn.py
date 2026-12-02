@@ -11,8 +11,8 @@ from rulforge.components.generic.encoders.base import BaseEncoder
 from rulforge.components.generic.layers.feature_sequential import FeatureSequential
 
 
-class Encoder(BaseEncoder):
-    """Encode channel-first sensor windows with a 1D convolution stack.
+class TemporalConvEncoder(BaseEncoder):
+    """Encode time-major sensor windows with a 1D convolution stack.
 
     Parameters
     ----------
@@ -35,7 +35,6 @@ class Encoder(BaseEncoder):
     """
 
     output_kind = "vector"
-    input_layout = "channel_first"
     feature_kind = "channel_first_sequence"
 
     def __init__(
@@ -109,25 +108,40 @@ class Encoder(BaseEncoder):
         return layer
 
     def encode_features(self, inputs):
-        """Return the channel-first convolutional map before flattening."""
-        return self.layers.encode_features(inputs)
-
-    def forward(self, inputs):
-
-        """Encode each channel-first signal window into a latent vector.
+        """Return the channel-first convolutional map before flattening.
 
         Parameters
         ----------
         inputs : torch.Tensor
-            Floating channel-first windows of shape (batch, in_channels, seq_len).
+            Sensor windows arranged as (batch, time, channels).
+
+        Returns
+        -------
+        torch.Tensor
+            Convolutional output of shape (batch, filters, encoded_time).
+        """
+        return self.layers.encode_features(inputs.transpose(1, 2).contiguous())
+
+    def forward(self, inputs):
+
+        """Encode each time-major signal window into a latent vector.
+
+        Parameters
+        ----------
+        inputs : torch.Tensor
+            Floating time-major windows of shape (batch, seq_len, in_channels).
 
         Returns
         -------
         torch.Tensor
             Latent vectors of shape (batch, latent_dim).
         """
-        outputs = self.layers(inputs)
+        outputs = self.layers(inputs.transpose(1, 2).contiguous())
         if self.norm_outputs:
             outputs = outputs / torch.norm(outputs, dim=1, keepdim=True)
 
         return outputs
+
+
+# Preserve the historical import and serialized class reference.
+Encoder = TemporalConvEncoder

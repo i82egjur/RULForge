@@ -15,13 +15,13 @@ class _PairedCNNMethod(_FittableModel):
                  dropout=None, kernel_size=None, weight_decay=None, early_stopping=None,
                  pretrain_epochs=None, pretrain_lr=None, pretrain_weight_decay=None, max_grad_norm=None,
                  scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None,
-                 batch_size=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None,
+                 batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None,
                  encoder=None, projector="original", regressor=None, fine_tuning=None):
         if fine_tuning is not None and not callable(fine_tuning):
             raise TypeError("fine_tuning must select trainable parameters")
         self._fine_tuning = fine_tuning
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr, seed=seed, device=device, window_size=window_size,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector, regressor=regressor,
             overrides=dict(
                 evaluation_batch_size=evaluation_batch_size, num_layers=num_layers, base_filters=base_filters,

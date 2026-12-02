@@ -77,7 +77,7 @@ Minimal fit and predict
    X_unlabelled = [rng.normal(size=(10, T, C)).astype("float32")]
    X_test = rng.normal(size=(5, T, C)).astype("float32")
 
-   model = KIDM(batch_size=4, device="cpu", epochs=1, control_dim=8, hidden_dim=8, obsdim=4)
+   model = KIDM(batch_size=4, device="cpu", epochs=1, control_dim=8, hidden_dim=8, observable_dim=4)
    model.fit(X_train, y_train, unlabelled=X_unlabelled)
    forecast = model.predict(X_test)
    rul = forecast["y_pred"]
@@ -87,8 +87,8 @@ Notes and limitations
 
 Use the same sensor order, target units and preprocessing at fit and prediction.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** :ref:`LSTMEncoder <api-LSTMEncoder>` (``projected_state_lstm``), :ref:`KoopmanDecoder <api-KoopmanDecoder>`
   (``koopman_lstm``) and :ref:`ConditionedOperator <api-ConditionedOperator>` (``conditioned_koopman``).

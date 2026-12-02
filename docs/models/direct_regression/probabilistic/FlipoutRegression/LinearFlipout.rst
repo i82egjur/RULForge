@@ -5,9 +5,18 @@
 LinearFlipout
 =============
 
-Public import: ``from rulforge.components.direct_regression.variational.linear_flipout import LinearFlipout``
+Public import. ``from rulforge.components.direct_regression.variational.linear_flipout import LinearFlipout``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/linear_flipout.py>`
+
+.. include:: /_science/models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** variational Bayesian weights and KL.
 
 API
 ---

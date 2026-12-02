@@ -5,11 +5,18 @@
 GaussianProjection
 ==================
 
-Public import: ``from rulforge.components.generic.layers import GaussianProjection``
+Public import. ``from rulforge.components import GaussianProjection``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/gaussian.py>`
 
 .. include:: /_science/components/projectors/projection/GaussianProjection.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** latent location with declared scale or diffusion.
 
 Configuration
 -------------
@@ -19,5 +26,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.layers.GaussianProjection
+.. autoclass:: rulforge.components.GaussianProjection
    :members: forward

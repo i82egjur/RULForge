@@ -68,8 +68,10 @@ class DirectRegression(_FittableModel):
         Maximum epochs for the supervised stage.
     batch_size : int, optional
         Number of observations per training batch.
-    lr : float, optional
+    learning_rate : float, optional
         Optimizer learning rate when using the preset's optimization policy.
+    lr : float or None, optional
+        Historical spelling of learning_rate for existing callers.
     seed : int or None, optional
         Random seed for initialization and sampling.
     device : str or torch.device, optional
@@ -92,7 +94,7 @@ class DirectRegression(_FittableModel):
     """
 
     def __init__(self, model=None, *, backbone=None, projector=None, regressor=None,
-                 epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, configuration=None, optimization=None):
         if optimization is not None and not all(callable(getattr(optimization, name, None))
                                                 for name in ("configure", "update")):
@@ -114,7 +116,7 @@ class DirectRegression(_FittableModel):
                                  if isinstance(model, network)), "modular")
         if self._complete_model is not None and feature_extractor is not None and self._preset == "modular":
             raise ValueError("Include feature extraction in the supplied complete model")
-        super().__init__(epochs=epochs, batch_size=batch_size, lr=lr, seed=seed, device=device,
+        super().__init__(epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed, device=device,
                          window_size=window_size, feature_extractor=feature_extractor, encoder=backbone,
                          projector="original" if projector is None else projector, regressor=regressor,
                          overrides=configuration)

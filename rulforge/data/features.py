@@ -27,6 +27,20 @@ _LOG_FEATURES = ("std", "msra", "rms", "peak_to_peak", "envelope_rms")
 _SCALARS = DEFAULT_FEATURES + _EXTRA[:-2] + tuple("log_" + n for n in _LOG_FEATURES)
 AVAILABLE_FEATURES = _SCALARS + _EXTRA[-2:] + tuple("cumulative_" + n for n in _SCALARS)
 _EPS = 1e-8
+_LEGACY_FFT = hasattr(torch, "rfft")
+
+
+def _real_fft(signal, *, onesided=True):
+    if _LEGACY_FFT:
+        return torch.rfft(signal, 1, onesided=onesided)
+    transform = torch.fft.rfft if onesided else torch.fft.fft
+    return torch.view_as_real(transform(signal))
+
+
+def _inverse_real_fft(spectrum, length):
+    if _LEGACY_FFT:
+        return torch.irfft(spectrum, 1, signal_sizes=(length,))
+    return torch.fft.irfft(torch.view_as_complex(spectrum), n=length)
 
 
 class FeatureExtractor(nn.Module):
@@ -293,10 +307,10 @@ class FeatureExtractor(nn.Module):
         initial = self.filter_initial.to(dtype=signal.dtype, device=signal.device)
 
         def filter_once(data):
-            spectrum = torch.rfft(F.pad(data, (0, self.filter_fft_size - data.shape[-1])), 1)
+            spectrum = _real_fft(F.pad(data, (0, self.filter_fft_size - data.shape[-1])))
             real = spectrum[..., 0] * kernel[..., 0] - spectrum[..., 1] * kernel[..., 1]
             imag = spectrum[..., 0] * kernel[..., 1] + spectrum[..., 1] * kernel[..., 0]
-            filtered = torch.irfft(torch.stack((real, imag), dim=-1), 1, signal_sizes=(self.filter_fft_size,))
+            filtered = _inverse_real_fft(torch.stack((real, imag), dim=-1), self.filter_fft_size)
             return filtered[..., :data.shape[-1]] + initial * data[..., :1]
 
         filtered = filter_once(filter_once(padded).flip([-1])).flip([-1])[..., pad:-pad]
@@ -384,7 +398,7 @@ class FeatureExtractor(nn.Module):
                 return x[..., 0] * weights[0] + self.ema_alpha * (x[..., 1:] * weights[1:]).sum(dim=-1)
             if name == "spectrum":
                 # A single full FFT also supplies the one-sided magnitude and Hilbert envelope.
-                return torch.rfft(x, 1, onesided=False)
+                return _real_fft(x, onesided=False)
             if name == "magnitude":
                 return get("spectrum").norm(dim=-1)
             if name == "onesided_magnitude":
@@ -436,9 +450,11 @@ class FeatureExtractor(nn.Module):
             if name == "stft_magnitude":
                 frame = self.stft_frame
                 window = torch.hann_window(frame, periodic=True, dtype=x.dtype, device=x.device)
+                options = {} if _LEGACY_FFT else {"return_complex": True}
                 values = torch.stft(x.reshape(-1, n), n_fft=frame, hop_length=frame,
-                                    win_length=frame, window=window).norm(dim=-1)
-                return values.reshape(*x.shape[:-1], -1)
+                                    win_length=frame, window=window, **options)
+                magnitude = values.norm(dim=-1) if _LEGACY_FFT else values.abs()
+                return magnitude.reshape(*x.shape[:-1], -1)
             raise ValueError("Unknown feature: {}".format(name))
 
         results = []
@@ -528,14 +544,17 @@ class FeatureExtractor(nn.Module):
             Real-valued signal envelope of the same shape and dtype as signal.
         """
         if spectrum is None:
-            spectrum = torch.rfft(signal, 1, onesided=False)
+            spectrum = _real_fft(signal, onesided=False)
         size = signal.shape[-1]
         h = signal.new_zeros(size)
         h[0] = 1.
         h[1:(size + 1) // 2] = 2.
         if size % 2 == 0:
             h[size // 2] = 1.
-        return torch.ifft(spectrum * h.unsqueeze(-1), 1).norm(dim=-1)
+        analytic = spectrum * h.unsqueeze(-1)
+        if _LEGACY_FFT:
+            return torch.ifft(analytic, 1).norm(dim=-1)
+        return torch.fft.ifft(torch.view_as_complex(analytic.contiguous())).abs()
 
 
 # power, standard deviation, regularized denominator, correction, offset

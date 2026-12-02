@@ -21,6 +21,8 @@ class AttentionLSTM(nn.Module):
         ``None``.
     feature_attention_size : int
         Hidden width of the corresponding attention scorer. Default is ``4``.
+    projector : str, mapping, torch.nn.Module, sequence or None
+        Transform attention encoder features before decoder readout.
     """
     def __init__(self, encoder, decoder, input_size, feature_extractor=None, feature_attention_size=4, *,
                  projector="original"):

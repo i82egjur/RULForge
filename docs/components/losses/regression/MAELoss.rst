@@ -5,11 +5,23 @@
 MAELoss
 =======
 
-Public import: ``from rulforge.components.generic.losses import MAELoss``
+Public import. ``from rulforge.components.generic.losses import MAELoss``
 
 :download:`Implementation source </../rulforge/components/generic/losses/mae.py>`
 
 .. include:: /_science/components/losses/regression/MAELoss.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** pointwise prediction error.
+
+Configured methods
+------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
 
 Configuration
 -------------

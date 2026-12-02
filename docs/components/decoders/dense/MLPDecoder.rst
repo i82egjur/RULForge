@@ -5,11 +5,23 @@
 MLPDecoder
 ==========
 
-Public import: ``from rulforge.components.generic.decoders.dense.sequence_mlp import MLPDecoder``
+Public import. ``from rulforge.components import MLPDecoder``
 
 :download:`Implementation source </../rulforge/components/generic/decoders/dense/sequence_mlp.py>`
 
 .. include:: /_science/components/decoders/dense/MLPDecoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** reconstruction through a configured bottleneck.
+
+Configured methods
+------------------
+
+:doc:`CVAE </models/representation_learning/generative/CVAE>`.
 
 Configuration
 -------------
@@ -19,4 +31,4 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.decoders.dense.sequence_mlp.MLPDecoder
+.. autoclass:: rulforge.components.MLPDecoder

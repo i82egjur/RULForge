@@ -5,12 +5,21 @@
 BaseEncoder
 ===========
 
-Public import: ``from rulforge.components.generic.encoders import BaseEncoder``
+Public import. ``from rulforge.components.contracts import BaseEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/base.py>`
+
+.. include:: /_science/components/encoders/BaseEncoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** declared public component protocol.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.encoders.BaseEncoder
+.. autoclass:: rulforge.components.contracts.BaseEncoder
    :members: forward

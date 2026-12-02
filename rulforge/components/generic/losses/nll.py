@@ -19,6 +19,24 @@ class NLLLoss:
         :math:`\log\sigma + ((y-\mu)/\sigma)^2/2 + \log(2\pi)/2`.
         Supply the logarithm from the input array backend. Set full=False
         to omit the normalizing constant.
+
+        Parameters
+        ----------
+        mean : array-like
+            Gaussian locations aligned with the targets.
+        std : array-like
+            Strictly positive Gaussian standard deviations.
+        target : array-like
+            Observed outcomes aligned with the forecast axis.
+        log : callable
+            Elementwise logarithm compatible with the input array backend.
+        full : bool
+            Include the Gaussian log normalizing constant when true.
+
+        Returns
+        -------
+        array-like
+            Scores in the broadcast shape and array backend of the inputs.
         """
         return NLLLoss._normal_score(log(std), squared_difference((target - mean) / std), full)
 
@@ -30,6 +48,26 @@ class NLLLoss:
         for one score per forecast, or ``"mean"`` or ``"sum"`` for a scalar.
         ``min_scale`` floors the variance at its square while preserving the
         unclipped variance gradient. ``full=False`` omits :math:`\log(2\pi)/2`.
+
+        Parameters
+        ----------
+        mean : torch.Tensor
+            Gaussian locations aligned with the targets.
+        std : torch.Tensor
+            Strictly positive Gaussian standard deviations.
+        target : torch.Tensor
+            Observed outcomes aligned with the Gaussian locations.
+        reduction : str
+            One of ``none``, ``mean`` or ``sum``.
+        min_scale : float
+            Optional positive floor for the effective standard deviation.
+        full : bool
+            Include the Gaussian log normalizing constant when true.
+
+        Returns
+        -------
+        torch.Tensor
+            One score per forecast if unreduced, or a scalar tensor after reduction.
         """
         target = normal_targets(mean, std, target)
         if min_scale:
@@ -43,7 +81,26 @@ class NLLLoss:
 
     @staticmethod
     def normal_variance_elements(mean, variance, target, log, *, full=True):
-        """Score a Gaussian parameterized by its variance; retain broadcast shape."""
+        """Score a Gaussian parameterized by its variance; retain broadcast shape.
+
+        Parameters
+        ----------
+        mean : array-like
+            Gaussian locations aligned with the targets.
+        variance : array-like
+            Strictly positive Gaussian variances.
+        target : array-like
+            Observed outcomes aligned with the forecast axis.
+        log : callable
+            Elementwise logarithm compatible with the input array backend.
+        full : bool
+            Include the Gaussian log normalizing constant when true.
+
+        Returns
+        -------
+        array-like
+            Scores in the broadcast shape and array backend of the inputs.
+        """
         return NLLLoss._normal_score(0.5 * log(variance), squared_difference(target, mean) / variance, full)
 
     @staticmethod
@@ -53,7 +110,26 @@ class NLLLoss:
 
     @staticmethod
     def gaussian_mixture(loc, scale, target, log, logsumexp):
-        """Return equally weighted Gaussian mixture NLL for each observation."""
+        """Return equally weighted Gaussian mixture NLL for each observation.
+
+        Parameters
+        ----------
+        loc : array-like
+            Gaussian component locations of shape (components, observations).
+        scale : array-like
+            Positive component standard deviations matching the location array.
+        target : array-like
+            Observed outcomes aligned with the forecast axis.
+        log : callable
+            Elementwise logarithm compatible with the input array backend.
+        logsumexp : callable
+            Stable log-sum-exp along the component axis.
+
+        Returns
+        -------
+        array-like
+            One mixture score per observation.
+        """
         log_density = -NLLLoss.normal_nll_elements(loc, scale, target, log)
         return math.log(len(loc)) - logsumexp(log_density, 0)
 

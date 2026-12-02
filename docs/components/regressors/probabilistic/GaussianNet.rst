@@ -5,11 +5,23 @@
 GaussianNet
 ===========
 
-Public import: ``from rulforge.components.generic.layers.distributions import GaussianNet``
+Public import. ``from rulforge.components import GaussianNet``
 
 :download:`Implementation source </../rulforge/components/generic/layers/distributions.py>`
 
 .. include:: /_science/components/regressors/probabilistic/GaussianNet.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** conditional Gaussian prediction.
+
+Configured methods
+------------------
+
+:doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`.
 
 Configuration
 -------------
@@ -20,5 +32,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.layers.distributions.GaussianNet
+.. autoclass:: rulforge.components.GaussianNet
    :members: forward

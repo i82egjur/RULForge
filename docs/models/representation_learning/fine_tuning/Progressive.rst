@@ -5,9 +5,18 @@
 Progressive
 ===========
 
-Public import: ``from rulforge.components.representation_learning.fine_tuning import Progressive``
+Public import. ``from rulforge.components.representation_learning.fine_tuning import Progressive``
 
 :download:`Implementation source </../rulforge/components/representation_learning/fine_tuning/progressive.py>`
+
+.. include:: /_science/models/representation_learning/fine_tuning/Progressive.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** representation transfer with explicit module ownership.
 
 API
 ---

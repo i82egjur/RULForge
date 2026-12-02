@@ -5,11 +5,23 @@
 CoxLikelihood
 =============
 
-Public import: ``from rulforge.components.survival.losses import CoxLikelihood``
+Public import. ``from rulforge.components.survival.losses import CoxLikelihood``
 
 :download:`Implementation source </../rulforge/components/survival/losses/cox.py>`
 
 .. include:: /_science/models/survival/CoxPH/CoxLikelihood.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** survival likelihood or residual-life distribution.
+
+Configured methods
+------------------
+
+:doc:`CoxPH </models/survival/CoxPH>`.
 
 Configuration
 -------------

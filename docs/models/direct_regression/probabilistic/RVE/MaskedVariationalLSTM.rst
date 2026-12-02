@@ -5,11 +5,35 @@
 MaskedVariationalLSTM
 =====================
 
-Public import: ``from rulforge.components.direct_regression.masked_gaussian import MaskedVariationalLSTM``
+Public import. ``from rulforge.components import MaskedVariationalLSTM``
 
 :download:`Implementation source </../rulforge/components/direct_regression/masked_gaussian.py>`
 
 .. include:: /_science/models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** diagonal Gaussian latent parameters.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``masked_variational_lstm``
+     - Sensor windows (B, T, C)
+     - ``logvar_vector``
+     - Two (B, latent_dim) tensors
+
+Configured methods
+------------------
+
+:doc:`RVE </models/direct_regression/probabilistic/RVE>`.
 
 Configuration
 -------------
@@ -19,5 +43,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM
+.. autoclass:: rulforge.components.MaskedVariationalLSTM
    :members: mean, logvar, initialize_weights, encode_features, forward

@@ -5,12 +5,21 @@
 BaseDecoder
 ===========
 
-Public import: ``from rulforge.components.generic.decoders import BaseDecoder``
+Public import. ``from rulforge.components.contracts import BaseDecoder``
 
 :download:`Implementation source </../rulforge/components/generic/decoders/base.py>`
+
+.. include:: /_science/components/decoders/BaseDecoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** declared public component protocol.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.decoders.BaseDecoder
+.. autoclass:: rulforge.components.contracts.BaseDecoder
    :members: forward

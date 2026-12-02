@@ -5,9 +5,18 @@
 KoopmanOperator
 ===============
 
-Public import: ``from rulforge.components.representation_learning.metric_learning.koopman.koopman_operator import KoopmanOperator``
+Public import. ``from rulforge.components.representation_learning.metric_learning.koopman.koopman_operator import KoopmanOperator``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/koopman/koopman_operator.py>`
+
+.. include:: /_science/models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** Koopman observable dynamics.
 
 API
 ---

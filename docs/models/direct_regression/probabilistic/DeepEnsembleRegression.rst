@@ -5,54 +5,58 @@
 DeepEnsembleRegression
 ======================
 
-Public import: ``from rulforge.methods import DeepEnsembleRegression``
+Public import. ``from rulforge.methods import DeepEnsembleRegression``
 
 :download:`Implementation source </../rulforge/methods/direct_regression/probabilistic/deep_ensemble.py>`
 
 .. include:: /_science/models/direct_regression/probabilistic/DeepEnsembleRegression.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`PooledConv </components/encoders/convolutional/PooledConv>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`
-   * - Losses
-     - :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture
+     - ``gaussian_rul``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder
+     - :doc:`devol_inception_18 </models/direct_regression/specific_components/Inception>`
+     - ``devol_inception`` (Custom composition)
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Regressor
+     - :doc:`positive_gaussian </models/direct_regression/specific_components/PositiveGaussianHead>`
+     - —
+     - vector. Two (B, 1) tensors
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
+     - :doc:`gaussian_nll </components/losses/probabilistic/NLLLoss>`
+     - —
+     - Gaussian location and positive standard deviation. Observed RUL
+   * - Training strategy
+     - ``conditional_gaussian_regression``
+     - —
+     - Labelled windows
+   * - Inference strategy
+     - Gaussian mixture RUL with uncertainty decomposition
+     - —
+     - Use the estimator's documented prediction output.
 
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`Inception </models/direct_regression/specific_components/Inception>`
-   * - Regressors
-     - :doc:`PositiveGaussianHead </models/direct_regression/specific_components/PositiveGaussianHead>`
-   * - Layers
-     - :doc:`GaussianRUL </models/direct_regression/specific_components/GaussianRUL>`
-   * - Inference Strategies
-     - :doc:`DeepEnsemble </models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble>`
+**Training objective** Mixture of independently trained Gaussian members.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.DeepEnsembleRegression
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

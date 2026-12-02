@@ -3,8 +3,8 @@
 Representation Learning
 =======================
 
-Metric Learning
----------------
+Contrastive and Relational
+--------------------------
 
 .. list-table::
    :header-rows: 1
@@ -13,10 +13,6 @@ Metric Learning
      - Description
    * - :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`
      - Learn BiLSTM representations with RUL-supervised contrastive regression.
-   * - :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`
-     - Koopman-Inspired Degradation Model with an affine latent RUL readout.
-   * - :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`
-     - Recurrent Gaussian encoder with Koopman consistency and sampled RUL regression.
    * - :doc:`SSL </models/representation_learning/metric_learning/SSL>`
      - Learn CNN features from within-run time gaps, then regress on observed RUL.
    * - :doc:`Siamese </models/representation_learning/metric_learning/Siamese>`
@@ -34,6 +30,23 @@ Reconstruction
      - Description
    * - :doc:`AE </models/representation_learning/reconstruction/AE>`
      - Reconstruct sensor windows, then train a RUL readout on the encoder.
+   * - :doc:`CVAE </models/representation_learning/generative/CVAE>`
+     - Conditional variational representation transfer with a recurrent point readout.
+   * - :doc:`RVAE </models/representation_learning/generative/RVAE>`
+     - Joint recurrent variational reconstruction and sampled RUL regression.
+
+Latent Dynamics
+---------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+   * - :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`
+     - Koopman-Inspired Degradation Model with an affine latent RUL readout.
+   * - :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`
+     - Recurrent Gaussian encoder with Koopman consistency and sampled RUL regression.
 
 Generative
 ----------
@@ -43,71 +56,33 @@ Generative
 
    * - Name
      - Description
-   * - :doc:`CVAE </models/representation_learning/generative/CVAE>`
-     - Conditional variational representation transfer with a recurrent point readout.
    * - :doc:`RBM </models/representation_learning/generative/RBM>`
      - Pretrain a convolutional RBM and transfer its filters to a supervised CNN.
-   * - :doc:`RVAE </models/representation_learning/generative/RVAE>`
-     - Joint recurrent variational reconstruction and sampled RUL regression.
    * - :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`
      - Sequential variational model with Gaussian RUL and unlabelled reconstruction.
    * - :doc:`SRGAN </models/representation_learning/generative/SRGAN>`
      - Adversarial RUL regression with censor-aware training.
 
-Associated Components
----------------------
-
-See each method for the supported roles and input and output contracts.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Refer to each estimator's composition for its configured architecture, objectives and inference. The :doc:`component catalogue </components/index>` describes the functional roles.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
+   * - Component role
+     - Examples from configured methods
    * - Encoders
-     - :doc:`Encoder </components/encoders/convolutional/Encoder>`, :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`PooledConv </components/encoders/convolutional/PooledConv>`, :doc:`ProbabilisticLSTM </components/encoders/probabilistic/ProbabilisticLSTM>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
+     - :doc:`PooledConv </components/encoders/convolutional/PooledConv>`, :doc:`DenseVariationalEncoder </models/representation_learning/generative/CVAE/DenseVariationalEncoder>`
    * - Projectors
-     - :doc:`GaussianProjection </components/projectors/projection/GaussianProjection>`, :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
+     - :doc:`LatentProjection </components/projectors/projection/LatentProjection>`
    * - Regressors
-     - :doc:`AffineMomentHead </components/regressors/probabilistic/AffineMomentHead>`, :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`, :doc:`GRUReadout </components/regressors/deterministic/GRUReadout>`, :doc:`linear </components/regressors/deterministic/linear>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`, :doc:`SigmoidColumnHead </components/regressors/deterministic/SigmoidColumnHead>`
+     - :doc:`AffineMomentHead </components/regressors/probabilistic/AffineMomentHead>`, :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`
    * - Decoders
-     - :doc:`AttentionDecoder </components/decoders/attention/AttentionDecoder>`, :doc:`Decoder </components/decoders/convolutional/Decoder>`, :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`, :doc:`MLPDecoder </components/decoders/dense/MLPDecoder>`
-   * - Layers
-     - :doc:`EncodedRegressor </components/layers/network_contracts/EncodedRegressor>`
-   * - Losses
-     - :doc:`BCEWithLogitsLoss </components/losses/reconstruction/BCEWithLogitsLoss>`, :doc:`CRPSLoss </components/losses/probabilistic/CRPSLoss>`, :doc:`GaussianKL </components/losses/regularization/GaussianKL>`, :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`, :doc:`SmoothL1Loss </components/losses/regression/SmoothL1Loss>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`, :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
-   * - Training Strategies
-     - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`, :doc:`Joint </models/representation_learning/fine_tuning/Joint>`, :doc:`ParameterSelection </models/representation_learning/fine_tuning/ParameterSelection>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`ConvolutionalRBM </models/representation_learning/generative/RBM/ConvolutionalRBM>`, :doc:`DenseVariationalEncoder </models/representation_learning/generative/CVAE/DenseVariationalEncoder>`, :doc:`SAMBiGRU </models/representation_learning/generative/SAMSVAE/SAMBiGRU>`
-   * - Projectors
-     - :doc:`LatentProjection </components/projectors/projection/LatentProjection>`, :doc:`ProjectionHead </components/projectors/projection/ProjectionHead>`
-   * - Regressors
-     - :doc:`EvidentialHead </models/representation_learning/generative/SRGAN/EvidentialHead>`, :doc:`GaussianRegressionHead </models/representation_learning/metric_learning/specific_components/GaussianRegressionHead>`, :doc:`LeastSquaresReadout </models/representation_learning/metric_learning/KIDM/LeastSquaresReadout>`
-   * - Decoders
-     - :doc:`ConditionalGenerator </models/representation_learning/generative/SRGAN/ConditionalGenerator>`, :doc:`KoopmanDecoder </models/representation_learning/metric_learning/KIDM/KoopmanDecoder>`
-   * - Layers
-     - :doc:`AutoencoderPretraining </models/representation_learning/reconstruction/AE/AutoencoderPretraining>`, :doc:`ConditionedOperator </models/representation_learning/metric_learning/KIDM/ConditionedOperator>`, :doc:`KoopmanOperator </models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator>`, :doc:`RULDiscriminator </models/representation_learning/generative/SRGAN/RULDiscriminator>`
-   * - Losses
-     - :doc:`evidential_nll </models/representation_learning/generative/SRGAN/evidential_nll>`, :doc:`ewc_penalty </models/representation_learning/metric_learning/USL/ewc_penalty>`, :doc:`gan_censored </models/representation_learning/generative/SRGAN/gan_censored>`, :doc:`koopman_consistency </models/representation_learning/metric_learning/KoopmanVAE/koopman_consistency>`, :doc:`rbm_contrastive_divergence </models/representation_learning/generative/RBM/rbm_contrastive_divergence>`, :doc:`sequential_elbo </models/representation_learning/generative/SAMSVAE/sequential_elbo>`, :doc:`siamese_mae </models/representation_learning/metric_learning/Siamese/siamese_mae>`, :doc:`supcr_loss </models/representation_learning/metric_learning/CBHRL/supcr_loss>`, :doc:`TemporalDisplacementCRPSLoss </models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss>`
-   * - Training Strategies
-     - :doc:`Alternating </models/representation_learning/generative/SRGAN/Alternating>`, :doc:`ReadoutAfterContrastive </models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive>`, :doc:`ScheduledReadout </models/representation_learning/metric_learning/CBHRL/ScheduledReadout>`
+     - :doc:`AttentionDecoder </components/decoders/attention/AttentionDecoder>`, :doc:`TemporalConvDecoder </components/decoders/convolutional/Decoder>`
 
 .. toctree::
    :hidden:
 
    /models/representation_learning/metric_learning/index
    /models/representation_learning/reconstruction/index
+   /models/representation_learning/latent_dynamics/index
    /models/representation_learning/generative/index

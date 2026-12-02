@@ -87,8 +87,8 @@ Notes and limitations
 
 Use the same sensor order, target units and preprocessing at fit and prediction.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** :ref:`StackedLSTM <api-StackedLSTM>` (``stacked_lstm``) and a sigmoid-configured
   :ref:`MLPHead <api-MLPHead>` (``recurrent_mlp``). An alternative is the registered ``lstm``

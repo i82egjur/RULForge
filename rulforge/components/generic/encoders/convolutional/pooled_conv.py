@@ -52,7 +52,18 @@ class PooledConv(BaseEncoder):
         return self.pool(self.encode_features(x)).squeeze(-1)
 
     def encode_features(self, x):
-        """Return the convolved (batch, channels, time) map before pooling."""
+        """Return the convolved (batch, channels, time) map before pooling.
+
+        Parameters
+        ----------
+        x : torch.Tensor
+            Floating sensor windows of shape (batch, time, channels).
+
+        Returns
+        -------
+        torch.Tensor
+            Channel-first convolutional features before the terminal readout.
+        """
         if self.feature_extractor is not None:
             x = self.ln(self.feature_extractor(x))
         return self.act(self.conv(x.transpose(1, 2).contiguous()))

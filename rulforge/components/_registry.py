@@ -37,6 +37,8 @@ class ArchitectureRegistry:
     @staticmethod
     def _entry(registry, selection):
         name = ArchitectureRegistry.selection_name(selection)
+        if registry is ENCODERS:
+            name = _HISTORICAL_ENCODER_IDS.get(name, name)
         if name not in registry:
             raise ValueError("Unknown architecture {!r}. Available: {}".format(name, ", ".join(sorted(registry))))
         return name, registry[name]
@@ -89,7 +91,9 @@ class ArchitectureRegistry:
             if isinstance(value, float) and not math.isfinite(value):
                 raise ValueError("{} must be finite".format(key))
             if value is not None and key != "after_dropout" and (key.endswith(("dropout", "dropout_p")) or key == "p"):
-                if type(value) not in (float, int) or not 0 <= value <= 1:
+                per_layer = key == "dropout" and constructor.__name__ == "StackedLSTM"
+                probabilities = value if per_layer and isinstance(value, (tuple, list)) else (value,)
+                if any(type(p) not in (float, int) or not 0 <= p <= 1 for p in probabilities):
                     raise ValueError("{} must be in [0, 1]".format(key))
             if key in positive and value is not None:
                 if type(value) is not int or value <= 0:
@@ -133,6 +137,8 @@ class ArchitectureRegistry:
         initialize : bool
             Apply registered weight initialization after construction when
             supported. Default is ``True``.
+        window_shape : tuple of int or None, optional
+            Fitted (time, channels) geometry supplied to the encoder when required.
         **hyperparameters : mapping
             Named options for the selected component or resolved training
             configuration.
@@ -156,13 +162,14 @@ class ArchitectureRegistry:
                 ArchitectureRegistry._check_geometry(name, "Encoder", channels, "input_size", "in_channels", "input_dim")
             length = hyperparameters.get("seq_len")
             if extractor is None:
-                ArchitectureRegistry._check_geometry(name, "Encoder", length, "seq_len")
+                ArchitectureRegistry._check_geometry(name, "Encoder", length, "window_size", "seq_len", "seq_size")
             return name
         selected, entry = ArchitectureRegistry._entry(ENCODERS, name)
         encoder = ArchitectureRegistry._build(entry, selected, name, defaults, hyperparameters, registry=ENCODERS)
         if initialize and hasattr(encoder, "initialize_weights"):
             encoder.initialize_weights()
-        encoder.output_kind = entry[1]
+        if not hasattr(encoder, "_readout_kinds") and selected not in ("probabilistic_lstm", "diffusion_lstm"):
+            encoder.output_kind = entry[1]
         encoder.input_layout = getattr(encoder, "input_layout", "time_major")
         return encoder
 
@@ -196,8 +203,10 @@ class ArchitectureRegistry:
                 raise ValueError("Projector output from {} has representation {!r}, feature width {}. "
                                  "This methodology requires {!r}.".format(
                                      projector.output_source, actual, projector.output_size, kind))
-            raise ValueError("{} encoder produces {!r}, but this methodology requires {!r}".format(
-                type(encoder).__name__, actual, kind))
+            alternatives = ", ".join(sorted(name for name, (_, output) in ENCODERS.items() if output == kind))
+            raise ValueError("{} encoder produces {!r}, but this methodology requires {!r}. "
+                             "Supported alternatives require that contract: {}".format(
+                                 type(encoder).__name__, actual, kind, alternatives or "a compatible adapter"))
 
     @staticmethod
     def _check_geometry(module, role, expected, *attributes):
@@ -405,10 +414,14 @@ _LSTM = "rulforge.components.generic.encoders.recurrent.lstm.LSTMEncoder"
 _RECURRENT_PROJECTION = "rulforge.components.generic.encoders.recurrent.projected.recurrent_projection"
 _DENSE_VARIATIONAL = "rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder"
 _PROBABILISTIC_LSTM = "rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM"
+_INCEPTION = "rulforge.components.direct_regression.variational.inception_conv2d.inception_conv2d.DeVolInceptionEncoder"
+_HISTORICAL_ENCODER_IDS = {"inception_conv1d": "devol_inception", "inception_conv2d": "devol_inception_18"}
+
 # Encoder entries declare the meaning and rank of their latent output.
 ENCODERS = {
     "qdr_temporal": ("rulforge.components.generic.encoders.hybrid.qdr.qdr.CompactTemporalEncoder", "vector"),
-    "inception_conv2d": ("rulforge.components.direct_regression.variational.inception_conv2d.inception_conv2d.Inception", "vector"),
+    "devol_inception": (_INCEPTION, "vector"),
+    "devol_inception_18": ((_INCEPTION, dict(require_18_sensors=True)), "vector"),
     "recurrent_projection": (_RECURRENT_PROJECTION, "vector"),
     "inception_time": ("rulforge.components.generic.encoders.convolutional.inception_time.inception_module.inception_time", "vector"),
     "multiview_cnn": ("rulforge.components.generic.encoders.convolutional.multiview.multiview_cnn", "vector"),
@@ -426,7 +439,7 @@ ENCODERS = {
     "diffusion_lstm": ((_PROBABILISTIC_LSTM, dict(num_hidden_1_lstm=64, num_hidden2_lstm=4,
                                  dropout=0.1, attention=True, diffusion=True)), "diffusion"),
     "lstm_state": ((_LSTM, dict(readout="state")), "lstm_state"),
-    "convolutional": ("rulforge.components.generic.encoders.convolutional.cnn.Encoder", "vector"),
+    "convolutional": ("rulforge.components.generic.encoders.convolutional.cnn.TemporalConvEncoder", "vector"),
     "convolutional_rbm": ("rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM", "feature_map"),
     "variational_dense": (_DENSE_VARIATIONAL, "logvar_sequence"),
     "feature_sequence_mlp": ((_DENSE_VARIATIONAL, dict(feature_dim=7, dropout_last=True,
@@ -497,7 +510,7 @@ DECODERS = {
         "Point RUL (B, 1) and temporal attention weights (B, T)", "Decoder input window, encoder sequence and (hidden, cell) state",
         ("supervised regression", "inference")),
     "convolutional": (
-        "rulforge.components.generic.decoders.convolutional.cnn.Decoder", "vector",
+        "rulforge.components.generic.decoders.convolutional.cnn.TemporalConvDecoder", "vector",
         "Channels-first sensor sequence (B, in_channels, reconstructed time)",
         "Convolution geometry; paired plan aligns input and reconstruction lengths",
         ("paired window reconstruction",)),

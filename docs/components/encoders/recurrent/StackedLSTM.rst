@@ -5,11 +5,35 @@
 StackedLSTM
 ===========
 
-Public import: ``from rulforge.components import StackedLSTM``
+Public import. ``from rulforge.components import StackedLSTM``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/recurrent/stacked_lstm.py>`
 
 .. include:: /_science/components/encoders/recurrent/StackedLSTM.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``stacked_lstm``
+     - Sensor windows (B, T, C)
+     - ``vector``
+     - (B, output_size)
+
+Configured methods
+------------------
+
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`SRGAN </models/representation_learning/generative/SRGAN>`, :doc:`USL </models/representation_learning/metric_learning/USL>`.
 
 Configuration
 -------------

@@ -3,82 +3,63 @@
 Inference
 =========
 
-Generic Inference Strategies
-----------------------------
+Distribution Summaries
+----------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Description
+     - Reuse scope
+   * - :doc:`gaussian_moments </components/inference/gaussian_moments>`
+     - Compute moments of equally weighted conditional Gaussian predictions.
+     - subfamily
+   * - :doc:`prediction_interval </components/inference/prediction_interval>`
+     - Calculate central prediction interval bounds.
+     - subfamily
+
+Ensemble Aggregation
+--------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Description
+     - Reuse scope
+   * - :doc:`DeepEnsemble </models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble>`
+     - Predict with independent Gaussian regressors stored on the CPU.
+     - subfamily
 
 Prediction Modes
-~~~~~~~~~~~~~~~~
+----------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``dropout_inference``
+     - Reuse scope
+   * - :doc:`dropout_inference </components/inference/dropout_inference>`
      - Enable explicit dropout layers for prediction and restore model modes.
-     - :doc:`API </components/inference/dropout_inference>`
+     - subfamily
 
-Distribution Summaries
-~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``gaussian_moments``
-     - Compute moments of equally weighted conditional Gaussian predictions.
-     - :doc:`API </components/inference/gaussian_moments>`
-   * - ``prediction_interval``
-     - Calculate central prediction interval bounds.
-     - :doc:`API </components/inference/prediction_interval>`
-
-Method-specific Inference Strategies
-------------------------------------
-
-Direct Regression
-~~~~~~~~~~~~~~~~~
+Trajectory Matching
+-------------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``DeepEnsemble``
-     - Predict with independent Gaussian regressors stored on the CPU.
-     - :doc:`API </models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble>`
-
-Survival
-~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``SurvivalDistribution``
-     - Batch of fitted conditional residual-lifetime distributions.
-     - :doc:`API </models/survival/specific_components/SurvivalDistribution>`
-
-Similarity
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``predict_health_indicator``
+     - Reuse scope
+   * - :doc:`predict_health_indicator </models/similarity/Similarity/predict_health_indicator>`
      - Predict health indicator.
-     - :doc:`API </models/similarity/Similarity/predict_health_indicator>`
-   * - ``TrajectorySimilarity``
+     - method
+   * - :doc:`TrajectorySimilarity </models/similarity/Similarity/TrajectorySimilarity>`
      - Match observed health-indicator prefixes against complete reference trajectories.
-     - :doc:`API </models/similarity/Similarity/TrajectorySimilarity>`
+     - method
 
 .. include:: /_science/components/inference/index.rst
 
@@ -91,4 +72,3 @@ Similarity
    /models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble
    /models/similarity/Similarity/TrajectorySimilarity
    /models/similarity/Similarity/predict_health_indicator
-   /models/survival/specific_components/SurvivalDistribution

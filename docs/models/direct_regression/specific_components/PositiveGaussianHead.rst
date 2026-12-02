@@ -5,11 +5,23 @@
 PositiveGaussianHead
 ====================
 
-Public import: ``from rulforge.components.direct_regression.positive_gaussian import PositiveGaussianHead``
+Public import. ``from rulforge.components import PositiveGaussianHead``
 
 :download:`Implementation source </../rulforge/components/direct_regression/positive_gaussian.py>`
 
 .. include:: /_science/models/direct_regression/specific_components/PositiveGaussianHead.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** conditional Gaussian prediction.
+
+Configured methods
+------------------
+
+:doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`.
 
 Configuration
 -------------
@@ -19,5 +31,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.positive_gaussian.PositiveGaussianHead
+.. autoclass:: rulforge.components.PositiveGaussianHead
    :members: forward

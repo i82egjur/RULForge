@@ -5,31 +5,11 @@
 CNN
 ===
 
-Public import: ``from rulforge.components.direct_regression import CNN``
+Public import. ``from rulforge.components.direct_regression import CNN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/convolutional/cnn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/convolutional/CNN.rst
-
-Component References
---------------------
-
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`Encoder </components/encoders/convolutional/Encoder>`
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
 
 Selection requirements
 ----------------------

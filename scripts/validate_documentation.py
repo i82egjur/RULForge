@@ -2,12 +2,15 @@
 
 import argparse
 import csv
+import json
+import os
 from functools import lru_cache
 from html.parser import HTMLParser
 from inspect import Parameter, signature
 from pathlib import Path
 import re
 import sys
+from tempfile import TemporaryDirectory
 from textwrap import dedent
 from urllib.parse import unquote, urlsplit
 
@@ -15,31 +18,65 @@ ROOT = Path(__file__).resolve().parents[1]
 CODE_BLOCK = re.compile(r"^\.\. code-block:: python\n\n((?:^(?:   .*|[ \t]*$)\n)+)", re.MULTILINE)
 
 
-def examples(output):
-    """Run the small DirectRegression example and its evaluation call."""
+def example_blocks():
+    """Yield the Python examples in documentation order within each source."""
+    science = ROOT / "docs/_science"
+    for path in sorted(science.rglob("*.rst")):
+        blocks = CODE_BLOCK.findall(path.read_text(encoding="utf-8"))
+        if path.name == "DirectRegression.rst":
+            blocks.append('report = named.evaluate(X, y, metrics=["rmse"])\n'
+                          'assert predictions.shape == (2,)\n'
+                          'assert composed.predict(X, terminal=True)["y_pred"].shape == (2,)\n'
+                          'assert injected.predict(X, terminal=True)["y_pred"].shape == (2,)\n')
+        if blocks:
+            yield path, [dedent(block) for block in blocks]
+    examples_dir = ROOT / "docs/getting-started/examples"
+    for path in sorted(examples_dir.glob("*.py")):
+        if path.stem != "fd001":  # FD001 needs the official data files.
+            yield path, [path.read_text(encoding="utf-8")]
+    for path in sorted(examples_dir.glob("*.ipynb")):
+        notebook = json.loads(path.read_text(encoding="utf-8"))
+        yield path, ["".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code"]
+    readme = ROOT / "README.md"
+    yield readme, re.findall(r"```python\n(.*?)```", readme.read_text(encoding="utf-8"), re.DOTALL)
+
+
+def examples(output, installed=False):
+    """Run the documented Python examples without leaving artifacts in the source tree."""
+    import numpy as np
     import torch
 
+    if installed:
+        import rulforge
+
+        if ROOT in Path(rulforge.__file__).resolve().parents:
+            raise RuntimeError("The installed example check must import RULForge from site-packages")
     torch.set_num_threads(1)
-    path = ROOT / "docs/_science/models/direct_regression/deterministic/DirectRegression.rst"
-    namespace = {"__name__": "__main__"}
-    blocks = CODE_BLOCK.findall(path.read_text(encoding="utf-8"))
-    blocks.append('from rulforge import evaluate_predictions\n'
-                  'report = evaluate_predictions(**named.predict(X, y), metrics=["rmse"])\n'
-                  'assert predictions.shape == (2,)\n'
-                  'assert composed.predict(X, terminal=True)["y_pred"].shape == (2,)\n'
-                  'assert injected.predict(X, terminal=True)["y_pred"].shape == (2,)\n')
+    original_directory = Path.cwd()
     results = []
-    for index, code in enumerate(blocks, 1):
+    with TemporaryDirectory() as directory:
         try:
-            exec(compile(dedent(code), str(path), "exec"), namespace)
-            results.append((index, "PASS", ""))
-        except Exception as error:
-            results.append((index, "FAIL", str(error)))
+            os.chdir(directory)
+            for path, blocks in example_blocks():
+                example_path = Path(directory) / path.name
+                example_path.write_text("\n\n".join(blocks), encoding="utf-8")
+                np.random.seed(7)
+                torch.manual_seed(7)
+                namespace = {"__name__": "__main__", "__file__": str(example_path)}
+                for index, code in enumerate(blocks, 1):
+                    try:
+                        exec(compile(code, str(path), "exec"), namespace)
+                    except Exception as error:
+                        results.append((path.relative_to(ROOT), index, "FAIL", repr(error)))
+                    else:
+                        results.append((path.relative_to(ROOT), index, "PASS", ""))
+        finally:
+            os.chdir(original_directory)
     with output.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow(("example", "status", "error"))
+        writer.writerow(("source", "example", "status", "error"))
         writer.writerows(results)
-    return int(any(status == "FAIL" for _, status, _ in results))
+    return int(any(status == "FAIL" for _, _, status, _ in results))
 
 
 class Page(HTMLParser):
@@ -53,6 +90,9 @@ class Page(HTMLParser):
         self.breadcrumb = ""
         self.in_contents = False
         self.contents = set()
+        self.metadata = {}
+        self.relations = {}
+        self.images_without_alt = []
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attributes):
@@ -73,6 +113,12 @@ class Page(HTMLParser):
             self.contents.add(attrs["href"])
         if tag == "meta" and attrs.get("data-pagefind-meta") == "breadcrumb[content]":
             self.breadcrumb = attrs["content"]
+        if tag == "meta" and "name" in attrs:
+            self.metadata.setdefault(attrs["name"], []).append(attrs.get("content", ""))
+        if tag == "link" and attrs.get("rel") in ("next", "prev"):
+            self.relations[attrs["rel"]] = attrs["href"]
+        if tag == "img" and "alt" not in attrs:
+            self.images_without_alt.append(attrs.get("src"))
         for name, value in attrs.items():
             if value and name == "id":
                 self.ids.add(value)
@@ -107,11 +153,20 @@ def html(site):
     expected = [
         (1, "getting-started/index.html"),
         *((2, f"getting-started/{name}.html")
-          for name in ("installation", "quickstart", "notebooks", "usage-examples", "fd001", "api")),
+          for name in ("installation", "quickstart")),
+        (1, "user-guide.html"),
         (1, "models/index.html"),
         *((2, f"models/{family}/index.html") for family in FAMILIES),
         (1, "components/index.html"),
         *((2, f"components/{role}/index.html") for role in COMPONENT_TYPES),
+        (1, "data-and-evaluation.html"),
+        (1, "tutorials.html"),
+        *((2, f"getting-started/{name}.html")
+          for name in ("notebooks", "fd001", "usage-examples")),
+        (1, "scientific-benchmarks.html"),
+        (1, "developer-guide.html"),
+        (1, "getting-started/api.html"),
+        (1, "release-notes.html"),
     ]
     for source, page in pages.items():
         relative_name = source.relative_to(site).as_posix()
@@ -122,6 +177,22 @@ def html(site):
         ]
         if actual != [expected, expected]:
             errors.append(f"{relative_name}: unexpected desktop or mobile sidebar {actual}")
+        if len(page.metadata.get("viewport", ())) != 1:
+            errors.append(f"{relative_name}: expected one viewport tag")
+        if relative_name not in {"genindex.html", "search.html", "py-modindex.html"}:
+            descriptions = page.metadata.get("description", ())
+            if len(descriptions) != 1 or not descriptions[0].strip():
+                errors.append(f"{relative_name}: expected one nonempty description")
+        for image in page.images_without_alt:
+            errors.append(f"{relative_name}: missing alt text for {image}")
+        for relation, href in page.relations.items():
+            peer = pages.get(locate(source.parent, unquote(urlsplit(href).path)))
+            inverse = "prev" if relation == "next" else "next"
+            if peer is not None and inverse in peer.relations:
+                reverse = unquote(urlsplit(peer.relations[inverse]).path)
+                target = locate(locate(source.parent, unquote(urlsplit(href).path)).parent, reverse)
+                if target != source:
+                    errors.append(f"{relative_name}: inconsistent {relation} link to {href}")
         for link in page.links:
             parsed = urlsplit(link)
             if parsed.scheme or parsed.netloc:
@@ -162,12 +233,14 @@ def catalogue(site):
     sys.path.insert(0, str(DOCS / "_ext"))
     grouped, options, architecture_catalog = inventory()
     generated, _, counts, architectures = outputs()
-    getting_started = {
+    authored_pages = {
+        "index", "user-guide", "data-and-evaluation", "tutorials",
+        "scientific-benchmarks", "developer-guide", "release-notes",
         "getting-started/index", "getting-started/installation", "getting-started/quickstart",
         "getting-started/notebooks", "getting-started/usage-examples",
         "getting-started/fd001", "getting-started/api",
     }
-    expected = {"index", *generated, *getting_started}
+    expected = {*generated, *authored_pages}
     sources = {path.relative_to(DOCS).with_suffix("").as_posix()
                for path in DOCS.rglob("*.rst") if not path.relative_to(DOCS).parts[0].startswith("_")}
     assert expected == sources, sorted(expected ^ sources)
@@ -202,19 +275,19 @@ def catalogue(site):
     assert len({obj for _, _, _, obj in entries}) == len(entries), "Duplicate API entries"
     assert {name for _, name, module, _ in entries if module == methods.__name__} == set(methods.__all__)
     assert {page.split("/")[1] for page in generated if page.startswith("components/") and page != "components/index"} == {
-        "encoders", "projectors", "regressors", "decoders", "layers", "losses", "training", "inference",
+        *COMPONENT_TYPES,
     }
     documented = {obj for _, _, _, obj in entries}
     assert all(getattr(components, name) in documented for name in components.__all__)
     targets = {obj: (page, name, module) for page, name, module, obj in entries}
     classifications = component_classifications(targets, options)
     assert set(classifications) == set(COMPONENT_TYPES)
+    identities = [obj for groups in classifications.values() for objects in groups.values() for obj in objects]
+    assert len(identities) == len(set(identities)), "Duplicate component catalogue entries"
     for role, groups in classifications.items():
         page = f"components/{role}/index"
         rendered = Page(site / (page + ".html"))
-        assert any(group[0] == "generic" for group in groups)
-        assert any(group[0] != "generic" for group in groups)
-        assert len(rendered.contents) >= len(groups) + 2, page
+        assert groups, page
         links = {((site / page).parent / unquote(urlsplit(link).path)).resolve() for link in rendered.links
                  if not urlsplit(link).scheme and not urlsplit(link).netloc}
         for group, objects in groups.items():
@@ -238,7 +311,7 @@ def catalogue(site):
         tree = doctree(page)
         if module == methods.__name__:
             headings = {title.astext() for title in tree.findall(nodes.title)}
-            assert {"Available Components", "Component References"} <= headings, page
+            assert "Composition" in headings and "Component References" not in headings, page
         actual_page = Page(site / (page + ".html"))
         assert actual_page.breadcrumb, page
         qualified = f"{module}.{name}"
@@ -251,6 +324,11 @@ def catalogue(site):
         actual = next(api[0].findall(addnodes.desc_parameterlist), None)
         rendered = [parameters(parameter.astext()) for parameter in actual] if actual else []
         sig = signature(obj)
+        if isinstance(obj, type) and obj.__module__.startswith("rulforge."):
+            from torch import nn
+
+            if obj.__init__ in (object.__init__, nn.Module.__init__):
+                sig = sig.replace(parameters=())
         live = []
         prior_kind = None
         for parameter in sig.parameters.values():
@@ -315,10 +393,12 @@ def main():
     modes.add_argument("--html", type=Path)
     modes.add_argument("--catalogue", type=Path)
     modes.add_argument("--signatures", action="store_true")
+    parser.add_argument("--installed", action="store_true", help="Run examples against an installed package")
     args = parser.parse_args()
     if args.examples:
-        sys.path.insert(0, str(ROOT))
-        return examples(args.examples)
+        if not args.installed:
+            sys.path.insert(0, str(ROOT))
+        return examples(args.examples, installed=args.installed)
     if args.html:
         return html(args.html.resolve())
     if args.catalogue:

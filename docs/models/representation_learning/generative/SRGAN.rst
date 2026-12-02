@@ -5,56 +5,74 @@
 SRGAN
 =====
 
-Public import: ``from rulforge.methods import SRGAN``
+Public import. ``from rulforge.methods import SRGAN``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/generative/adversarial/gan/gan.py>`
 
 .. include:: /_science/models/representation_learning/generative/SRGAN.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`SigmoidColumnHead </components/regressors/deterministic/SigmoidColumnHead>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture
+     - ``gan``
+     - —
+     - See the configuration and scientific notes.
+   * - Decoder
+     - :doc:`conditional_generator </models/representation_learning/generative/SRGAN/ConditionalGenerator>`
+     - ``ConditionalGenerator with use_generator=True`` (Example B)
+     - conditional_noise. Synthetic sensor windows (B, T, C) or (B, C, T) according to output layout
+   * - Encoder
+     - :doc:`stacked_lstm </components/encoders/recurrent/StackedLSTM>`
+     - —
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Regressor
+     - :doc:`sigmoid_linear </components/regressors/deterministic/SigmoidColumnHead>`
+     - —
+     - vector. (B, 1)
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (censored)
+     - :doc:`gan_censored </models/representation_learning/generative/SRGAN/gan_censored>`
+     - —
+     - Point discriminator outputs. Observed neighbour RUL and censoring time. Scale, feature pairs, flags and optional generated features
+   * - Objective (generator)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Training strategy
+     - ``adversarial_censoring``
+     - —
+     - Observed and optionally censored histories
+   * - Inference strategy
+     - point RUL
+     - —
+     - Use the estimator's documented prediction output.
 
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Regressors
-     - :doc:`EvidentialHead </models/representation_learning/generative/SRGAN/EvidentialHead>`
-   * - Decoders
-     - :doc:`ConditionalGenerator </models/representation_learning/generative/SRGAN/ConditionalGenerator>`
-   * - Layers
-     - :doc:`RULDiscriminator </models/representation_learning/generative/SRGAN/RULDiscriminator>`
-   * - Losses
-     - :doc:`evidential_nll </models/representation_learning/generative/SRGAN/evidential_nll>`, :doc:`gan_censored </models/representation_learning/generative/SRGAN/gan_censored>`
-   * - Training Strategies
-     - :doc:`Alternating </models/representation_learning/generative/SRGAN/Alternating>`
+**Training objective** Adversarial generation in supervised and censored RUL learning.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.SRGAN
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

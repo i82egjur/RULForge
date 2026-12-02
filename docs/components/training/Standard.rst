@@ -5,12 +5,21 @@
 Standard
 ========
 
-Public import: ``from rulforge.components.generic.training.standard import Standard``
+Public import. ``from rulforge.components.training import Standard``
 
 :download:`Implementation source </../rulforge/components/generic/training/standard.py>`
+
+.. include:: /_science/components/training/Standard.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** standard optimizer and validation lifecycle.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.training.standard.Standard
+.. autoclass:: rulforge.components.training.Standard
    :members: configure, accept_batch, update

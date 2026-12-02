@@ -10,52 +10,25 @@ Survival
 
    * - Name
      - Description
-   * - :doc:`CoxPH </models/survival/CoxPH>`
-     - Cox proportional hazards at one common landmark with a Breslow baseline.
-   * - :doc:`DeepHit </models/survival/DeepHit>`
-     - Single-event PMF and ranking loss with caller-supplied mixing and temperature.
-   * - :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`
-     - Unit-interval Weibull time-to-event likelihood for integer durations.
-   * - :doc:`WeibullRUL </models/survival/WeibullRUL>`
-     - Continuous Weibull time-to-event likelihood for residual life.
-
-Associated Components
----------------------
-
-See each method for the supported roles and input and output contracts.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`PooledConv </components/encoders/convolutional/PooledConv>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Regressors
-     - :doc:`SurvivalHead </models/survival/specific_components/SurvivalHead>`, :doc:`WeibullPHHead </models/survival/specific_components/WeibullPHHead>`
-   * - Losses
-     - :doc:`CoxLikelihood </models/survival/CoxPH/CoxLikelihood>`, :doc:`DiscreteLikelihood </models/survival/specific_components/DiscreteLikelihood>`, :doc:`WeibullLikelihood </models/survival/specific_components/WeibullLikelihood>`
-   * - Inference Strategies
-     - :doc:`SurvivalDistribution </models/survival/specific_components/SurvivalDistribution>`
+   * - :doc:`Continuous time </models/survival/continuous_time>`
+     - WeibullRUL specifies a parametric survival distribution. CoxPH uses a semi-parametric proportional hazards model with an estimated baseline.
+   * - :doc:`Discrete time </models/survival/discrete_time>`
+     - DiscreteWeibullRUL uses a parametric time distribution. DeepHit estimates the interval probability masses directly.
 
 .. toctree::
    :hidden:
 
-   /models/survival/CoxPH
-   /models/survival/DeepHit
-   /models/survival/DiscreteWeibullRUL
-   /models/survival/WeibullRUL
+   /models/survival/continuous_time
+   /models/survival/discrete_time
+
+Refer to each estimator's composition for its configured architecture, objectives and inference. The :doc:`component catalogue </components/index>` describes the functional roles.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component role
+     - Examples from configured methods
+   * - Encoders
+     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
+   * - Regressors
+     - :doc:`SurvivalHead </models/survival/specific_components/SurvivalHead>`

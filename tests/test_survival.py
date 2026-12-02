@@ -223,7 +223,7 @@ class SurvivalContractTest(unittest.TestCase):
         model = DeepHit(bins=1, likelihood_weight=1., sigma=.1, encoder=encoder, projector=[external, nn.Tanh()],
                             representation_size=2, **self.options).fit(self.windows, self.targets)
         self.assertIs(model.network[0].projector.stages[0], external)
-        forecast = model.predict(self.windows, self.targets)
+        forecast = model.predict(self.windows)
         metrics = ["rmse", "crps", "picp", "nll"]
         with TemporaryDirectory() as directory:
             path = Path(directory) / "survival.pt"
@@ -231,7 +231,7 @@ class SurvivalContractTest(unittest.TestCase):
             restored = DeepHit(bins=1, likelihood_weight=1., sigma=.1, encoder=Vector(), projector=[nn.Linear(3, 2), nn.Tanh()],
                                     representation_size=2, **self.options).load_checkpoint(path)
             np.testing.assert_allclose(restored.predict(self.windows)["y_pred"], forecast["y_pred"], rtol=0, atol=0)
-            report = evaluate_predictions(**forecast, metrics=metrics, output_path=Path(directory) / "eval.json")
+            report = model.evaluate(self.windows, self.targets, metrics=metrics)
             self.assertIsNone(report["metrics"]["probabilistic"]["crps"]["value"])
             self.assertIsNotNone(report["metrics"]["probabilistic"]["nll"]["value"])
         bypass = WeibullRUL(encoder=Vector(), projector=None, representation_size=3,

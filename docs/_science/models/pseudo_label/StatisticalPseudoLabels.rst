@@ -86,8 +86,8 @@ Notes and limitations
 
 Use the same sensor order, target units and preprocessing at fit and prediction.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default teacher and student.** Two independently parameterized
   :ref:`DistillationRegressor <api-DistillationRegressor>` networks use :ref:`LSTMEncoder <api-LSTMEncoder>` (``lstm``) with their

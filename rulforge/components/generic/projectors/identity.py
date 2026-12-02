@@ -13,3 +13,18 @@ class Identity(nn.Sequential, BaseProjector):
 
     def __init__(self):
         super().__init__()
+
+    def forward(self, input):
+        """Return the input without changing its layout or values.
+
+        Parameters
+        ----------
+        input : object
+            Tensor, recurrent state or structured representation.
+
+        Returns
+        -------
+        object
+            The input object with its original shape and identity.
+        """
+        return input

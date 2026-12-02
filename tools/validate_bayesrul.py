@@ -78,7 +78,7 @@ def _expected_rejection(backbone, geometry):
 def _run_case(dataset, data, backbone, method, geometry, device, workspace):
     adapted = backbone == "inception_adapted"
     name = "bayesrul_" + method
-    encoder = dict(name="inception_conv2d", hyperparameters=dict(require_18_sensors=False)) if adapted else "inception_conv2d"
+    encoder = dict(name="devol_inception_18", hyperparameters=dict(require_18_sensors=False)) if adapted else "devol_inception_18"
     options = dict(epochs=1, batch_size=8, evaluation_batch_size=25,
                    architectures=dict(encoder=encoder),
                    inference=dict(draws=3, predictive_samples=3))

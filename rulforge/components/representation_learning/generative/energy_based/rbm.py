@@ -64,6 +64,11 @@ class ConvolutionalRBM(BaseEncoder):
             Floating visible or hidden activation of shape (batch, channels, time).
         noise : torch.Tensor
             Noise tensor added to the reconstructed visible activation.
+
+        Returns
+        -------
+        torch.Tensor
+            Reconstructed noisy visible activations of shape (batch, channels, time).
         """
         mean = (F.conv_transpose1d(hidden, self.interaction.weight) + self.visible_bias)
         return mean * torch.exp(2 * self.log_sigma) + noise * self.log_sigma.exp()
@@ -77,6 +82,11 @@ class ConvolutionalRBM(BaseEncoder):
             Floating visible or hidden activation of shape (batch, channels, time).
         hidden : torch.Tensor
             Floating visible or hidden activation of shape (batch, channels, time).
+
+        Returns
+        -------
+        torch.Tensor
+            Energy statistic used by the contrastive-divergence objective.
         """
         return rbm_phase_statistics(self.interaction(visible), visible, hidden,
                                     self.visible_bias, self.hidden_bias)
@@ -88,6 +98,11 @@ class ConvolutionalRBM(BaseEncoder):
         ----------
         inputs : torch.Tensor
             Floating-point input to this layer.
+
+        Returns
+        -------
+        torch.Tensor
+            Prepared visible windows of shape (batch, channels, time).
         """
         if self.feature_extractor is not None:
             inputs = self.norm(self.feature_extractor(inputs))

@@ -5,11 +5,23 @@
 Seq2SeqDecoder
 ==============
 
-Public import: ``from rulforge.components.generic.decoders.recurrent.seq2seq import Seq2SeqDecoder``
+Public import. ``from rulforge.components.generic.decoders.recurrent.seq2seq import Seq2SeqDecoder``
 
 :download:`Implementation source </../rulforge/components/generic/decoders/recurrent/seq2seq.py>`
 
 .. include:: /_science/components/decoders/recurrent/Seq2SeqDecoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** recurrent sequence and state.
+
+Configured methods
+------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
 
 Configuration
 -------------

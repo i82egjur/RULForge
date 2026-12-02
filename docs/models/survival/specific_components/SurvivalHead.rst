@@ -5,11 +5,23 @@
 SurvivalHead
 ============
 
-Public import: ``from rulforge.components.survival.heads import SurvivalHead``
+Public import. ``from rulforge.components.survival.heads import SurvivalHead``
 
 :download:`Implementation source </../rulforge/components/survival/heads/survival_head.py>`
 
 .. include:: /_science/models/survival/specific_components/SurvivalHead.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** survival likelihood or residual-life distribution.
+
+Configured methods
+------------------
+
+:doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`.
 
 Configuration
 -------------

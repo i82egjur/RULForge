@@ -5,11 +5,18 @@
 GaussianRegressionHead
 ======================
 
-Public import: ``from rulforge.components.direct_regression.gaussian_head import GaussianRegressionHead``
+Public import. ``from rulforge.components.direct_regression.gaussian_head import GaussianRegressionHead``
 
 :download:`Implementation source </../rulforge/components/direct_regression/gaussian_head.py>`
 
 .. include:: /_science/models/representation_learning/metric_learning/specific_components/GaussianRegressionHead.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** time-conditioned displacement diffusion.
 
 Configuration
 -------------

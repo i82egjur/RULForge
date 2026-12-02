@@ -5,52 +5,98 @@
 FlipoutRegression
 =================
 
-Public import: ``from rulforge.methods import FlipoutRegression``
+Public import. ``from rulforge.methods import FlipoutRegression``
 
 :download:`Implementation source </../rulforge/methods/direct_regression/probabilistic/variational/flipout.py>`
 
 .. include:: /_science/models/direct_regression/probabilistic/FlipoutRegression.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Projectors
-     - :doc:`Flatten </components/projectors/projection/Flatten>`, :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`
-   * - Losses
-     - :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture (convolutional)
+     - ``gaussian_rul``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder (convolutional)
+     - :doc:`devol_inception_18 </models/direct_regression/specific_components/Inception>`
+     - ``devol_inception`` (Custom composition)
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Regressor (convolutional)
+     - :doc:`positive_gaussian </models/direct_regression/specific_components/PositiveGaussianHead>`
+     - —
+     - vector. Two (B, 1) tensors
+   * - Projector (convolutional)
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised) (convolutional)
+     - :doc:`gaussian_nll </components/losses/probabilistic/NLLLoss>`
+     - —
+     - Gaussian location and positive standard deviation. Observed RUL
+   * - Objective (elbo) (convolutional)
+     - :doc:`negative_weight_elbo </models/direct_regression/specific_components/negative_weight_elbo>`
+     - —
+     - Mean conditional NLL and weight KL. Observed RUL for conditional NLL. Training-set size, weight KL and optional input-element normalization
+   * - Objective (mean pretraining) (convolutional)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Training strategy (convolutional)
+     - ``conditional_gaussian_regression``
+     - —
+     - Labelled windows
+   * - Inference strategy (convolutional)
+     - Gaussian mixture RUL with uncertainty decomposition
+     - —
+     - Use the estimator's documented prediction output.
+   * - Architecture (recurrent)
+     - ``bayesian_rul``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder (recurrent)
+     - :doc:`bayesian_lstm </models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder>`
+     - —
+     - Sensor windows (B, T, C). (B, T, hidden_dim) per weight draw
+   * - Regressor (recurrent)
+     - :doc:`bayesian_mlp </models/direct_regression/probabilistic/FlipoutRegression/BayesianHead>`
+     - —
+     - vector. Two (B, 1) tensors
+   * - Projector (recurrent)
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised) (recurrent)
+     - :doc:`bayesian_gaussian </models/direct_regression/probabilistic/FlipoutRegression/bayesian_gaussian>`
+     - —
+     - Gaussian location and positive standard deviation. Observed RUL. Weight posterior KL
+   * - Objective (validation) (recurrent)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Training strategy (recurrent)
+     - ``weight_posterior_regression``
+     - —
+     - Labelled windows
+   * - Inference strategy (recurrent)
+     - Gaussian mixture from Flipout weight draws
+     - —
+     - Use the estimator's documented prediction output.
 
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`FlipoutLSTMEncoder </models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder>`, :doc:`Inception </models/direct_regression/specific_components/Inception>`
-   * - Regressors
-     - :doc:`BayesianHead </models/direct_regression/probabilistic/FlipoutRegression/BayesianHead>`, :doc:`PositiveGaussianHead </models/direct_regression/specific_components/PositiveGaussianHead>`
-   * - Layers
-     - :doc:`GaussianRUL </models/direct_regression/specific_components/GaussianRUL>`, :doc:`LinearFlipout </models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout>`, :doc:`VariationalAffine </models/direct_regression/specific_components/VariationalAffine>`, :doc:`WeightPosterior </models/direct_regression/specific_components/WeightPosterior>`
-   * - Losses
-     - :doc:`bayesian_gaussian </models/direct_regression/probabilistic/FlipoutRegression/bayesian_gaussian>`, :doc:`negative_weight_elbo </models/direct_regression/specific_components/negative_weight_elbo>`
+**Training objective** Bayesian weights with Flipout sampling.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.FlipoutRegression
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

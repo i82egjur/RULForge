@@ -14,9 +14,31 @@ class BaseProjector(nn.Module, ABC):
 
     @abstractmethod
     def forward(self, encoded):
-        """Return the transformed representation."""
+        """Return the transformed representation.
+
+        Parameters
+        ----------
+        encoded : object
+            Representation accepted by the implementing projector.
+
+        Returns
+        -------
+        object
+            Representation with the layout and width declared by the projector.
+        """
 
     @staticmethod
     def temporal_sequence(encoded):
-        """Return values from a tensor or an unpacked PyTorch recurrent result."""
+        """Return values from a tensor or an unpacked PyTorch recurrent result.
+
+        Parameters
+        ----------
+        encoded : torch.Tensor or tuple
+            Batch-first feature sequence or a recurrent result containing it.
+
+        Returns
+        -------
+        torch.Tensor
+            First element of a recurrent tuple or the supplied feature tensor.
+        """
         return encoded[0] if isinstance(encoded, tuple) else encoded

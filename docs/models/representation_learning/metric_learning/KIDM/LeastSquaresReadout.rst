@@ -5,9 +5,18 @@
 LeastSquaresReadout
 ===================
 
-Public import: ``from rulforge.components.representation_learning.metric_learning.least_squares import LeastSquaresReadout``
+Public import. ``from rulforge.components.representation_learning.metric_learning.least_squares import LeastSquaresReadout``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/least_squares.py>`
+
+.. include:: /_science/models/representation_learning/metric_learning/KIDM/LeastSquaresReadout.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** point regression on window representations.
 
 API
 ---

@@ -6,6 +6,8 @@ from rulforge.components.generic.losses.base import BaseLoss
 
 
 class GaussianKL:
+    """Evaluate factorized Gaussian KL terms in the supplied parameterization."""
+
     @staticmethod
     def standard_kl_logvar(mean, logvar, dim=1):
         r"""Compute diagonal Gaussian KL to a standard normal from log variances.

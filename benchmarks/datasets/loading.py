@@ -78,7 +78,7 @@ class PartitionLoader:
         dataset_name: str, seed_index, *,
         fd001_train_only_scaling: Optional[bool] = None,
         window_size: Optional[int] = None,
-        preserve_reader_split: bool = False,
+        preserve_reader_split: bool = True,
     ) -> Tuple[List[np.ndarray], List[np.ndarray], List[np.ndarray], List[np.ndarray],
                List[np.ndarray], List[np.ndarray], float]:
         """Return train, validation and test windows and labels, then the historical
@@ -98,7 +98,7 @@ class PartitionLoader:
             configuration. Default is ``None``.
         preserve_reader_split : bool
             Use the development and validation splits supplied by the reader.
-            Default is ``False``.
+            Default is ``True``. False replays the historical split protocol.
 
         Returns
         -------
@@ -112,7 +112,7 @@ class PartitionLoader:
         reader_name, reader_args = config["reader"], config["options"]
         if reader_name == "FemtoReader":
             from .femto import load_femto
-            return load_femto(reader_args["fd"])
+            return load_femto(reader_args["fd"], validation_bearing=2 if preserve_reader_split else None)
         reader_class = getattr(import_module(".readers." + _READER_MODULES[reader_name], __package__),
                                reader_name)
         if window_size is not None:
@@ -176,13 +176,13 @@ class PartitionLoader:
         if is_femto:
             from .femto import load_femto
 
-            data = load_femto(settings["options"]["fd"], test_history=test_history)
+            data = load_femto(settings["options"]["fd"], test_history=test_history, validation_bearing=2)
         else:
             window = settings.get("graph_window_size") if graph_windows else None
             data = PartitionLoader.load_data(name, seed, window_size=window, preserve_reader_split=True,
                              fd001_train_only_scaling=True)
         return SensorPartitions(tuple(data[:2]), tuple(data[2:4]), tuple(data[4:6]),
-                                name, validation_labels_known=is_femto)
+                                name, validation_labels_known=is_femto, shared_validation_runs=False)
 
 
 _READER_MODULES = {

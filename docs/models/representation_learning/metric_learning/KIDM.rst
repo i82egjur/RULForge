@@ -5,52 +5,70 @@
 KIDM
 ====
 
-Public import: ``from rulforge.methods import KIDM``
+Public import. ``from rulforge.methods import KIDM``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/metric_learning/kidm/kidm.py>`
 
 .. include:: /_science/models/representation_learning/metric_learning/KIDM.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Decoders
-     - :doc:`AttentionDecoder </components/decoders/attention/AttentionDecoder>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture
+     - ``kidm``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder
+     - :doc:`projected_state_lstm </components/encoders/recurrent/LSTMEncoder>`
+     - —
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Decoder
+     - :doc:`koopman_lstm </models/representation_learning/metric_learning/KIDM/KoopmanDecoder>`
+     - ``AttentionDecoder`` (Example B)
+     - vector. Sensor sequence (B, seq_len, output_dim)
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation prediction)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation observable)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Training strategy
+     - ``conditioned_dynamics_reconstruction``
+     - —
+     - Window sequences over a fixed horizon
+   * - Inference strategy
+     - point RUL from a fitted latent readout
+     - —
+     - Use the estimator's documented prediction output.
 
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Regressors
-     - :doc:`LeastSquaresReadout </models/representation_learning/metric_learning/KIDM/LeastSquaresReadout>`
-   * - Decoders
-     - :doc:`KoopmanDecoder </models/representation_learning/metric_learning/KIDM/KoopmanDecoder>`
-   * - Layers
-     - :doc:`ConditionedOperator </models/representation_learning/metric_learning/KIDM/ConditionedOperator>`
+**Training objective** Window reconstruction and conditioned Koopman rollouts.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.KIDM
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

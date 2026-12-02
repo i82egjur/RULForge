@@ -94,7 +94,7 @@ class ArchitectureTest(unittest.TestCase):
                             (signal,), [(3, 8, 4), (2, 3, 4), (2, 3, 4)], 4),
             "projected_state_lstm": (dict(projection_dim=4, hidden_dim=8), (signal,), vector_shape, 4),
             "pooled_conv": (dict(embed_dim=4), (signal,), vector_shape, 4),
-            "convolutional": (dict(cnn, norm_outputs=True), (signal.transpose(1, 2),), vector_shape, 4),
+            "convolutional": (dict(cnn, norm_outputs=True), (signal,), vector_shape, 4),
             "convolutional_rbm": (dict(channels=4, filters=5), (signal,), [(3, 5, 6)], 5),
             "feature_sequence_mlp": (dict(latent_dim=4), (signal,), sequence * 2, 4),
             "variational_dense": (dict(latent_dim=4), (signal,), sequence * 2, 4),
@@ -113,7 +113,7 @@ class ArchitectureTest(unittest.TestCase):
             name = selection_name(selection)
             encoders[name] = (options, (signal,), [(3, width)], width)
         bayesrul_signal = torch.randn(3, 11, 18, device=device)
-        encoders["inception_conv2d"] = (dict(input_shape=(11, 18)), (bayesrul_signal,), [(3, 64)], 64)
+        encoders["devol_inception_18"] = (dict(input_shape=(11, 18)), (bayesrul_signal,), [(3, 64)], 64)
         if "qdr_temporal" in ENCODERS:
             encoders["qdr_temporal"] = (dict(input_shape=(8, 4), bottleneck="mlp"),
                                         (signal,), vector_shape, 4)

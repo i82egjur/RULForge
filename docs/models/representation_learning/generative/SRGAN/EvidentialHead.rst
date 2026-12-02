@@ -5,11 +5,18 @@
 EvidentialHead
 ==============
 
-Public import: ``from rulforge.components.representation_learning.generative.evidential_head import EvidentialHead``
+Public import. ``from rulforge.components.representation_learning.generative.evidential_head import EvidentialHead``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/evidential_head.py>`
 
 .. include:: /_science/models/representation_learning/generative/SRGAN/EvidentialHead.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** censored adversarial training.
 
 Configuration
 -------------

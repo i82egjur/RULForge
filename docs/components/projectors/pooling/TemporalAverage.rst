@@ -5,11 +5,18 @@
 TemporalAverage
 ===============
 
-Public import: ``from rulforge.components import TemporalAverage``
+Public import. ``from rulforge.components import TemporalAverage``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/temporal_average.py>`
 
 .. include:: /_science/components/projectors/pooling/TemporalAverage.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
 
 Configuration
 -------------

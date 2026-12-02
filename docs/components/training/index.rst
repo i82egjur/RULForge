@@ -5,91 +5,82 @@ Training
 
 .. _generic-training-strategies:
 
-Generic Training Strategies
----------------------------
-
 Optimization
-~~~~~~~~~~~~
+------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``Standard``
+     - Reuse scope
+   * - :doc:`Standard </components/training/Standard>`
      - Apply one gradient update per batch.
-     - :doc:`API </components/training/Standard>`
+     - subfamily
 
 Parameter Selection
-~~~~~~~~~~~~~~~~~~~
+-------------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``Frozen``
+     - Reuse scope
+   * - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`
      - Freeze the encoder and optimize the downstream regressor.
-     - :doc:`API </models/representation_learning/fine_tuning/Frozen>`
-   * - ``Joint``
+     - subfamily
+   * - :doc:`Joint </models/representation_learning/fine_tuning/Joint>`
      - Select all parameters for joint optimization.
-     - :doc:`API </models/representation_learning/fine_tuning/Joint>`
-   * - ``ParameterSelection``
+     - subfamily
+   * - :doc:`ParameterSelection </models/representation_learning/fine_tuning/ParameterSelection>`
      - Enable selected modules and freeze designated modules.
-     - :doc:`API </models/representation_learning/fine_tuning/ParameterSelection>`
-   * - ``Progressive``
+     - subfamily
+   * - :doc:`Progressive </models/representation_learning/fine_tuning/Progressive>`
      - Release encoder blocks at their scheduled epochs.
-     - :doc:`API </models/representation_learning/fine_tuning/Progressive>`
+     - subfamily
+
+Scheduling
+----------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Description
+     - Reuse scope
+   * - :doc:`ScheduledReadout </models/representation_learning/metric_learning/CBHRL/ScheduledReadout>`
+     - Manage the configured staged readout schedule.
+     - method
+
+Stage Transitions
+-----------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Description
+     - Reuse scope
+   * - :doc:`Alternating </models/representation_learning/generative/SRGAN/Alternating>`
+     - Configure a discriminator optimizer and an optional generator optimizer.
+     - method
+   * - :doc:`ReadoutAfterContrastive </models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive>`
+     - Preserve the original head-only optimizer after encoder gradients are enabled.
+     - method
 
 Stopping
-~~~~~~~~
+--------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``RollingValidationStop``
+     - Reuse scope
+   * - :doc:`RollingValidationStop </components/training/RollingValidationStop>`
      - Stop after sustained degradation relative to a rolling score window.
-     - :doc:`API </components/training/RollingValidationStop>`
-
-Method-specific Training Strategies
------------------------------------
-
-Representation Learning
-~~~~~~~~~~~~~~~~~~~~~~~
-
-Metric Learning
-^^^^^^^^^^^^^^^
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``ReadoutAfterContrastive``
-     - Preserve the original head-only optimizer after encoder gradients are enabled.
-     - :doc:`API </models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive>`
-   * - ``ScheduledReadout``
-     - Manage the configured staged readout schedule.
-     - :doc:`API </models/representation_learning/metric_learning/CBHRL/ScheduledReadout>`
-
-Generative
-^^^^^^^^^^
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``Alternating``
-     - Configure a discriminator optimizer and an optional generator optimizer.
-     - :doc:`API </models/representation_learning/generative/SRGAN/Alternating>`
+     - subfamily
 
 .. include:: /_science/components/training/index.rst
 

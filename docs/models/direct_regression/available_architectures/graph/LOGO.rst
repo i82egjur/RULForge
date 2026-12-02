@@ -5,40 +5,11 @@
 LOGO
 ====
 
-Public import: ``from rulforge.components.direct_regression.architectures.graph import LOGO``
+Public import. ``from rulforge.components.direct_regression.architectures.graph import LOGO``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/logo.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/LOGO.rst
-
-Component References
---------------------
-
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Regressors
-     - :doc:`linear </components/regressors/deterministic/linear>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Losses
-     - :doc:`graph_smoothness </models/direct_regression/available_architectures/graph/LOGO/graph_smoothness>`
 
 Selection requirements
 ----------------------

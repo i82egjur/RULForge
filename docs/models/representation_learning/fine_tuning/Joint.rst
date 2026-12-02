@@ -5,9 +5,18 @@
 Joint
 =====
 
-Public import: ``from rulforge.components.representation_learning.fine_tuning import Joint``
+Public import. ``from rulforge.components.representation_learning.fine_tuning import Joint``
 
 :download:`Implementation source </../rulforge/components/representation_learning/fine_tuning/joint.py>`
+
+.. include:: /_science/models/representation_learning/fine_tuning/Joint.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** representation transfer with explicit module ownership.
 
 API
 ---

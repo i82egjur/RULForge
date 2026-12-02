@@ -85,8 +85,8 @@ Notes and limitations
 
 Use the same sensor order, target units and preprocessing at fit and prediction.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** :ref:`LSTMEncoder <api-LSTMEncoder>` (``bidirectional_lstm``), a
   :ref:`ProjectionHead <api-ProjectionHead>` (``contrastive_projection``) for pretraining and

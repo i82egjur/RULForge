@@ -5,9 +5,35 @@
 inception_time
 ==============
 
-Public import: ``from rulforge.components.generic.encoders.convolutional.inception_time.inception_module import inception_time``
+Public import. ``from rulforge.components.generic.encoders.convolutional.inception_time.inception_module import inception_time``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/convolutional/inception_time/inception_module.py>`
+
+.. include:: /_science/components/encoders/convolutional/inception_time.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``inception_time``
+     - Sensor windows (B, T, C)
+     - ``vector``
+     - (B, output_size)
+
+Configured methods
+------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
 
 Configuration
 -------------

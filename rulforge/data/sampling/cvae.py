@@ -2,6 +2,7 @@
 import numpy as np
 from torch.utils.data import DataLoader
 
+from rulforge.data.partitions import training_label_scale
 from rulforge.data.windows import WindowDataset, regression_loaders
 
 
@@ -74,8 +75,6 @@ class ConditionalSampling:
         batch_size : int
             Positive number of examples per batch. Default is ``64``.
         """
-        max_rul = np.max([np.max(y_i) for y_i in y_train])
-
         n_fails = len(x_train_in)
         idx = [i for i in range(n_fails) if y_train[i][-1] <= 1]
         idx_un = [i for i in range(n_fails) if y_train[i][-1] > 1]
@@ -84,7 +83,9 @@ class ConditionalSampling:
             raise ValueError("CVAE requires labelled complete training trajectories")
 
         x_train_regress_label = np.concatenate([x_train_in[index] for index in idx], axis=0)
-        y_train_regress_label = np.concatenate([y_train[index] for index in idx], axis=0).flatten()  / max_rul
+        labelled = [y_train[index] for index in idx]
+        max_rul = training_label_scale(labelled)
+        y_train_regress_label = np.concatenate(labelled).flatten() / max_rul
         auxiliary = [*[x_train_in[index] for index in idx_un], *unlabelled]
         if not auxiliary:
             raise ValueError("CVAE requires unlabelled or truncated training trajectories")

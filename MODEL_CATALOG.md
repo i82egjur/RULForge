@@ -42,13 +42,11 @@ See the [Models documentation](docs/models/index.rst) for fitting, prediction an
 | --- | --- | --- |
 | `Similarity` | Predict RUL by matching learned health trajectories. | [Details](docs/models/similarity/Similarity.rst) |
 
-## [Representation Learning / Metric Learning](docs/models/representation_learning/metric_learning/index.rst)
+## [Representation Learning / Contrastive and Relational](docs/models/representation_learning/metric_learning/index.rst)
 
 | Name | Description | Documentation |
 | --- | --- | --- |
 | `CBHRL` | Learn BiLSTM representations with RUL-supervised contrastive regression. | [Details](docs/models/representation_learning/metric_learning/CBHRL.rst) |
-| `KIDM` | Koopman-Inspired Degradation Model with an affine latent RUL readout. | [Details](docs/models/representation_learning/metric_learning/KIDM.rst) |
-| `KoopmanVAE` | Recurrent Gaussian encoder with Koopman consistency and sampled RUL regression. | [Details](docs/models/representation_learning/metric_learning/KoopmanVAE.rst) |
 | `SSL` | Learn CNN features from within-run time gaps, then regress on observed RUL. | [Details](docs/models/representation_learning/metric_learning/SSL.rst) |
 | `Siamese` | Convolutional RUL regression with a paired target-gap objective. | [Details](docs/models/representation_learning/metric_learning/Siamese.rst) |
 | `USL` | Fit a labelled LSTM anchor and refine it with temporal pairs and EWC. | [Details](docs/models/representation_learning/metric_learning/USL.rst) |
@@ -58,13 +56,20 @@ See the [Models documentation](docs/models/index.rst) for fitting, prediction an
 | Name | Description | Documentation |
 | --- | --- | --- |
 | `AE` | Reconstruct sensor windows, then train a RUL readout on the encoder. | [Details](docs/models/representation_learning/reconstruction/AE.rst) |
+| `CVAE` | Conditional variational representation transfer with a recurrent point readout. | [Details](docs/models/representation_learning/generative/CVAE.rst) |
+| `RVAE` | Joint recurrent variational reconstruction and sampled RUL regression. | [Details](docs/models/representation_learning/generative/RVAE.rst) |
+
+## [Representation Learning / Latent Dynamics](docs/models/representation_learning/latent_dynamics/index.rst)
+
+| Name | Description | Documentation |
+| --- | --- | --- |
+| `KIDM` | Koopman-Inspired Degradation Model with an affine latent RUL readout. | [Details](docs/models/representation_learning/metric_learning/KIDM.rst) |
+| `KoopmanVAE` | Recurrent Gaussian encoder with Koopman consistency and sampled RUL regression. | [Details](docs/models/representation_learning/metric_learning/KoopmanVAE.rst) |
 
 ## [Representation Learning / Generative](docs/models/representation_learning/generative/index.rst)
 
 | Name | Description | Documentation |
 | --- | --- | --- |
-| `CVAE` | Conditional variational representation transfer with a recurrent point readout. | [Details](docs/models/representation_learning/generative/CVAE.rst) |
 | `RBM` | Pretrain a convolutional RBM and transfer its filters to a supervised CNN. | [Details](docs/models/representation_learning/generative/RBM.rst) |
-| `RVAE` | Joint recurrent variational reconstruction and sampled RUL regression. | [Details](docs/models/representation_learning/generative/RVAE.rst) |
 | `SAMSVAE` | Sequential variational model with Gaussian RUL and unlabelled reconstruction. | [Details](docs/models/representation_learning/generative/SAMSVAE.rst) |
 | `SRGAN` | Adversarial RUL regression with censor-aware training. | [Details](docs/models/representation_learning/generative/SRGAN.rst) |

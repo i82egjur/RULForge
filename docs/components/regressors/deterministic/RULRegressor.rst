@@ -5,11 +5,18 @@
 RULRegressor
 ============
 
-Public import: ``from rulforge.components.generic.regressors.deterministic.lstm import RULRegressor``
+Public import. ``from rulforge.components.generic.regressors.deterministic.lstm import RULRegressor``
 
 :download:`Implementation source </../rulforge/components/generic/regressors/deterministic/lstm.py>`
 
 .. include:: /_science/components/regressors/deterministic/RULRegressor.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** recurrent sequence and state.
 
 Configuration
 -------------

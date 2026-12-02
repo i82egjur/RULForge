@@ -8,12 +8,11 @@ the methods, their assumptions, and compatible components.
 
 ## Install from a local checkout
 
-The release regression suite runs on Linux with Python 3.7.12, PyTorch 1.0.1,
-NumPy 1.19.2, SciPy 1.6.2, and scikit-learn 1.0.2 on CPU. With those dependencies
-and the build tools available, run:
+Install from the checkout in an isolated Python environment. For CPU use,
+select a CPU PyTorch build for your platform before installing RULForge.
 
 ```bash
-python -m pip install --no-deps --no-build-isolation .
+python -m pip install .
 python -m rulforge list methods
 ```
 
@@ -38,6 +37,7 @@ Inputs have shape `(N, T, C)` for windows, time steps, and channels. Targets
 align with window endpoints and use the same time units as the outputs. Keep
 each asset's windows together when preparing independent splits. To use
 validation-dependent selection, pass a held-out `validation_data=(X_val, y_val)`.
+Use `model.evaluate(X_test, y_test)` when observed RUL is available.
 
 Run the [C-MAPSS FD001 tutorial](docs/getting-started/fd001.rst) for a real-data
 example. Start with `rulforge.methods` for estimators, `rulforge.components`

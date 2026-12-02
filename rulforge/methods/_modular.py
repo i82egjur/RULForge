@@ -10,6 +10,7 @@ from rulforge.components._registry import (
     ENCODERS,
     REGRESSORS,
     _build,
+    _constructor,
     _entry,
     build_decoder,
     build_encoder,
@@ -94,6 +95,16 @@ def _contract(selection, registry, role):
         defaults = {"input_kind": "vector", "prediction_kind": "point_column"}
         return type(selection).__name__, tuple(getattr(selection, key, defaults.get(key)) for key in fields)
     name, entry = _entry(registry, selection)
+    if registry is ENCODERS and isinstance(selection, Mapping):
+        parameters = selection.get("hyperparameters", {})
+        readout = parameters.get("readout") if isinstance(parameters, Mapping) else None
+        if name in ("probabilistic_lstm", "diffusion_lstm") and isinstance(parameters, Mapping):
+            diffusion = parameters.get("diffusion")
+            if isinstance(diffusion, bool):
+                return name, ("diffusion" if diffusion else "normal",)
+        contracts = getattr(_constructor(entry[0]), "_readout_kinds", {})
+        if isinstance(readout, str) and readout in contracts:
+            return name, (contracts[readout],)
     return name, entry[1:]
 
 def _check_contracts(architectures, profile, *, allow_channel_first=False):
@@ -101,8 +112,12 @@ def _check_contracts(architectures, profile, *, allow_channel_first=False):
     regressor, (required, prediction) = _contract(architectures["regressor"], REGRESSORS, "regressor")
     custom_readout = architectures.get("projector", "original") != "original"
     if not custom_readout and representation != required:
-        raise ValueError("Regression stage: encoder {!r} produces {!r}. Regressor {!r} requires {!r}".format(
-            encoder, representation, regressor, required))
+        alternatives = ", ".join(sorted(name for name, (_, kind, output) in REGRESSORS.items()
+                                        if kind == representation and output == prediction))
+        raise ValueError("Regression stage: encoder {!r} produces {!r}. Regressor {!r} requires {!r}. "
+                         "Supported alternatives: {}".format(
+                             encoder, representation, regressor, required,
+                             alternatives or "a compatible encoder or explicitly configured projector"))
     if not custom_readout and representation != "vector":
         raise ValueError("Regression stage: encoder {!r} and regressor {!r} use {!r}. "
                          "The component predictor requires 'vector'".format(encoder, regressor, representation))

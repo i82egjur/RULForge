@@ -5,11 +5,30 @@
 ConvolutionalRBM
 ================
 
-Public import: ``from rulforge.components.representation_learning.generative.energy_based.rbm import ConvolutionalRBM``
+Public import. ``from rulforge.components.representation_learning.generative.energy_based.rbm import ConvolutionalRBM``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/energy_based/rbm.py>`
 
 .. include:: /_science/models/representation_learning/generative/RBM/ConvolutionalRBM.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** RBM positive and negative phases.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``convolutional_rbm``
+     - Sensor windows (B, T, C)
+     - ``feature_map``
+     - (B, filters, T')
 
 Configuration
 -------------

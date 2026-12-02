@@ -2,20 +2,33 @@
 import json
 import os
 import re
+import subprocess
 import sys
+from html import escape
 from inspect import signature as inspect_signature
 from pathlib import Path
 
+from docutils import nodes
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "_ext"))
 
 from rulforge import __version__, available_methods, component_catalog
 
 project = "RULForge"
 release = __version__
+source_revision = os.environ.get("RULFORGE_SOURCE_SHA", os.environ.get("RULFORGE_DOCS_REVISION"))
+if source_revision is None:
+    try:
+        source_revision = subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD"], stderr=subprocess.DEVNULL, text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        source_revision = "unavailable"
+edition = os.environ.get("RULFORGE_DOCS_EDITION", "development")
 rst_prolog = f"""
 .. |rulforge-version| replace:: v{release}
+.. |rulforge-source| replace:: ``{source_revision}``
+.. |rulforge-edition| replace:: {edition.capitalize()}
 .. |method-count| replace:: {len(available_methods())}
 .. |component-count| replace:: {sum(map(len, component_catalog().values()))}
 """
@@ -61,7 +74,7 @@ nitpick_ignore = [
         "array-like", "path-like", "sequence", "iterable", "mapping", "optional",
         "arrays", "callable", "estimator", "string", "{'layer'}", "{'logvar'", "'scale'", "'diffusion'}", "{'vector'",
         "Tensor", "torch.Tensor", "torch.LongTensor", "torch.nn.Module", "numpy.ndarray",
-        "torch.device", "torch.nn.modules.module.Module", "torch.nn.utils.rnn.PackedSequence",
+        "torch.device", "torch.dtype", "torch.nn.modules.module.Module", "torch.nn.utils.rnn.PackedSequence",
         "torch.optim.Optimizer",
         "{'mean'", "'sum'", "'none'}", "default='mean'", "collection", "{'population'", "'sample'}", "'max'}",
         "{None", "'mean'", "'weights'}", "{'lrt'", "'fo'", "'rad'}",
@@ -107,26 +120,56 @@ def format_docstrings(app, what, name, obj, options, lines):
                         .replace("the four BayesRUL encoders", "the conditional Gaussian encoders")
                         .replace("The BayesRUL configuration", "The convolutional weight-posterior configuration"))
     module = getattr(obj, "__module__", "")
-    if module not in {"torch.nn.modules.loss", "torch.nn.modules.linear"}:
-        return
-    upstream = {
-        ":ref:`broadcasting to a common shape <broadcasting-semantics>`":
-            "`broadcasting to a common shape <https://docs.pytorch.org/docs/stable/notes/broadcasting.html>`__",
-        ":ref:`TensorFloat32<tf32_on_ampere>`":
-            "`TensorFloat32 <https://docs.pytorch.org/docs/stable/notes/cuda.html>`__",
-        ":ref:`different precision<fp16_on_mi200>`":
-            "`different precision <https://docs.pytorch.org/docs/stable/notes/hip.html>`__",
-    }
-    for index, line in enumerate(lines):
-        for reference, link in upstream.items():
-            line = line.replace(reference, link)
-        lines[index] = line
+    if module in {"torch.nn.modules.linear", "torch.nn.modules.loss"}:
+        fields = {
+            "Linear": ("Apply an affine map to the final axis of a feature tensor.", {
+                "in_features": ("int", "Width of the input feature axis."),
+                "out_features": ("int", "Width of the output feature axis."),
+                "bias": ("bool", "Include an additive bias."),
+                "device": ("torch.device or None", "Device for the initialized parameters."),
+                "dtype": ("torch.dtype or None", "Data type for the initialized parameters."),
+            }, None),
+            "Linear.forward": ("Project features while keeping all leading axes.", {
+                "input": ("torch.Tensor", "Input with in_features values on its final axis."),
+            }, ("torch.Tensor", "Projected tensor with out_features values on its final axis.")),
+            "Linear.extra_repr": ("Describe the affine layer's dimensions and bias setting.", {},
+                                  ("str", "Text included in the module representation.")),
+            "Linear.reset_parameters": ("Reinitialize the affine weight and optional bias.", {},
+                                         ("None", "The layer's parameters are updated in place.")),
+            "BCEWithLogitsLoss": ("Score binary targets directly from logits using a stable log-sum-exp formulation.", {
+                "weight": ("torch.Tensor or None", "Optional broadcastable loss weights."),
+                "size_average": ("bool or None", "Legacy reduction control."),
+                "reduce": ("bool or None", "Legacy control for reducing the loss."),
+                "reduction": ("str", "One of ``none``, ``mean`` and ``sum``."),
+                "pos_weight": ("torch.Tensor or None", "Broadcastable weight on positive targets."),
+            }, None),
+            "BCEWithLogitsLoss.forward": ("Compute binary cross-entropy from logits.", {
+                "input": ("torch.Tensor", "Unnormalized logits."),
+                "target": ("torch.Tensor", "Targets of the same shape with values in [0, 1]."),
+            }, ("torch.Tensor", "Loss tensor matching the input shape or a scalar after reduction.")),
+        }
+        short_name = ".".join(name.split(".")[-(2 if what == "method" else 1):])
+        entry = fields.get(short_name)
+        if entry is not None:
+            summary, descriptions, result = entry
+            lines[:] = [summary, ""]
+            for parameter in inspect_signature(obj).parameters:
+                if parameter in descriptions:
+                    kind, description = descriptions[parameter]
+                    lines.extend([f":param {parameter}: {description}", f":type {parameter}: {kind}"])
+            if result is not None:
+                kind, description = result
+                lines.extend([f":returns: {description}", f":rtype: {kind}"])
 
 
 def preserve_constructor_annotations(app, what, name, obj, options, signature, return_annotation):
     """Keep declared annotations when older Python adds implicit Optional."""
     if what != "class" or signature is None:
         return None
+    from torch import nn
+
+    if obj.__module__.startswith("rulforge.") and obj.__init__ in (object.__init__, nn.Module.__init__):
+        return "()", return_annotation
     try:
         parameters = inspect_signature(obj).parameters.values()
     except (TypeError, ValueError):
@@ -156,6 +199,11 @@ def prune_html(app, exception):
             if output.resolve() in path.resolve().parents and path.is_file():
                 path.unlink()
     manifest.write_text(json.dumps(sorted(current)) + "\n", encoding="utf-8")
+    (output / "source-commit.txt").write_text(source_revision + "\n", encoding="utf-8")
+    (output / "build-metadata.json").write_text(
+        json.dumps(dict(source_sha=source_revision, version=release, edition=edition), indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
 def refresh_sidebar(app, env, added, changed, removed):
@@ -165,10 +213,23 @@ def refresh_sidebar(app, env, added, changed, removed):
     return ()
 
 
-def remove_duplicate_viewport(app, pagename, templatename, context, doctree):
-    """Keep the viewport tag supplied by the Sphinx theme."""
-    context["metatags"] = re.sub(
+def page_metadata(app, pagename, templatename, context, doctree):
+    """Keep one viewport and supply a description for source pages."""
+    metatags = re.sub(
         r'<meta name="viewport"[^>]*>', "", context.get("metatags", ""))
+    if doctree is not None and 'name="description"' not in metatags:
+        title = next(doctree.findall(nodes.title), None)
+        if title is not None:
+            paragraphs = (node.astext() for node in doctree.findall(nodes.paragraph)
+                          if isinstance(node.parent, nodes.section))
+            summary = next((value for value in paragraphs if len(value) >= 35), "")
+            description = " ".join((title.astext() + " — " + summary).split()) if summary else title.astext()
+            if len(description) > 160:
+                description = description[:157].rsplit(" ", 1)[0] + "…"
+            metatags += '<meta name="description" content="{}" />\n'.format(escape(description))
+    if source_revision:
+        metatags += '<meta name="rulforge-source-revision" content="{}" />\n'.format(escape(source_revision))
+    context["metatags"] = metatags
 
 
 def setup(app):
@@ -180,8 +241,8 @@ def setup(app):
             for listener in tuple(app.events.listeners[event]):
                 if listener.handler.__module__ == "sphinx_sitemap":
                     app.disconnect(listener.id)
-    app.connect("html-page-context", remove_duplicate_viewport, priority=900)
-    app.connect("autodoc-process-docstring", format_docstrings)
+    app.connect("html-page-context", page_metadata, priority=900)
+    app.connect("autodoc-process-docstring", format_docstrings, priority=400)
     app.connect("autodoc-process-signature", preserve_constructor_annotations)
     app.connect("missing-reference", resolve_annotation)
     app.connect("env-get-outdated", refresh_sidebar)

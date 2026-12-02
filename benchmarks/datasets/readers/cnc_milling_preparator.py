@@ -5,7 +5,6 @@ from typing import List, Tuple, Dict
 from .milling_measurements import MillingMeasurements
 from .scaling import ReaderScaling
 from .data_root import get_data_root
-from sklearn.feature_selection import VarianceThreshold
 
 
 class CNCMillingPreparator:
@@ -66,7 +65,8 @@ class CNCMillingPreparator:
         return runs, labels
 
     def _get_scaler_path(self) -> str:
-        return os.path.join(self._data_root, "scaler_cnc_milling.pkl")
+        development = "-".join(map(str, self.run_split_dist["dev"]))
+        return os.path.join(self._data_root, f"scaler_cnc_milling_dev_{development}.pkl")
 
     @staticmethod
     def load_CNC_milling():
@@ -89,15 +89,6 @@ class CNCMillingPreparator:
         df = pd.concat(datasets, ignore_index=True)
         df = df.select_dtypes(include=["number"])
 
-        columns = [c for c in df.columns if c not in ["UnitNumber", "Cycles", "RUL"]]
-
-        selector = VarianceThreshold(threshold=0.5)
-        x = selector.fit_transform(df[columns])
-        selected_cols = [col for col, keep in zip(columns, selector.get_support()) if keep]
-        df_selected = pd.DataFrame(x, columns=selected_cols)
-
-
-        del datasets
         return df
 
 

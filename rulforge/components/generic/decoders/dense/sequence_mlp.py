@@ -12,6 +12,23 @@ class MLPDecoder(nn.Sequential, BaseDecoder):
     widths, activation and dropout configure the shared time-distributed
     network. The output affine layer preserves the reconstruction scale.
     An optional container name preserves a checkpoint's parameter prefix.
+
+    Parameters
+    ----------
+    latent_dim : int
+        Feature width per time step in the latent sequence.
+    output_dim : int
+        Number of reconstructed channels at each time step.
+    hidden_dims : sequence of int
+        Widths of the dense layers shared across time.
+    activation : str
+        Activation applied to hidden affine outputs.
+    dropout : float or None
+        Drop probability between hidden layers.
+    dropout_last : bool
+        Apply dropout after the last hidden layer as well.
+    container_name : str or None
+        Optional prefix for checkpoint parameter names.
     """
 
     input_kind = 'sequence'

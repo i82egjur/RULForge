@@ -5,11 +5,35 @@
 SAMBiGRU
 ========
 
-Public import: ``from rulforge.components.representation_learning.generative.attention_gru import SAMBiGRU``
+Public import. ``from rulforge.components.representation_learning.generative.attention_gru import SAMBiGRU``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/attention_gru.py>`
 
 .. include:: /_science/models/representation_learning/generative/SAMSVAE/SAMBiGRU.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** independent SAM recurrent streams and sequential latent ELBO.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``sam_bigru``
+     - Prepared sensor windows (B, T, C) or label sequences (B, T, 1) in the SAM label branch
+     - ``bidirectional_sequence``
+     - Two (B, T, hidden_dim) directional streams
+
+Configured methods
+------------------
+
+:doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`.
 
 Configuration
 -------------

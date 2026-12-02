@@ -102,8 +102,8 @@ Notes and limitations
 
 Use the same sensor order, target units and preprocessing at fit and prediction.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** The shared convolutional :ref:`Encoder <api-Encoder>` (``convolutional``)
   and :ref:`MLPHead <api-MLPHead>` (``convolutional_mlp``) learn from paired windows and then

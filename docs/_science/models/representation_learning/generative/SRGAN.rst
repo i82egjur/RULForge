@@ -87,8 +87,8 @@ Notes and limitations
 
 Use the same sensor order, target units and preprocessing at fit and prediction.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** :ref:`StackedLSTM <api-StackedLSTM>` (``stacked_lstm``) and
   :ref:`SigmoidColumnHead <api-SigmoidColumnHead>` (``sigmoid_linear``) form the point predictor,

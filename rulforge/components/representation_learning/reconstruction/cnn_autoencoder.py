@@ -43,6 +43,10 @@ class AutoencoderPretraining(nn.Module):
     selections : mapping or None
         Architecture specifications keyed by component role. Default is
         ``None``.
+    projector : str, mapping, torch.nn.Module, sequence or None
+        Transform the default reconstruction encoder output before the decoder.
+    reconstruction_encoder : torch.nn.Module or None
+        Inherit a compatible encoder when supplied.
     """
     def __init__(
         self,
@@ -150,6 +154,7 @@ class AutoencoderPretraining(nn.Module):
     def _format_data(self, inputs):
         if self.feature_extractor is not None:
             return self.norm(self.feature_extractor(inputs))
-        if inputs.shape[1] == self.in_channels:
+        if (tuple(inputs.shape[1:]) != (self.seq_len, self.in_channels)
+                and tuple(inputs.shape[1:]) == (self.in_channels, self.seq_len)):
             inputs = inputs.transpose(1, 2)
         return inputs

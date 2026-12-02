@@ -82,6 +82,7 @@ class CNCMillingReader(AbstractReader):
             "test": [8,9],        # 5 para test
         }
 
+        self._validate_run_splits(self.run_split_dist)
         self._preparator = CNCMillingPreparator(self._CNCMILLING_ROOT, self.run_split_dist)
 
     @property

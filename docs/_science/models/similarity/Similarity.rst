@@ -42,6 +42,12 @@ Supply ordered ``(N,T,C)`` arrays (windows, steps, channels) and aligned RUL lab
 Examples
 --------
 
+Use ``Similarity(architecture="smsae")`` or
+``Similarity(architecture="lstm_autoencoder")`` to select a complete
+health-trajectory network. The matching objective needs a masked scalar
+health indicator at each time step. The CNN autoencoder produces a
+window embedding and is incompatible with this requirement.
+
 Example A. Original architecture
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -86,8 +92,8 @@ Notes and limitations
 
 Use the same sensor order, target units and preprocessing at fit and prediction.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** :ref:`SMSAE <api-SMSAE>` uses :ref:`SimilarityEncoder <api-SimilarityEncoder>` and :ref:`SimilarityDecoder <api-SimilarityDecoder>`
   (both ``similarity_attention``) with their original projector and a

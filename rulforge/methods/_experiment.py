@@ -7,7 +7,7 @@ from ..data import SensorPartitions
 from ..evaluation import evaluate_predictions
 from rulforge.methods._prediction import label_scale, point_forecast
 from ..core.device import move_batch, select_device
-from rulforge.core.training.checkpoint import restore_modules, save_checkpoint
+from rulforge.core.training.checkpoint import load_trusted_checkpoint, restore_modules, save_checkpoint
 from rulforge.core.training.epochs import fit_stages
 from rulforge.core.training.seed import seed_training
 from rulforge.core.training.update import stage_update
@@ -255,7 +255,7 @@ class BaseTrainer:
         checkpoint. The checkpoint contains model and stage state. Optimizers are
         created when fitting begins.
         """
-        return self._restore_checkpoint(torch.load(str(path), map_location=self.model_device))
+        return self._restore_checkpoint(load_trusted_checkpoint(path, map_location=self.model_device))
 
     def _restore_checkpoint(self, checkpoint):
         restore_modules(checkpoint, self._checkpoint_modules())

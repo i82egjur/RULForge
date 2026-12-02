@@ -17,6 +17,12 @@ class UnifiedIntegrationTest(unittest.TestCase):
         data = load_partitions(name)
         x_train, y_train = data.train
         x_val, y_val = data.validation
+        if name == "FEMTO1":
+            self.assertFalse(data.shared_validation_runs)
+            self.assertEqual(len(x_train), 1)
+            self.assertEqual(len(x_val), 1)
+            self.assertEqual(len(x_train[0]), 2803)
+            self.assertEqual(len(x_val[0]), 871)
         small = SensorPartitions(
             ([run[-8:] for run in x_train[:2]], [run[-8:] for run in y_train[:2]]),
             ([run[-4:] for run in x_val[:2]], [run[-4:] for run in y_val[:2]]),

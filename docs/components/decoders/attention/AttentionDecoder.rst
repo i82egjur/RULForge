@@ -5,11 +5,23 @@
 AttentionDecoder
 ================
 
-Public import: ``from rulforge.components import AttentionDecoder``
+Public import. ``from rulforge.components import AttentionDecoder``
 
 :download:`Implementation source </../rulforge/components/generic/decoders/recurrent/attention.py>`
 
 .. include:: /_science/components/decoders/attention/AttentionDecoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** recurrent sequence and state.
+
+Configured methods
+------------------
+
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`.
 
 Configuration
 -------------

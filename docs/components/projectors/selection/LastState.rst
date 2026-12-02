@@ -5,11 +5,18 @@
 LastState
 =========
 
-Public import: ``from rulforge.components import LastState``
+Public import. ``from rulforge.components import LastState``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/last_state.py>`
 
 .. include:: /_science/components/projectors/selection/LastState.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** recurrent sequence and state.
 
 Configuration
 -------------

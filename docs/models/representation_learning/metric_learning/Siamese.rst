@@ -5,46 +5,62 @@
 Siamese
 =======
 
-Public import: ``from rulforge.methods import Siamese``
+Public import. ``from rulforge.methods import Siamese``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/metric_learning/siamese/siamese.py>`
 
 .. include:: /_science/models/representation_learning/metric_learning/Siamese.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`PooledConv </components/encoders/convolutional/PooledConv>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Losses
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture
+     - ``siamese``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder
+     - :doc:`pooled_conv </components/encoders/convolutional/PooledConv>`
+     - —
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Regressor
+     - :doc:`siamese_mlp </components/regressors/deterministic/MLPHead>`
+     - ``MLPHead`` (Example B)
+     - vector. (B,)
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
      - :doc:`siamese_mae </models/representation_learning/metric_learning/Siamese/siamese_mae>`
+     - —
+     - Paired point predictions. Observed endpoint RULs and relative gap. Paired outputs and temporal gap
+   * - Objective (validation)
+     - :doc:`siamese_mae </models/representation_learning/metric_learning/Siamese/siamese_mae>`
+     - —
+     - Paired point predictions. Observed endpoint RULs and relative gap. Paired outputs and temporal gap
+   * - Training strategy
+     - ``paired_regression``
+     - —
+     - Labelled windows and paired histories
+   * - Inference strategy
+     - point RUL
+     - —
+     - Use the estimator's documented prediction output.
+
+**Training objective** Paired target differences and point regression.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.Siamese
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

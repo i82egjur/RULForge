@@ -5,48 +5,58 @@
 DeepHit
 =======
 
-Public import: ``from rulforge.methods import DeepHit``
+Public import. ``from rulforge.methods import DeepHit``
 
 :download:`Implementation source </../rulforge/methods/survival/deephit.py>`
 
 .. include:: /_science/models/survival/DeepHit.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`PooledConv </components/encoders/convolutional/PooledConv>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Encoder
+     - :doc:`lstm </components/encoders/recurrent/LSTMEncoder>`
+     - ``pooled_conv`` (Custom composition)
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Regressor
+     - :doc:`survival_head </models/survival/specific_components/SurvivalHead>`
+     - —
+     - vector. (B, formulation width)
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (discrete nll)
+     - :doc:`discrete_nll </models/survival/specific_components/DiscreteLikelihood>`
+     - —
+     - Event-time distribution parameters or relative log risks. Observed durations and event indicators. Formulation-specific risk sets, exposure or time intervals
+   * - Objective (deephit ranking)
+     - :doc:`deephit_ranking </models/survival/specific_components/DiscreteLikelihood>`
+     - —
+     - Event-time distribution parameters or relative log risks. Observed durations and event indicators. Formulation-specific risk sets, exposure or time intervals
+   * - Training strategy
+     - ``survival_likelihood``
+     - —
+     - Sensor trajectories and observed duration, event and landmark metadata
+   * - Inference strategy
+     - residual survival distribution and point RUL
+     - —
+     - Use the estimator's documented prediction output.
 
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Regressors
-     - :doc:`SurvivalHead </models/survival/specific_components/SurvivalHead>`
-   * - Losses
-     - :doc:`DiscreteLikelihood </models/survival/specific_components/DiscreteLikelihood>`
-   * - Inference Strategies
-     - :doc:`SurvivalDistribution </models/survival/specific_components/SurvivalDistribution>`
+**Training objective** Discrete likelihood and event-time ranking.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.DeepHit
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

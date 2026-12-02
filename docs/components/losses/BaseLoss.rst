@@ -5,12 +5,21 @@
 BaseLoss
 ========
 
-Public import: ``from rulforge.components.generic.losses.base import BaseLoss``
+Public import. ``from rulforge.components.contracts import BaseLoss``
 
 :download:`Implementation source </../rulforge/components/generic/losses/base.py>`
+
+.. include:: /_science/components/losses/BaseLoss.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** declared public component protocol.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.losses.base.BaseLoss
+.. autoclass:: rulforge.components.contracts.BaseLoss
    :members: forward, matching, reduce

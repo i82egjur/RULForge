@@ -1,7 +1,9 @@
 Computation and interfaces
 --------------------------
 
-Input is Sensor windows (B, C, T). The default output is ``(B, output_size)``. Alternating convolutions constrain usable window length.
+Input windows have shape ``(batch, time, channels)``. The encoder
+transposes internally for Conv1d and returns ``(batch, output_size)``.
+The alternating valid and causal convolutions determine the minimum window length.
 
 Examples
 --------
@@ -9,10 +11,10 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.encoders.convolutional.cnn import Encoder
+   from rulforge.components import TemporalConvEncoder
 
-   windows = torch.randn(3, 4, 8)
-   encoder = Encoder(
+   windows = torch.randn(3, 8, 4)
+   encoder = TemporalConvEncoder(
        in_channels=4,
        base_filters=4,
        kernel_size=3,
@@ -25,6 +27,7 @@ Examples
 
    with torch.no_grad():
        representation = encoder(windows)
+   assert representation.shape == (3, 4)
 
 See also
 --------

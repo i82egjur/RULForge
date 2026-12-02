@@ -169,6 +169,7 @@ class XjtuSyReader(AbstractReader):
         self._preparator = XjtuSyPreparator(
             self.fd, self._XJTU_SY_ROOT, self.run_split_dist
         )
+        self._validate_run_splits(self._preparator.run_split_dist)
 
     @property
     def hparams(self):

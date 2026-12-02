@@ -42,6 +42,13 @@ Supply ordered ``(N,T,C)`` arrays (windows, steps, channels) and aligned RUL lab
 Examples
 --------
 
+Select the paired convolutional architecture with
+``AE(architecture="cnn_autoencoder")``. The independently composed
+encoder, projector, decoder and readout path is shown below. The registered
+SMSAE and LSTM autoencoder configurations produce masked scalar health
+sequences for Similarity. AE's downstream window regressor requires a
+transferable vector representation.
+
 Example A. Original architecture
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -49,7 +56,7 @@ Example A. Original architecture
 
    from rulforge.methods import AE
 
-   model = AE(preset="cnn_autoencoder")
+   model = AE(architecture="cnn_autoencoder")
 
 Example B. Replace one component
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -57,9 +64,9 @@ Example B. Replace one component
 .. code-block:: python
 
    from rulforge.methods import AE
-   from rulforge.components.generic.decoders.convolutional.cnn import Decoder
+   from rulforge.components.generic.decoders.convolutional.cnn import TemporalConvDecoder
 
-   model = AE(preset="cnn_autoencoder", decoder=Decoder(3, 32, 3, 4, 32, 12, dropout=0.1))
+   model = AE(architecture="cnn_autoencoder", decoder=TemporalConvDecoder(3, 32, 3, 4, 32, 12, dropout=0.1))
 
 Minimal fit and predict
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -77,7 +84,7 @@ Minimal fit and predict
    X_unlabelled = [rng.normal(size=(10, T, C)).astype("float32")]
    X_test = rng.normal(size=(5, T, C)).astype("float32")
 
-   model = AE(preset="cnn_autoencoder", batch_size=4, device="cpu", epochs=1, pretrain_epochs=1)
+   model = AE(architecture="cnn_autoencoder", batch_size=4, device="cpu", epochs=1, pretrain_epochs=1)
    model.fit(X_train, y_train, unlabelled=X_unlabelled)
    forecast = model.predict(X_test)
    rul = forecast["y_pred"]
@@ -87,8 +94,8 @@ Notes and limitations
 
 Use the same sensor order, target units and preprocessing at fit and prediction.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default composed path.** :ref:`StackedLSTM <api-StackedLSTM>` (``stacked_lstm``) with its
   original readout, :ref:`AttentionDecoder <api-AttentionDecoder>` (``recurrent``) and :ref:`MLPHead <api-MLPHead>`

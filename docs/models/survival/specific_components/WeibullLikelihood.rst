@@ -5,11 +5,23 @@
 WeibullLikelihood
 =================
 
-Public import: ``from rulforge.components.survival.losses import WeibullLikelihood``
+Public import. ``from rulforge.components.survival.losses import WeibullLikelihood``
 
 :download:`Implementation source </../rulforge/components/survival/losses/weibull.py>`
 
 .. include:: /_science/models/survival/specific_components/WeibullLikelihood.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** survival likelihood or residual-life distribution.
+
+Configured methods
+------------------
+
+:doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`.
 
 Configuration
 -------------

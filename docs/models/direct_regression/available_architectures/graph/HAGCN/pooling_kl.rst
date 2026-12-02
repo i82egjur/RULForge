@@ -5,11 +5,23 @@
 pooling_kl
 ==========
 
-Public import: ``from rulforge.components.direct_regression.losses.graph import pooling_kl``
+Public import. ``from rulforge.components.direct_regression.losses.graph import pooling_kl``
 
 :download:`Implementation source </../rulforge/components/direct_regression/losses/graph.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/HAGCN/pooling_kl.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** graph construction and objective pairing.
+
+Configured methods
+------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
 
 Configuration
 -------------

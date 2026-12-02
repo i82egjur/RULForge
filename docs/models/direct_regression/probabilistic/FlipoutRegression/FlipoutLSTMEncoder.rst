@@ -5,11 +5,35 @@
 FlipoutLSTMEncoder
 ==================
 
-Public import: ``from rulforge.components.direct_regression import FlipoutLSTMEncoder``
+Public import. ``from rulforge.components import FlipoutLSTMEncoder``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/recurrent/bayesian_lstm.py>`
 
 .. include:: /_science/models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** variational Bayesian weights and KL.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``bayesian_lstm``
+     - Sensor windows (B, T, C)
+     - ``sampled_sequence``
+     - (B, T, hidden_dim) per weight draw
+
+Configured methods
+------------------
+
+:doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`.
 
 Configuration
 -------------
@@ -19,5 +43,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.FlipoutLSTMEncoder
+.. autoclass:: rulforge.components.FlipoutLSTMEncoder
    :members: forward, kl_loss

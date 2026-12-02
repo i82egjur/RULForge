@@ -5,11 +5,26 @@
 MLPHead
 =======
 
-Public import: ``from rulforge.components import MLPHead``
+Public import. ``from rulforge.components import MLPHead``
 
 :download:`Implementation source </../rulforge/components/generic/regressors/deterministic/mlp/mlp.py>`
 
 .. include:: /_science/components/regressors/deterministic/MLPHead.rst
+
+Component contract
+------------------
+
+**Reuse scope** global.
+
+Configured methods
+------------------
+
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`RVE </models/direct_regression/probabilistic/RVE>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`, :doc:`Siamese </models/representation_learning/metric_learning/Siamese>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`USL </models/representation_learning/metric_learning/USL>`.
+
+Compatible consumers
+--------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`AE </models/representation_learning/reconstruction/AE>`.
 
 Configuration
 -------------

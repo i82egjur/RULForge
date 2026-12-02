@@ -5,11 +5,18 @@
 LastStep
 ========
 
-Public import: ``from rulforge.components import LastStep``
+Public import. ``from rulforge.components import LastStep``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/last_step.py>`
 
 .. include:: /_science/components/projectors/selection/LastStep.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** recurrent sequence and state.
 
 Configuration
 -------------

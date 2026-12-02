@@ -100,21 +100,14 @@ class ScientificContractTest(unittest.TestCase):
             decoder = Decoder(kernel_size=kernel, **settings)
             self.assertEqual(encoder.padding, (kernel - 1, 0))
             self.assertEqual(decoder.padding, encoder.padding)
-            x = torch.randn(2, 2, 12, requires_grad=True)
-            if kernel == 3:
-                latent = encoder(x)
-                self.assertEqual(tuple(latent.shape), (2, 3))
-            else:
-                # The legacy even-kernel flat geometry does not match its encoder.
-                with self.assertRaises(RuntimeError):
-                    encoder(x)
-                latent = torch.randn(2, 3, requires_grad=True)
+            x = torch.randn(2, 12, 2, requires_grad=True)
+            latent = encoder(x)
+            self.assertEqual(tuple(latent.shape), (2, 3))
             reconstruction = decoder(latent)
-            self.assertEqual(tuple(reconstruction.shape), (2, 2, 12 if kernel == 3 else 10))
+            self.assertEqual(tuple(reconstruction.shape), (2, 2, 12))
             reconstruction.sum().backward()
             self.assertIsNotNone(decoder.layers[0].weight.grad)
-            if kernel == 3:
-                self.assertIsNotNone(x.grad)
+            self.assertIsNotNone(x.grad)
 
     def test_distinct_validation_reductions_on_uneven_batches(self):
         model = nn.Sequential()

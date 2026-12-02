@@ -5,12 +5,21 @@
 BaseRULModel
 ============
 
-Public import: ``from rulforge.components.generic.rul_model import BaseRULModel``
+Public import. ``from rulforge.components.contracts import BaseRULModel``
 
 :download:`Implementation source </../rulforge/components/generic/rul_model.py>`
+
+.. include:: /_science/components/layers/network_contracts/BaseRULModel.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** declared public component protocol.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.rul_model.BaseRULModel
+.. autoclass:: rulforge.components.contracts.BaseRULModel
    :members: forward, predict_with_representation

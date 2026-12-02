@@ -5,11 +5,18 @@
 evidential_nll
 ==============
 
-Public import: ``from rulforge.components.representation_learning.generative.losses.evidential import evidential_nll``
+Public import. ``from rulforge.components.representation_learning.generative.losses.evidential import evidential_nll``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/losses/evidential.py>`
 
 .. include:: /_science/models/representation_learning/generative/SRGAN/evidential_nll.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** censored adversarial training.
 
 Configuration
 -------------

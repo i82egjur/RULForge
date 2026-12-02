@@ -60,9 +60,7 @@ trajectory from its reference matches.
 Evaluation
 ----------
 
-For an observed test set, collect ``y_true`` with ``predict(X_test, y_test)``.
-Pass the whole prediction mapping to ``evaluate_predictions`` with
-``metrics=["crps"]``. Gaussian-mixture NLL scores the marginal density, and
+Score observed test targets with ``evaluate(X_test, y_test, metrics=["crps"])``. Gaussian-mixture NLL scores the marginal density, and
 its reduction differs from a mean of per-component training NLLs. See
 :doc:`CRPSLoss </components/losses/probabilistic/CRPSLoss>` and
 :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>` for score definitions.

@@ -5,11 +5,23 @@
 CRPSLoss
 ========
 
-Public import: ``from rulforge.components.generic.losses import CRPSLoss``
+Public import. ``from rulforge.components.generic.losses import CRPSLoss``
 
 :download:`Implementation source </../rulforge/components/generic/losses/crps.py>`
 
 .. include:: /_science/components/losses/probabilistic/CRPSLoss.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** Gaussian or empirical predictive distributions.
+
+Configured methods
+------------------
+
+:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`.
 
 Configuration
 -------------

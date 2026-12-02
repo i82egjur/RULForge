@@ -5,11 +5,39 @@
 ProbabilisticLSTM
 =================
 
-Public import: ``from rulforge.components.generic.encoders.probabilistic.gaussian_recurrent import ProbabilisticLSTM``
+Public import. ``from rulforge.components import ProbabilisticLSTM``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/probabilistic/gaussian_recurrent.py>`
 
 .. include:: /_science/components/encoders/probabilistic/ProbabilisticLSTM.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** latent location with declared scale or diffusion.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``diffusion_lstm``
+     - Sensor windows (B, T, C)
+     - ``diffusion``
+     - Two (B, num_hidden2_lstm) tensors
+   * - ``probabilistic_lstm``
+     - Sensor windows (B, T, C)
+     - ``normal``
+     - Two (B, num_hidden2_lstm) tensors
+
+Configured methods
+------------------
+
+:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`.
 
 Configuration
 -------------
@@ -19,5 +47,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM
+.. autoclass:: rulforge.components.ProbabilisticLSTM
    :members: proj_head, mu_head, log_sigma_head, beta_head, format_input, encode_features, encode_prepared, forward

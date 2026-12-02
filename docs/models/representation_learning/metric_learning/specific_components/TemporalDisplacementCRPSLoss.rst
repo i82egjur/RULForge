@@ -5,11 +5,18 @@
 TemporalDisplacementCRPSLoss
 ============================
 
-Public import: ``from rulforge.components.representation_learning.metric_learning.losses.temporal import TemporalDisplacementCRPSLoss``
+Public import. ``from rulforge.components.representation_learning.metric_learning.losses.temporal import TemporalDisplacementCRPSLoss``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/losses/temporal.py>`
 
 .. include:: /_science/models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** time-conditioned displacement diffusion.
 
 Configuration
 -------------

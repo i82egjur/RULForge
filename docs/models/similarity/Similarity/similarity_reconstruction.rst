@@ -5,11 +5,23 @@
 similarity_reconstruction
 =========================
 
-Public import: ``from rulforge.components.similarity.losses.reconstruction import similarity_reconstruction``
+Public import. ``from rulforge.components.similarity.losses.reconstruction import similarity_reconstruction``
 
 :download:`Implementation source </../rulforge/components/similarity/losses/reconstruction.py>`
 
 .. include:: /_science/models/similarity/Similarity/similarity_reconstruction.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** Similarity alignment and masked trajectory matching.
+
+Configured methods
+------------------
+
+:doc:`Similarity </models/similarity/Similarity>`.
 
 Configuration
 -------------

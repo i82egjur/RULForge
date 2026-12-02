@@ -13,6 +13,8 @@
 
    **RULForge** |rulforge-version|
 
+   |rulforge-edition| documentation · source |rulforge-source|
+
 A PyTorch Library for Remaining Useful Life Estimation
 ======================================================
 
@@ -89,27 +91,14 @@ environment.
 See :doc:`getting-started/installation` for dependencies, the Python requirement,
 and the environment used to verify these examples.
 
-Basic usage
------------
+First prediction
+----------------
 
-Fit a point estimator on synthetic sensor windows and score its predictions
-on a separate synthetic asset. The example uses one CPU epoch to demonstrate
-the API.
-
-.. literalinclude:: getting-started/examples/direct_regression.py
-   :language: python
-
-To choose the network components explicitly, use the next standalone example and
-pass an initialized :class:`~rulforge.components.LSTMEncoder` and
-:class:`~rulforge.components.MLPHead`.
-
-.. literalinclude:: getting-started/examples/custom_components.py
-   :language: python
-
-See :class:`~rulforge.methods.DirectRegression` and
-:func:`~rulforge.evaluate_predictions` for the public API.
-
-.. include:: getting-started/tutorials.inc
+The :doc:`quickstart <getting-started/quickstart>` fits a point estimator on
+synthetic sensor windows and shows how to supply an encoder and prediction
+head. For real data, follow the :doc:`FD001 walkthrough <getting-started/fd001>`.
+The :doc:`scientific benchmarks <scientific-benchmarks>` describe the
+comparison protocol and available evidence.
 
 Citation
 --------
@@ -172,5 +161,12 @@ assumptions, objectives, and configurations of each method.
    :hidden:
 
    getting-started/index
+   user-guide
    models/index
    components/index
+   data-and-evaluation
+   tutorials
+   scientific-benchmarks
+   developer-guide
+   getting-started/api
+   release-notes

@@ -47,10 +47,23 @@ Usage
    forecast = model.predict(X_test)
    assert forecast["y_pred"].shape == (4,)
 
-Available Components
---------------------
+Custom composition
+------------------
 
-- **Default.** The :ref:`Inception <api-Inception>` encoder (``inception_conv2d``) expects
+Use the temporal Inception selection with three effective sensor channels.
+This example reuses the first three channels of the synthetic windows above.
+
+.. code-block:: python
+
+   adapted = DeepEnsembleRegression(epochs=1, device="cpu", backbone="devol_inception", ensemble_size=2)
+   adapted.fit(X_train[..., :3], y_train)
+   forecast = adapted.predict(X_test[..., :3])
+   assert forecast["y_pred"].shape == (4,)
+
+Component contracts and configuration
+-------------------------------------
+
+- **Default.** The :ref:`DeVolInceptionEncoder <api-Inception>` encoder (``devol_inception_18``) expects
   18 effective sensor features by default. Change its ``require_18_sensors``
   option in the registry mapping to adapt the fixed window geometry, or
   select a different backbone. :ref:`PositiveGaussianHead <api-PositiveGaussianHead>` (``positive_gaussian``)

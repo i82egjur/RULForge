@@ -5,9 +5,18 @@
 WeightPosterior
 ===============
 
-Public import: ``from rulforge.components.direct_regression.variational.weight_posterior import WeightPosterior``
+Public import. ``from rulforge.components.direct_regression.variational.weight_posterior import WeightPosterior``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/weight_posterior.py>`
+
+.. include:: /_science/models/direct_regression/specific_components/WeightPosterior.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** variational Bayesian weights and KL.
 
 API
 ---

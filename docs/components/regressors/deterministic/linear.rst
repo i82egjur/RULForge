@@ -5,9 +5,23 @@
 linear
 ======
 
-Public import: ``from rulforge.components.generic.regressors.deterministic.linear import linear``
+Public import. ``from rulforge.components.generic.regressors.deterministic.linear import linear``
 
 :download:`Implementation source </../rulforge/components/generic/regressors/deterministic/linear.py>`
+
+.. include:: /_science/components/regressors/deterministic/linear.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** point regression on window representations.
+
+Configured methods
+------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`Similarity </models/similarity/Similarity>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`.
 
 Configuration
 -------------

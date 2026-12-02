@@ -178,6 +178,11 @@ class HAGCN(nn.Module):
         ----------
         matrix1 : torch.Tensor
             Floating node vectors of shape (batch, nodes, features).
+
+        Returns
+        -------
+        torch.Tensor
+            Pairwise cosine similarities of shape (batch, nodes, nodes).
         """
         return pairwise_cosine(matrix1, explicit_norm=True)
 

@@ -13,7 +13,19 @@ class CoxLikelihood:
 
     @staticmethod
     def cox_risk_sets(duration):
-        """Sort times descending and return the final row of each tied risk set."""
+        """Sort times descending and return the final row of each tied risk set.
+
+        Parameters
+        ----------
+        duration : numpy.ndarray
+            Observed residual durations of shape (observations,).
+
+        Returns
+        -------
+        tuple of numpy.ndarray
+            Descending sort indices and inclusive risk-set endpoints in the
+            sorted order. Equal durations share an endpoint.
+        """
         order = np.argsort(-duration, kind="mergesort")
         times = duration[order]
         starts = np.r_[0, np.flatnonzero(np.diff(times)) + 1]
@@ -22,7 +34,24 @@ class CoxLikelihood:
 
     @staticmethod
     def cox_ph_nll(scores, duration, event):
-        """Breslow negative log partial likelihood, averaged over failures."""
+        """Breslow negative log partial likelihood, averaged over failures.
+
+        Parameters
+        ----------
+        scores : torch.Tensor
+            One log risk score per observation, in duration order.
+        duration : numpy.ndarray
+            Observed residual durations of shape (observations,).
+        event : numpy.ndarray
+            Event indicators of shape (observations,), with one for failure and
+            zero for right censoring.
+
+        Returns
+        -------
+        torch.Tensor
+            Scalar negative log partial likelihood, averaged over failures.
+            Returns a differentiable zero when there are no failures.
+        """
         order, endpoints = CoxLikelihood.cox_risk_sets(duration)
         scores = scores.reshape(-1)[order.tolist()]
         selected = np.flatnonzero(event[order]).tolist()
@@ -33,7 +62,28 @@ class CoxLikelihood:
 
     @staticmethod
     def cox_cc_nll(scores, duration, event, rng, controls):
-        """Nested case-control likelihood with uniform controls, without replacement."""
+        """Nested case-control likelihood with uniform controls, without replacement.
+
+        Parameters
+        ----------
+        scores : torch.Tensor
+            One log risk score per observation, in duration order.
+        duration : numpy.ndarray
+            Observed residual durations of shape (observations,).
+        event : numpy.ndarray
+            Event indicators of shape (observations,), with one for failure and
+            zero for right censoring.
+        rng : object
+            Random generator for uniform control draws.
+        controls : int
+            Maximum number of at-risk controls per failure.
+
+        Returns
+        -------
+        torch.Tensor
+            Scalar negative log partial likelihood, averaged over failures.
+            Returns a differentiable zero when there are no failures.
+        """
         scores = scores.reshape(-1)
         terms = []
         for case in np.flatnonzero(event):
@@ -46,7 +96,27 @@ class CoxLikelihood:
 
     @staticmethod
     def cox_time_nll(coefficients, duration, event, scale):
-        """Exact Cox risk sets with a covariate-specific linear residual-time effect."""
+        """Exact Cox risk sets with a covariate-specific linear residual-time effect.
+
+        Parameters
+        ----------
+        coefficients : torch.Tensor
+            Log-risk intercept and slope in columns, with shape (observations,
+            2).
+        duration : numpy.ndarray
+            Observed residual durations of shape (observations,).
+        event : numpy.ndarray
+            Event indicators of shape (observations,), with one for failure and
+            zero for right censoring.
+        scale : float
+            Positive residual-time divisor for the slope term.
+
+        Returns
+        -------
+        torch.Tensor
+            Scalar negative log partial likelihood, averaged over failures.
+            Returns a differentiable zero when there are no failures.
+        """
         values = coefficients.detach()
         derivative = torch.zeros_like(values)
         loss = values.new_zeros(())

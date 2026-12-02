@@ -5,35 +5,54 @@
 DirectRegression
 ================
 
-Public import: ``from rulforge.methods import DirectRegression``
+Public import. ``from rulforge.methods import DirectRegression``
 
 :download:`Implementation source </../rulforge/methods/direct_regression/deterministic/direct_regression.py>`
 
 .. include:: /_science/models/direct_regression/deterministic/DirectRegression.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`PooledConv </components/encoders/convolutional/PooledConv>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`linear </components/regressors/deterministic/linear>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`MAELoss </components/losses/regression/MAELoss>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-   * - Training Strategies
-     - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`, :doc:`Joint </models/representation_learning/fine_tuning/Joint>`, :doc:`Standard </components/training/Standard>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Encoder
+     - :doc:`stacked_lstm </components/encoders/recurrent/StackedLSTM>`
+     - —
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Regressor
+     - :doc:`mlp </components/regressors/deterministic/MLPHead>`
+     - —
+     - vector. (B, 1)
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Training strategy
+     - ``supervised``
+     - —
+     - Train, validation and test windows
+   * - Inference strategy
+     - point RUL
+     - —
+     - Use the estimator's documented prediction output.
+
+**Training objective** Point prediction.
 
 .. _direct-regression-architectures:
 
@@ -168,7 +187,7 @@ API
 ---
 
 .. autoclass:: rulforge.methods.DirectRegression
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:
 
 .. toctree::

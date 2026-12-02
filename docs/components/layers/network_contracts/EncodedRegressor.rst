@@ -5,12 +5,21 @@
 EncodedRegressor
 ================
 
-Public import: ``from rulforge.components.generic.encoded_regressor import EncodedRegressor``
+Public import. ``from rulforge.components import EncodedRegressor``
 
 :download:`Implementation source </../rulforge/components/generic/encoded_regressor.py>`
+
+.. include:: /_science/components/layers/network_contracts/EncodedRegressor.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** point regression on window representations.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.encoded_regressor.EncodedRegressor
+.. autoclass:: rulforge.components.EncodedRegressor
    :members: prepare_input, encode_features, forward, predict_with_representation, encode

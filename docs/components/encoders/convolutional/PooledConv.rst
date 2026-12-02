@@ -5,11 +5,38 @@
 PooledConv
 ==========
 
-Public import: ``from rulforge.components.generic.encoders.convolutional.pooled_conv import PooledConv``
+Public import. ``from rulforge.components import PooledConv``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/convolutional/pooled_conv.py>`
 
 .. include:: /_science/components/encoders/convolutional/PooledConv.rst
+
+Component contract
+------------------
+
+**Reuse scope** global.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``pooled_conv``
+     - Sensor windows (B, T, C)
+     - ``vector``
+     - (B, output_size)
+
+Configured methods
+------------------
+
+:doc:`Siamese </models/representation_learning/metric_learning/Siamese>`.
+
+Compatible consumers
+--------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`.
 
 Configuration
 -------------
@@ -19,5 +46,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv
+.. autoclass:: rulforge.components.PooledConv
    :members: forward, encode_features

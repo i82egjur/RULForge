@@ -5,11 +5,23 @@
 ProjectionHead
 ==============
 
-Public import: ``from rulforge.components.generic.layers import ProjectionHead``
+Public import. ``from rulforge.components.generic.layers import ProjectionHead``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/projection_head.py>`
 
 .. include:: /_science/components/projectors/projection/ProjectionHead.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** contrastive or relational embeddings.
+
+Configured methods
+------------------
+
+:doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`.
 
 Configuration
 -------------

@@ -47,6 +47,8 @@ class CensoredWindowDataset(Dataset):
                 raise ValueError("Supply at least one observed training RUL")
             flags = np.concatenate(censored_masks)
             scale = training_label_scale(labelled)
+            targets = [np.where(mask.reshape((-1,) + (1,) * (np.ndim(y) - 1)), 0, y)
+                       for y, mask in zip(targets, censored_masks)]
         lengths = list(map(len, targets))
         if len(unlabelled):
             unlabelled_lengths = [len(run) for run in unlabelled]

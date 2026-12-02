@@ -86,8 +86,8 @@ Notes and limitations
 
 Use the same sensor order, target units and preprocessing at fit and prediction.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** :ref:`MaskedVariationalLSTM <api-MaskedVariationalLSTM>` (``masked_variational_lstm``) uses
   :ref:`MaskedLSTMOutput <api-MaskedLSTMOutput>`, followed by a tanh :ref:`MLPHead <api-MLPHead>` (``dense_column``).

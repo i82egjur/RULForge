@@ -5,52 +5,66 @@
 RadialVariationalRegression
 ===========================
 
-Public import: ``from rulforge.methods import RadialVariationalRegression``
+Public import. ``from rulforge.methods import RadialVariationalRegression``
 
 :download:`Implementation source </../rulforge/methods/direct_regression/probabilistic/variational/radial.py>`
 
 .. include:: /_science/models/direct_regression/probabilistic/RadialVariationalRegression.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`
-   * - Losses
-     - :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`Inception </models/direct_regression/specific_components/Inception>`
-   * - Regressors
-     - :doc:`PositiveGaussianHead </models/direct_regression/specific_components/PositiveGaussianHead>`
-   * - Layers
-     - :doc:`GaussianRUL </models/direct_regression/specific_components/GaussianRUL>`, :doc:`VariationalAffine </models/direct_regression/specific_components/VariationalAffine>`, :doc:`WeightPosterior </models/direct_regression/specific_components/WeightPosterior>`
-   * - Losses
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture
+     - ``gaussian_rul``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder
+     - :doc:`devol_inception_18 </models/direct_regression/specific_components/Inception>`
+     - ``devol_inception`` (Custom composition)
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Regressor
+     - :doc:`positive_gaussian </models/direct_regression/specific_components/PositiveGaussianHead>`
+     - —
+     - vector. Two (B, 1) tensors
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
+     - :doc:`gaussian_nll </components/losses/probabilistic/NLLLoss>`
+     - —
+     - Gaussian location and positive standard deviation. Observed RUL
+   * - Objective (elbo)
      - :doc:`negative_weight_elbo </models/direct_regression/specific_components/negative_weight_elbo>`
+     - —
+     - Mean conditional NLL and weight KL. Observed RUL for conditional NLL. Training-set size, weight KL and optional input-element normalization
+   * - Objective (mean pretraining)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Training strategy
+     - ``conditional_gaussian_regression``
+     - —
+     - Labelled windows
+   * - Inference strategy
+     - Gaussian mixture RUL with uncertainty decomposition
+     - —
+     - Use the estimator's documented prediction output.
+
+**Training objective** Radial variational weight posterior.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.RadialVariationalRegression
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

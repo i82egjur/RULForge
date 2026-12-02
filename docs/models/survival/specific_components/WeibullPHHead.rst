@@ -5,11 +5,18 @@
 WeibullPHHead
 =============
 
-Public import: ``from rulforge.components.survival.heads.weibull_ph import WeibullPHHead``
+Public import. ``from rulforge.components.survival.heads.weibull_ph import WeibullPHHead``
 
 :download:`Implementation source </../rulforge/components/survival/heads/weibull_ph.py>`
 
 .. include:: /_science/models/survival/specific_components/WeibullPHHead.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** survival likelihood or residual-life distribution.
 
 Configuration
 -------------

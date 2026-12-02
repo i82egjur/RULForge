@@ -1,6 +1,7 @@
 """Censor-aware metrics for fitted residual-lifetime distributions."""
 import numpy as np
 
+from rulforge.core._numerics import trapezoid
 from rulforge.core.distances import squared_difference
 from .probabilistic import ProbabilisticMetrics as P
 
@@ -69,7 +70,7 @@ class SurvivalMetrics:
             contribution = (squared_difference(1., residual[survived]).sum() / at_time[column]
                             + (squared_difference(residual[failed]) / before_event[failed]).sum())
             brier.append(contribution / len(duration))
-        return np.trapz(brier, times) / (times[-1] - times[0]), times
+        return trapezoid(brier, times) / (times[-1] - times[0]), times
 
     @staticmethod
     def survival_metrics(distribution, duration, event, requested, confidence,

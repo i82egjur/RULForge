@@ -1,10 +1,19 @@
 """Capture, restore and write training state."""
 
 import os
+from inspect import signature
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import torch
+
+
+_LOAD_OPTIONS = {"weights_only": False} if "weights_only" in signature(torch.load).parameters else {}
+
+
+def load_trusted_checkpoint(path, *, map_location):
+    """Load a trusted checkpoint containing tensors and scientific metadata."""
+    return torch.load(str(path), map_location=map_location, **_LOAD_OPTIONS)
 
 
 def snapshot_state(model):

@@ -86,8 +86,8 @@ Notes and limitations
 
 No specific published training recipe has been established for the paired convolutional model.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** :ref:`PooledConv <api-PooledConv>` (``pooled_conv``) with its original readout
   and :ref:`MLPHead <api-MLPHead>` (``siamese_mlp``).

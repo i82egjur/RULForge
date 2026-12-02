@@ -142,7 +142,7 @@ class ModularWorkflowTest(unittest.TestCase):
     def test_d_reject_incompatible_head_decoder_and_loss(self):
         options = predictor_options()
         options["architectures"]["encoder"] = "convolutional"
-        with self.assertRaisesRegex(ValueError, "convolutional.*window layout adapter"):
+        with self.assertRaisesRegex(ValueError, "convolutional.*base_filters"):
             load_config("modular", overrides=options)
         options = predictor_options("gru")
         with self.assertRaisesRegex(ValueError, "Regression stage.*stacked_lstm.*vector.*gru.*sequence"):

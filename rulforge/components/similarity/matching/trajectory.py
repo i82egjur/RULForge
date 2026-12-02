@@ -20,6 +20,11 @@ class TrajectorySimilarity:
             Ordered health-indicator histories of complete reference trajectories.
         model : torch.nn.Module
             Model supplying the forward and representation methods used here.
+
+        Returns
+        -------
+        list of float
+            Estimated RUL for each test trajectory.
         """
         device = next(model.parameters()).device
         H_test_pred = predict_health_indicator(model, test_loader, device)
@@ -132,6 +137,11 @@ class TrajectorySimilarity:
             Model supplying the forward and representation methods used here.
         train_loader : iterable
             Training batches in the model's sampling format.
+
+        Returns
+        -------
+        list of numpy.ndarray
+            One chronological health-indicator vector per trajectory.
         """
         return predict_health_indicator(model, train_loader, next(model.parameters()).device)
 
@@ -144,12 +154,16 @@ class TrajectorySimilarity:
         ----------
         model : torch.nn.Module
             Model supplying the forward and representation methods used here.
-        partition : str or None
-            Report split name. None uses the dataset metadata or defaults to
-            'test'.
-        device : str or torch.device or None
-            Execution device. Where auto-selection is supported, None selects
-            available CUDA or CPU.
+        partition : tuple
+            Complete reference window trajectories, test window trajectories
+            and one observed target per test trajectory.
+        device : str or torch.device
+            Device used for model inference.
+
+        Returns
+        -------
+        dict
+            Observed and predicted RUL vectors and terminal health indicators of shape (assets, 1).
         """
         train_x, test_x, test_y = partition
         model.eval()

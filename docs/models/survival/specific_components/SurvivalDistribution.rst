@@ -5,9 +5,18 @@
 SurvivalDistribution
 ====================
 
-Public import: ``from rulforge.components.survival.distributions.residual import SurvivalDistribution``
+Public import. ``from rulforge.components.survival.distributions.residual import SurvivalDistribution``
 
 :download:`Implementation source </../rulforge/components/survival/distributions/residual.py>`
+
+.. include:: /_science/models/survival/specific_components/SurvivalDistribution.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** survival likelihood or residual-life distribution.
 
 API
 ---

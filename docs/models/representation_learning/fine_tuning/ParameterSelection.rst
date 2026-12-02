@@ -5,9 +5,18 @@
 ParameterSelection
 ==================
 
-Public import: ``from rulforge.components.representation_learning.fine_tuning import ParameterSelection``
+Public import. ``from rulforge.components.representation_learning.fine_tuning import ParameterSelection``
 
 :download:`Implementation source </../rulforge/components/representation_learning/fine_tuning/parameter_selection.py>`
+
+.. include:: /_science/models/representation_learning/fine_tuning/ParameterSelection.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** representation transfer with explicit module ownership.
 
 API
 ---

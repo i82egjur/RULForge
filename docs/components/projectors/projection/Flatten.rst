@@ -5,11 +5,21 @@
 Flatten
 =======
 
-Public import: ``from rulforge.components import Flatten``
+Public import. ``from rulforge.components import Flatten``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/flatten.py>`
 
 .. include:: /_science/components/projectors/projection/Flatten.rst
+
+Component contract
+------------------
+
+**Reuse scope** global.
+
+Compatible consumers
+--------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`.
 
 Configuration
 -------------

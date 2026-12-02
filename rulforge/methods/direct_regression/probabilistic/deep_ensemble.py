@@ -20,12 +20,53 @@ class DeepEnsembleRegression(_GaussianRegression):
     Register components by name or provide a zero-argument member_factory
     that returns a fresh PyTorch model producing location and scale columns.
     The recipe sets the member seed before invoking the factory.
+
+    Parameters
+    ----------
+    backbone : str or torch.nn.Module or None
+        Built-in encoder selection or initialized network providing features
+        to the prediction readout.
+    projector : str, torch.nn.Module, or sequence or None
+        Built-in selection, initialized transformation or ordered stages
+        that convert encoder output to the representation used by this
+        method.
+    regressor : str or torch.nn.Module or None
+        Built-in selection or initialized prediction head that consumes the
+        method's representation.
+    member_factory : callable or None
+        Factory for initializing each separately trained ensemble member.
+    ensemble_size : int or None
+        Number of independently initialized ensemble members.
+    epochs : int or None
+        Maximum number of supervised training epochs.
+    batch_size : int or None
+        Maximum number of observations in a training mini-batch.
+    learning_rate : float or None
+        Learning rate for the primary training stage.
+    lr : float or None, optional
+        Historical spelling of learning_rate for existing callers.
+    seed : int
+        Random seed for initialization and fitting.
+    device : str or torch.device or None
+        PyTorch device used for training and prediction. None uses the
+        library's device selection.
+    window_size : int or None
+        Number of time steps in each window created from raw trajectories.
+    feature_extractor : FeatureExtractor or None
+        Sensor feature transformation applied to each window before learned
+        encoding.
+    predictive_samples : int or None
+        Number of Gaussian predictive mixture samples to return per
+        observation. Zero omits the sample array.
+    configuration : mapping or str or None
+        Configuration overrides or a supported saved configuration used to
+        assemble the method.
     """
 
     _preset = "bayesrul_de"
 
     def __init__(self, *, backbone=None, projector=None, regressor=None, member_factory=None,
-                 ensemble_size=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 ensemble_size=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, predictive_samples=None, configuration=None):
         if member_factory is not None:
             if not callable(member_factory):
@@ -37,7 +78,7 @@ class DeepEnsembleRegression(_GaussianRegression):
         if ensemble_size is not None:
             options["ensemble"] = dict(options.get("ensemble", {}), size=ensemble_size)
         super().__init__(backbone=backbone, projector=projector, regressor=regressor,
-                         epochs=epochs, batch_size=batch_size, lr=lr, seed=seed, device=device,
+                         epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed, device=device,
                          window_size=window_size, feature_extractor=feature_extractor,
                          predictive_samples=predictive_samples, configuration=options)
 

@@ -16,7 +16,7 @@ class _GaussianRegression(_FittableModel):
     _network = GaussianRUL
 
     def __init__(self, *, backbone=None, projector=None, regressor=None,
-                 epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, draws=None, predictive_samples=None,
                  pretrain_epochs=None, training_draws=None, configuration=None):
         options = dict(configuration or {})
@@ -28,7 +28,7 @@ class _GaussianRegression(_FittableModel):
             settings["posterior"] = dict(settings.get("posterior", {}), **self._supplied(
                 dict(pretrain_epochs=pretrain_epochs, training_draws=training_draws)))
             options["bayesrul"] = settings
-        super().__init__(epochs=epochs, batch_size=batch_size, lr=lr, seed=seed, device=device,
+        super().__init__(epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed, device=device,
                          window_size=window_size, feature_extractor=feature_extractor, encoder=backbone,
                          projector="original" if projector is None else projector, regressor=regressor,
                          overrides=options)

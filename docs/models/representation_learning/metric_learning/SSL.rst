@@ -5,39 +5,66 @@
 SSL
 ===
 
-Public import: ``from rulforge.methods import SSL``
+Public import. ``from rulforge.methods import SSL``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/metric_learning/ssl/ssl.py>`
 
 .. include:: /_science/models/representation_learning/metric_learning/SSL.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`Encoder </components/encoders/convolutional/Encoder>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-   * - Training Strategies
-     - :doc:`ParameterSelection </models/representation_learning/fine_tuning/ParameterSelection>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture
+     - ``cnn_baseline``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder
+     - :doc:`convolutional </components/encoders/convolutional/Encoder>`
+     - —
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Regressor
+     - :doc:`convolutional_mlp </components/regressors/deterministic/MLPHead>`
+     - ``MLPHead`` (Example B)
+     - vector. (B,)
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (pretraining)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Training strategy
+     - ``pair_distance_pretraining``
+     - —
+     - Paired and labelled windows
+   * - Inference strategy
+     - point RUL
+     - —
+     - Use the estimator's documented prediction output.
+
+**Training objective** Unlabelled temporal gaps and supervised regression.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.SSL
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

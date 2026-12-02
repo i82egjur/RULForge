@@ -18,12 +18,56 @@ class FlipoutRegression(_GaussianRegression):
     Gaussian objective. Select backbone="lstm" for recurrent Flipout gates,
     a Flipout MLP, a weighted KL penalty and the original recurrent scheduler.
     A recurrent module must provide a sampled sequence and weight KL.
+
+    Parameters
+    ----------
+    backbone : str or torch.nn.Module or None
+        Built-in encoder selection or initialized network providing features
+        to the prediction readout.
+    projector : str, torch.nn.Module, or sequence or None
+        Built-in selection, initialized transformation or ordered stages
+        that convert encoder output to the representation used by this
+        method.
+    regressor : str or torch.nn.Module or None
+        Built-in selection or initialized prediction head that consumes the
+        method's representation.
+    epochs : int or None
+        Maximum number of supervised training epochs.
+    batch_size : int or None
+        Maximum number of observations in a training mini-batch.
+    learning_rate : float or None
+        Learning rate for the primary training stage.
+    lr : float or None, optional
+        Historical spelling of learning_rate for existing callers.
+    seed : int
+        Random seed for initialization and fitting.
+    device : str or torch.device or None
+        PyTorch device used for training and prediction. None uses the
+        library's device selection.
+    window_size : int or None
+        Number of time steps in each window created from raw trajectories.
+    feature_extractor : FeatureExtractor or None
+        Sensor feature transformation applied to each window before learned
+        encoding.
+    draws : int or None
+        Number of stochastic forward draws used for each prediction.
+    predictive_samples : int or None
+        Number of Gaussian predictive mixture samples to return per
+        observation. Zero omits the sample array.
+    pretrain_epochs : int or None
+        Maximum number of epochs in the representation or initialization
+        stage.
+    training_draws : int or None
+        Number of stochastic draws used to estimate the training objective.
+    configuration : mapping or str or None
+        Configuration overrides or a supported saved configuration used to
+        assemble the method.
     """
 
     _preset = "bayesrul_fo"
 
     def __init__(self, *, backbone=None, projector=None, regressor=None,
-                 epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, draws=None, predictive_samples=None,
                  pretrain_epochs=None, training_draws=None, configuration=None):
         recurrent = backbone in ("lstm", "bayesian_lstm") if isinstance(backbone, str) else (
@@ -35,7 +79,7 @@ class FlipoutRegression(_GaussianRegression):
             if any(option is not None for option in (pretrain_epochs, training_draws, predictive_samples)):
                 raise ValueError("The recurrent Flipout recipe trains directly with weight KL and returns mixture components")
         super().__init__(backbone=backbone, projector=projector, regressor=regressor,
-                         epochs=epochs, batch_size=batch_size, lr=lr, seed=seed, device=device,
+                         epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed, device=device,
                          window_size=window_size, feature_extractor=feature_extractor, draws=draws,
                          predictive_samples=predictive_samples, pretrain_epochs=pretrain_epochs,
                          training_draws=training_draws, configuration=configuration)

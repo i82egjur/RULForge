@@ -5,11 +5,23 @@
 KoopmanDecoder
 ==============
 
-Public import: ``from rulforge.components.representation_learning.metric_learning.koopman_decoder import KoopmanDecoder``
+Public import. ``from rulforge.components.representation_learning.metric_learning.koopman_decoder import KoopmanDecoder``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/koopman_decoder.py>`
 
 .. include:: /_science/models/representation_learning/metric_learning/KIDM/KoopmanDecoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** Koopman observable dynamics.
+
+Configured methods
+------------------
+
+:doc:`KIDM </models/representation_learning/metric_learning/KIDM>`.
 
 Configuration
 -------------

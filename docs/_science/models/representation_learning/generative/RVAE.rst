@@ -96,7 +96,7 @@ Minimal fit and predict
    X_unlabelled = [rng.normal(size=(10, T, C)).astype("float32")]
    X_test = rng.normal(size=(5, T, C)).astype("float32")
 
-   model = RVAE(batch_size=4, device="cpu", epochs=1, num_hidden_1_lstm=8, num_hidden2_lstm=8, training_draws=3, draws=3)
+   model = RVAE(batch_size=4, device="cpu", epochs=1, encoder_first_lstm_hidden_dim=8, encoder_second_lstm_hidden_dim=8, training_draws=3, draws=3)
    model.fit(X_train, y_train, unlabelled=X_unlabelled)
    forecast = model.predict(X_test)
    rul = forecast["distribution"]["samples"].mean(axis=0)
@@ -106,8 +106,8 @@ Notes and limitations
 
 Scientific attribution of the joint reconstruction and sampled-CRPS recipe is unresolved.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** :ref:`ProbabilisticLSTM <api-ProbabilisticLSTM>` (``probabilistic_lstm``),
   :ref:`AttentionDecoder <api-AttentionDecoder>` (``recurrent``) and :ref:`AffineMomentHead <api-AffineMomentHead>` (``affine``).

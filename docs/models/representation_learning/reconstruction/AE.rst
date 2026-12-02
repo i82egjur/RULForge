@@ -5,52 +5,110 @@
 AE
 ==
 
-Public import: ``from rulforge.methods import AE``
+Public import. ``from rulforge.methods import AE``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/reconstruction/ae.py>`
 
 .. include:: /_science/models/representation_learning/reconstruction/AE.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`Encoder </components/encoders/convolutional/Encoder>`, :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Decoders
-     - :doc:`AttentionDecoder </components/decoders/attention/AttentionDecoder>`, :doc:`Decoder </components/decoders/convolutional/Decoder>`
-   * - Losses
-     - :doc:`BCEWithLogitsLoss </components/losses/reconstruction/BCEWithLogitsLoss>`, :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-   * - Training Strategies
-     - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`, :doc:`Joint </models/representation_learning/fine_tuning/Joint>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Encoder
+     - :doc:`stacked_lstm </components/encoders/recurrent/StackedLSTM>`
+     - —
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Regressor
+     - :doc:`mlp </components/regressors/deterministic/MLPHead>`
+     - —
+     - vector. (B, 1)
+   * - Decoder
+     - :doc:`recurrent </components/decoders/attention/AttentionDecoder>`
+     - —
+     - vector. Sensor sequence (B, seq_len, output_dim)
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (pretraining)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Training strategy
+     - ``window_reconstruction``
+     - —
+     - Input-only pretraining windows plus labelled train, validation and test windows
+   * - Inference strategy
+     - point RUL
+     - —
+     - Use the estimator's documented prediction output.
+   * - Architecture (cnn_autoencoder)
+     - ``cnn_baseline``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder (cnn_autoencoder)
+     - :doc:`convolutional </components/encoders/convolutional/Encoder>`
+     - —
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Regressor (cnn_autoencoder)
+     - :doc:`convolutional_mlp </components/regressors/deterministic/MLPHead>`
+     - —
+     - vector. (B,)
+   * - Decoder (cnn_autoencoder)
+     - :doc:`convolutional </components/decoders/convolutional/Decoder>`
+     - ``TemporalConvDecoder`` (Example B)
+     - vector. Channels-first sensor sequence (B, in_channels, reconstructed time)
+   * - Projector (cnn_autoencoder)
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised) (cnn_autoencoder)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation) (cnn_autoencoder)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (pretraining) (cnn_autoencoder)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (domain) (cnn_autoencoder)
+     - :doc:`bce_logits </components/losses/reconstruction/BCEWithLogitsLoss>`
+     - —
+     - Domain logits. Binary domain targets. Domain discriminator output
+   * - Training strategy (cnn_autoencoder)
+     - ``paired_window_reconstruction``
+     - —
+     - Paired and labelled windows
+   * - Inference strategy (cnn_autoencoder)
+     - point RUL
+     - —
+     - Use the estimator's documented prediction output.
 
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Layers
-     - :doc:`AutoencoderPretraining </models/representation_learning/reconstruction/AE/AutoencoderPretraining>`
+**Training objective** Window reconstruction and downstream point regression.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.AE
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

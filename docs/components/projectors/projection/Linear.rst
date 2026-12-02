@@ -5,7 +5,16 @@
 Linear
 ======
 
-Public import: ``from rulforge.components.generic.projectors import Linear``
+Public import. ``from rulforge.components.generic.projectors import Linear``
+
+.. include:: /_science/components/projectors/projection/Linear.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
 
 Configuration
 -------------

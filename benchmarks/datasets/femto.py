@@ -20,7 +20,7 @@ _CHALLENGE_RUL_SECONDS = {
 
 class FemtoLoader:
     @staticmethod
-    def load_femto(condition=1, test_history=False, failure_validation=False):
+    def load_femto(condition=1, test_history=False, failure_validation=False, *, validation_bearing=None):
         """Load FEMTO learning runs and official test observations.
 
         Parameters
@@ -33,6 +33,9 @@ class FemtoLoader:
         failure_validation : bool
             Use the final fifth of the second learning run for validation,
             preserving its failure endpoint. Default is ``False``.
+        validation_bearing : int or None
+            Hold out the entire learning bearing 1 or 2 for validation.
+            None uses the historical within-bearing validation protocol.
 
         Returns
         -------
@@ -46,6 +49,10 @@ class FemtoLoader:
         terminal labels are divided by ten to use the dataset acquisition-period
         convention. Keep the full observed test prefix for similarity matching.
         """
+        if validation_bearing not in (None, 1, 2):
+            raise ValueError("validation_bearing must be 1 or 2")
+        if validation_bearing is not None and failure_validation:
+            raise ValueError("Choose an asset holdout or historical failure validation")
         reader = FemtoReader(fd=condition, window_size=2560)
         root = Path(get_data_root()) / "FEMTOBearingDataSet"
         train, train_targets, val, val_targets = [], [], [], []
@@ -55,6 +62,11 @@ class FemtoLoader:
             x, y = load(str(root / "run_{}_{}.npy".format(condition, bearing)), memmap=True)
             if x.shape != (len(y), reader.window_size, 2):
                 raise ValueError("Unexpected FEMTO acquisition format: {}".format(x.shape))
+            if validation_bearing is not None:
+                features, targets = (val, val_targets) if bearing == validation_bearing else (train, train_targets)
+                features.append(np.asarray(x, dtype=np.float32))
+                targets.append(np.asarray(y, dtype=np.float32))
+                continue
             count = max(1, len(x) // 5)
             if failure_validation and bearing == 2:
                 training, validation = slice(None, -count), slice(-count, None)

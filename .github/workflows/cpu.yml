@@ -28,8 +28,12 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m pip wheel --no-build-isolation --no-deps . --wheel-dir dist
       - run: python -m pip install --no-deps dist/rulforge-*.whl
-      - run: cd "${RUNNER_TEMP}" && python -m rulforge list methods
-      - run: PYTHONPATH=. python docs/getting-started/examples/direct_regression.py
-      - run: PYTHONPATH=. python docs/getting-started/examples/custom_components.py
-      - run: PYTHONPATH=. python docs/getting-started/examples/custom_method.py
-      - run: PYTHONPATH=. python docs/getting-started/examples/censoring.py
+      - name: Run installed API smoke test and tutorials
+        run: |
+          cd "${RUNNER_TEMP}"
+          python -m rulforge list methods
+          python "${GITHUB_WORKSPACE}/scripts/smoke_installed.py"
+          for example in direct_regression custom_components custom_method censoring; do
+            cp "${GITHUB_WORKSPACE}/docs/getting-started/examples/${example}.py" .
+            python "${example}.py"
+          done

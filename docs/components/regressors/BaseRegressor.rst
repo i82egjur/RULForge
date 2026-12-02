@@ -5,12 +5,21 @@
 BaseRegressor
 =============
 
-Public import: ``from rulforge.components.generic.regressors import BaseRegressor``
+Public import. ``from rulforge.components.contracts import BaseRegressor``
 
 :download:`Implementation source </../rulforge/components/generic/regressors/base.py>`
+
+.. include:: /_science/components/regressors/BaseRegressor.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** declared public component protocol.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.regressors.BaseRegressor
+.. autoclass:: rulforge.components.contracts.BaseRegressor
    :members: forward

@@ -87,8 +87,8 @@ Notes and limitations
 
 The paper describes dynamic serialization and a control-theoretic latent state space. The local Gaussian model has attention-weighted recurrent contexts and an auxiliary reconstruction objective. An exact implementation match remains unverified.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** :ref:`SAMBiGRU <api-SAMBiGRU>` (``sam_bigru``) supplies the sequence encoder
   and label encoder. :ref:`GaussianNet <api-GaussianNet>` (``gaussian_mlp``) supplies both the

@@ -11,6 +11,7 @@ def run_lstm_stack(x, layers, dropout):
     """Run separate LSTMs in order, applying dropout between layers."""
     for index, layer in enumerate(layers):
         if index:
-            x = dropout(x)
+            dropout_layer = dropout[index - 1] if isinstance(dropout, nn.ModuleList) else dropout
+            x = dropout_layer(x)
         x, _ = layer(x)
     return x

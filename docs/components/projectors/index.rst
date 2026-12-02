@@ -3,133 +3,110 @@
 Projectors
 ==========
 
-Generic Projectors
-------------------
-
-Pooling
-~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``TemporalAverage``
-     - Average time over a channel-first map or batch-first sequence.
-     - :doc:`API </components/projectors/pooling/TemporalAverage>`
-
-Selection
-~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``Identity``
-     - Pass a representation through unchanged, including structured values.
-     - :doc:`API </components/projectors/selection/Identity>`
-   * - ``LastState``
-     - Select the last recurrent layer's terminal state.
-     - :doc:`API </components/projectors/selection/LastState>`
-   * - ``LastStep``
-     - Select time index -1 from a batch-first sequence, including padding.
-     - :doc:`API </components/projectors/selection/LastStep>`
-
 Attention
-~~~~~~~~~
+---------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``SelfAttentionPooling``
+     - Reuse scope
+   * - :doc:`SelfAttentionPooling </components/projectors/attention/SelfAttentionPooling>`
      - Pool time steps with learned additive attention.
-     - :doc:`API </components/projectors/attention/SelfAttentionPooling>`
-
-Projection
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``DenseProjection``
-     - Apply an affine map or MLP on the final axis of vectors or sequences.
-     - :doc:`API </components/projectors/projection/DenseProjection>`
-   * - ``Flatten``
-     - Flatten all nonbatch axes into one feature vector.
-     - :doc:`API </components/projectors/projection/Flatten>`
-   * - ``GaussianProjection``
-     - Map final-axis features to diagonal Gaussian or diffusion parameters.
-     - :doc:`API </components/projectors/projection/GaussianProjection>`
-   * - ``Linear``
-     - Applies an affine linear transformation to the incoming data: :math:`y = xA^T + b`.
-     - :doc:`API </components/projectors/projection/Linear>`
-   * - ``SequenceProjection``
-     - Project a flat vector to a fixed time-by-channel sequence.
-     - :doc:`API </components/projectors/projection/SequenceProjection>`
+     - subfamily
 
 Composition
-~~~~~~~~~~~
+-----------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``ProjectorPipeline``
+     - Reuse scope
+   * - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
      - Apply ordered modules to one representation at a time.
-     - :doc:`API </components/projectors/ProjectorPipeline>`
+     - subfamily
 
-Interfaces
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``BaseProjector``
-     - Transform one representation and optionally declare its geometry.
-     - :doc:`API </components/projectors/BaseProjector>`
-
-Method-specific Projectors
---------------------------
-
-Representation Learning
-~~~~~~~~~~~~~~~~~~~~~~~
-
-Metric Learning
-^^^^^^^^^^^^^^^
+Distribution Parameters
+-----------------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``LatentProjection``
+     - Reuse scope
+   * - :doc:`GaussianProjection </components/projectors/projection/GaussianProjection>`
+     - Map final-axis features to diagonal Gaussian or diffusion parameters.
+     - subfamily
+
+Pooling
+-------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Description
+     - Reuse scope
+   * - :doc:`TemporalAverage </components/projectors/pooling/TemporalAverage>`
+     - Average time over a channel-first map or batch-first sequence.
+     - subfamily
+
+Projection
+----------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Description
+     - Reuse scope
+   * - :doc:`DenseProjection </components/projectors/projection/DenseProjection>`
+     - Apply an affine map or MLP on the final axis of vectors or sequences.
+     - subfamily
+   * - :doc:`Flatten </components/projectors/projection/Flatten>`
+     - Flatten all nonbatch axes into one feature vector.
+     - global
+   * - :doc:`LatentProjection </components/projectors/projection/LatentProjection>`
      - Project latent states into observable Koopman coordinates.
-     - :doc:`API </components/projectors/projection/LatentProjection>`
-   * - ``ProjectionHead``
+     - subfamily
+   * - :doc:`Linear </components/projectors/projection/Linear>`
+     - Apply an affine transformation to the last input axis.
+     - subfamily
+   * - :doc:`ProjectionHead </components/projectors/projection/ProjectionHead>`
      - Two-layer projection into the space used by a contrastive objective.
-     - :doc:`API </components/projectors/projection/ProjectionHead>`
+     - subfamily
+   * - :doc:`SequenceProjection </components/projectors/projection/SequenceProjection>`
+     - Project a flat vector to a fixed time-by-channel sequence.
+     - subfamily
+
+Selection
+---------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Description
+     - Reuse scope
+   * - :doc:`Identity </components/projectors/selection/Identity>`
+     - Pass a representation through unchanged, including structured values.
+     - subfamily
+   * - :doc:`LastState </components/projectors/selection/LastState>`
+     - Select the last recurrent layer's terminal state.
+     - subfamily
+   * - :doc:`LastStep </components/projectors/selection/LastStep>`
+     - Select time index -1 from a batch-first sequence, including padding.
+     - subfamily
 
 .. include:: /_science/components/projectors/index.rst
 
 .. toctree::
    :hidden:
 
-   /components/projectors/BaseProjector
    /components/projectors/ProjectorPipeline
    /components/projectors/attention/SelfAttentionPooling
    /components/projectors/pooling/TemporalAverage

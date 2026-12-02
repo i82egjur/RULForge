@@ -5,6 +5,41 @@ from inspect import getdoc
 import re
 
 
+_METHOD_GROUPS = {
+    "AE": ("reconstruction", "Window reconstruction and downstream point regression"),
+    "CVAE": ("reconstruction", "Semi-supervised Gaussian reconstruction and frozen-feature readout"),
+    "RVAE": ("reconstruction", "Gaussian latent inference, signal reconstruction and sampled CRPS"),
+    "CBHRL": ("metric_learning", "Supervised contrastive gaps and staged readout"),
+    "SSL": ("metric_learning", "Unlabelled temporal gaps and supervised regression"),
+    "Siamese": ("metric_learning", "Paired target differences and point regression"),
+    "USL": ("metric_learning", "Observed anchors, temporal refinement and EWC"),
+    "KIDM": ("latent_dynamics", "Window reconstruction and conditioned Koopman rollouts"),
+    "KoopmanVAE": ("latent_dynamics", "Variational representation and sampled RUL prediction"),
+    "RBM": ("generative", "Energy-based contrastive divergence and convolutional transfer"),
+    "SRGAN": ("generative", "Adversarial generation in supervised and censored RUL learning"),
+    "SAMSVAE": ("generative", "Sequential Gaussian ELBO with prediction and optional reconstruction"),
+    "DirectRegression": ("deterministic", "Point prediction"),
+    "HeteroscedasticRegression": ("probabilistic", "Input-conditioned Gaussian variance"),
+    "MCDropoutRegression": ("probabilistic", "Stochastic dropout inference"),
+    "DeepEnsembleRegression": ("probabilistic", "Mixture of independently trained Gaussian members"),
+    "FlipoutRegression": ("probabilistic", "Bayesian weights with Flipout sampling"),
+    "LocalReparameterizationRegression": ("probabilistic", "Bayesian weights with local reparameterization"),
+    "RadialVariationalRegression": ("probabilistic", "Radial variational weight posterior"),
+    "RVE": ("probabilistic", "Variational latent inference and empirical prediction"),
+    "CoxPH": ("continuous", "Cox hazard and partial likelihood"),
+    "WeibullRUL": ("continuous", "Continuous Weibull censored likelihood"),
+    "DeepHit": ("discrete", "Discrete likelihood and event-time ranking"),
+    "DiscreteWeibullRUL": ("discrete", "Discrete Weibull censored likelihood"),
+    "StatisticalPseudoLabels": ("distillation", "Teacher and student learning"),
+    "Similarity": ("trajectory_matching", "Matching masked scalar health-indicator histories"),
+}
+
+
+def method_taxonomy(name, constructor):
+    group, objective = _METHOD_GROUPS[name]
+    return dict(family=constructor.__module__.split(".")[2], group=group, objective=objective)
+
+
 _REFERENCES = {
     "kidm": ("Garmaev and Fink (2024), Deep Koopman Operator-based degradation modelling.",
              "https://doi.org/10.1016/j.ress.2024.110351"),

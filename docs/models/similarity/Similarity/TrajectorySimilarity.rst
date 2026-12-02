@@ -5,9 +5,18 @@
 TrajectorySimilarity
 ====================
 
-Public import: ``from rulforge.components.similarity.matching.trajectory import TrajectorySimilarity``
+Public import. ``from rulforge.components.similarity.matching.trajectory import TrajectorySimilarity``
 
 :download:`Implementation source </../rulforge/components/similarity/matching/trajectory.py>`
+
+.. include:: /_science/models/similarity/Similarity/TrajectorySimilarity.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** Similarity alignment and masked trajectory matching.
 
 API
 ---

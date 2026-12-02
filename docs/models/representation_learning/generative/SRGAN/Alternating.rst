@@ -5,9 +5,18 @@
 Alternating
 ===========
 
-Public import: ``from rulforge.components.representation_learning.generative.adversarial.alternating import Alternating``
+Public import. ``from rulforge.components.representation_learning.generative.adversarial.alternating import Alternating``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/adversarial/alternating.py>`
+
+.. include:: /_science/models/representation_learning/generative/SRGAN/Alternating.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** censored adversarial training.
 
 API
 ---

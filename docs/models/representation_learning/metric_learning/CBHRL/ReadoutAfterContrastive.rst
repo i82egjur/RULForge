@@ -5,9 +5,18 @@
 ReadoutAfterContrastive
 =======================
 
-Public import: ``from rulforge.components.representation_learning.fine_tuning import ReadoutAfterContrastive``
+Public import. ``from rulforge.components.representation_learning.fine_tuning import ReadoutAfterContrastive``
 
 :download:`Implementation source </../rulforge/components/representation_learning/fine_tuning/contrastive_readout.py>`
+
+.. include:: /_science/models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Required capabilities** supervised contrastive gap and staged readout.
 
 API
 ---

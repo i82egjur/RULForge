@@ -38,11 +38,12 @@ For prewindowed input, align one landmark with each window endpoint.
 
    model = CoxPH(epochs=2, batch_size=2, lr=0.003, window_size=3)
    model.fit(data, targets, landmark=3)
-   forecast = model.predict(test_run, test_target, landmark=3)
+   forecast = model.predict(test_run[:3], terminal=True)
    distribution = forecast["distribution"]
    survival = distribution.survival([0, 2, 4])
    interval = distribution.interval(0.9)
-   report = evaluate_predictions(**forecast, metrics=["rmse", "nll", "integrated_brier_score"])
+   report = model.evaluate(test_run, test_target, landmark=3,
+                           metrics=["rmse", "nll", "integrated_brier_score"])
 
    model.save_checkpoint("survival.pt")
    restored = CoxPH(epochs=2, batch_size=2, lr=0.003, window_size=3)
@@ -54,7 +55,7 @@ when ID numbers restart in different source files. Pass
 training and validation IDs. Supply test outcomes separately to
 ``evaluate(X_test, y_test)``. ``predict(X)`` takes features alone.
 For raw trajectories at a common landmark, pass aligned targets and the
-landmark to select the correct window, or pass only the preselected windows.
+landmark to ``evaluate``. For inference, pass the preselected landmark windows to ``predict``.
 
 .. dropdown:: Encoder and projector choices
 
@@ -142,8 +143,8 @@ landmark to select the correct window, or pass only the preselected windows.
    horizon are undefined. RMST point errors use observed failure durations,
    so the horizon matters when interpreting those errors.
 
-   Pass ``predict(X, y)`` to :func:`rulforge.evaluate_predictions` using
-   ``**forecast`` to keep metadata. Point, interval and ordinary CRPS scores
+   Use ``evaluate(X, y, landmark=...)`` to score predictions with aligned
+   metadata. Point, interval and ordinary CRPS scores
    use observed failures. CRPS requires a fully modeled tail. NLL uses event
    mass/density or the probability of surviving censoring. Cox partial
    likelihood is a training objective and Cox full predictive NLL is
@@ -177,4 +178,4 @@ Survival targets
 ----------------
 
 .. autoclass:: rulforge.data.SurvivalTarget
-   :members: from_endpoint
+   :members: from_endpoint, survival_split, fixed_landmark

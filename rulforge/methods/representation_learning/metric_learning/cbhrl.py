@@ -1,4 +1,5 @@
 """Learn BiLSTM representations with RUL-supervised contrastive regression."""
+from rulforge.configs.model_configuration import resolve_option
 from rulforge.methods._fitting import _FittableModel
 
 
@@ -16,7 +17,99 @@ from ._relational_plan import contrastive_plan
 
 
 class CBHRL(_FittableModel):
-    """Learn BiLSTM representations with RUL-supervised contrastive regression."""
+    """Learn BiLSTM representations with RUL-supervised contrastive regression.
+
+    Parameters
+    ----------
+    evaluation_batch_size : int or None
+        Batch size for scoring or prediction.
+    encoder_hidden_dim : int or None
+        Hidden width per direction of the default bidirectional LSTM.
+    enc_hidden_dim : int or None
+        Compatibility alias for ``encoder_hidden_dim``.
+    encoder_layers : int or None
+        Number of layers in the default recurrent encoder.
+    enc_layers : int or None
+        Compatibility alias for ``encoder_layers``.
+    encoder_dropout : float or None
+        Dropout probability in the default recurrent encoder.
+    enc_dropout : float or None
+        Compatibility alias for ``encoder_dropout``.
+    projector_dim : int or None
+        Dimension of the contrastive embedding.
+    proj_dim : int or None
+        Compatibility alias for ``projector_dim``.
+    projector_hidden_dim : int or None
+        Hidden width of the contrastive projection MLP.
+    proj_mlp_hidden : int or None
+        Compatibility alias for ``projector_hidden_dim``.
+    regressor_hidden_dim : int or None
+        First hidden width of the default regression head.
+    reg_hidden_dim : int or None
+        Compatibility alias for ``regressor_hidden_dim``.
+    regressor_dropout : float or None
+        Dropout probability in the default RUL prediction head.
+    reg_dropout : float or None
+        Compatibility alias for ``regressor_dropout``.
+    regressor_activation : str or None
+        Activation used between hidden layers of the regression head.
+    reg_act : str or None
+        Compatibility alias for ``regressor_activation``.
+    tau : float or None
+        Temperature of the supervised contrastive objective.
+    pretrain_epochs : int or None
+        Maximum number of epochs in the representation or initialization
+        stage.
+    pretrain_patience : int or None
+        Number of epochs without validation improvement before stopping
+        pretraining.
+    early_stopping : int or None
+        Patience for validation-driven early stopping, measured in epochs.
+    max_grad_norm : float or None
+        Maximum gradient norm used for gradient clipping.
+    unfreeze_epoch : int or None
+        Fine-tuning epoch at which pretrained encoder parameters become
+        trainable.
+    scheduler_factor : float or None
+        Multiplicative reduction applied to the learning rate on a
+        validation plateau.
+    scheduler_patience : int or None
+        Number of epochs of stalled validation progress before reducing the
+        learning rate.
+    scheduler_min_lr : float or None
+        Lower bound on the scheduled learning rate.
+    epochs : int or None
+        Maximum number of supervised training epochs.
+    batch_size : int or None
+        Maximum number of observations in a training mini-batch.
+    learning_rate : float or None
+        Learning rate for the primary training stage.
+    lr : float or None, optional
+        Historical spelling of learning_rate for existing callers.
+    seed : int
+        Random seed for initialization and fitting.
+    device : str or torch.device or None
+        PyTorch device used for training and prediction. None uses the
+        library's device selection.
+    window_size : int or None
+        Number of time steps in each window created from raw trajectories.
+    feature_extractor : FeatureExtractor or None
+        Sensor feature transformation applied to each window before learned
+        encoding.
+    encoder : str or torch.nn.Module
+        Built-in selection or initialized encoder with the output contract
+        specified for this estimator.
+    projector : str, torch.nn.Module, or sequence
+        Built-in selection, initialized transformation or ordered stages
+        that convert encoder output to the representation used by this
+        method.
+    regressor : str or torch.nn.Module
+        Built-in selection or initialized prediction head that consumes the
+        method's representation.
+    fine_tuning : callable or None
+        Selects the neural parameters to optimize during supervised fine-
+        tuning.
+    """
 
     _validation_loader_index = 0
 
@@ -26,27 +119,39 @@ class CBHRL(_FittableModel):
                  proj_dim=None, proj_mlp_hidden=None, reg_hidden_dim=None, reg_dropout=None, reg_act=None,
                  tau=None, pretrain_epochs=None, pretrain_patience=None, early_stopping=None,
                  max_grad_norm=None, unfreeze_epoch=None, scheduler_factor=None, scheduler_patience=None,
-                 scheduler_min_lr=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, encoder="original", projector="original",
-                 regressor="original", fine_tuning=None):
+                 regressor="original", fine_tuning=None,
+                 encoder_hidden_dim=None, encoder_layers=None,
+                 encoder_dropout=None, projector_dim=None,
+                 projector_hidden_dim=None, regressor_hidden_dim=None,
+                 regressor_dropout=None, regressor_activation=None):
+        encoder_hidden_dim = resolve_option(encoder_hidden_dim, enc_hidden_dim, "encoder_hidden_dim", "enc_hidden_dim")
+        encoder_layers = resolve_option(encoder_layers, enc_layers, "encoder_layers", "enc_layers")
+        encoder_dropout = resolve_option(encoder_dropout, enc_dropout, "encoder_dropout", "enc_dropout")
+        projector_dim = resolve_option(projector_dim, proj_dim, "projector_dim", "proj_dim")
+        projector_hidden_dim = resolve_option(projector_hidden_dim, proj_mlp_hidden, "projector_hidden_dim", "proj_mlp_hidden")
+        regressor_hidden_dim = resolve_option(regressor_hidden_dim, reg_hidden_dim, "regressor_hidden_dim", "reg_hidden_dim")
+        regressor_dropout = resolve_option(regressor_dropout, reg_dropout, "regressor_dropout", "reg_dropout")
+        regressor_activation = resolve_option(regressor_activation, reg_act, "regressor_activation", "reg_act")
         if fine_tuning is not None and not callable(fine_tuning):
             raise TypeError("fine_tuning must select trainable parameters")
         self._fine_tuning = fine_tuning
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             regressor=regressor,
             overrides=dict(
                 evaluation_batch_size=evaluation_batch_size,
-                enc_hidden_dim=enc_hidden_dim,
-                enc_layers=enc_layers,
-                enc_dropout=enc_dropout,
-                proj_dim=proj_dim,
-                proj_mlp_hidden=proj_mlp_hidden,
-                reg_hidden_dim=reg_hidden_dim,
-                reg_dropout=reg_dropout,
-                reg_act=reg_act,
+                enc_hidden_dim=encoder_hidden_dim,
+                enc_layers=encoder_layers,
+                enc_dropout=encoder_dropout,
+                proj_dim=projector_dim,
+                proj_mlp_hidden=projector_hidden_dim,
+                reg_hidden_dim=regressor_hidden_dim,
+                reg_dropout=regressor_dropout,
+                reg_act=regressor_activation,
                 tau=tau,
                 pretrain_epochs=pretrain_epochs,
                 pretrain_patience=pretrain_patience,

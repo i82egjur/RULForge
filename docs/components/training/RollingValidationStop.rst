@@ -5,11 +5,20 @@
 RollingValidationStop
 =====================
 
-Public import: ``from rulforge.components.generic.training.rolling_validation_stop import RollingValidationStop``
+Public import. ``from rulforge.components.training import RollingValidationStop``
 
 :download:`Implementation source </../rulforge/components/generic/training/rolling_validation_stop.py>`
+
+.. include:: /_science/components/training/RollingValidationStop.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** standard optimizer and validation lifecycle.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.training.rolling_validation_stop.RollingValidationStop
+.. autoclass:: rulforge.components.training.RollingValidationStop

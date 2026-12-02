@@ -5,9 +5,18 @@
 GaussianRUL
 ===========
 
-Public import: ``from rulforge.components.direct_regression import GaussianRUL``
+Public import. ``from rulforge.components.direct_regression import GaussianRUL``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/gaussian_rul.py>`
+
+.. include:: /_science/models/direct_regression/specific_components/GaussianRUL.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** conditional Gaussian prediction.
 
 API
 ---

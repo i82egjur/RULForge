@@ -5,11 +5,35 @@
 SimilarityEncoder
 =================
 
-Public import: ``from rulforge.components.similarity.autoencoders.encoder import SimilarityEncoder``
+Public import. ``from rulforge.components import SimilarityEncoder``
 
 :download:`Implementation source </../rulforge/components/similarity/autoencoders/encoder.py>`
 
 .. include:: /_science/models/similarity/Similarity/SimilarityEncoder.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** masked scalar health trajectory.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Registry ID
+     - Input shape
+     - Output contract
+     - Output shape
+   * - ``similarity_attention``
+     - Sensor windows (B, T, C)
+     - ``masked_sequence``
+     - (B, T, hidden_dims[-1])
+
+Configured methods
+------------------
+
+:doc:`Similarity </models/similarity/Similarity>`.
 
 Configuration
 -------------
@@ -19,5 +43,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.similarity.autoencoders.encoder.SimilarityEncoder
+.. autoclass:: rulforge.components.SimilarityEncoder
    :members: forward

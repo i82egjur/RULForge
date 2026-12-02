@@ -5,11 +5,23 @@
 negative_weight_elbo
 ====================
 
-Public import: ``from rulforge.components.direct_regression.losses.variational import negative_weight_elbo``
+Public import. ``from rulforge.components.direct_regression.losses.variational import negative_weight_elbo``
 
 :download:`Implementation source </../rulforge/components/direct_regression/losses/variational.py>`
 
 .. include:: /_science/models/direct_regression/specific_components/negative_weight_elbo.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** variational Bayesian weights and KL.
+
+Configured methods
+------------------
+
+:doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`.
 
 Configuration
 -------------

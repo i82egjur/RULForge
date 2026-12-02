@@ -167,6 +167,7 @@ class FemtoReader(AbstractReader):
         self._preparator = FemtoPreparator(
             self.fd, self._FEMTO_ROOT, self.run_split_dist
         )
+        self._validate_run_splits(self._preparator.run_split_dist)
 
     @property
     def hparams(self):

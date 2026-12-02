@@ -5,11 +5,23 @@
 LatentProjection
 ================
 
-Public import: ``from rulforge.components.generic.projectors import LatentProjection``
+Public import. ``from rulforge.components.generic.projectors import LatentProjection``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/latent_projection.py>`
 
 .. include:: /_science/components/projectors/projection/LatentProjection.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** Koopman observable dynamics.
+
+Configured methods
+------------------
+
+:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`.
 
 Configuration
 -------------

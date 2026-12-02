@@ -3,130 +3,80 @@
 Decoders
 ========
 
-Generic Decoders
-----------------
+Attention
+---------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Description
+     - Reuse scope
+   * - :doc:`AttentionDecoder </components/decoders/attention/AttentionDecoder>`
+     - Decode a latent vector into a reconstructed sequence with an LSTM.
+     - subfamily
+   * - :doc:`SimilarityDecoder </models/similarity/Similarity/SimilarityDecoder>`
+     - Decode a health indicator sequence with masked self-attention layers.
+     - method
 
 Convolutional
-~~~~~~~~~~~~~
+-------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``Decoder``
+     - Reuse scope
+   * - :doc:`TemporalConvDecoder </components/decoders/convolutional/Decoder>`
      - Decode a latent vector with transposed temporal convolutions.
-     - :doc:`API </components/decoders/convolutional/Decoder>`
-
-Recurrent
-~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``AttentionDecoder``
-     - Decode a latent vector into a reconstructed sequence with an LSTM.
-     - :doc:`API </components/decoders/attention/AttentionDecoder>`
+     - subfamily
 
 Dense
-~~~~~
+-----
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``GaussianNet``
-     - MLP with Gaussian mean and positive scale outputs.
-     - :doc:`API </components/regressors/probabilistic/GaussianNet>`
-   * - ``MLPDecoder``
+     - Reuse scope
+   * - :doc:`MLPDecoder </components/decoders/dense/MLPDecoder>`
      - Map each latent time step to an aligned sensor vector.
-     - :doc:`API </components/decoders/dense/MLPDecoder>`
+     - subfamily
 
-Interfaces
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``BaseDecoder``
-     - Decode a declared representation into the declared output.
-     - :doc:`API </components/decoders/BaseDecoder>`
-
-Method-specific Decoders
-------------------------
-
-Direct Regression
-~~~~~~~~~~~~~~~~~
+Latent Dynamics
+---------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``Seq2SeqDecoder``
-     - Decode recurrent states and attention context to a RUL readout.
-     - :doc:`API </components/decoders/recurrent/Seq2SeqDecoder>`
-
-Similarity
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``SimilarityDecoder``
-     - Decode a health indicator sequence with masked self-attention layers.
-     - :doc:`API </models/similarity/Similarity/SimilarityDecoder>`
-
-Representation Learning
-~~~~~~~~~~~~~~~~~~~~~~~
-
-Metric Learning
-^^^^^^^^^^^^^^^
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``KoopmanDecoder``
+     - Reuse scope
+   * - :doc:`KoopmanDecoder </models/representation_learning/metric_learning/KIDM/KoopmanDecoder>`
      - Decode Koopman observables into a sensor sequence.
-     - :doc:`API </models/representation_learning/metric_learning/KIDM/KoopmanDecoder>`
+     - subfamily
 
-Generative
-^^^^^^^^^^
+Recurrent
+---------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``ConditionalGenerator``
-     - Generate a synthetic sensor feature window from Gaussian noise and a RUL condition.
-     - :doc:`API </models/representation_learning/generative/SRGAN/ConditionalGenerator>`
+     - Reuse scope
+   * - :doc:`Seq2SeqDecoder </components/decoders/recurrent/Seq2SeqDecoder>`
+     - Decode recurrent states and attention context to a RUL readout.
+     - subfamily
 
 .. toctree::
    :hidden:
 
-   /components/decoders/BaseDecoder
    /components/decoders/attention/AttentionDecoder
    /components/decoders/convolutional/Decoder
    /components/decoders/dense/MLPDecoder
    /components/decoders/recurrent/Seq2SeqDecoder
-   /models/representation_learning/generative/SRGAN/ConditionalGenerator
    /models/representation_learning/metric_learning/KIDM/KoopmanDecoder
    /models/similarity/Similarity/SimilarityDecoder

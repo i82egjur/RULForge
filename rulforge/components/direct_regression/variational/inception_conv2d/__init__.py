@@ -1,3 +1,5 @@
-"""Inception conv2d."""
+"""Fixed-window DeVol Inception encoder."""
 
-from rulforge.components.direct_regression.variational.inception_conv2d.inception_conv2d import Inception
+from .inception_conv2d import DeVolInceptionEncoder, Inception
+
+__all__ = ["DeVolInceptionEncoder"]

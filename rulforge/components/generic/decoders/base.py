@@ -5,11 +5,23 @@ from torch import nn
 
 
 class BaseDecoder(nn.Module, ABC):
-    """Decode a declared representation into the declared output."""
+    """Decode a declared representation into the declared output.
+    """
 
     input_kind: str
     output_kind: str
 
     @abstractmethod
     def forward(self, *inputs):
-        """Apply the decoder to its declared inputs."""
+        """Apply the decoder to its declared inputs.
+
+        Parameters
+        ----------
+        inputs : tuple
+            Inputs required by the concrete implementation in its declared layout.
+
+        Returns
+        -------
+        object
+            Decoded value in the declared output representation.
+        """

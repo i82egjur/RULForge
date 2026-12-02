@@ -87,8 +87,8 @@ Notes and limitations
 
 Use the same sensor order, target units and preprocessing at fit and prediction.
 
-Available Components
---------------------
+Component contracts and configuration
+-------------------------------------
 
 - **Default.** :ref:`ConvolutionalRBM <api-ConvolutionalRBM>` (``convolutional_rbm``) learns filters
   for the convolutional :ref:`Encoder <api-Encoder>` in the supervised CNN with

@@ -5,39 +5,70 @@
 RVAE
 ====
 
-Public import: ``from rulforge.methods import RVAE``
+Public import. ``from rulforge.methods import RVAE``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/generative/rvae.py>`
 
 .. include:: /_science/models/representation_learning/generative/RVAE.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`ProbabilisticLSTM </components/encoders/probabilistic/ProbabilisticLSTM>`
-   * - Projectors
-     - :doc:`GaussianProjection </components/projectors/projection/GaussianProjection>`
-   * - Regressors
-     - :doc:`AffineMomentHead </components/regressors/probabilistic/AffineMomentHead>`, :doc:`linear </components/regressors/deterministic/linear>`
-   * - Decoders
-     - :doc:`AttentionDecoder </components/decoders/attention/AttentionDecoder>`
-   * - Losses
-     - :doc:`CRPSLoss </components/losses/probabilistic/CRPSLoss>`, :doc:`GaussianKL </components/losses/regularization/GaussianKL>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Encoder
+     - :doc:`probabilistic_lstm </components/encoders/probabilistic/ProbabilisticLSTM>`
+     - —
+     - Sensor windows (B, T, C). Two (B, num_hidden2_lstm) tensors
+   * - Decoder
+     - :doc:`recurrent </components/decoders/attention/AttentionDecoder>`
+     - —
+     - vector. Sensor sequence (B, seq_len, output_dim)
+   * - Regressor
+     - :doc:`affine </components/regressors/probabilistic/AffineMomentHead>`
+     - ``torch.nn.Linear`` (Example B)
+     - vector. (B, 1)
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
+     - :doc:`empirical_crps </components/losses/probabilistic/CRPSLoss>`
+     - —
+     - Empirical predicted draws with leading draw axis. Observed RUL
+   * - Objective (validation)
+     - :doc:`sampled_rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Empirical predicted draws with leading draw axis. Observed RUL
+   * - Objective (reconstruction)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (kl)
+     - :doc:`sampled_kl </components/losses/regularization/GaussianKL>`
+     - —
+     - Empirical latent draws. No labels. Draw axis for estimated moments
+   * - Training strategy
+     - ``joint_variational_reconstruction``
+     - —
+     - Observed and optionally censored windows
+   * - Inference strategy
+     - empirical RUL draws
+     - —
+     - Use the estimator's documented prediction output.
+
+**Training objective** Gaussian latent inference, signal reconstruction and sampled CRPS.
 
 API
 ---
 
 .. autoclass:: rulforge.methods.RVAE
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

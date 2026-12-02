@@ -30,6 +30,11 @@ class Progressive:
         ----------
         epoch : int
             One-based epoch index in the current stage.
+
+        Returns
+        -------
+        None
+            Update which encoder blocks receive gradients during the epoch.
         """
         for parameter in self.encoder.parameters():
             parameter.requires_grad_(False)

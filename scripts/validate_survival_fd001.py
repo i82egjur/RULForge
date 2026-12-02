@@ -144,8 +144,8 @@ def validate(name, specification, censor, data_path, directory, device):
     with torch.no_grad():
         output = model.network(torch.from_numpy(test[0][0]).to(device))
         assert output.dim() == 2 and output.size(0) == 1 and torch.isfinite(output).all().item()
-    observed = model.predict(*test, landmark=LANDMARK)
-    forecast = model.predict(*truth)
+    observed = model._predict(*test, landmark=LANDMARK)
+    forecast = model._predict(*truth)
     grid = assert_prediction(forecast["distribution"])
     effective = dict(metrics=METRICS, dataset="FD001", random_seed=SEED, model_name=name)
     truth_path = directory / "held_out_truth.json"

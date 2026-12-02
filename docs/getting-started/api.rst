@@ -13,7 +13,24 @@ computes input features such as patch statistics before the encoder. A
 regressor maps the resulting representation to a point or distributional
 output. Model pages specify which outputs the next component accepts.
 
+Component implementations accept sensor windows in (batch, time, channels).
+An external encoder can provide ``output_kind`` and a positive
+``output_size`` without inheriting a RULForge class. If it uses
+``input_layout="channel_first"``, inject it at a consumer that documents
+layout adaptation or wrap it in a PyTorch module that transposes its input.
+An external projector or head can declare its accepted representation and
+width. See the :doc:`extension contracts </components/contracts/index>`.
+
+The :doc:`encoder catalogue </components/encoders/index>` distinguishes vector
+and temporal representations, recurrent state, native directional GRU
+readouts, independent directional streams, and convolutional feature maps.
+Gaussian location with scale, Gaussian location with log variance, temporal
+diffusion and Bayesian weight draws are separate output contracts. Estimator
+composition checks the declared contracts before optimization.
+
 .. autofunction:: rulforge.losses.available_losses
+
+.. autofunction:: rulforge.available_losses
 
 .. autofunction:: rulforge.losses.build_loss
 
@@ -26,27 +43,23 @@ Registry discovery
 
 .. autofunction:: rulforge.complete_architectures
 
+.. autofunction:: rulforge.reconstruction_architectures
+
 .. autofunction:: rulforge.component_catalog
 
 .. autofunction:: rulforge.available_training_protocols
 
+.. autofunction:: rulforge.available_pretraining_losses
+
+.. autofunction:: rulforge.available_regression_losses
+
 Evaluation and trajectory metadata
 ----------------------------------
+
+.. autofunction:: rulforge.available_metrics
 
 .. autoclass:: rulforge.Evaluator
    :members: evaluate, available_metrics
 
 .. autoclass:: rulforge.data.TrajectoryMetadata
    :members: validate
-
-Implement a custom method
--------------------------
-
-A baseline estimator can share the feature-only prediction and metric
-contracts without joining the internal trainer or registry. This example
-learns the mean training RUL and predicts that value for each input window.
-Its score gives a check against which a learned model can be compared under
-the same split.
-
-.. literalinclude:: examples/custom_method.py
-   :language: python

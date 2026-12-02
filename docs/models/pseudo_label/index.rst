@@ -11,40 +11,33 @@ Pseudo-Labelling
    * - :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`
      - Teacher-student distillation using RUL pseudo-labels.
 
-Associated Components
----------------------
-
-See each method for the supported roles and input and output contracts.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Available architectures
+-----------------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
+   * - Architecture
+     - Description
+     - Configuration
+   * - :doc:`DistillationRegressor </models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor>`
+     - Compose a configurable recurrent encoder and point readout.
+     - Method configuration
+
+Refer to each estimator's composition for its configured architecture, objectives and inference. The :doc:`component catalogue </components/index>` describes the functional roles.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component role
+     - Examples from configured methods
    * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
+     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
    * - Regressors
-     - :doc:`linear </components/regressors/deterministic/linear>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Layers
-     - :doc:`DistillationRegressor </models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor>`
+     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
 
 .. toctree::
    :hidden:
 
    /models/pseudo_label/StatisticalPseudoLabels
+   /models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor

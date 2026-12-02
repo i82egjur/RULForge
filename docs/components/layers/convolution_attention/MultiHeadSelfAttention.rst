@@ -5,9 +5,18 @@
 MultiHeadSelfAttention
 ======================
 
-Public import: ``from rulforge.components.generic.layers.multi_head_attention import MultiHeadSelfAttention``
+Public import. ``from rulforge.components.generic.layers.multi_head_attention import MultiHeadSelfAttention``
 
 :download:`Implementation source </../rulforge/components/generic/layers/multi_head_attention.py>`
+
+.. include:: /_science/components/layers/convolution_attention/MultiHeadSelfAttention.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Required capabilities** vector or temporal features.
 
 API
 ---

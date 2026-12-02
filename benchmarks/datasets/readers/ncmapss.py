@@ -227,6 +227,7 @@ class NCmapssReader(AbstractReader):
         )
         self.feature_select = feature_select or list(range(32))
         self.run_split_dist = run_split_dist or self._get_default_split(self.fd)
+        self._validate_run_splits(self.run_split_dist)
         self.resolution_seconds = resolution_seconds
         self.padding_value = padding_value
         self.scaling_range = tuple(scaling_range)

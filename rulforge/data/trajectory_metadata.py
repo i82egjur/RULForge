@@ -33,6 +33,11 @@ class TrajectoryMetadata:
         features : sequence of array-like
             Chronological trajectories of sensor windows with shape (windows, time,
             channels).
+
+        Returns
+        -------
+        None
+            Raise ValueError if any supplied metadata is misaligned.
         """
         if self.ids is not None and len(self.ids) != len(features):
             raise ValueError("Provide one ID per trajectory")

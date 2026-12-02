@@ -9,10 +9,10 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.direct_regression.variational.inception_conv2d.inception_conv2d import Inception
+   from rulforge.components import DeVolInceptionEncoder
 
    windows = torch.randn(3, 11, 18)
-   encoder = Inception(
+   encoder = DeVolInceptionEncoder(
        input_shape=(11, 18),
    ).eval()
 
