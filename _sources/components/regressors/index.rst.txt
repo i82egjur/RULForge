@@ -3,7 +3,7 @@
 Regressors
 ==========
 
-Generic Regressors
+Regressors by role
 ------------------
 
 Probabilistic
@@ -18,9 +18,6 @@ Probabilistic
    * - ``AffineMomentHead``
      - Predict RUL or propagate diagonal Gaussian moments through an affine readout.
      - :doc:`API </components/regressors/probabilistic/AffineMomentHead>`
-   * - ``GaussianNet``
-     - MLP with Gaussian mean and positive scale outputs.
-     - :doc:`API </components/regressors/probabilistic/GaussianNet>`
 
 Deterministic
 ~~~~~~~~~~~~~
@@ -46,19 +43,6 @@ Deterministic
    * - ``SigmoidColumnHead``
      - Apply a sigmoid to a scalar affine readout.
      - :doc:`API </components/regressors/deterministic/SigmoidColumnHead>`
-
-Interfaces
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``BaseRegressor``
-     - Map a declared input representation to the declared prediction.
-     - :doc:`API </components/regressors/BaseRegressor>`
 
 Method-specific Regressors
 --------------------------
@@ -130,7 +114,6 @@ Generative
 .. toctree::
    :hidden:
 
-   /components/regressors/BaseRegressor
    /components/regressors/deterministic/GRUReadout
    /components/regressors/deterministic/MLPHead
    /components/regressors/deterministic/RULRegressor

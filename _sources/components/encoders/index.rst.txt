@@ -3,181 +3,298 @@
 Encoders
 ========
 
-Generic Encoders
-----------------
-
-Convolutional-based
-~~~~~~~~~~~~~~~~~~~
+Convolutional
+-------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
-     - Description
-     - Documentation
-   * - ``Encoder``
-     - Encode channel-first sensor windows with a 1D convolution stack.
-     - :doc:`API </components/encoders/convolutional/Encoder>`
-   * - ``inception_time``
-     - Encode a time-major window with temporal inception and global averaging.
-     - :doc:`API </components/encoders/convolutional/inception_time>`
-   * - ``multiview_cnn``
-     - Encode a window with parallel 2D views and an optional dense projection.
-     - :doc:`API </components/encoders/convolutional/multiview_cnn>`
-   * - ``PooledConv``
-     - Encode each window by temporal convolution and average pooling.
-     - :doc:`API </components/encoders/convolutional/PooledConv>`
+   * - Component
+     - Architecture
+     - Input shape
+     - Output shape
+     - Output contract
+     - Public import
+     - Used by
+     - Optional dependencies
+   * - :doc:`Inception </components/encoders/convolutional/Inception>` (``bayesrul_inception``)
+     - Convolutional
+     - (B, T, C)
+     - (B, output_size)
+     - ``vector``
+     - ``from rulforge.components import Inception``
+     - :doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>` (convolutional), :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+     - None
+   * - :doc:`inception_time </components/encoders/convolutional/inception_time>` (``inception_time``)
+     - Convolutional
+     - (B, T, C)
+     - (B, output_size)
+     - ``vector``
+     - ``from rulforge.components import inception_time``
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (inception_time)
+     - None
+   * - :doc:`multiview_cnn </components/encoders/convolutional/multiview_cnn>` (``multiview_cnn``)
+     - Convolutional
+     - (B, T, C)
+     - (B, output_size)
+     - ``vector``
+     - ``from rulforge.components import multiview_cnn``
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (mvcnn)
+     - None
+   * - :doc:`PooledConv </components/encoders/convolutional/PooledConv>` (``pooled_conv``)
+     - Convolutional
+     - (B, T, C)
+     - (B, output_size)
+     - ``vector``
+     - ``from rulforge.components import PooledConv``
+     - :doc:`Siamese </models/representation_learning/metric_learning/Siamese>`
+     - None
+   * - :doc:`TemporalConvEncoder </components/encoders/convolutional/TemporalConvEncoder>` (``convolutional``)
+     - Convolutional
+     - (B, T, C)
+     - (B, output_size)
+     - ``vector``
+     - ``from rulforge.components import TemporalConvEncoder``
+     - :doc:`AE </models/representation_learning/reconstruction/AE>` (cnn_autoencoder), :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (cnn), :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`
+     - None
 
-Recurrent-based
-~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``GRUEncoder``
-     - Batch-first GRU with optional bidirectionality and terminal-state readout.
-     - :doc:`API </components/encoders/recurrent/GRUEncoder>`
-   * - ``LSTMEncoder``
-     - Native LSTM with configurable readout of the sequence or final state.
-     - :doc:`API </components/encoders/recurrent/LSTMEncoder>`
-   * - ``recurrent_projection``
-     - Construct Keras-compatible LSTM stages and a Glorot dense projection.
-     - :doc:`API </components/encoders/recurrent/recurrent_projection>`
-   * - ``StackedLSTM``
-     - Separate LSTM layers with optional dropout between their outputs.
-     - :doc:`API </components/encoders/recurrent/StackedLSTM>`
-
-Attention and Transformer-based
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``GatedTransformerEncoder``
-     - Encode sensor sequences using convolutional gating and temporal self-attention.
-     - :doc:`API </components/encoders/attention_transformer/GatedTransformerEncoder>`
-
-Probabilistic
-~~~~~~~~~~~~~
+Recurrent
+---------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
-     - Description
-     - Documentation
-   * - ``ProbabilisticLSTM``
-     - Predict Gaussian location and either diagonal scale or diffusion.
-     - :doc:`API </components/encoders/probabilistic/ProbabilisticLSTM>`
+   * - Component
+     - Architecture
+     - Input shape
+     - Output shape
+     - Output contract
+     - Public import
+     - Used by
+     - Optional dependencies
+   * - :doc:`recurrent_projection </components/encoders/recurrent/recurrent_projection>` (``recurrent_projection``)
+     - Recurrent
+     - (B, T, C)
+     - (B, output_size)
+     - ``vector``
+     - ``from rulforge.components import recurrent_projection``
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (cnlstm)
+     - None
+   * - :doc:`MaskedVariationalLSTM </components/encoders/recurrent/MaskedVariationalLSTM>` (``masked_variational_lstm``)
+     - Recurrent
+     - (B, T, C)
+     - Two (B, latent_dim) tensors
+     - ``logvar_vector``. Diagonal Gaussian mean and log variance
+     - ``from rulforge.components import MaskedVariationalLSTM``
+     - :doc:`RVE </models/direct_regression/probabilistic/RVE>`
+     - None
+   * - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>` (``lstm``)
+     - Recurrent
+     - (B, T, C)
+     - (B, output_size)
+     - ``vector``
+     - ``from rulforge.components import LSTMEncoder``
+     - :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (attention), :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+     - None
+   * - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>` (``projected_state_lstm``)
+     - Recurrent
+     - (B, T, C)
+     - (B, output_size)
+     - ``vector``
+     - ``from rulforge.components import LSTMEncoder``
+     - :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (attention), :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+     - None
+   * - :doc:`FlipoutLSTMEncoder </components/encoders/recurrent/FlipoutLSTMEncoder>` (``bayesian_lstm``)
+     - Recurrent
+     - (B, T, C)
+     - (B, T, hidden_dim) per weight draw
+     - ``sampled_sequence``. Flipout Gaussian weight posterior with KL available through kl_loss
+     - ``from rulforge.components import FlipoutLSTMEncoder``
+     - :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>` (recurrent)
+     - None
+   * - :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>` (``stacked_lstm``)
+     - Recurrent
+     - (B, T, C)
+     - (B, output_size)
+     - ``vector``
+     - ``from rulforge.components import StackedLSTM``
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (lstm), :doc:`SRGAN </models/representation_learning/generative/SRGAN>`, :doc:`USL </models/representation_learning/metric_learning/USL>`
+     - None
+   * - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>` (``bidirectional_lstm``)
+     - Recurrent
+     - (B, T, C)
+     - (B, output_size)
+     - ``vector``
+     - ``from rulforge.components import LSTMEncoder``
+     - :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (attention), :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+     - None
+   * - :doc:`ProbabilisticLSTM </components/encoders/recurrent/ProbabilisticLSTM>` (``probabilistic_lstm``)
+     - Recurrent
+     - (B, T, C)
+     - Two (B, latent_dim) tensors
+     - ``normal``. Diagonal Gaussian location and positive scale
+     - ``from rulforge.components import ProbabilisticLSTM``
+     - :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`
+     - None
+   * - :doc:`ProbabilisticLSTM </components/encoders/recurrent/ProbabilisticLSTM>` (``diffusion_lstm``)
+     - Recurrent
+     - (B, T, C)
+     - Two (B, latent_dim) tensors
+     - ``diffusion``. Location and positive diffusion coefficient (experimental).
+     - ``from rulforge.components import ProbabilisticLSTM``
+     - Temporal displacement benchmark (opt-in)
+     - None
+   * - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>` (``lstm_state``)
+     - Recurrent
+     - (B, T, C)
+     - (B, T, D), (h, c), each state (layers × directions, B, H)
+     - ``lstm_state``
+     - ``from rulforge.components import LSTMEncoder``
+     - :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (attention), :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+     - None
+   * - :doc:`GRUEncoder </components/encoders/recurrent/GRUEncoder>` (``gru``)
+     - Recurrent
+     - (B, T, C)
+     - (B, T, D) and (layers × directions, B, H)
+     - ``gru_state``
+     - ``from rulforge.components import GRUEncoder``
+     - :doc:`CVAE </models/representation_learning/generative/CVAE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (gru_cm, stgnn), :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`
+     - None
+   * - :doc:`SAMBiGRU </components/encoders/recurrent/SAMBiGRU>` (``sam_bigru``)
+     - Recurrent
+     - (B, T, C)
+     - Two (B, T, hidden_dim) directional streams
+     - ``bidirectional_sequence``
+     - ``from rulforge.components import SAMBiGRU``
+     - :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`
+     - None
+
+Dense
+-----
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Architecture
+     - Input shape
+     - Output shape
+     - Output contract
+     - Public import
+     - Used by
+     - Optional dependencies
+   * - :doc:`DenseVariationalEncoder </components/encoders/dense/DenseVariationalEncoder>` (``variational_dense``)
+     - Dense
+     - (B, T, C)
+     - Two (B, T, latent_dim) tensors
+     - ``logvar_sequence``. Diagonal Gaussian mean and log variance
+     - ``from rulforge.components import DenseVariationalEncoder``
+     - :doc:`CVAE </models/representation_learning/generative/CVAE>`
+     - None
+   * - :doc:`DenseVariationalEncoder </components/encoders/dense/DenseVariationalEncoder>` (``feature_sequence_mlp``)
+     - Dense
+     - (B, T, C)
+     - Two (B, T, latent_dim) tensors
+     - ``feature_logvar_sequence``. Diagonal Gaussian mean and log variance. The GRU preset reads intermediate features.
+     - ``from rulforge.components import DenseVariationalEncoder``
+     - :doc:`CVAE </models/representation_learning/generative/CVAE>`
+     - None
+
+Attention and Transformer
+-------------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Architecture
+     - Input shape
+     - Output shape
+     - Output contract
+     - Public import
+     - Used by
+     - Optional dependencies
+   * - :doc:`GatedTransformerEncoder </components/encoders/attention_transformer/GatedTransformerEncoder>` (``gated_transformer``)
+     - Attention and Transformer
+     - (B, T, C)
+     - (B, head_output)
+     - ``transformer_vector``
+     - ``from rulforge.components import GatedTransformerEncoder``
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (transformer)
+     - None
+   * - :doc:`SimilarityEncoder </components/encoders/attention_transformer/SimilarityEncoder>` (``similarity_attention``)
+     - Attention and Transformer
+     - (B, T, C)
+     - (B, T, hidden_dims[-1])
+     - ``masked_sequence``
+     - ``from rulforge.components import SimilarityEncoder``
+     - :doc:`Similarity </models/similarity/Similarity>`
+     - None
+
+Energy Based
+------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Architecture
+     - Input shape
+     - Output shape
+     - Output contract
+     - Public import
+     - Used by
+     - Optional dependencies
+   * - :doc:`ConvolutionalRBM </components/encoders/energy_based/ConvolutionalRBM>` (``convolutional_rbm``)
+     - Energy Based
+     - (B, T, C)
+     - (B, filters, T')
+     - ``feature_map``. RBM phase sampling is separate from the feature map
+     - ``from rulforge.components import ConvolutionalRBM``
+     - :doc:`RBM </models/representation_learning/generative/RBM>`
+     - None
 
 Hybrid
-~~~~~~
+------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
-     - Description
-     - Documentation
-   * - ``CompactTemporalEncoder``
-     - Shared temporal front end with interchangeable vector bottlenecks.
-     - :doc:`API </components/encoders/hybrid/CompactTemporalEncoder>`
-
-Interfaces
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``BaseEncoder``
-     - Encode model inputs into the declared representation.
-     - :doc:`API </components/encoders/BaseEncoder>`
-
-Method-specific Encoders
-------------------------
-
-Direct Regression
-~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``FlipoutLSTMEncoder``
-     - Run a Flipout LSTM across all time steps.
-     - :doc:`API </models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder>`
-   * - ``Inception``
-     - Embed windows using the DeVol-style Inception encoder.
-     - :doc:`API </models/direct_regression/specific_components/Inception>`
-   * - ``MaskedVariationalLSTM``
-     - Encode the last valid recurrent state as Gaussian latent moments.
-     - :doc:`API </models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM>`
-
-Similarity
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``SimilarityEncoder``
-     - Encode a sensor sequence with masked self-attention layers.
-     - :doc:`API </models/similarity/Similarity/SimilarityEncoder>`
-
-Representation Learning
-~~~~~~~~~~~~~~~~~~~~~~~
-
-Generative
-^^^^^^^^^^
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``ConvolutionalRBM``
-     - Convolutional restricted Boltzmann machine with one-step contrastive divergence.
-     - :doc:`API </models/representation_learning/generative/RBM/ConvolutionalRBM>`
-   * - ``DenseVariationalEncoder``
-     - Parameterize per-step diagonal Gaussian latents with dense layers.
-     - :doc:`API </models/representation_learning/generative/CVAE/DenseVariationalEncoder>`
-   * - ``SAMBiGRU``
-     - Produce forward and backward GRU contexts for sequential latent inference.
-     - :doc:`API </models/representation_learning/generative/SAMSVAE/SAMBiGRU>`
+   * - Component
+     - Architecture
+     - Input shape
+     - Output shape
+     - Output contract
+     - Public import
+     - Used by
+     - Optional dependencies
+   * - :doc:`CompactTemporalEncoder </components/encoders/hybrid/CompactTemporalEncoder>` (``qdr_temporal``)
+     - Hybrid
+     - (B, T, C)
+     - (B, output_size)
+     - ``vector`` (experimental).
+     - ``from rulforge.components import CompactTemporalEncoder``
+     - Quantum benchmark (opt-in)
+     - TorchQuantum (quantum bottleneck only)
 
 .. toctree::
    :hidden:
 
-   /components/encoders/BaseEncoder
    /components/encoders/attention_transformer/GatedTransformerEncoder
-   /components/encoders/convolutional/Encoder
+   /components/encoders/attention_transformer/SimilarityEncoder
+   /components/encoders/convolutional/Inception
    /components/encoders/convolutional/PooledConv
+   /components/encoders/convolutional/TemporalConvEncoder
    /components/encoders/convolutional/inception_time
    /components/encoders/convolutional/multiview_cnn
+   /components/encoders/dense/DenseVariationalEncoder
+   /components/encoders/energy_based/ConvolutionalRBM
    /components/encoders/hybrid/CompactTemporalEncoder
-   /components/encoders/probabilistic/ProbabilisticLSTM
+   /components/encoders/recurrent/FlipoutLSTMEncoder
    /components/encoders/recurrent/GRUEncoder
    /components/encoders/recurrent/LSTMEncoder
+   /components/encoders/recurrent/MaskedVariationalLSTM
+   /components/encoders/recurrent/ProbabilisticLSTM
+   /components/encoders/recurrent/SAMBiGRU
    /components/encoders/recurrent/StackedLSTM
    /components/encoders/recurrent/recurrent_projection
-   /models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder
-   /models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM
-   /models/direct_regression/specific_components/Inception
-   /models/representation_learning/generative/CVAE/DenseVariationalEncoder
-   /models/representation_learning/generative/RBM/ConvolutionalRBM
-   /models/representation_learning/generative/SAMSVAE/SAMBiGRU
-   /models/similarity/Similarity/SimilarityEncoder

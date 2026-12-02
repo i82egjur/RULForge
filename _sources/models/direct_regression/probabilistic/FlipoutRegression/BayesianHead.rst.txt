@@ -5,7 +5,7 @@
 BayesianHead
 ============
 
-Public import: ``from rulforge.components.direct_regression.variational.bayesian_head import BayesianHead``
+Public import: ``from rulforge.components import BayesianHead``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/bayesian_head.py>`
 
@@ -19,5 +19,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.variational.bayesian_head.BayesianHead
+.. autoclass:: rulforge.components.BayesianHead
    :members: forward, kl_loss

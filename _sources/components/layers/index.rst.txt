@@ -3,7 +3,7 @@
 Layers
 ======
 
-Generic Layers
+Layers by role
 --------------
 
 Convolutional
@@ -16,10 +16,10 @@ Convolutional
      - Description
      - Documentation
    * - ``SameConv1d``
-     - Apply stride-one SAME convolution to (batch, channels, time).
+     - Apply stride-one SAME convolution.
      - :doc:`API </components/layers/convolution_attention/SameConv1d>`
    * - ``SameConv2d``
-     - Apply stride-one SAME convolution to (batch, channels, height, width).
+     - Apply stride-one SAME convolution.
      - :doc:`API </components/layers/convolution_attention/SameConv2d>`
 
 Attention
@@ -34,22 +34,6 @@ Attention
    * - ``MultiHeadSelfAttention``
      - Attend over sequence positions with a configurable number of heads.
      - :doc:`API </components/layers/convolution_attention/MultiHeadSelfAttention>`
-
-Network Contracts
-~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``BaseRULModel``
-     - Predict RUL from the same representation exposed for analysis.
-     - :doc:`API </components/layers/network_contracts/BaseRULModel>`
-   * - ``EncodedRegressor``
-     - Compose an encoder and a head, with optional feature readout stages.
-     - :doc:`API </components/layers/network_contracts/EncodedRegressor>`
 
 Method-specific Layers
 ----------------------
@@ -66,50 +50,12 @@ Direct Regression
    * - ``BayesianLSTMCell``
      - LSTM cell with Flipout affine transforms for the four gates.
      - :doc:`API </models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell>`
-   * - ``GaussianRUL``
-     - Compose a vector encoder and conditional Gaussian regressor.
-     - :doc:`API </models/direct_regression/specific_components/GaussianRUL>`
    * - ``LinearFlipout``
      - Bayesian affine layer with Gaussian weights and Flipout perturbations.
      - :doc:`API </models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout>`
-   * - ``MaskedLSTMOutput``
-     - Masked recurrence with states in batch order.
-     - :doc:`API </models/direct_regression/probabilistic/RVE/MaskedLSTMOutput>`
    * - ``VariationalAffine``
      - Apply a variational linear, 1-D or 2-D convolutional transformation.
      - :doc:`API </models/direct_regression/specific_components/VariationalAffine>`
-   * - ``WeightPosterior``
-     - One mean-field Gaussian or tensor-wise radial posterior event.
-     - :doc:`API </models/direct_regression/specific_components/WeightPosterior>`
-
-Pseudo-Labelling
-~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``DistillationRegressor``
-     - Compose a configurable recurrent encoder and point readout.
-     - :doc:`API </models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor>`
-
-Similarity
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``LSTMAutoencoder``
-     - Encode sensor sequences into scalar HI sequences and reconstruct them.
-     - :doc:`API </models/similarity/Similarity/LSTMAutoencoder>`
-   * - ``SMSAE``
-     - Learn a supervised health indicator with a self-attention autoencoder.
-     - :doc:`API </models/similarity/Similarity/SMSAE>`
 
 Representation Learning
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -130,50 +76,14 @@ Metric Learning
      - Evolve an observable using a learned linear operator.
      - :doc:`API </models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator>`
 
-Reconstruction
-^^^^^^^^^^^^^^
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``AutoencoderPretraining``
-     - Share a CNN encoder across reconstruction and optional domain discrimination.
-     - :doc:`API </models/representation_learning/reconstruction/AE/AutoencoderPretraining>`
-
-Generative
-^^^^^^^^^^
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``RULDiscriminator``
-     - Encode a feature window and produce point or evidential RUL.
-     - :doc:`API </models/representation_learning/generative/SRGAN/RULDiscriminator>`
-
 .. toctree::
    :hidden:
 
    /components/layers/convolution_attention/MultiHeadSelfAttention
    /components/layers/convolution_attention/SameConv1d
    /components/layers/convolution_attention/SameConv2d
-   /components/layers/network_contracts/BaseRULModel
-   /components/layers/network_contracts/EncodedRegressor
    /models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell
    /models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout
-   /models/direct_regression/probabilistic/RVE/MaskedLSTMOutput
-   /models/direct_regression/specific_components/GaussianRUL
    /models/direct_regression/specific_components/VariationalAffine
-   /models/direct_regression/specific_components/WeightPosterior
-   /models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor
-   /models/representation_learning/generative/SRGAN/RULDiscriminator
    /models/representation_learning/metric_learning/KIDM/ConditionedOperator
    /models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator
-   /models/representation_learning/reconstruction/AE/AutoencoderPretraining
-   /models/similarity/Similarity/LSTMAutoencoder
-   /models/similarity/Similarity/SMSAE

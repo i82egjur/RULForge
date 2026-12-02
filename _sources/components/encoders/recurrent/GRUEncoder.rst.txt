@@ -11,6 +11,11 @@ Public import: ``from rulforge.components import GRUEncoder``
 
 .. include:: /_science/components/encoders/recurrent/GRUEncoder.rst
 
+Used by
+-------
+
+:doc:`CVAE </models/representation_learning/generative/CVAE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (gru_cm, stgnn), :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`.
+
 Configuration
 -------------
 
@@ -20,4 +25,4 @@ API
 ---
 
 .. autoclass:: rulforge.components.GRUEncoder
-   :members: terminal
+   :members: encode_features, forward, terminal

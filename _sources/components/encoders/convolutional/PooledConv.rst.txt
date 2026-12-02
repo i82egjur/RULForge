@@ -5,11 +5,16 @@
 PooledConv
 ==========
 
-Public import: ``from rulforge.components.generic.encoders.convolutional.pooled_conv import PooledConv``
+Public import: ``from rulforge.components import PooledConv``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/convolutional/pooled_conv.py>`
 
 .. include:: /_science/components/encoders/convolutional/PooledConv.rst
+
+Used by
+-------
+
+:doc:`Siamese </models/representation_learning/metric_learning/Siamese>`.
 
 Configuration
 -------------
@@ -19,5 +24,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv
+.. autoclass:: rulforge.components.PooledConv
    :members: forward, encode_features

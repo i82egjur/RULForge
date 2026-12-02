@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>StatisticalPseudoLabels &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -241,6 +241,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
@@ -257,6 +259,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -313,6 +318,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
@@ -329,6 +336,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -423,11 +433,11 @@
 <li><a class="reference internal" href="#references">References</a></li>
 <li><a class="reference internal" href="#component-references">Component References</a><ul>
 <li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.StatisticalPseudoLabels"><code class="docutils literal notranslate"><span class="pre">StatisticalPseudoLabels</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.StatisticalPseudoLabels.evaluate"><code class="docutils literal notranslate"><span class="pre">StatisticalPseudoLabels.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.StatisticalPseudoLabels.fit"><code class="docutils literal notranslate"><span class="pre">StatisticalPseudoLabels.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.StatisticalPseudoLabels.history"><code class="docutils literal notranslate"><span class="pre">StatisticalPseudoLabels.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.StatisticalPseudoLabels.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">StatisticalPseudoLabels.<wbr>load_checkpoint()</span></code></a></li>
@@ -527,7 +537,7 @@
 <h2 id="lumina-search-available-components">Available Components<a class="headerlink" href="#available-components" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Default teacher and student.</strong> Two independently parameterized
-<a class="reference internal" href="StatisticalPseudoLabels/DistillationRegressor.html#api-distillationregressor"><span class="std std-ref">DistillationRegressor</span></a> networks use <a class="reference internal" href="../../components/encoders/recurrent/LSTMEncoder.html#api-lstmencoder"><span class="std std-ref">LSTMEncoder</span></a> (<code class="docutils literal notranslate"><span class="pre">lstm</span></code>) with their
+<a class="reference internal" href="../../components/networks/DistillationRegressor.html#api-distillationregressor"><span class="std std-ref">DistillationRegressor</span></a> networks use <a class="reference internal" href="../../components/encoders/recurrent/LSTMEncoder.html#api-lstmencoder"><span class="std std-ref">LSTMEncoder</span></a> (<code class="docutils literal notranslate"><span class="pre">lstm</span></code>) with their
 original projectors. The teacher uses a <a class="reference internal" href="../../components/regressors/deterministic/MLPHead.html#api-mlphead"><span class="std std-ref">MLPHead</span></a> (<code class="docutils literal notranslate"><span class="pre">dense_column</span></code>), and
 the student uses <a class="reference internal" href="../../components/regressors/deterministic/linear.html#api-linear"><span class="std std-ref">linear</span></a> (<code class="docutils literal notranslate"><span class="pre">linear</span></code>).</p></li>
 <li><p><strong>Registered alternatives and custom components.</strong> Configure
@@ -567,23 +577,11 @@ error. Prediction uses the student.</p></li>
 <tr class="row-even"><td><p>Regressors</p></td>
 <td><p><a class="reference internal" href="../../components/regressors/deterministic/linear.html"><span class="doc">linear</span></a>, <a class="reference internal" href="../../components/regressors/deterministic/MLPHead.html"><span class="doc">MLPHead</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Losses</p></td>
+<tr class="row-odd"><td><p>Networks</p></td>
+<td><p><a class="reference internal" href="../../components/networks/DistillationRegressor.html"><span class="doc">DistillationRegressor</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Losses</p></td>
 <td><p><a class="reference internal" href="../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">SquaredErrorLoss</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="method-specific-components">
-<h3 id="lumina-search-method-specific-components">Method-specific Components<a class="headerlink" href="#method-specific-components" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Layers</p></td>
-<td><p><a class="reference internal" href="StatisticalPseudoLabels/DistillationRegressor.html"><span class="doc">DistillationRegressor</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -593,11 +591,33 @@ error. Prediction uses the student.</p></li>
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="rulforge.methods.StatisticalPseudoLabels">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">StatisticalPseudoLabels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluation_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_hidden_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_num_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dense_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">student_hidden_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">student_num_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exponential_smoothing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smoothing_span</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_regressor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.StatisticalPseudoLabels" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">StatisticalPseudoLabels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluation_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_hidden_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_num_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dense_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">student_hidden_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">student_num_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exponential_smoothing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">smoothing_span</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">teacher_regressor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.StatisticalPseudoLabels" title="Link to this definition">¶</a></dt>
 <dd><p>Teacher-student distillation using RUL pseudo-labels.</p>
 <dl class="py method">
+<dt class="sig sig-object py" id="rulforge.methods.StatisticalPseudoLabels.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.StatisticalPseudoLabels.evaluate" title="Link to this definition">¶</a></dt>
+<dd><p>Score observed RUL against predictions on supplied windows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Evaluation inputs with fitted window geometry.</p></li>
+<li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Observed RUL in original dataset units.</p></li>
+<li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Score each trajectory’s final window.</p></li>
+<li><p><strong>metrics</strong> (<em>sequence</em><em> of </em><em>str</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Metric identifiers. None uses the evaluator defaults.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Evaluation report with values and applicability status.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.StatisticalPseudoLabels.fit">
-<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlabelled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.StatisticalPseudoLabels.fit" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlabelled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.StatisticalPseudoLabels.fit" title="Link to this definition">¶</a></dt>
 <dd><p>Fit using aligned windows and remaining-life observations.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -609,12 +629,9 @@ boundaries and chronological order. With SensorPartitions, supply
 all split information through that object.</p></li>
 <li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed RUL at window endpoints or at raw sensor rows.
 See the model’s input contract for step-wise targets and censoring.</p></li>
-<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
-observations for the validation score. Supplying test data enables
-prediction without passing X again.</p></li>
-<li><p><strong>test_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
-observations for the validation score. Supplying test data enables
-prediction without passing X again.</p></li>
+<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pair. Without it, validation scoring, early
+stopping, best-weight selection and validation-driven scheduling
+are disabled.</p></li>
 <li><p><strong>unlabelled</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Additional ordered sensor histories for models with an input-only
 training stream.</p></li>
 <li><p><strong>censored</strong> (<em>sequence</em><em> of </em><em>array-like</em><em>, </em><em>optional</em>) – Boolean masks, one per training trajectory, aligned to prepared
@@ -663,22 +680,19 @@ for restoring before fit. Older checkpoints need an initialized trainer.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.StatisticalPseudoLabels.predict">
-<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.StatisticalPseudoLabels.predict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.StatisticalPseudoLabels.predict" title="Link to this definition">¶</a></dt>
 <dd><p>Return forecasts in the original RUL units.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Model inputs with the same window and channel geometry as fit.
-Omit X to predict on an explicitly stored test split.</p></li>
-<li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed targets used for evaluation, not prediction.</p></li>
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Model inputs with the same window and channel geometry as fit.</p></li>
 <li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Select the final window of each trajectory. A trajectory matching
 estimator can still use the earlier windows to form its prediction.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Point or distributional outputs, plus representations and
-auxiliary forecasts where the model provides them. Supplying y
-includes aligned observations as y_true.</p>
+auxiliary forecasts where the model provides them.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>dict</p>
@@ -774,11 +788,11 @@ includes aligned observations as y_true.</p>
 <li><a class="reference internal" href="#references">References</a></li>
 <li><a class="reference internal" href="#component-references">Component References</a><ul>
 <li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.StatisticalPseudoLabels"><code class="docutils literal notranslate"><span class="pre">StatisticalPseudoLabels</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.StatisticalPseudoLabels.evaluate"><code class="docutils literal notranslate"><span class="pre">StatisticalPseudoLabels.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.StatisticalPseudoLabels.fit"><code class="docutils literal notranslate"><span class="pre">StatisticalPseudoLabels.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.StatisticalPseudoLabels.history"><code class="docutils literal notranslate"><span class="pre">StatisticalPseudoLabels.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.StatisticalPseudoLabels.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">StatisticalPseudoLabels.<wbr>load_checkpoint()</span></code></a></li>

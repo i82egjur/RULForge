@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Survival &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -241,6 +241,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
@@ -257,6 +259,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -313,6 +318,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
@@ -329,6 +336,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -462,23 +472,25 @@ For prewindowed input, align one landmark with each window endpoint.</p>
 <span class="n">test_run</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 <span class="n">test_target</span> <span class="o">=</span> <span class="n">SurvivalTarget</span><span class="o">.</span><span class="n">from_endpoint</span><span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">endpoint</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">event</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-<span class="n">model</span> <span class="o">=</span> <span class="n">CoxPH</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">CoxPH</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">landmark</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-<span class="n">forecast</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">test_run</span><span class="p">,</span> <span class="n">test_target</span><span class="p">,</span> <span class="n">landmark</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">forecast</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">test_run</span><span class="p">[:</span><span class="mi">3</span><span class="p">],</span> <span class="n">terminal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">distribution</span> <span class="o">=</span> <span class="n">forecast</span><span class="p">[</span><span class="s2">"distribution"</span><span class="p">]</span>
 <span class="n">survival</span> <span class="o">=</span> <span class="n">distribution</span><span class="o">.</span><span class="n">survival</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
 <span class="n">interval</span> <span class="o">=</span> <span class="n">distribution</span><span class="o">.</span><span class="n">interval</span><span class="p">(</span><span class="mf">0.9</span><span class="p">)</span>
-<span class="n">report</span> <span class="o">=</span> <span class="n">evaluate_predictions</span><span class="p">(</span><span class="o">**</span><span class="n">forecast</span><span class="p">,</span> <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"rmse"</span><span class="p">,</span> <span class="s2">"nll"</span><span class="p">,</span> <span class="s2">"integrated_brier_score"</span><span class="p">])</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">test_run</span><span class="p">,</span> <span class="n">test_target</span><span class="p">,</span> <span class="n">landmark</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+                        <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"rmse"</span><span class="p">,</span> <span class="s2">"nll"</span><span class="p">,</span> <span class="s2">"integrated_brier_score"</span><span class="p">])</span>
 
 <span class="n">model</span><span class="o">.</span><span class="n">save_checkpoint</span><span class="p">(</span><span class="s2">"survival.pt"</span><span class="p">)</span>
-<span class="n">restored</span> <span class="o">=</span> <span class="n">CoxPH</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">restored</span> <span class="o">=</span> <span class="n">CoxPH</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">restored</span><span class="o">.</span><span class="n">load_checkpoint</span><span class="p">(</span><span class="s2">"survival.pt"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Use unique asset identifiers across training, validation and test, including
 when ID numbers restart in different source files. Pass
-<code class="docutils literal notranslate"><span class="pre">validation_data=(X_val,</span> <span class="pre">y_val)</span></code> or <code class="docutils literal notranslate"><span class="pre">test_data=(X_test,</span> <span class="pre">y_test)</span></code> to <code class="docutils literal notranslate"><span class="pre">fit</span></code>
-to have the method verify disjoint IDs. <code class="docutils literal notranslate"><span class="pre">predict(X)</span></code> takes features alone.
+<code class="docutils literal notranslate"><span class="pre">validation_data=(X_val,</span> <span class="pre">y_val)</span></code> to <code class="docutils literal notranslate"><span class="pre">fit</span></code> to have the method verify
+training and validation IDs. Supply test outcomes separately to
+<code class="docutils literal notranslate"><span class="pre">evaluate(X_test,</span> <span class="pre">y_test)</span></code>. <code class="docutils literal notranslate"><span class="pre">predict(X)</span></code> takes features alone.
 For raw trajectories at a common landmark, pass aligned targets and the
 landmark to select the correct window, or pass only the preselected windows.</p>
 <details class="catalog-dropdown"><summary>Encoder and projector choices</summary><p>The default encoder is the registered <code class="docutils literal notranslate"><span class="pre">lstm</span></code>, with its original readout.
@@ -553,8 +565,7 @@ observed training duration. Their unrestricted mean is undefined.
 return NaN for levels the curve cannot reach. Curve queries past the
 horizon are undefined. RMST point errors use observed failure durations,
 so the horizon matters when interpreting those errors.</p>
-<p>Pass <code class="docutils literal notranslate"><span class="pre">predict(X,</span> <span class="pre">y)</span></code> to <a class="reference internal" href="../index.html#rulforge.evaluate_predictions" title="rulforge.evaluate_predictions"><code class="xref py py-func docutils literal notranslate"><span class="pre">rulforge.evaluate_predictions()</span></code></a> using
-<code class="docutils literal notranslate"><span class="pre">**forecast</span></code> to keep metadata. Point, interval and ordinary CRPS scores
+<p>Use <code class="docutils literal notranslate"><span class="pre">evaluate(X,</span> <span class="pre">y)</span></code> to score predictions with censoring metadata. Point, interval and ordinary CRPS scores
 use observed failures. CRPS requires a fully modeled tail. NLL uses event
 mass/density or the probability of surviving censoring. Cox partial
 likelihood is a training objective and Cox full predictive NLL is
@@ -581,9 +592,7 @@ Supply <code class="docutils literal notranslate"><span class="pre">evaluation_t
 <li><p><a class="reference external" href="https://doi.org/10.1007/s00521-022-07667-7">Dhada et al., Weibull recurrent neural networks (2023)</a></p></li>
 <li><p><a class="reference external" href="https://doi.org/10.1002/bimj.200610301">Gerds and Schumacher, IPCW Brier estimation (2006)</a></p></li>
 </ul>
-<p>The implementations were written from the mathematical formulations. Source
-revisions, license findings and protocol deviations are recorded in
-<code class="docutils literal notranslate"><span class="pre">reports/survival_rul_integration/SOURCE_AUDIT.md</span></code>.</p>
+<p>The implementations follow the mathematical formulations cited above.</p>
 </section>
 <section id="survival-targets">
 <h2 id="lumina-search-survival-targets">Survival targets<a class="headerlink" href="#survival-targets" title="Link to this heading">¶</a></h2>

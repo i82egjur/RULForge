@@ -8,6 +8,7 @@ from rulforge.components.generic.encoders.convolutional.components.window_encode
 from rulforge.components._registry import (
     ENCODERS,
     _constructor,
+    _entry,
     build_encoder,
     build_regressor,
     require_output,
@@ -39,7 +40,7 @@ class GaussianRUL(EncodedRegressor):
     feature_extractor : torch.nn.Module or None, optional
         Shared transform applied before the encoder.
     """
-    def __init__(self, input_shape, encoder="inception_conv2d", regressor="positive_gaussian",
+    def __init__(self, input_shape, encoder="bayesrul_inception", regressor="positive_gaussian",
                  activation="relu", dropout=0., bias=True, method="hnn", posterior=None,
                  feature_extractor=None, *, projector="original"):
         if method not in ("hnn", "mcd", "lrt", "fo", "rad"):
@@ -47,11 +48,15 @@ class GaussianRUL(EncodedRegressor):
         if method in ("lrt", "fo", "rad") and dropout:
             raise ValueError("BayesRUL variational methods use dropout=0")
         custom_encoder, custom_regressor = isinstance(encoder, nn.Module), isinstance(regressor, nn.Module)
-        name = selection_name(encoder) if not custom_encoder else ""
         defaults = None
-        constructor = _constructor(ENCODERS[name][0]) if name in ENCODERS else None
-        if isinstance(constructor, type) and issubclass(constructor, _WindowEncoder):
-            defaults = (name, dict(activation=activation, dropout=dropout, bias=bias))
+        if not custom_encoder:
+            name, entry = _entry(ENCODERS, encoder)
+            constructor = _constructor(entry[0])
+            if isinstance(constructor, type) and issubclass(constructor, _WindowEncoder):
+                options = dict(activation=activation, dropout=dropout, bias=bias)
+                if name == "bayesrul_inception":
+                    options["require_18_sensors"] = True
+                defaults = (name, options)
         backbone = build_encoder(encoder, defaults=defaults, window_shape=input_shape)
         encoder = _with_encoder_readout(backbone, projector)
         require_output(encoder, "vector")

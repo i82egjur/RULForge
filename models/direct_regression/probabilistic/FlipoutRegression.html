@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>FlipoutRegression &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -241,6 +241,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Models</a><ul class="current">
@@ -257,6 +259,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -313,6 +318,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Models</a><ul class="current">
@@ -329,6 +336,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -438,6 +448,7 @@
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.FlipoutRegression"><code class="docutils literal notranslate"><span class="pre">FlipoutRegression</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.FlipoutRegression.evaluate"><code class="docutils literal notranslate"><span class="pre">FlipoutRegression.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.FlipoutRegression.fit"><code class="docutils literal notranslate"><span class="pre">FlipoutRegression.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.FlipoutRegression.history"><code class="docutils literal notranslate"><span class="pre">FlipoutRegression.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.FlipoutRegression.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">FlipoutRegression.<wbr>load_checkpoint()</span></code></a></li>
@@ -493,18 +504,26 @@ See <a class="reference internal" href="index.html#prediction-distributions"><sp
 </section>
 <section id="usage">
 <h2 id="lumina-search-usage">Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlipoutRegression</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlipoutRegression</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">X_train</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">18</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">y_train</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">X_test</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">18</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">FlipoutRegression</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">draws</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
 <span class="n">forecast</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">forecast</span><span class="p">[</span><span class="s2">"y_pred"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">4</span><span class="p">,)</span>
 </pre></div>
 </div>
 </section>
 <section id="available-components">
 <h2 id="lumina-search-available-components">Available Components<a class="headerlink" href="#available-components" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Default.</strong> The <a class="reference internal" href="../specific_components/Inception.html#api-inception"><span class="std std-ref">Inception</span></a> encoder (<code class="docutils literal notranslate"><span class="pre">inception_conv2d</span></code>) expects
+<li><p><strong>Default.</strong> The <a class="reference internal" href="../../../components/encoders/convolutional/Inception.html#api-inception"><span class="std std-ref">Inception</span></a> encoder (<code class="docutils literal notranslate"><span class="pre">bayesrul_inception</span></code>) expects
 18 effective sensor features by default. Change its <code class="docutils literal notranslate"><span class="pre">require_18_sensors</span></code>
 option in the registry mapping to adapt the fixed window geometry, or
 select a different backbone. <a class="reference internal" href="../specific_components/PositiveGaussianHead.html#api-positivegaussianhead"><span class="std std-ref">PositiveGaussianHead</span></a> (<code class="docutils literal notranslate"><span class="pre">positive_gaussian</span></code>)
@@ -516,7 +535,7 @@ known width per window. <code class="docutils literal notranslate"><span class="
 Gaussian head alternative. The weight-posterior path converts trainable <code class="docutils literal notranslate"><span class="pre">Linear</span></code>, <code class="docutils literal notranslate"><span class="pre">Conv1d</span></code> and <code class="docutils literal notranslate"><span class="pre">Conv2d</span></code> layers in the backbone and head. It requires at least one convertible layer and zero dropout. Standard recurrent layers and other unsupported trainable operations in those modules are rejected.</p></li>
 <li><p><strong>Training and inference.</strong> <a class="reference internal" href="../../../components/losses/probabilistic/NLLLoss.html#api-nllloss"><span class="std std-ref">Gaussian NLL</span></a> and <a class="reference internal" href="../specific_components/negative_weight_elbo.html#api-negative-weight-elbo"><span class="std std-ref">negative_weight_elbo</span></a> fit the <a class="reference internal" href="../specific_components/VariationalAffine.html#api-variationalaffine"><span class="std std-ref">VariationalAffine</span></a> layers and <a class="reference internal" href="../specific_components/WeightPosterior.html#api-weightposterior"><span class="std std-ref">WeightPosterior</span></a>. Prediction combines conditional Gaussians across posterior weight draws.</p></li>
 <li><p><strong>Recurrent alternative.</strong> <code class="docutils literal notranslate"><span class="pre">backbone=&quot;lstm&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;bayesian_lstm&quot;</span></code>
-selects <a class="reference internal" href="FlipoutRegression/FlipoutLSTMEncoder.html#api-flipoutlstmencoder"><span class="std std-ref">FlipoutLSTMEncoder</span></a>, an original <a class="reference internal" href="../../../components/projectors/projection/Flatten.html#api-flatten"><span class="std std-ref">Flatten</span></a> projector and
+selects <a class="reference internal" href="../../../components/encoders/recurrent/FlipoutLSTMEncoder.html#api-flipoutlstmencoder"><span class="std std-ref">FlipoutLSTMEncoder</span></a>, an original <a class="reference internal" href="../../../components/projectors/projection/Flatten.html#api-flatten"><span class="std std-ref">Flatten</span></a> projector and
 <a class="reference internal" href="FlipoutRegression/BayesianHead.html#api-bayesianhead"><span class="std std-ref">BayesianHead</span></a> (<code class="docutils literal notranslate"><span class="pre">bayesian_mlp</span></code>). A custom encoder needs
 <code class="docutils literal notranslate"><span class="pre">output_kind=&quot;sampled_sequence&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">kl_loss()</span></code>. A custom head
 must support forward sampling and <code class="docutils literal notranslate"><span class="pre">kl_loss()</span></code>. The
@@ -578,13 +597,16 @@ Its constructor rejects <code class="docutils literal notranslate"><span class="
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Projectors</p></td>
+<tr class="row-even"><td><p>Encoders</p></td>
+<td><p><a class="reference internal" href="../../../components/encoders/recurrent/FlipoutLSTMEncoder.html"><span class="doc">FlipoutLSTMEncoder</span></a>, <a class="reference internal" href="../../../components/encoders/convolutional/Inception.html"><span class="doc">Inception</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Projectors</p></td>
 <td><p><a class="reference internal" href="../../../components/projectors/projection/Flatten.html"><span class="doc">Flatten</span></a>, <a class="reference internal" href="../../../components/projectors/ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="../../../components/regressors/probabilistic/GaussianNet.html"><span class="doc">GaussianNet</span></a></p></td>
+<tr class="row-even"><td><p>Networks</p></td>
+<td><p><a class="reference internal" href="../../../components/networks/GaussianRUL.html"><span class="doc">GaussianRUL</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Losses</p></td>
+<tr class="row-odd"><td><p>Losses</p></td>
 <td><p><a class="reference internal" href="../../../components/losses/probabilistic/NLLLoss.html"><span class="doc">NLLLoss</span></a>, <a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">SquaredErrorLoss</span></a></p></td>
 </tr>
 </tbody>
@@ -599,14 +621,14 @@ Its constructor rejects <code class="docutils literal notranslate"><span class="
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="FlipoutRegression/FlipoutLSTMEncoder.html"><span class="doc">FlipoutLSTMEncoder</span></a>, <a class="reference internal" href="../specific_components/Inception.html"><span class="doc">Inception</span></a></p></td>
+<tr class="row-even"><td><p>Regressors</p></td>
+<td><p><a class="reference internal" href="FlipoutRegression/BayesianHead.html"><span class="doc">BayesianHead</span></a>, <a class="reference internal" href="../../../components/regressors/probabilistic/GaussianNet.html"><span class="doc">GaussianNet</span></a>, <a class="reference internal" href="../specific_components/PositiveGaussianHead.html"><span class="doc">PositiveGaussianHead</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="FlipoutRegression/BayesianHead.html"><span class="doc">BayesianHead</span></a>, <a class="reference internal" href="../specific_components/PositiveGaussianHead.html"><span class="doc">PositiveGaussianHead</span></a></p></td>
+<tr class="row-odd"><td><p>Layers</p></td>
+<td><p><a class="reference internal" href="FlipoutRegression/LinearFlipout.html"><span class="doc">LinearFlipout</span></a>, <a class="reference internal" href="../specific_components/VariationalAffine.html"><span class="doc">VariationalAffine</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Layers</p></td>
-<td><p><a class="reference internal" href="../specific_components/GaussianRUL.html"><span class="doc">GaussianRUL</span></a>, <a class="reference internal" href="FlipoutRegression/LinearFlipout.html"><span class="doc">LinearFlipout</span></a>, <a class="reference internal" href="../specific_components/VariationalAffine.html"><span class="doc">VariationalAffine</span></a>, <a class="reference internal" href="../specific_components/WeightPosterior.html"><span class="doc">WeightPosterior</span></a></p></td>
+<tr class="row-even"><td><p>Distributions</p></td>
+<td><p><a class="reference internal" href="../specific_components/WeightPosterior.html"><span class="doc">WeightPosterior</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Losses</p></td>
 <td><p><a class="reference internal" href="FlipoutRegression/bayesian_gaussian.html"><span class="doc">bayesian_gaussian</span></a>, <a class="reference internal" href="../specific_components/negative_weight_elbo.html"><span class="doc">negative_weight_elbo</span></a></p></td>
@@ -619,15 +641,37 @@ Its constructor rejects <code class="docutils literal notranslate"><span class="
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="rulforge.methods.FlipoutRegression">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">FlipoutRegression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">backbone</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">draws</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predictive_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrain_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">training_draws</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.FlipoutRegression" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">FlipoutRegression</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">backbone</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">draws</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predictive_samples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrain_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">training_draws</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">configuration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.FlipoutRegression" title="Link to this definition">¶</a></dt>
 <dd><p>Fit a Flipout weight posterior and predict Gaussian mixtures.</p>
 <p>The default uses the convolutional weight posterior and its conditional
 Gaussian objective. Select backbone=”lstm” for recurrent Flipout gates,
 a Flipout MLP, a weighted KL penalty and the original recurrent scheduler.
 A recurrent module must provide a sampled sequence and weight KL.</p>
 <dl class="py method">
+<dt class="sig sig-object py" id="rulforge.methods.FlipoutRegression.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.FlipoutRegression.evaluate" title="Link to this definition">¶</a></dt>
+<dd><p>Score observed RUL against predictions on supplied windows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Evaluation inputs with fitted window geometry.</p></li>
+<li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Observed RUL in original dataset units.</p></li>
+<li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Score each trajectory’s final window.</p></li>
+<li><p><strong>metrics</strong> (<em>sequence</em><em> of </em><em>str</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Metric identifiers. None uses the evaluator defaults.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Evaluation report with values and applicability status.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.FlipoutRegression.fit">
-<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlabelled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.FlipoutRegression.fit" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlabelled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.FlipoutRegression.fit" title="Link to this definition">¶</a></dt>
 <dd><p>Fit using aligned windows and remaining-life observations.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -639,12 +683,9 @@ boundaries and chronological order. With SensorPartitions, supply
 all split information through that object.</p></li>
 <li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed RUL at window endpoints or at raw sensor rows.
 See the model’s input contract for step-wise targets and censoring.</p></li>
-<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
-observations for the validation score. Supplying test data enables
-prediction without passing X again.</p></li>
-<li><p><strong>test_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
-observations for the validation score. Supplying test data enables
-prediction without passing X again.</p></li>
+<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pair. Without it, validation scoring, early
+stopping, best-weight selection and validation-driven scheduling
+are disabled.</p></li>
 <li><p><strong>unlabelled</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Additional ordered sensor histories for models with an input-only
 training stream.</p></li>
 <li><p><strong>censored</strong> (<em>sequence</em><em> of </em><em>array-like</em><em>, </em><em>optional</em>) – Boolean masks, one per training trajectory, aligned to prepared
@@ -693,22 +734,19 @@ for restoring before fit. Older checkpoints need an initialized trainer.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.FlipoutRegression.predict">
-<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.FlipoutRegression.predict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.FlipoutRegression.predict" title="Link to this definition">¶</a></dt>
 <dd><p>Return forecasts in the original RUL units.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Model inputs with the same window and channel geometry as fit.
-Omit X to predict on an explicitly stored test split.</p></li>
-<li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed targets used for evaluation, not prediction.</p></li>
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Model inputs with the same window and channel geometry as fit.</p></li>
 <li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Select the final window of each trajectory. A trajectory matching
 estimator can still use the earlier windows to form its prediction.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Point or distributional outputs, plus representations and
-auxiliary forecasts where the model provides them. Supplying y
-includes aligned observations as y_true.</p>
+auxiliary forecasts where the model provides them.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>dict</p>
@@ -812,6 +850,7 @@ includes aligned observations as y_true.</p>
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.FlipoutRegression"><code class="docutils literal notranslate"><span class="pre">FlipoutRegression</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.FlipoutRegression.evaluate"><code class="docutils literal notranslate"><span class="pre">FlipoutRegression.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.FlipoutRegression.fit"><code class="docutils literal notranslate"><span class="pre">FlipoutRegression.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.FlipoutRegression.history"><code class="docutils literal notranslate"><span class="pre">FlipoutRegression.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.FlipoutRegression.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">FlipoutRegression.<wbr>load_checkpoint()</span></code></a></li>

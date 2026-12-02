@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>DeepHit &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -241,6 +241,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
@@ -257,6 +259,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -313,6 +318,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
@@ -329,6 +336,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -423,6 +433,7 @@
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.DeepHit"><code class="docutils literal notranslate"><span class="pre">DeepHit</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.DeepHit.evaluate"><code class="docutils literal notranslate"><span class="pre">DeepHit.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DeepHit.fit"><code class="docutils literal notranslate"><span class="pre">DeepHit.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DeepHit.history"><code class="docutils literal notranslate"><span class="pre">DeepHit.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DeepHit.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">DeepHit.<wbr>load_checkpoint()</span></code></a></li>
@@ -482,7 +493,7 @@
     <span class="n">SurvivalTarget</span><span class="o">.</span><span class="n">from_endpoint</span><span class="p">(</span><span class="n">asset</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">endpoint</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">event</span><span class="o">=</span><span class="n">event</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">asset</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">event</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"A"</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"C"</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
 <span class="p">]</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">DeepHit</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">likelihood_weight</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">DeepHit</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">likelihood_weight</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
 <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">landmark</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">X_test</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">)</span>
 <span class="n">forecast</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">([</span><span class="n">X_test</span><span class="p">])</span>
@@ -561,11 +572,34 @@ accepts <code class="docutils literal notranslate"><span class="pre">optimizer=&
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="rulforge.methods.DeepHit">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">DeepHit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">likelihood_weight</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lstm'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">representation_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DeepHit" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">DeepHit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">bins</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">likelihood_weight</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lstm'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">representation_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DeepHit" title="Link to this definition">¶</a></dt>
 <dd><p>Single-event PMF and ranking loss with caller-supplied mixing and temperature.</p>
 <dl class="py method">
+<dt class="sig sig-object py" id="rulforge.methods.DeepHit.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DeepHit.evaluate" title="Link to this definition">¶</a></dt>
+<dd><p>Score residual survival predictions against observed outcomes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Evaluation trajectories with fitted window geometry.</p></li>
+<li><p><strong>y</strong> (<a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a>) – Observed endpoint, event indicator and landmark times per asset.</p></li>
+<li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Score each trajectory’s final window.</p></li>
+<li><p><strong>landmark</strong> (<em>float</em><em>, </em><em>optional</em>) – Select this common cohort landmark.</p></li>
+<li><p><strong>metrics</strong> (<em>sequence</em><em> of </em><em>str</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Metric identifiers. None uses the evaluator defaults.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Evaluation report with values and applicability status.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.DeepHit.fit">
-<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DeepHit.fit" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DeepHit.fit" title="Link to this definition">¶</a></dt>
 <dd><p>Fit survival parameters from observed durations and event status.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -576,10 +610,8 @@ arrays grouped by asset.</p></li>
 endpoint, including whether the endpoint is a failure.</p></li>
 <li><p><strong>landmark</strong> (<em>float</em><em>, </em><em>optional</em>) – Select each asset’s window ending at this common time. Required
 by cohort objectives when there are multiple landmarks.</p></li>
-<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs with matching geometry. Asset identifiers
-must be disjoint across all supplied splits.</p></li>
-<li><p><strong>test_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs with matching geometry. Asset identifiers
-must be disjoint across all supplied splits.</p></li>
+<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pair with matching geometry. Asset identifiers
+must be disjoint from the training cohort.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -624,21 +656,18 @@ prediction input after restoration.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.DeepHit.predict">
-<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DeepHit.predict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.DeepHit.predict" title="Link to this definition">¶</a></dt>
 <dd><p>Return point RUL and a survival distribution in original units.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Windows with the fitted geometry, or raw histories if a window
-size was supplied. Omitting X uses the stored test split.</p></li>
-<li><p><strong>y</strong> (<a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a><em>, </em><em>optional</em>) – Aligned observed durations and censoring metadata for evaluation.</p></li>
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Windows with the fitted geometry, or raw histories if a window
+size was supplied.</p></li>
 <li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Score the final prepared window for each trajectory.</p></li>
-<li><p><strong>landmark</strong> (<em>float</em><em>, </em><em>optional</em>) – Select the supplied landmark. Requires aligned targets.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A y_pred vector and a SurvivalDistribution. Supplying targets also
-returns observed durations, censoring indicators, IDs and times.</p>
+<dd class="field-even"><p>A y_pred vector and a SurvivalDistribution.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>dict</p>
@@ -731,6 +760,7 @@ returns observed durations, censoring indicators, IDs and times.</p>
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.DeepHit"><code class="docutils literal notranslate"><span class="pre">DeepHit</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.DeepHit.evaluate"><code class="docutils literal notranslate"><span class="pre">DeepHit.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DeepHit.fit"><code class="docutils literal notranslate"><span class="pre">DeepHit.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DeepHit.history"><code class="docutils literal notranslate"><span class="pre">DeepHit.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.DeepHit.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">DeepHit.<wbr>load_checkpoint()</span></code></a></li>

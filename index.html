@@ -5,7 +5,8 @@
 <html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta content="RULForge is a PyTorch library for remaining useful life estimation from sensor windows and asset trajectories." name="description" />
 
     <title>A PyTorch Library for Remaining Useful Life Estimation &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
@@ -233,6 +234,8 @@
 <li class="toctree-l2"><a class="reference internal" href="getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="models/index.html">Models</a><ul>
@@ -249,6 +252,9 @@
 <li class="toctree-l2"><a class="reference internal" href="components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/inference/index.html">Inference</a></li>
@@ -305,6 +311,8 @@
 <li class="toctree-l2"><a class="reference internal" href="getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="models/index.html">Models</a><ul>
@@ -321,6 +329,9 @@
 <li class="toctree-l2"><a class="reference internal" href="components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/inference/index.html">Inference</a></li>
@@ -381,6 +392,7 @@
 <li><a class="reference internal" href="#advanced">Advanced</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#citation">Citation</a></li>
 <li><a class="reference internal" href="#library-architecture">Library architecture</a></li>
 <li><a class="reference internal" href="#scientific-references">Scientific references</a></li>
 </ul>
@@ -406,7 +418,9 @@
 <p class="rulforge-tagline">Modular, Methodologically Diverse and Research-Oriented</p>
 <p class="rulforge-home-links"><a class="reference internal" href="getting-started/quickstart.html"><span class="doc">Quickstart</span></a>
 <a class="reference internal" href="models/index.html"><span class="doc">Models</span></a>
-<a class="reference internal" href="components/index.html"><span class="doc">Components</span></a></p>
+<a class="reference internal" href="components/index.html"><span class="doc">Components</span></a>
+<a class="reference internal" href="getting-started/api.html"><span class="doc">API reference</span></a>
+<a class="reference external" href="https://github.com/i82egjur/RULForge">GitHub repository</a></p>
 <section id="welcome">
 <h2 id="lumina-search-welcome">Welcome<a class="headerlink" href="#welcome" title="Link to this heading">¶</a></h2>
 <p>RULForge brings several remaining useful life (RUL) estimation methods into a
@@ -457,7 +471,7 @@ objectives, training protocols, and evaluation metrics.</p>
 <h2 id="lumina-search-installation">Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
 <p>From the root of the source checkout, install RULForge in your active Python
 environment.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-deps<span class="w"> </span>--no-build-isolation<span class="w"> </span>.
 </pre></div>
 </div>
 <p>See <a class="reference internal" href="getting-started/installation.html"><span class="doc">Installation</span></a> for dependencies, the Python requirement,
@@ -470,7 +484,6 @@ on a separate synthetic asset. The example uses one CPU epoch to demonstrate
 the API.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluate_predictions</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectRegression</span>
 
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
@@ -481,16 +494,24 @@ the API.</p>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">DirectRegression</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"lstm"</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">)</span>
 <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
-<span class="n">forecast</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">)</span>
-<span class="n">report</span> <span class="o">=</span> <span class="n">evaluate_predictions</span><span class="p">(</span><span class="o">**</span><span class="n">forecast</span><span class="p">,</span> <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"rmse"</span><span class="p">])</span>
+<span class="n">forecast</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">forecast</span><span class="p">[</span><span class="s2">"y_pred"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">6</span><span class="p">,)</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"rmse"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">][</span><span class="s2">"deterministic"</span><span class="p">][</span><span class="s2">"rmse"</span><span class="p">][</span><span class="s2">"value"</span><span class="p">])</span>
 </pre></div>
 </div>
-<p>To choose the network components explicitly, continue with the same data and
+<p>To choose the network components explicitly, use the next standalone example and
 pass an initialized <a class="reference internal" href="components/encoders/recurrent/LSTMEncoder.html#rulforge.components.LSTMEncoder" title="rulforge.components.LSTMEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">LSTMEncoder</span></code></a> and
 <a class="reference internal" href="components/regressors/deterministic/MLPHead.html#rulforge.components.MLPHead" title="rulforge.components.MLPHead"><code class="xref py py-class docutils literal notranslate"><span class="pre">MLPHead</span></code></a>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSTMEncoder</span><span class="p">,</span> <span class="n">MLPHead</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSTMEncoder</span><span class="p">,</span> <span class="n">MLPHead</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectRegression</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">X_train</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">y_train</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">X_test</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">DirectRegression</span><span class="p">(</span>
     <span class="n">backbone</span><span class="o">=</span><span class="n">LSTMEncoder</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">),</span>
@@ -512,6 +533,7 @@ pass an initialized <a class="reference internal" href="components/encoders/recu
 <h3 id="lumina-search-beginner">Beginner<a class="headerlink" href="#beginner" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="getting-started/quickstart.html"><span class="doc">Getting started with RULForge</span></a></p></li>
+<li><p><a class="reference internal" href="getting-started/fd001.html"><span class="doc">C-MAPSS FD001 end to end</span></a></p></li>
 <li><p><a class="reference internal" href="models/direct_regression/deterministic/DirectRegression.html"><span class="doc">Direct RUL regression</span></a></p></li>
 <li><p><a class="reference download internal" download="" href="_downloads/3cfbe70b329e384723498d0b6e22c92a/preparing-sensor-data.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Preparing</span> <span class="pre">sensor</span> <span class="pre">data</span></code></a></p></li>
 </ul>
@@ -538,6 +560,20 @@ pass an initialized <a class="reference internal" href="components/encoders/recu
 <a class="reference internal" href="components/training/index.html#generic-training-strategies"><span class="std std-ref">fine-tuning strategies</span></a></p></li>
 </ul>
 </section>
+</section>
+<section id="citation">
+<h2 id="lumina-search-citation">Citation<a class="headerlink" href="#citation" title="Link to this heading">¶</a></h2>
+<p>Cite the software version used in your experiment. The repository provides
+<a class="reference external" href="https://github.com/i82egjur/RULForge/blob/main/CITATION.cff">Citation File Format metadata</a>.</p>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@software</span><span class="p">{</span><span class="nl">rulforge</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Egea, Rafael}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{RULForge}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{0.1.0}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">url</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{https://github.com/i82egjur/RULForge}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Public redistribution is pending license approval and a third-party code review.</p>
 </section>
 <section id="library-architecture">
 <h2 id="lumina-search-library-architecture">Library architecture<a class="headerlink" href="#library-architecture" title="Link to this heading">¶</a></h2>
@@ -638,6 +674,7 @@ by matching health indicators against reference trajectories. See Qin et al.
 <li><a class="reference internal" href="#advanced">Advanced</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#citation">Citation</a></li>
 <li><a class="reference internal" href="#library-architecture">Library architecture</a></li>
 <li><a class="reference internal" href="#scientific-references">Scientific references</a></li>
 </ul>

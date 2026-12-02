@@ -5,7 +5,7 @@
 LSTM
 ====
 
-Public import: ``from rulforge.components.direct_regression import LSTM``
+Public import: ``from rulforge.components import LSTM``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/recurrent/lstm.py>`
 
@@ -45,4 +45,4 @@ Select with ``DirectRegression(model='lstm')``.
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.LSTM
+.. autoclass:: rulforge.components.LSTM

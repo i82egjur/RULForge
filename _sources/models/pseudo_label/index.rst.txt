@@ -30,19 +30,10 @@ Generic Components
      - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
    * - Regressors
      - :doc:`linear </components/regressors/deterministic/linear>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
+   * - Networks
+     - :doc:`DistillationRegressor </components/networks/DistillationRegressor>`
    * - Losses
      - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Layers
-     - :doc:`DistillationRegressor </models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor>`
 
 .. toctree::
    :hidden:

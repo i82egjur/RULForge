@@ -59,13 +59,13 @@ class KIDM(_FittableModel):
 
     def __init__(self, *, evaluation_batch_size=None, weight_decay=None, early_stopping=None, control_dim=None,
                  hidden_dim=None, obsdim=None, subsampling_step=None, sigma=None, reg_dropout=None,
-                 scheduler_factor=None, scheduler_patience=None, epochs=None, batch_size=None, lr=None,
+                 scheduler_factor=None, scheduler_patience=None, epochs=None, batch_size=None, learning_rate=None, lr=None,
                  seed=0, device=None, window_size=None, feature_extractor=None, encoder="original",
                  projector="original", decoder="original"):
         if decoder is None:
             raise ValueError("KIDM requires a sensor decoder for reconstruction and transition validation")
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             decoder=decoder,

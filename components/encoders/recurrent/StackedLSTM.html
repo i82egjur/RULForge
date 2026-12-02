@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>StackedLSTM &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="recurrent_projection" href="recurrent_projection.html" />
-    <link rel="prev" title="LSTMEncoder" href="LSTMEncoder.html" />
+    <link rel="prev" title="SAMBiGRU" href="SAMBiGRU.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -240,6 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -256,6 +258,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -312,6 +317,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -328,6 +335,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -409,6 +419,7 @@
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
+<li><a class="reference internal" href="#used-by">Used by</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.StackedLSTM"><code class="docutils literal notranslate"><span class="pre">StackedLSTM</span></code></a><ul>
@@ -441,7 +452,7 @@
 <section id="examples">
 <h2 id="lumina-search-examples">Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.encoders.recurrent.stacked_lstm</span><span class="w"> </span><span class="kn">import</span> <span class="n">StackedLSTM</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">StackedLSTM</span>
 
 <span class="n">windows</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">encoder</span> <span class="o">=</span> <span class="n">StackedLSTM</span><span class="p">(</span>
@@ -456,7 +467,10 @@
 <section id="see-also">
 <h2 id="lumina-search-see-also">See also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
 <p>See <a class="reference internal" href="../../../models/direct_regression/deterministic/DirectRegression.html"><span class="doc">Component injection</span></a> for input and consumer compatibility.</p>
-<p>Used by <a class="reference internal" href="../../../models/representation_learning/metric_learning/USL.html"><span class="doc">USL</span></a>, <a class="reference internal" href="../../../models/representation_learning/generative/SRGAN.html"><span class="doc">SRGAN</span></a>, <a class="reference internal" href="../../../models/direct_regression/available_architectures/recurrent/LSTM.html"><span class="doc">Stacked LSTM regression</span></a>.</p>
+</section>
+<section id="used-by">
+<h2 id="lumina-search-used-by">Used by<a class="headerlink" href="#used-by" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../../../models/representation_learning/reconstruction/AE.html"><span class="doc">AE</span></a>, <a class="reference internal" href="../../../models/direct_regression/deterministic/DirectRegression.html"><span class="doc">DirectRegression</span></a> (lstm), <a class="reference internal" href="../../../models/representation_learning/generative/SRGAN.html"><span class="doc">SRGAN</span></a>, <a class="reference internal" href="../../../models/representation_learning/metric_learning/USL.html"><span class="doc">USL</span></a>.</p>
 </section>
 <section id="configuration">
 <h2 id="lumina-search-configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
@@ -468,21 +482,22 @@
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="rulforge.components.StackedLSTM">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.</span></span><span class="sig-name descname"><span class="pre">StackedLSTM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_sizes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(32,</span> <span class="pre">64)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout_last</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.StackedLSTM" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.</span></span><span class="sig-name descname"><span class="pre">StackedLSTM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_sizes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(32,</span> <span class="pre">64)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout_last</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">readout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'last'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.StackedLSTM" title="Link to this definition">¶</a></dt>
 <dd><p>Separate LSTM layers with optional dropout between their outputs.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>input_dim</strong> (<em>int</em>) – Width of each input feature vector.</p></li>
 <li><p><strong>hidden_sizes</strong> (<em>sequence</em><em> of </em><em>int</em><em> or </em><em>None</em>) – Widths of successive hidden layers. Default is <code class="docutils literal notranslate"><span class="pre">(32,</span> <span class="pre">64)</span></code>.</p></li>
-<li><p><strong>dropout</strong> (<em>float</em>) – Drop probability in [0, 1] for the corresponding layer during training.
-Default is <code class="docutils literal notranslate"><span class="pre">0.2</span></code>.</p></li>
+<li><p><strong>dropout</strong> (<em>float</em><em> or </em><em>sequence</em><em> of </em><em>float</em>) – Shared dropout probability or one probability per recurrent layer output.
+The final layer’s probability is used when dropout_last is true.</p></li>
 <li><p><strong>feature_extractor</strong> (<em>torch.nn.Module</em><em> or </em><em>None</em>) – Optional transform from raw floating windows (batch, time, channels) to
 feature windows (batch, patches, feature_channels). Default is
 <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 <li><p><strong>normalize</strong> (<em>bool</em>) – Enable normalization for this component. Default is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
 <li><p><strong>dropout_last</strong> (<em>bool</em>) – Apply dropout after the last hidden layer as well. Default is
 <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>readout</strong> (<em>{'last'</em><em>, </em><em>'sequence'}</em>) – Return a (B, D) last-step vector or the full (B, T, D) sequence.</p></li>
 </ul>
 </dd>
 </dl>
@@ -501,7 +516,8 @@ feature windows (batch, patches, feature_channels). Default is
 <dd class="field-odd"><p><strong>x</strong> (<em>torch.Tensor</em>) – Floating sensor sequences of shape (batch, time, channels).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Last recurrent state of shape (batch, output_size).</p>
+<dd class="field-even"><p>Last recurrent output (batch, output_size), or the full sequence
+(batch, time, output_size) in sequence mode.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>torch.Tensor</p>
@@ -518,7 +534,8 @@ feature windows (batch, patches, feature_channels). Default is
 <dd class="field-odd"><p><strong>x</strong> (<em>torch.Tensor</em>) – Floating sensor sequences of shape (batch, time, channels).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Last recurrent state of shape (batch, output_size).</p>
+<dd class="field-even"><p>Last recurrent output (batch, output_size), or the full sequence
+(batch, time, output_size) in sequence mode.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>torch.Tensor</p>
@@ -545,10 +562,10 @@ feature windows (batch, patches, feature_channels). Default is
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="LSTMEncoder.html"
+                <a href="SAMBiGRU.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> LSTMEncoder</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> SAMBiGRU</span>
                 </a>
             
             
@@ -587,6 +604,7 @@ feature windows (batch, patches, feature_channels). Default is
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
+<li><a class="reference internal" href="#used-by">Used by</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.StackedLSTM"><code class="docutils literal notranslate"><span class="pre">StackedLSTM</span></code></a><ul>

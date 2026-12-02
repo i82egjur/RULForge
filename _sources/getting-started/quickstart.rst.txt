@@ -1,7 +1,7 @@
 Quickstart
 ==========
 
-After :doc:`installation`, run the examples below in the same Python session.
+After :doc:`installation`, run either example as a standalone script.
 
 Fit and evaluate a point estimator
 ----------------------------------
@@ -14,8 +14,8 @@ to the end of each window. Training and evaluation use separate assets.
    :language: python
 
 :class:`~rulforge.methods.DirectRegression` returns the predicted RUL under
-``y_pred``. Passing observed targets to ``predict`` aligns them with
-the predictions for :func:`~rulforge.evaluate_predictions`.
+``y_pred``. Call ``predict(X_test)`` for point forecasts and
+``evaluate(X_test, y_test)`` for a metric report.
 
 .. _quickstart-injection:
 

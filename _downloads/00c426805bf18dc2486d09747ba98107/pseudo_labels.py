@@ -26,11 +26,11 @@ class StatisticalPseudoLabels(_FittableModel):
     def __init__(self, *, evaluation_batch_size=None, teacher_epochs=None, teacher_lr=None, alpha=None,
                  teacher_hidden_dim=None, teacher_num_layers=None, dense_dim=None,
                  student_hidden_dim=None, student_num_layers=None, exponential_smoothing=None,
-                 smoothing_span=None, batch_size=None, lr=None, seed=0, device=None, window_size=None,
+                 smoothing_span=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None,
                  feature_extractor=None, encoder="original", projector="original", regressor="original",
                  teacher_encoder="original", teacher_projector="original", teacher_regressor="original"):
         super().__init__(
-            batch_size=batch_size, lr=lr, seed=seed,
+            batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed,
             device=device, window_size=window_size, feature_extractor=feature_extractor,
             encoder=encoder, projector=projector, regressor=regressor,
             overrides=dict(

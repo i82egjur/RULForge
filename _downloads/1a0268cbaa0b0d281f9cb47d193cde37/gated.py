@@ -14,11 +14,11 @@ class GatedTransformerEncoder(BaseEncoder):
 
     Parameters
     ----------
-    seq_size : int
-        Number of time steps expected per sequence. Default is ``50``.
-    in_chans : int
-        Number of input channels. Default is ``14``.
-    embed_dim : int
+    window_size : int
+        Number of time steps expected per sequence.
+    input_dim : int
+        Number of input channels.
+    embedding_dim : int
         Width of the embedding. Default is ``128``.
     depth : int
         Number of stacked layers or blocks. Default is ``2``.
@@ -30,7 +30,7 @@ class GatedTransformerEncoder(BaseEncoder):
         feature windows (batch, patches, feature_channels). Default is
         ``None``.
     head_hidden : int or None
-        Width of the corresponding hidden layer. Default is ``50``.
+        Width of the final readout's hidden layer. Default is ``50``.
     head_output : int
         Width of the final embedding before the RUL readout. Default is ``10``.
     dropout : float
@@ -45,8 +45,8 @@ class GatedTransformerEncoder(BaseEncoder):
     """
 
     output_kind = 'transformer_vector'
-    def __init__(self, seq_size=50, in_chans=14,
-                 embed_dim=128, depth=2, num_heads=4,
+    def __init__(self, window_size, input_dim,
+                 embedding_dim=128, depth=2, num_heads=4,
                  feature_extractor=None,
                  head_hidden=50, head_output=10, dropout=0.1, max_positions=1024, gating_kernel=3):
         """See the class documentation for initialization parameters."""
@@ -54,41 +54,37 @@ class GatedTransformerEncoder(BaseEncoder):
 
 
         self.feature_extractor = feature_extractor
-        input_size = in_chans
         if feature_extractor is not None:
-            input_size = feature_extractor.output_channels(in_chans)
+            window_size = feature_extractor.output_length(window_size)
+            input_dim = feature_extractor.output_channels(input_dim)
 
-        in_chans = input_size
-        if feature_extractor is not None:
-            seq_size = feature_extractor.output_length(seq_size)
-
-        if embed_dim % 2 or not 1 <= num_heads <= embed_dim:
-            raise ValueError("Transformer positional encoding requires an even embed_dim and valid num_heads")
-        if seq_size > max_positions or gating_kernel % 2 == 0:
+        if embedding_dim % 2 or not 1 <= num_heads <= embedding_dim:
+            raise ValueError("Transformer positional encoding requires an even embedding_dim and valid num_heads")
+        if window_size > max_positions or gating_kernel % 2 == 0:
             raise ValueError("Transformer requires enough positions and an odd gating kernel")
-        self.seq_size = seq_size
-        self.embed_dim = embed_dim
-        self.input_size = in_chans
+        self.seq_size = window_size
+        self.embed_dim = embedding_dim
+        self.input_size = input_dim
 
 
-        self.norm = nn.LayerNorm(in_chans)
+        self.norm = nn.LayerNorm(input_dim)
 
         self.fd = feature_extractor is not None
 
         self.feature_kind = "sequence"
-        self.feature_size = embed_dim
+        self.feature_size = embedding_dim
         self.seq_tf = DenseProjection(
-            seq_size * embed_dim, head_output, (head_hidden,), dropout=dropout,
+            window_size * embedding_dim, head_output, (head_hidden,), dropout=dropout,
             inplace=True, output_activation="relu", output_dropout=dropout,
         )
 
-        self.gating = Gating(in_chans, embed_dim, seq_size, gating_kernel)
-        self.RULPositionalEncoder = FixedPositionalEncoding(embed_dim, max_len=max_positions, dropout=dropout)
+        self.gating = Gating(input_dim, embedding_dim, window_size, gating_kernel)
+        self.RULPositionalEncoder = FixedPositionalEncoding(embedding_dim, max_len=max_positions, dropout=dropout)
 
         self.encoder_block = FeatureSequential(
-            Encoder(depth, num_heads, embed_dim // num_heads, embed_dim // num_heads,
-                    embed_dim, embed_dim // 2, dropout=dropout),
-            nn.Linear(embed_dim, embed_dim), feature_end=1,
+            Encoder(depth, num_heads, embedding_dim // num_heads, embedding_dim // num_heads,
+                    embedding_dim, embedding_dim // 2, dropout=dropout),
+            nn.Linear(embedding_dim, embedding_dim), feature_end=1,
         )
         self.output_size = head_output
     def initialize_weights(self):

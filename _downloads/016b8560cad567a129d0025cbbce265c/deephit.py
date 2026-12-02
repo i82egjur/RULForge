@@ -19,7 +19,7 @@ class DeepHit(SurvivalRUL):
                   "https://doi.org/10.1609/AAAI.V32I1.11842")
     _example_options = ", bins=12, likelihood_weight=0.5, sigma=0.1"
 
-    def __init__(self, *, bins, likelihood_weight, sigma, epochs, batch_size, lr, encoder="lstm",
+    def __init__(self, *, bins, likelihood_weight, sigma, epochs, batch_size, learning_rate=None, lr=None, encoder="lstm",
                  projector="original", head=None, representation_size=None, feature_extractor=None,
                  window_size=None, optimizer=None, seed=0, device=None):
         if not 0 < likelihood_weight <= 1:
@@ -27,7 +27,7 @@ class DeepHit(SurvivalRUL):
         if not np.isfinite(sigma) or sigma <= 0:
             raise ValueError("sigma must be finite and positive")
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr, encoder=encoder, projector=projector,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr, encoder=encoder, projector=projector,
             head=head, representation_size=representation_size, feature_extractor=feature_extractor,
             window_size=window_size, optimizer=optimizer, seed=seed, device=device, bins=bins)
         self._options.update(likelihood_weight=likelihood_weight, sigma=sigma)

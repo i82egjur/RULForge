@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>inception_time &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="multiview_cnn" href="multiview_cnn.html" />
-    <link rel="prev" title="PooledConv" href="PooledConv.html" />
+    <link rel="prev" title="TemporalConvEncoder" href="TemporalConvEncoder.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -240,6 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -256,6 +258,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -312,6 +317,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -328,6 +335,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -406,9 +416,11 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">inception_time</a><ul>
+<li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
+<li><a class="reference internal" href="#used-by">Used by</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.convolutional.inception_time.inception_module.inception_time"><code class="docutils literal notranslate"><span class="pre">inception_time()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.inception_time"><code class="docutils literal notranslate"><span class="pre">inception_time()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -424,8 +436,32 @@
 
     <section id="inception-time">
 <span id="api-inception-time"></span><h1 id="lumina-search-inception-time">inception_time<a class="headerlink" href="#inception-time" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.encoders.convolutional.inception_time.inception_module</span> <span class="pre">import</span> <span class="pre">inception_time</span></code></p>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components</span> <span class="pre">import</span> <span class="pre">inception_time</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/89ef2447de7c208ac311e810aecbe890/inception_module.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
+<section id="computation-and-interfaces">
+<h2 id="lumina-search-computation-and-interfaces">Computation and interfaces<a class="headerlink" href="#computation-and-interfaces" title="Link to this heading">¶</a></h2>
+<p>Parallel temporal convolutions use progressively shorter kernels, and a
+max-pooling branch uses a pointwise projection. Optional residual blocks
+join groups of three modules. Global temporal averaging produces one
+vector per window of any supported time length. See
+<a class="reference external" href="https://doi.org/10.1007/s10618-020-00710-y">Ismail Fawaz et al. (2020)</a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">inception_time</span>
+
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">inception_time</span><span class="p">(</span>
+    <span class="n">input_dim</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">nb_filters</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">use_residual</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">use_bottleneck</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">bottleneck_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">inception_number</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">encoder</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">encoder</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="used-by">
+<h2 id="lumina-search-used-by">Used by<a class="headerlink" href="#used-by" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../../../models/direct_regression/deterministic/DirectRegression.html"><span class="doc">DirectRegression</span></a> (inception_time).</p>
+</section>
 <section id="configuration">
 <h2 id="lumina-search-configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -435,13 +471,14 @@
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py function">
-<dt class="sig sig-object py" id="rulforge.components.generic.encoders.convolutional.inception_time.inception_module.inception_time">
-<span class="sig-prename descclassname"><span class="pre">rulforge.components.generic.encoders.convolutional.inception_time.inception_module.</span></span><span class="sig-name descname"><span class="pre">inception_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_shape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nb_filters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_residual</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_bottleneck</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottleneck_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inception_number</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoders.convolutional.inception_time.inception_module.inception_time" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.inception_time">
+<span class="sig-prename descclassname"><span class="pre">rulforge.components.</span></span><span class="sig-name descname"><span class="pre">inception_time</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nb_filters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_residual</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_bottleneck</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottleneck_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inception_number</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.inception_time" title="Link to this definition">¶</a></dt>
 <dd><p>Encode a time-major window with temporal inception and global averaging.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>input_shape</strong> (<em>tuple</em><em> of </em><em>int</em>) – Effective (time, channels) shape.</p></li>
+<li><p><strong>input_dim</strong> (<em>int</em>) – Input channel count in (batch, time, channels).
+The temporal dimension may vary.</p></li>
 <li><p><strong>nb_filters</strong> (<em>int</em>) – Width of each temporal and pooled branch.</p></li>
 <li><p><strong>use_residual</strong> (<em>bool</em>) – Enable periodic projected shortcuts and pointwise channel reduction.</p></li>
 <li><p><strong>use_bottleneck</strong> (<em>bool</em>) – Enable periodic projected shortcuts and pointwise channel reduction.</p></li>
@@ -451,7 +488,15 @@
 <li><p><strong>bottleneck_size</strong> (<em>int</em>) – Width of the pointwise channel reduction.</p></li>
 </ul>
 </dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Encoder returning (B, D) embeddings after global temporal averaging.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>torch.nn.Module</p>
+</dd>
 </dl>
+<p class="rubric">References</p>
+<p>Ismail Fawaz et al. (2020). <a class="reference external" href="https://doi.org/10.1007/s10618-020-00710-y">https://doi.org/10.1007/s10618-020-00710-y</a></p>
 </dd></dl>
 
 </section>
@@ -471,10 +516,10 @@
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="PooledConv.html"
+                <a href="TemporalConvEncoder.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> PooledConv</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> TemporalConvEncoder</span>
                 </a>
             
             
@@ -510,9 +555,11 @@
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">inception_time</a><ul>
+<li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
+<li><a class="reference internal" href="#used-by">Used by</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.convolutional.inception_time.inception_module.inception_time"><code class="docutils literal notranslate"><span class="pre">inception_time()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.inception_time"><code class="docutils literal notranslate"><span class="pre">inception_time()</span></code></a></li>
 </ul>
 </li>
 </ul>

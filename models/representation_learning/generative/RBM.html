@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>RBM &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -241,6 +241,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Models</a><ul class="current">
@@ -257,6 +259,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -313,6 +318,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Models</a><ul class="current">
@@ -329,6 +336,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -435,6 +445,7 @@
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.RBM"><code class="docutils literal notranslate"><span class="pre">RBM</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.RBM.evaluate"><code class="docutils literal notranslate"><span class="pre">RBM.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.RBM.fit"><code class="docutils literal notranslate"><span class="pre">RBM.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.RBM.history"><code class="docutils literal notranslate"><span class="pre">RBM.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.RBM.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">RBM.<wbr>load_checkpoint()</span></code></a></li>
@@ -500,7 +511,7 @@
 <section id="example-b-replace-one-component">
 <h3 id="lumina-search-example-b-replace-one-component">Example B. Replace one component<a class="headerlink" href="#example-b-replace-one-component" title="Link to this heading">¶</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">RBM</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.regressors.deterministic.mlp.mlp</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPHead</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPHead</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">RBM</span><span class="p">(</span><span class="n">regressor</span><span class="o">=</span><span class="n">MLPHead</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="p">(</span><span class="mi">12</span><span class="p">,),</span> <span class="n">squeeze</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 </pre></div>
@@ -534,8 +545,8 @@
 <section id="available-components">
 <h2 id="lumina-search-available-components">Available Components<a class="headerlink" href="#available-components" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Default.</strong> <a class="reference internal" href="RBM/ConvolutionalRBM.html#api-convolutionalrbm"><span class="std std-ref">ConvolutionalRBM</span></a> (<code class="docutils literal notranslate"><span class="pre">convolutional_rbm</span></code>) learns filters
-for the convolutional <a class="reference internal" href="../../../components/encoders/convolutional/Encoder.html#api-encoder"><span class="std std-ref">Encoder</span></a> in the supervised CNN with
+<li><p><strong>Default.</strong> <a class="reference internal" href="../../../components/encoders/energy_based/ConvolutionalRBM.html#api-convolutionalrbm"><span class="std std-ref">ConvolutionalRBM</span></a> (<code class="docutils literal notranslate"><span class="pre">convolutional_rbm</span></code>) learns filters
+for the convolutional <a class="reference internal" href="../../../components/encoders/convolutional/TemporalConvEncoder.html#api-temporalconvencoder"><span class="std std-ref">TemporalConvEncoder</span></a> in the supervised CNN with
 <a class="reference internal" href="../../../components/regressors/deterministic/MLPHead.html#api-mlphead"><span class="std std-ref">MLPHead</span></a> (<code class="docutils literal notranslate"><span class="pre">convolutional_mlp</span></code>).</p></li>
 <li><p><strong>Custom components.</strong> The encoder must expose compatible convolution
 weights for filter transfer. The <a class="reference internal" href="../../../components/projectors/ProjectorPipeline.html#api-projectorpipeline"><span class="std std-ref">projector pipeline</span></a>
@@ -544,7 +555,7 @@ is exposed for the RBM’s internal reconstruction.</p></li>
 <li><p><strong>Mandatory objective and fine-tuning.</strong> <a class="reference internal" href="RBM/rbm_contrastive_divergence.html#api-rbm-contrastive-divergence"><span class="std std-ref">rbm_contrastive_divergence</span></a>
 pretrains the filters before supervised squared-error fitting. A custom
 callable <code class="docutils literal notranslate"><span class="pre">fine_tuning</span></code> can select downstream parameters. See
-<a class="reference internal" href="../fine_tuning/ParameterSelection.html#api-parameterselection"><span class="std std-ref">ParameterSelection</span></a>.</p></li>
+<a class="reference internal" href="../../../components/training/ParameterSelection.html#api-parameterselection"><span class="std std-ref">ParameterSelection</span></a>.</p></li>
 </ul>
 </section>
 <section id="references">
@@ -564,7 +575,7 @@ callable <code class="docutils literal notranslate"><span class="pre">fine_tunin
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="../../../components/encoders/convolutional/Encoder.html"><span class="doc">Encoder</span></a></p></td>
+<td><p><a class="reference internal" href="../../../components/encoders/energy_based/ConvolutionalRBM.html"><span class="doc">ConvolutionalRBM</span></a>, <a class="reference internal" href="../../../components/encoders/convolutional/TemporalConvEncoder.html"><span class="doc">TemporalConvEncoder</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Projectors</p></td>
 <td><p><a class="reference internal" href="../../../components/projectors/ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a></p></td>
@@ -576,7 +587,7 @@ callable <code class="docutils literal notranslate"><span class="pre">fine_tunin
 <td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">SquaredErrorLoss</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>Training Strategies</p></td>
-<td><p><a class="reference internal" href="../fine_tuning/ParameterSelection.html"><span class="doc">ParameterSelection</span></a></p></td>
+<td><p><a class="reference internal" href="../../../components/training/ParameterSelection.html"><span class="doc">ParameterSelection</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -590,10 +601,7 @@ callable <code class="docutils literal notranslate"><span class="pre">fine_tunin
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="RBM/ConvolutionalRBM.html"><span class="doc">ConvolutionalRBM</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Losses</p></td>
+<tr class="row-even"><td><p>Losses</p></td>
 <td><p><a class="reference internal" href="RBM/rbm_contrastive_divergence.html"><span class="doc">rbm_contrastive_divergence</span></a></p></td>
 </tr>
 </tbody>
@@ -604,11 +612,33 @@ callable <code class="docutils literal notranslate"><span class="pre">fine_tunin
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="rulforge.methods.RBM">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">RBM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluation_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">latent_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">early_stopping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrain_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrain_lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrain_weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_grad_norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_patience</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_min_lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fine_tuning</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.RBM" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">RBM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluation_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">latent_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">early_stopping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrain_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrain_lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrain_weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_grad_norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_patience</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_min_lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fine_tuning</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.RBM" title="Link to this definition">¶</a></dt>
 <dd><p>Pretrain a convolutional RBM and transfer its filters to a supervised CNN.</p>
 <dl class="py method">
+<dt class="sig sig-object py" id="rulforge.methods.RBM.evaluate">
+<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.RBM.evaluate" title="Link to this definition">¶</a></dt>
+<dd><p>Score observed RUL against predictions on supplied windows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Evaluation inputs with fitted window geometry.</p></li>
+<li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Observed RUL in original dataset units.</p></li>
+<li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Score each trajectory’s final window.</p></li>
+<li><p><strong>metrics</strong> (<em>sequence</em><em> of </em><em>str</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Metric identifiers. None uses the evaluator defaults.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Evaluation report with values and applicability status.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.RBM.fit">
-<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlabelled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.RBM.fit" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlabelled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.RBM.fit" title="Link to this definition">¶</a></dt>
 <dd><p>Fit using aligned windows and remaining-life observations.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -620,12 +650,9 @@ boundaries and chronological order. With SensorPartitions, supply
 all split information through that object.</p></li>
 <li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed RUL at window endpoints or at raw sensor rows.
 See the model’s input contract for step-wise targets and censoring.</p></li>
-<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
-observations for the validation score. Supplying test data enables
-prediction without passing X again.</p></li>
-<li><p><strong>test_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
-observations for the validation score. Supplying test data enables
-prediction without passing X again.</p></li>
+<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pair. Without it, validation scoring, early
+stopping, best-weight selection and validation-driven scheduling
+are disabled.</p></li>
 <li><p><strong>unlabelled</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Additional ordered sensor histories for models with an input-only
 training stream.</p></li>
 <li><p><strong>censored</strong> (<em>sequence</em><em> of </em><em>array-like</em><em>, </em><em>optional</em>) – Boolean masks, one per training trajectory, aligned to prepared
@@ -674,22 +701,19 @@ for restoring before fit. Older checkpoints need an initialized trainer.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.RBM.predict">
-<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.RBM.predict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.RBM.predict" title="Link to this definition">¶</a></dt>
 <dd><p>Return forecasts in the original RUL units.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Model inputs with the same window and channel geometry as fit.
-Omit X to predict on an explicitly stored test split.</p></li>
-<li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed targets used for evaluation, not prediction.</p></li>
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Model inputs with the same window and channel geometry as fit.</p></li>
 <li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Select the final window of each trajectory. A trajectory matching
 estimator can still use the earlier windows to form its prediction.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Point or distributional outputs, plus representations and
-auxiliary forecasts where the model provides them. Supplying y
-includes aligned observations as y_true.</p>
+auxiliary forecasts where the model provides them.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>dict</p>
@@ -790,6 +814,7 @@ includes aligned observations as y_true.</p>
 </li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.RBM"><code class="docutils literal notranslate"><span class="pre">RBM</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.methods.RBM.evaluate"><code class="docutils literal notranslate"><span class="pre">RBM.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.RBM.fit"><code class="docutils literal notranslate"><span class="pre">RBM.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.RBM.history"><code class="docutils literal notranslate"><span class="pre">RBM.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.RBM.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">RBM.<wbr>load_checkpoint()</span></code></a></li>

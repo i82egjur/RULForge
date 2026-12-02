@@ -37,7 +37,7 @@ The default expects 50 steps and uses a 14-sensor prior. Supply an aligned prior
 Configuration
 -------------
 
-Select with ``DirectRegression(model='STFA')``.
+Select with ``DirectRegression(model='stfa')``.
 
 
 API

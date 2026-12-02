@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>GatedTransformerEncoder &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -21,8 +21,8 @@
     <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Encoder" href="../convolutional/Encoder.html" />
-    <link rel="prev" title="BaseEncoder" href="../BaseEncoder.html" />
+    <link rel="next" title="SimilarityEncoder" href="SimilarityEncoder.html" />
+    <link rel="prev" title="Encoders" href="../index.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -240,6 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -256,6 +258,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -312,6 +317,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -328,6 +335,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -409,13 +419,14 @@
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
+<li><a class="reference internal" href="#used-by">Used by</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.encode_features"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>encode_features()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>forward()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward_encoder"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>forward_encoder()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.initialize_weights"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>initialize_weights()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GatedTransformerEncoder"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.GatedTransformerEncoder.encode_features"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>encode_features()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GatedTransformerEncoder.forward"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>forward()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GatedTransformerEncoder.forward_encoder"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>forward_encoder()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GatedTransformerEncoder.initialize_weights"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>initialize_weights()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -433,7 +444,7 @@
 
     <section id="gatedtransformerencoder">
 <span id="api-gatedtransformerencoder"></span><h1 id="lumina-search-gatedtransformerencoder">GatedTransformerEncoder<a class="headerlink" href="#gatedtransformerencoder" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.encoders.attention.transformer.gated</span> <span class="pre">import</span> <span class="pre">GatedTransformerEncoder</span></code></p>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components</span> <span class="pre">import</span> <span class="pre">GatedTransformerEncoder</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/1a0268cbaa0b0d281f9cb47d193cde37/gated.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="computation-and-interfaces">
 <h2 id="lumina-search-computation-and-interfaces">Computation and interfaces<a class="headerlink" href="#computation-and-interfaces" title="Link to this heading">¶</a></h2>
@@ -442,13 +453,13 @@
 <section id="examples">
 <h2 id="lumina-search-examples">Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.encoders.attention.transformer.gated</span><span class="w"> </span><span class="kn">import</span> <span class="n">GatedTransformerEncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">GatedTransformerEncoder</span>
 
 <span class="n">windows</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">encoder</span> <span class="o">=</span> <span class="n">GatedTransformerEncoder</span><span class="p">(</span>
-    <span class="n">seq_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
-    <span class="n">in_chans</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
-    <span class="n">embed_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">window_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">input_dim</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">embedding_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
     <span class="n">depth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">num_heads</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
     <span class="n">head_output</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
@@ -462,7 +473,10 @@
 <section id="see-also">
 <h2 id="lumina-search-see-also">See also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
 <p>See <a class="reference internal" href="../../../models/direct_regression/deterministic/DirectRegression.html"><span class="doc">Component injection</span></a> for input and consumer compatibility.</p>
-<p>Used by <a class="reference internal" href="../../../models/direct_regression/available_architectures/transformer/GCUTransformer.html"><span class="doc">Gated Transformer regression</span></a>.</p>
+</section>
+<section id="used-by">
+<h2 id="lumina-search-used-by">Used by<a class="headerlink" href="#used-by" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../../../models/direct_regression/deterministic/DirectRegression.html"><span class="doc">DirectRegression</span></a> (transformer).</p>
 </section>
 <section id="configuration">
 <h2 id="lumina-search-configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
@@ -473,23 +487,23 @@
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
-<dt class="sig sig-object py" id="rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.generic.encoders.attention.transformer.gated.</span></span><span class="sig-name descname"><span class="pre">GatedTransformerEncoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seq_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_chans</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">14</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">embed_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_heads</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head_hidden</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head_output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_positions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1024</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gating_kernel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.GatedTransformerEncoder">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.</span></span><span class="sig-name descname"><span class="pre">GatedTransformerEncoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">embedding_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_heads</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head_hidden</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head_output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_positions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1024</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gating_kernel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GatedTransformerEncoder" title="Link to this definition">¶</a></dt>
 <dd><p>Encode sensor sequences using convolutional gating and temporal
 self-attention.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>seq_size</strong> (<em>int</em>) – Number of time steps expected per sequence. Default is <code class="docutils literal notranslate"><span class="pre">50</span></code>.</p></li>
-<li><p><strong>in_chans</strong> (<em>int</em>) – Number of input channels. Default is <code class="docutils literal notranslate"><span class="pre">14</span></code>.</p></li>
-<li><p><strong>embed_dim</strong> (<em>int</em>) – Width of the embedding. Default is <code class="docutils literal notranslate"><span class="pre">128</span></code>.</p></li>
+<li><p><strong>window_size</strong> (<em>int</em>) – Number of time steps expected per sequence.</p></li>
+<li><p><strong>input_dim</strong> (<em>int</em>) – Number of input channels.</p></li>
+<li><p><strong>embedding_dim</strong> (<em>int</em>) – Width of the embedding. Default is <code class="docutils literal notranslate"><span class="pre">128</span></code>.</p></li>
 <li><p><strong>depth</strong> (<em>int</em>) – Number of stacked layers or blocks. Default is <code class="docutils literal notranslate"><span class="pre">2</span></code>.</p></li>
 <li><p><strong>num_heads</strong> (<em>int</em>) – Positive number of attention heads. Equal-width head splits require
 divisible embedding widths. Default is <code class="docutils literal notranslate"><span class="pre">4</span></code>.</p></li>
 <li><p><strong>feature_extractor</strong> (<em>torch.nn.Module</em><em> or </em><em>None</em>) – Optional transform from raw floating windows (batch, time, channels) to
 feature windows (batch, patches, feature_channels). Default is
 <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
-<li><p><strong>head_hidden</strong> (<em>int</em><em> or </em><em>None</em>) – Width of the corresponding hidden layer. Default is <code class="docutils literal notranslate"><span class="pre">50</span></code>.</p></li>
+<li><p><strong>head_hidden</strong> (<em>int</em><em> or </em><em>None</em>) – Width of the final readout’s hidden layer. Default is <code class="docutils literal notranslate"><span class="pre">50</span></code>.</p></li>
 <li><p><strong>head_output</strong> (<em>int</em>) – Width of the final embedding before the RUL readout. Default is <code class="docutils literal notranslate"><span class="pre">10</span></code>.</p></li>
 <li><p><strong>dropout</strong> (<em>float</em>) – Drop probability in [0, 1] for the corresponding layer during training.
 Default is <code class="docutils literal notranslate"><span class="pre">0.1</span></code>.</p></li>
@@ -501,14 +515,14 @@ Default is <code class="docutils literal notranslate"><span class="pre">0.1</spa
 </dd>
 </dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.encode_features">
-<span class="sig-name descname"><span class="pre">encode_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seq</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.encode_features" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.GatedTransformerEncoder.encode_features">
+<span class="sig-name descname"><span class="pre">encode_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seq</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GatedTransformerEncoder.encode_features" title="Link to this definition">¶</a></dt>
 <dd><p>Return the full Transformer sequence before the output projections.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward">
-<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seq</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.GatedTransformerEncoder.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seq</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GatedTransformerEncoder.forward" title="Link to this definition">¶</a></dt>
 <dd><p>Return the gated sensor-window embedding.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -525,8 +539,8 @@ normalized if configured.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward_encoder">
-<span class="sig-name descname"><span class="pre">forward_encoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward_encoder" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.GatedTransformerEncoder.forward_encoder">
+<span class="sig-name descname"><span class="pre">forward_encoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GatedTransformerEncoder.forward_encoder" title="Link to this definition">¶</a></dt>
 <dd><p>Apply positional encoding and transformer blocks to gated embeddings.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -542,8 +556,8 @@ normalized if configured.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.initialize_weights">
-<span class="sig-name descname"><span class="pre">initialize_weights</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.initialize_weights" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.GatedTransformerEncoder.initialize_weights">
+<span class="sig-name descname"><span class="pre">initialize_weights</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GatedTransformerEncoder.initialize_weights" title="Link to this definition">¶</a></dt>
 <dd><p>Initialize the network weights.</p>
 </dd></dl>
 
@@ -566,17 +580,17 @@ normalized if configured.</p>
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="../BaseEncoder.html"
+                <a href="../index.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> BaseEncoder</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> Encoders</span>
                 </a>
             
             
-                <a href="../convolutional/Encoder.html"
+                <a href="SimilarityEncoder.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Encoder <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">SimilarityEncoder <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -608,13 +622,14 @@ normalized if configured.</p>
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
+<li><a class="reference internal" href="#used-by">Used by</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.encode_features"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>encode_features()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>forward()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward_encoder"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>forward_encoder()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.initialize_weights"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>initialize_weights()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GatedTransformerEncoder"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.GatedTransformerEncoder.encode_features"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>encode_features()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GatedTransformerEncoder.forward"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>forward()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GatedTransformerEncoder.forward_encoder"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>forward_encoder()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GatedTransformerEncoder.initialize_weights"><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder.<wbr>initialize_weights()</span></code></a></li>
 </ul>
 </li>
 </ul>

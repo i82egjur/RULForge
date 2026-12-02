@@ -3,7 +3,7 @@
 Losses
 ======
 
-Generic Losses
+Losses by role
 --------------
 
 Probabilistic
@@ -70,19 +70,6 @@ Regularization
      - KL terms for variational latents, sampled embeddings and weight posteriors.
      - :doc:`API </components/losses/regularization/GaussianKL>`
 
-Interfaces
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``BaseLoss``
-     - Evaluate an objective on the inputs required by its loss group.
-     - :doc:`API </components/losses/BaseLoss>`
-
 Method-specific Losses
 ----------------------
 
@@ -118,10 +105,10 @@ Survival
      - Description
      - Documentation
    * - ``CoxLikelihood``
-     - CoxLikelihood component.
+     - Cox partial likelihoods with shared risk sets and time-dependent variants.
      - :doc:`API </models/survival/CoxPH/CoxLikelihood>`
    * - ``DiscreteLikelihood``
-     - DiscreteLikelihood component.
+     - Likelihood and ranking operations for discretized event-time distributions.
      - :doc:`API </models/survival/specific_components/DiscreteLikelihood>`
    * - ``WeibullLikelihood``
      - Right-censored event-time objectives, in native PyTorch.
@@ -193,7 +180,6 @@ Generative
 .. toctree::
    :hidden:
 
-   /components/losses/BaseLoss
    /components/losses/probabilistic/CRPSLoss
    /components/losses/probabilistic/NLLLoss
    /components/losses/reconstruction/BCEWithLogitsLoss

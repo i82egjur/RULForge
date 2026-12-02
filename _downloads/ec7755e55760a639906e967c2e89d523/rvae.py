@@ -9,6 +9,7 @@ from rulforge.methods._fitting import _FittableModel
 from rulforge.components.representation_learning.generative.recurrent.recurrent_network import (
     RecurrentVAE,
 )
+from rulforge.configs.model_configuration import _recurrent_gaussian_options
 from ._recurrent_plan import recurrent_plan
 
 
@@ -29,13 +30,13 @@ class RVAE(_FittableModel):
                  attention_size=None, encoder_dropout=None, num_layers_lstm=None, num_hidden_lstm=None,
                  decoder_dropout=None, hidden_dims=None, exponential_smoothing=None,
                  smoothing_span=None, draws=None, scheduler_factor=None, scheduler_patience=None,
-                 scheduler_min_lr=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, encoder="original", projector="original",
                  regressor="original", decoder="original"):
         if decoder is None:
             raise ValueError("RVAE requires a sensor decoder for joint reconstruction")
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             regressor=regressor, decoder=decoder,
@@ -88,10 +89,9 @@ class RVAE(_FittableModel):
         target_length, target_channels = (feature_extractor.output_shape(seq_len, channels)
                                           if feature_extractor is not None else (seq_len, channels))
         encoder = build_encoder(selections["encoder"],
-                                input_dim=target_channels if supplied else channels,
-                                seq_len=target_length if supplied else seq_len,
+                                window_shape=(target_length, target_channels) if supplied else (seq_len, channels),
                                 feature_extractor=None if supplied else feature_extractor,
-                                defaults=("probabilistic_lstm", arch["encoder"]))
+                                defaults=("probabilistic_lstm", _recurrent_gaussian_options(arch["encoder"])))
         encoder = _with_gaussian_readout(encoder, selections.get("projector", "original"),
                                          "normal", arch["encoder"]["num_hidden2_lstm"])
         decoder = build_decoder(selections["decoder"], input_kind="vector", latent_dim=encoder.output_size,

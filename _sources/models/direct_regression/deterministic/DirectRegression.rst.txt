@@ -33,7 +33,7 @@ Generic Components
    * - Losses
      - :doc:`MAELoss </components/losses/regression/MAELoss>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
    * - Training Strategies
-     - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`, :doc:`Joint </models/representation_learning/fine_tuning/Joint>`, :doc:`Standard </components/training/Standard>`
+     - :doc:`Frozen </components/training/Frozen>`, :doc:`Joint </components/training/Joint>`, :doc:`Standard </components/training/Standard>`
 
 .. _direct-regression-architectures:
 
@@ -54,18 +54,18 @@ Convolutional
      - Registered identifier
      - Description
      - Documentation
+   * - ``CNN``
+     - ``cnn``
+     - Learns a fixed-width convolutional representation for scalar RUL regression.
+     - :doc:`Architecture </models/direct_regression/available_architectures/convolutional/CNN>`
    * - ``InceptionTime``
-     - ``InceptionTime``
+     - ``inception_time``
      - Adapts InceptionTime's time-series feature extractor to RUL regression by replacing classification with a nonnegative scalar readout.
      - :doc:`Architecture </models/direct_regression/available_architectures/convolutional/InceptionTime>`
    * - ``MVCNN``
-     - ``MVCNN``
+     - ``mvcnn``
      - Extracts convolutional views over different temporal widths and combines them before scalar RUL regression.
      - :doc:`Architecture </models/direct_regression/available_architectures/convolutional/MVCNN>`
-   * - ``CNN``
-     - ``vae``
-     - Learns a fixed-width convolutional representation for scalar RUL regression.
-     - :doc:`Architecture </models/direct_regression/available_architectures/convolutional/CNN>`
 
 Recurrent
 ~~~~~~~~~
@@ -82,7 +82,7 @@ Recurrent
      - Learns sensor relevance before recurrence and then attends to the resulting sequence using decoder state.
      - :doc:`Architecture </models/direct_regression/available_architectures/recurrent/AttentionLSTM>`
    * - ``CNLSTM``
-     - ``CNLSTM``
+     - ``cnlstm``
      - Combines short-range temporal convolutions with recurrent layers over a projected sequence.
      - :doc:`Architecture </models/direct_regression/available_architectures/recurrent/CNLSTM>`
    * - ``LSTM``
@@ -116,51 +116,51 @@ Graph
      - Description
      - Documentation
    * - ``ASTGCNN``
-     - ``ASTGCNN``
+     - ``astgcnn``
      - Learns a graph from gated sensor traces for each window.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/ASTGCNN>`
    * - ``DVGTformer``
-     - ``DVGTformer``
+     - ``dvgtformer``
      - Uses two correlation views of the same window to model both changes through time and associations between sensors.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/DVGTformer>`
    * - ``FCSTGNN``
-     - ``FC_STGNN``
+     - ``fc_stgnn``
      - Represents sensor–patch pairs as nodes in moving spatial-temporal graphs.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/FCSTGNN>`
    * - ``GRUCM``
-     - ``GRU_CM``
+     - ``gru_cm``
      - Models unordered sensor-node interactions separately at each time step, then uses a recurrent layer to learn temporal changes in the pooled signal.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/GRUCM>`
    * - ``HAGCN``
-     - ``HAGCN``
+     - ``hagcn``
      - Learns coarser graph summaries at successive pooling levels.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/HAGCN>`
    * - ``HierCorrPool``
-     - ``HierCorrPool``
+     - ``hier_corr_pool``
      - Builds a sensor graph after temporal preprocessing, then reduces correlated node representations before scalar RUL regression.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/HierCorrPool>`
    * - ``LOGO``
-     - ``LOGO``
+     - ``logo``
      - Combines whole-window and patch-level sensor relationships.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/LOGO>`
    * - ``RGCNU``
-     - ``RGCNU``
+     - ``rgcnu``
      - Models sensor interactions and temporal dynamics before fusing features with the raw window.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/RGCNU>`
    * - ``STConv``
-     - ``ST_Conv``
+     - ``st_conv``
      - Uses graph and causal temporal branches to encode spatial and temporal structure.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/STConv>`
    * - ``STAGNN``
-     - ``STAGNN``
+     - ``stagnn``
      - Combines thresholded sensor relationships with graph attention and temporal processing.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/STAGNN>`
    * - ``STFA``
-     - ``STFA``
+     - ``stfa``
      - Applies graph attention inside each sensor patch and combines patch features with an attention summary before recurrent readout.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/STFA>`
    * - ``STGNN``
-     - ``STGNN``
+     - ``stgnn``
      - Builds a separate graph per patch and follows each sensor through the resulting sequence of graph features.
      - :doc:`Architecture </models/direct_regression/available_architectures/graph/STGNN>`
 
@@ -168,7 +168,7 @@ API
 ---
 
 .. autoclass:: rulforge.methods.DirectRegression
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:
 
 .. toctree::

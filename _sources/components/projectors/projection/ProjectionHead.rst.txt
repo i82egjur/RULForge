@@ -5,7 +5,7 @@
 ProjectionHead
 ==============
 
-Public import: ``from rulforge.components.generic.layers import ProjectionHead``
+Public import: ``from rulforge.components import ProjectionHead``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/projection_head.py>`
 
@@ -19,5 +19,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.layers.ProjectionHead
+.. autoclass:: rulforge.components.ProjectionHead
    :members: forward

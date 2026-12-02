@@ -1,6 +1,8 @@
 """Gaussian prediction using Flipout dense layers."""
 from torch.nn import functional as F
 
+from rulforge.components.distributions import softplus_scale
+
 from rulforge.components.direct_regression.variational.linear_flipout import LinearFlipout
 from rulforge.components.generic.regressors.base import BaseRegressor
 
@@ -53,7 +55,7 @@ class BayesianHead(BaseRegressor):
         x = F.relu(self.fc1(x, sample))
         x = F.relu(self.fc2(x, sample))
         output = self.fc_out(x, sample)
-        return output[:, 0:1], F.softplus(output[:, 1:2]) + self.min_std
+        return output[:, 0:1], softplus_scale(output[:, 1:2], self.min_std)
 
     def kl_loss(self):
         """Sum the Gaussian weight-posterior KL penalties.

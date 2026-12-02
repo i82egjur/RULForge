@@ -1,4 +1,4 @@
-from rulforge.components.representation_learning.fine_tuning.joint import Joint
+from rulforge.components.representation_learning.fine_tuning.parameter_selection import ParameterSelection
 
 
 class Frozen:
@@ -16,6 +16,4 @@ class Frozen:
     def __call__(self, model):
         encoder = model.encoder if self.encoder is None else self.encoder
         regressor = model.regressor if self.regressor is None else self.regressor
-        for parameter in encoder.parameters():
-            parameter.requires_grad_(False)
-        return Joint()(regressor)
+        return ParameterSelection((regressor,), frozen=(encoder,))(model)

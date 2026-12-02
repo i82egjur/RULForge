@@ -43,6 +43,8 @@ def interval_exposure(edges, duration):
 
 
 class DiscreteLikelihood:
+    """Likelihood and ranking operations for discretized event-time distributions."""
+
     @staticmethod
     def discrete_log_mass(output, kind):
         """Return log masses at right edges, followed by log tail mass."""

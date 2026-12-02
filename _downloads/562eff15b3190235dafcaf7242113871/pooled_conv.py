@@ -11,7 +11,7 @@ class PooledConv(BaseEncoder):
     ----------
     input_dim : int
         Width of each input feature vector.
-    embed_dim : int
+    embedding_dim : int
         Width of the embedding. Default is ``128``.
     kernel_size : int
         Width of the temporal kernel in samples at the layer input. Default is
@@ -24,15 +24,15 @@ class PooledConv(BaseEncoder):
 
     output_kind = 'vector'
     feature_kind = 'channel_first_sequence'
-    def __init__(self, input_dim, embed_dim=128, kernel_size=10, feature_extractor=None):
+    def __init__(self, input_dim, embedding_dim=128, kernel_size=10, feature_extractor=None):
         """See the class documentation for initialization parameters."""
         super().__init__()
         self.feature_extractor = feature_extractor
         if feature_extractor is not None:
             input_dim = feature_extractor.output_channels(input_dim)
-        self.feature_size = self.output_size = embed_dim
+        self.feature_size = self.output_size = embedding_dim
         self.ln = nn.LayerNorm(input_dim)
-        self.conv = nn.Conv1d(input_dim, embed_dim, kernel_size, padding=kernel_size // 2)
+        self.conv = nn.Conv1d(input_dim, embedding_dim, kernel_size, padding=kernel_size // 2)
         self.pool = TemporalAverage(bins=1)
         self.act = nn.Tanh()
 
@@ -47,7 +47,7 @@ class PooledConv(BaseEncoder):
         Returns
         -------
         torch.Tensor
-            Pooled embedding of shape (batch, embed_dim).
+            Pooled embedding of shape (batch, embedding_dim).
         """
         return self.pool(self.encode_features(x)).squeeze(-1)
 

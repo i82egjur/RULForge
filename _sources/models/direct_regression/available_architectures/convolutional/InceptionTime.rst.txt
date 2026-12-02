@@ -34,12 +34,12 @@ Generic Components
 Selection requirements
 ----------------------
 
-Fixed effective window shape and a vector-to-point head.
+Temporal convolution and global averaging feed a vector-to-point head.
 
 Configuration
 -------------
 
-Select with ``DirectRegression(model='InceptionTime')``.
+Select with ``DirectRegression(model='inception_time')``.
 
 
 API

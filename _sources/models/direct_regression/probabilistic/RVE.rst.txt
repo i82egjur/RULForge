@@ -25,7 +25,7 @@ Generic Components
    * - Component type
      - Documentation
    * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
+     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`MaskedVariationalLSTM </components/encoders/recurrent/MaskedVariationalLSTM>`
    * - Projectors
      - :doc:`GaussianProjection </components/projectors/projection/GaussianProjection>`
    * - Regressors
@@ -41,14 +41,12 @@ Method-specific Components
 
    * - Component type
      - Documentation
-   * - Encoders
-     - :doc:`MaskedVariationalLSTM </models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM>`
-   * - Layers
+   * - Contracts
      - :doc:`MaskedLSTMOutput </models/direct_regression/probabilistic/RVE/MaskedLSTMOutput>`
 
 API
 ---
 
 .. autoclass:: rulforge.methods.RVE
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

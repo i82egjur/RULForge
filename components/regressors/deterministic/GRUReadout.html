@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>GRUReadout &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="MLPHead" href="MLPHead.html" />
-    <link rel="prev" title="BaseRegressor" href="../BaseRegressor.html" />
+    <link rel="prev" title="Regressors" href="../index.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -240,6 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -256,6 +258,9 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -312,6 +317,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -328,6 +335,9 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -411,9 +421,9 @@
 <li><a class="reference internal" href="#see-also">See also</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.regressors.deterministic.gru.GRUReadout"><code class="docutils literal notranslate"><span class="pre">GRUReadout</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.regressors.deterministic.gru.GRUReadout.forward"><code class="docutils literal notranslate"><span class="pre">GRUReadout.<wbr>forward()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.regressors.deterministic.gru.GRUReadout.with_representation"><code class="docutils literal notranslate"><span class="pre">GRUReadout.<wbr>with_representation()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GRUReadout"><code class="docutils literal notranslate"><span class="pre">GRUReadout</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.GRUReadout.forward"><code class="docutils literal notranslate"><span class="pre">GRUReadout.<wbr>forward()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GRUReadout.with_representation"><code class="docutils literal notranslate"><span class="pre">GRUReadout.<wbr>with_representation()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -431,7 +441,7 @@
 
     <section id="grureadout">
 <span id="api-grureadout"></span><h1 id="lumina-search-grureadout">GRUReadout<a class="headerlink" href="#grureadout" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.regressors.deterministic.gru</span> <span class="pre">import</span> <span class="pre">GRUReadout</span></code></p>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components</span> <span class="pre">import</span> <span class="pre">GRUReadout</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/0b96ffb44fbafcf1d47c61152ef80f92/gru.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="computation-and-interfaces">
 <h2 id="lumina-search-computation-and-interfaces">Computation and interfaces<a class="headerlink" href="#computation-and-interfaces" title="Link to this heading">¶</a></h2>
@@ -441,7 +451,7 @@
 <section id="examples">
 <h2 id="lumina-search-examples">Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.regressors.deterministic.gru</span><span class="w"> </span><span class="kn">import</span> <span class="n">GRUReadout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">GRUReadout</span>
 
 <span class="n">component</span> <span class="o">=</span> <span class="n">GRUReadout</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
@@ -463,8 +473,8 @@
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
-<dt class="sig sig-object py" id="rulforge.components.generic.regressors.deterministic.gru.GRUReadout">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.generic.regressors.deterministic.gru.</span></span><span class="sig-name descname"><span class="pre">GRUReadout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.regressors.deterministic.gru.GRUReadout" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.GRUReadout">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.</span></span><span class="sig-name descname"><span class="pre">GRUReadout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GRUReadout" title="Link to this definition">¶</a></dt>
 <dd><p>Read a point RUL and representation from the final GRU state.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -475,8 +485,8 @@
 </dd>
 </dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="rulforge.components.generic.regressors.deterministic.gru.GRUReadout.forward">
-<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.regressors.deterministic.gru.GRUReadout.forward" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.GRUReadout.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GRUReadout.forward" title="Link to this definition">¶</a></dt>
 <dd><p>Predict RUL from the final GRU state.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -492,8 +502,8 @@
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="rulforge.components.generic.regressors.deterministic.gru.GRUReadout.with_representation">
-<span class="sig-name descname"><span class="pre">with_representation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.regressors.deterministic.gru.GRUReadout.with_representation" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.GRUReadout.with_representation">
+<span class="sig-name descname"><span class="pre">with_representation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sequence</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GRUReadout.with_representation" title="Link to this definition">¶</a></dt>
 <dd><p>Return point RUL and the final GRU state.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -527,10 +537,10 @@
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="../BaseRegressor.html"
+                <a href="../index.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> BaseRegressor</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> Regressors</span>
                 </a>
             
             
@@ -571,9 +581,9 @@
 <li><a class="reference internal" href="#see-also">See also</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.regressors.deterministic.gru.GRUReadout"><code class="docutils literal notranslate"><span class="pre">GRUReadout</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.regressors.deterministic.gru.GRUReadout.forward"><code class="docutils literal notranslate"><span class="pre">GRUReadout.<wbr>forward()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.regressors.deterministic.gru.GRUReadout.with_representation"><code class="docutils literal notranslate"><span class="pre">GRUReadout.<wbr>with_representation()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GRUReadout"><code class="docutils literal notranslate"><span class="pre">GRUReadout</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.GRUReadout.forward"><code class="docutils literal notranslate"><span class="pre">GRUReadout.<wbr>forward()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GRUReadout.with_representation"><code class="docutils literal notranslate"><span class="pre">GRUReadout.<wbr>with_representation()</span></code></a></li>
 </ul>
 </li>
 </ul>

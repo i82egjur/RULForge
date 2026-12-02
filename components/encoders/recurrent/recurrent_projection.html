@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>recurrent_projection &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -21,7 +21,7 @@
     <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="FlipoutLSTMEncoder" href="../../../models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder.html" />
+    <link rel="next" title="Projectors" href="../../projectors/index.html" />
     <link rel="prev" title="StackedLSTM" href="StackedLSTM.html" />
 
     
@@ -240,6 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -256,6 +258,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -312,6 +317,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -328,6 +335,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -406,9 +416,11 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">recurrent_projection</a><ul>
+<li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
+<li><a class="reference internal" href="#used-by">Used by</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.recurrent.projected.recurrent_projection"><code class="docutils literal notranslate"><span class="pre">recurrent_projection()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.recurrent_projection"><code class="docutils literal notranslate"><span class="pre">recurrent_projection()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -424,8 +436,31 @@
 
     <section id="recurrent-projection">
 <span id="api-recurrent-projection"></span><h1 id="lumina-search-recurrent-projection">recurrent_projection<a class="headerlink" href="#recurrent-projection" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.encoders.recurrent.projected</span> <span class="pre">import</span> <span class="pre">recurrent_projection</span></code></p>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components</span> <span class="pre">import</span> <span class="pre">recurrent_projection</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/f5ff1953f4dbf53fc62986a7efd65707/projected.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
+<section id="computation-and-interfaces">
+<h2 id="lumina-search-computation-and-interfaces">Computation and interfaces<a class="headerlink" href="#computation-and-interfaces" title="Link to this heading">¶</a></h2>
+<p>Each recurrent stage uses a single bias vector and Keras-style recurrent
+dropout. Training samples one mask per gate and example and holds it fixed
+across the sequence. Optional pooling and dense sequence projection require
+a fixed input window size. A recurrent-only configuration can process
+variable-length windows.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">recurrent_projection</span>
+
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">recurrent_projection</span><span class="p">(</span>
+    <span class="n">input_dim</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">recurrent_widths</span><span class="o">=</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="n">dense_widths</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+    <span class="n">dense_activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">,</span> <span class="n">recurrent_dropout</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">encoder</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="used-by">
+<h2 id="lumina-search-used-by">Used by<a class="headerlink" href="#used-by" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../../../models/direct_regression/deterministic/DirectRegression.html"><span class="doc">DirectRegression</span></a> (cnlstm).</p>
+</section>
 <section id="configuration">
 <h2 id="lumina-search-configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -435,14 +470,16 @@
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py function">
-<dt class="sig sig-object py" id="rulforge.components.generic.encoders.recurrent.projected.recurrent_projection">
-<span class="sig-prename descclassname"><span class="pre">rulforge.components.generic.encoders.recurrent.projected.</span></span><span class="sig-name descname"><span class="pre">recurrent_projection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_shape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recurrent_widths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dense_widths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dense_activation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recurrent_dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">projection_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convolution_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convolution_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pool_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoders.recurrent.projected.recurrent_projection" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.recurrent_projection">
+<span class="sig-prename descclassname"><span class="pre">rulforge.components.</span></span><span class="sig-name descname"><span class="pre">recurrent_projection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recurrent_widths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dense_widths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dense_activation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recurrent_dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projection_shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convolution_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">convolution_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pool_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.recurrent_projection" title="Link to this definition">¶</a></dt>
 <dd><p>Construct Keras-compatible LSTM stages and a Glorot dense projection.</p>
-<p>The input shape is (time, channels). Earlier recurrent stages return
+<p>The input has shape (batch, time, input_dim). Earlier recurrent stages return
 sequences and the last stage returns its final state. Recurrent dropout
 uses the Keras gate masks. Dense widths, activation and elementwise
 dropout determine the final vector.</p>
-<p>When projection_shape is supplied, transpose the input for convolution
+<p>window_size is required for convolutional sequence projection or for
+flattening directly into the dense readout when there are no recurrent
+stages. When projection_shape is supplied, transpose for convolution
 and pooling, flatten it in time-major order, and project it to a new
 (time, channels) sequence. The configured convolution stages use SAME
 padding, double the filter count per stage and pool with VALID geometry.
@@ -473,10 +510,10 @@ This path also applies dropout and flattening after the recurrent stack.</p>
                 </a>
             
             
-                <a href="../../../models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder.html"
+                <a href="../../projectors/index.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">FlipoutLSTMEncoder <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Projectors <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -505,9 +542,11 @@ This path also applies dropout and flattening after the recurrent stack.</p>
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">recurrent_projection</a><ul>
+<li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
+<li><a class="reference internal" href="#used-by">Used by</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.recurrent.projected.recurrent_projection"><code class="docutils literal notranslate"><span class="pre">recurrent_projection()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.recurrent_projection"><code class="docutils literal notranslate"><span class="pre">recurrent_projection()</span></code></a></li>
 </ul>
 </li>
 </ul>

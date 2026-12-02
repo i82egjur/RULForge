@@ -63,7 +63,7 @@ class Similarity(_FittableModel):
 
     def __init__(self, *, evaluation_batch_size=None, omega_1=None, omega_2=None, min_dim=None,
                  reduction_factor=None, max_heads=None, dropout=None, alpha=None, delta_T=None, lam=None,
-                 gamma=None, top_k=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 gamma=None, top_k=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, autoencoder=None,
                  encoder="original", projector="original", regressor="original", decoder="original"):
         if decoder is None:
@@ -79,7 +79,7 @@ class Similarity(_FittableModel):
             raise ValueError("Pass a factory to configure the estimator's feature extractor")
         self.autoencoder = autoencoder
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             regressor=regressor, decoder=decoder,

@@ -37,7 +37,7 @@ The temporal and flattened graph widths must match the effective window geometry
 Configuration
 -------------
 
-Select with ``DirectRegression(model='ASTGCNN')``.
+Select with ``DirectRegression(model='astgcnn')``.
 
 
 API

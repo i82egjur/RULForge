@@ -17,11 +17,11 @@ class USL(_FittableModel):
     def __init__(self, *, evaluation_batch_size=None, h1=None, h2=None, d1=None, d2=None, dropout=None,
                  pretrain_epochs=None, alpha_A=None, target_ratio=None, beta_huber=None,
                  pretrain_patience=None, early_stopping=None, regression_lr=None, alpha_E=None,
-                 max_grad_norm=None, ewc_clip=None, epochs=None, batch_size=None, lr=None, seed=0,
+                 max_grad_norm=None, ewc_clip=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0,
                  device=None, window_size=None, feature_extractor=None, encoder="original",
                  projector="original", regressor="original"):
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             regressor=regressor,

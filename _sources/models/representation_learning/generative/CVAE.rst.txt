@@ -24,6 +24,8 @@ Generic Components
 
    * - Component type
      - Documentation
+   * - Encoders
+     - :doc:`DenseVariationalEncoder </components/encoders/dense/DenseVariationalEncoder>`, :doc:`GRUEncoder </components/encoders/recurrent/GRUEncoder>`
    * - Projectors
      - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
    * - Regressors
@@ -33,22 +35,11 @@ Generic Components
    * - Losses
      - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`, :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
    * - Training Strategies
-     - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`, :doc:`Joint </models/representation_learning/fine_tuning/Joint>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`DenseVariationalEncoder </models/representation_learning/generative/CVAE/DenseVariationalEncoder>`
+     - :doc:`Frozen </components/training/Frozen>`, :doc:`Joint </components/training/Joint>`
 
 API
 ---
 
 .. autoclass:: rulforge.methods.CVAE
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

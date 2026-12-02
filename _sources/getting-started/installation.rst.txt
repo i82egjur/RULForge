@@ -5,13 +5,11 @@ Install from source
 -------------------
 
 From the root of the RULForge checkout, create and activate a virtual
-environment using an available Python interpreter. On Linux and macOS:
+environment with the dependencies and build tools already available. For example, from a compatible environment:
 
 .. code-block:: bash
 
-   python -m venv .venv
-   source .venv/bin/activate
-   python -m pip install .
+   python -m pip install --no-deps --no-build-isolation .
    python -c "from rulforge.methods import DirectRegression; print(DirectRegression.__name__)"
 
 Package requirements
@@ -28,10 +26,9 @@ that supports your hardware and drivers.
 Verified environment
 --------------------
 
-The current examples were verified on Linux with Python 3.13, PyTorch 2.15
-(CPU), NumPy 2.5.5, SciPy 1.18.1, and scikit-learn 1.9.1. The repository
-also records earlier validation with Python 3.7.12 and PyTorch 1.0.1.
-These are tested configurations. The declared Python range alone does not
-specify a compatible dependency combination for every platform.
+The sequential release regression suite ran on Linux with Python 3.7.12,
+PyTorch 1.0.1, NumPy 1.19.2, SciPy 1.6.2 and scikit-learn 1.0.2 on CPU.
+The build used setuptools 65.6.3 and wheel 0.38.4. GPU execution depends
+on a compatible driver and remains to be verified for this release.
 
 Continue to the :doc:`quickstart`.

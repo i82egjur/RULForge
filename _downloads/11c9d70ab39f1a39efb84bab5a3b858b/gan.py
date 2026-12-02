@@ -61,14 +61,14 @@ class SRGAN(_FittableModel):
                  lambda_st=None, lambda_matching=None, lambda_generated=None,
                  evidential_regularization=None, lambda_neighbor=None, grad_clip=None,
                  scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None,
-                 batch_size=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None,
+                 batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None,
                  encoder="original", projector="original", regressor="original", decoder="original"):
         if decoder is None and use_generator is True:
             raise ValueError("SRGAN use_generator=True requires a decoder")
         if decoder not in (None, "original") and use_generator is False:
             raise ValueError("SRGAN use_generator=False cannot use a custom decoder")
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector, decoder=decoder,
             overrides=dict(

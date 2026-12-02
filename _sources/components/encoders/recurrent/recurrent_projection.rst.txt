@@ -5,9 +5,16 @@
 recurrent_projection
 ====================
 
-Public import: ``from rulforge.components.generic.encoders.recurrent.projected import recurrent_projection``
+Public import: ``from rulforge.components import recurrent_projection``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/recurrent/projected.py>`
+
+.. include:: /_science/components/encoders/recurrent/recurrent_projection.rst
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (cnlstm).
 
 Configuration
 -------------
@@ -17,4 +24,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.generic.encoders.recurrent.projected.recurrent_projection
+.. autofunction:: rulforge.components.recurrent_projection

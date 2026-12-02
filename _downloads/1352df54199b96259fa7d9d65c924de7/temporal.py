@@ -4,7 +4,7 @@ import math
 import torch
 from torch import nn
 
-from rulforge.components.generic.layers.distributions import projected_diagonal_variance
+from rulforge.components.distributions import projected_diagonal_variance
 from rulforge.components.generic.losses.crps import gaussian_crps
 from rulforge.components.generic.losses.composite import add_weighted_terms
 from rulforge.components.generic.losses.base import BaseLoss
@@ -58,7 +58,7 @@ class TemporalDisplacementCRPSLoss(BaseLoss):
 
         .. math::
 
-            m_{ij}=a^\top(\mu_j-\mu_i),\quad v_{ij}=\Delta t\sum_d a_d^2\beta_{id}^2,\quad L=E[\operatorname{CRPS}(\mathcal N(m_{ij},v^*_{ij}),\Delta t)+\tfrac12\lambda v^*_{ij}].
+            m_{ij}=a^\top(\mu_j-\mu_i),\quad v_{ij}=\Delta t\sum_d a_d^2\beta_{id}^2,\quad L=E[\operatorname{CRPS}(\mathcal N(m_{ij},\text{variance}=v^*_{ij}),\Delta t)+\tfrac12\lambda v^*_{ij}].
         """
         if (mu.dim() != 2 or mu.shape != beta.shape or mu.size(1) != self.projection_a.numel()
                 or i.dim() != 1 or i.shape != j.shape or i.shape != delta_t.shape):

@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Similarity &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -240,6 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
@@ -256,6 +258,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -312,6 +317,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
@@ -328,6 +335,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -441,8 +451,14 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Regressors</p></td>
+<tr class="row-even"><td><p>Encoders</p></td>
+<td><p><a class="reference internal" href="../../components/encoders/attention_transformer/SimilarityEncoder.html"><span class="doc">SimilarityEncoder</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Regressors</p></td>
 <td><p><a class="reference internal" href="../../components/regressors/deterministic/linear.html"><span class="doc">linear</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Networks</p></td>
+<td><p><a class="reference internal" href="../../components/networks/LSTMAutoencoder.html"><span class="doc">LSTMAutoencoder</span></a>, <a class="reference internal" href="../../components/networks/SMSAE.html"><span class="doc">SMSAE</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -456,14 +472,8 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="Similarity/SimilarityEncoder.html"><span class="doc">SimilarityEncoder</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Decoders</p></td>
+<tr class="row-even"><td><p>Decoders</p></td>
 <td><p><a class="reference internal" href="Similarity/SimilarityDecoder.html"><span class="doc">SimilarityDecoder</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Layers</p></td>
-<td><p><a class="reference internal" href="Similarity/LSTMAutoencoder.html"><span class="doc">LSTMAutoencoder</span></a>, <a class="reference internal" href="Similarity/SMSAE.html"><span class="doc">SMSAE</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Losses</p></td>
 <td><p><a class="reference internal" href="Similarity/similarity_reconstruction.html"><span class="doc">similarity_reconstruction</span></a></p></td>

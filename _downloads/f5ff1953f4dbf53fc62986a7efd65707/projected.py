@@ -10,7 +10,7 @@ from rulforge.components.generic.projectors.flatten import Flatten
 from rulforge.components.generic.layers.lstm import CatalogLSTM
 from rulforge.components.generic.layers.same_conv_1d import SameConv1d
 from rulforge.components.generic.layers.temporal_channels import TemporalChannels
-from rulforge.components.generic.layers.window_shape import WindowShape
+from rulforge.components.generic.layers.window_shape import WindowChannels, WindowShape
 from rulforge.components.generic.layers.initialization import glorot
 from rulforge.components.generic.layers.dense_layers import dense_hidden_layers
 from rulforge.components.generic.projectors.sequence import SequenceProjection
@@ -25,24 +25,28 @@ class RecurrentProjection:
             input_width = width
 
     @staticmethod
-    def recurrent_projection(input_shape, recurrent_widths, dense_widths, dense_activation,
-                             recurrent_dropout=0., *, projection_shape=None, convolution_layers=0,
+    def recurrent_projection(input_dim, recurrent_widths, dense_widths, dense_activation,
+                             recurrent_dropout=0., *, window_size=None, projection_shape=None, convolution_layers=0,
                              convolution_width=None, kernel_size=None, pool_size=None, dropout=None):
         """Construct Keras-compatible LSTM stages and a Glorot dense projection.
 
-        The input shape is (time, channels). Earlier recurrent stages return
+        The input has shape (batch, time, input_dim). Earlier recurrent stages return
         sequences and the last stage returns its final state. Recurrent dropout
         uses the Keras gate masks. Dense widths, activation and elementwise
         dropout determine the final vector.
 
-        When projection_shape is supplied, transpose the input for convolution
+        window_size is required for convolutional sequence projection or for
+        flattening directly into the dense readout when there are no recurrent
+        stages. When projection_shape is supplied, transpose for convolution
         and pooling, flatten it in time-major order, and project it to a new
         (time, channels) sequence. The configured convolution stages use SAME
         padding, double the filter count per stage and pool with VALID geometry.
         This path also applies dropout and flattening after the recurrent stack.
         """
-        shape = WindowShape(input_shape)
-        length, channels = shape.input_shape
+        if window_size is None and (projection_shape is not None or not recurrent_widths):
+            raise ValueError("This recurrent projection requires window_size")
+        channels, length = input_dim, window_size
+        shape = WindowChannels(channels) if length is None else WindowShape((length, channels))
         operations = [shape]
         if any(type(width) is not int or width < 1 for width in (*recurrent_widths, *dense_widths)):
             raise ValueError("LSTM and dense widths must be positive integers")

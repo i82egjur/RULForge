@@ -2,7 +2,7 @@
 
 from torch import nn
 
-from rulforge.components.generic.layers.distributions import projected_diagonal_variance
+from rulforge.components.distributions import projected_diagonal_variance
 from rulforge.components.generic.regressors.base import BaseRegressor
 
 

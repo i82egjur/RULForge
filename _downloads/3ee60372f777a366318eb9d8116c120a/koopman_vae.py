@@ -29,6 +29,7 @@ Base preset options
 
 from torch import nn
 
+from rulforge.configs.model_configuration import _recurrent_gaussian_options
 from rulforge.components.generic.projectors import ProjectorPipeline
 from rulforge.components._registry import build_encoder, build_regressor
 from rulforge.components.generic.encoder_readout import _with_gaussian_readout
@@ -54,11 +55,11 @@ class KoopmanVAE(_FittableModel):
                  num_hidden_1_lstm=None, num_hidden2_lstm=None, attention_size=None, dropout=None,
                  hidden_dims=None, regressor_dropout=None, koopman_dim=None, exponential_smoothing=None,
                  smoothing_span=None, draws=None, scheduler_factor=None, scheduler_patience=None,
-                 scheduler_min_lr=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, encoder="original", projector="original",
                  regressor="original", observable_projector="original"):
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             regressor=regressor,
@@ -106,9 +107,9 @@ class KoopmanVAE(_FittableModel):
         supplied = isinstance(selections["encoder"], nn.Module)
         extractor = feature_extractor if supplied else None
         length, width = extractor.output_shape(seq_len, channels) if extractor is not None else (seq_len, channels)
-        encoder = build_encoder(selections["encoder"], input_dim=width, seq_len=length,
+        encoder = build_encoder(selections["encoder"], window_shape=(length, width),
                                 feature_extractor=None if supplied else feature_extractor,
-                                defaults=("probabilistic_lstm", arch["encoder"])).to(device)
+                                defaults=("probabilistic_lstm", _recurrent_gaussian_options(arch["encoder"]))).to(device)
         encoder = _with_gaussian_readout(encoder, selections.get("projector", "original"),
                                          "normal", arch["encoder"]["num_hidden2_lstm"]).to(device)
         observable = selections.get("observable_projector", "original")

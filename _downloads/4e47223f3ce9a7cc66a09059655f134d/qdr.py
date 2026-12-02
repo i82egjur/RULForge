@@ -11,19 +11,24 @@ from rulforge.components.generic.encoders.hybrid.qdr.reuploading_circuit import 
 
 
 class CompactTemporalEncoder(BaseEncoder):
-    """Shared temporal front end with interchangeable vector bottlenecks."""
+    """Experimental temporal encoder with a quantum or classical bottleneck.
+
+    Takes (B, T, input_dim) sensor windows and returns (B, qubits) vectors.
+    The quantum bottleneck requires TorchQuantum. Both classical bottlenecks
+    use the same temporal features and work with PyTorch alone.
+    """
 
     output_kind = "vector"
     feature_kind = "channel_first_sequence"
 
-    def __init__(self, input_shape, width=8, qubits=4, blocks=2, bottleneck="quantum",
+    def __init__(self, input_dim, width=8, qubits=4, blocks=2, bottleneck="quantum",
                  hidden=16, dropout=0., entangle=True, reupload=True):
         super().__init__()
         self.output_size = qubits
         self.bottleneck = bottleneck
         self.feature_size = width
         self.temporal = FeatureSequential(
-            nn.Conv1d(input_shape[1], width, kernel_size=3, padding=1),
+            nn.Conv1d(input_dim, width, kernel_size=3, padding=1),
             nn.Tanh(), TemporalAverage(bins=2), nn.Dropout(dropout), feature_end=2,
         )
         self.project = nn.Linear(2 * width, qubits)

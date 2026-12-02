@@ -85,8 +85,8 @@ class AutoencoderPretraining(nn.Module):
                        num_layers=num_layers, dropout=dropout)
         if reconstruction_encoder is None:
             encoder = build_encoder(
-                selections.get("encoder", "convolutional"), in_channels=in_channels, seq_len=seq_len,
-                defaults=("convolutional", dict(options, latent_dim=latent_dim, norm_outputs=True)))
+                selections.get("encoder", "convolutional"), window_shape=(seq_len, in_channels),
+                defaults=("convolutional", dict(options, embedding_dim=latent_dim, norm_outputs=True)))
             reconstruction_encoder = _with_encoder_readout(encoder, _select_projector(selections, projector))
         self.encoder = reconstruction_encoder
         decoder = selections.get("decoder", "convolutional")
@@ -150,6 +150,6 @@ class AutoencoderPretraining(nn.Module):
     def _format_data(self, inputs):
         if self.feature_extractor is not None:
             return self.norm(self.feature_extractor(inputs))
-        if inputs.shape[1] == self.in_channels:
+        if inputs.shape[1] == self.in_channels and inputs.shape[-1] != self.in_channels:
             inputs = inputs.transpose(1, 2)
         return inputs

@@ -24,10 +24,12 @@ Generic Components
 
    * - Component type
      - Documentation
+   * - Encoders
+     - :doc:`Inception </components/encoders/convolutional/Inception>`
    * - Projectors
      - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`
+   * - Networks
+     - :doc:`GaussianRUL </components/networks/GaussianRUL>`
    * - Losses
      - :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
 
@@ -39,12 +41,12 @@ Method-specific Components
 
    * - Component type
      - Documentation
-   * - Encoders
-     - :doc:`Inception </models/direct_regression/specific_components/Inception>`
    * - Regressors
-     - :doc:`PositiveGaussianHead </models/direct_regression/specific_components/PositiveGaussianHead>`
+     - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`, :doc:`PositiveGaussianHead </models/direct_regression/specific_components/PositiveGaussianHead>`
    * - Layers
-     - :doc:`GaussianRUL </models/direct_regression/specific_components/GaussianRUL>`, :doc:`VariationalAffine </models/direct_regression/specific_components/VariationalAffine>`, :doc:`WeightPosterior </models/direct_regression/specific_components/WeightPosterior>`
+     - :doc:`VariationalAffine </models/direct_regression/specific_components/VariationalAffine>`
+   * - Distributions
+     - :doc:`WeightPosterior </models/direct_regression/specific_components/WeightPosterior>`
    * - Losses
      - :doc:`negative_weight_elbo </models/direct_regression/specific_components/negative_weight_elbo>`
 
@@ -52,5 +54,5 @@ API
 ---
 
 .. autoclass:: rulforge.methods.LocalReparameterizationRegression
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

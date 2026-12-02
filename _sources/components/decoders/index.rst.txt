@@ -3,7 +3,7 @@
 Decoders
 ========
 
-Generic Decoders
+Decoders by role
 ----------------
 
 Convolutional
@@ -41,25 +41,9 @@ Dense
    * - Name
      - Description
      - Documentation
-   * - ``GaussianNet``
-     - MLP with Gaussian mean and positive scale outputs.
-     - :doc:`API </components/regressors/probabilistic/GaussianNet>`
    * - ``MLPDecoder``
      - Map each latent time step to an aligned sensor vector.
      - :doc:`API </components/decoders/dense/MLPDecoder>`
-
-Interfaces
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``BaseDecoder``
-     - Decode a declared representation into the declared output.
-     - :doc:`API </components/decoders/BaseDecoder>`
 
 Method-specific Decoders
 ------------------------
@@ -122,7 +106,6 @@ Generative
 .. toctree::
    :hidden:
 
-   /components/decoders/BaseDecoder
    /components/decoders/attention/AttentionDecoder
    /components/decoders/convolutional/Decoder
    /components/decoders/dense/MLPDecoder

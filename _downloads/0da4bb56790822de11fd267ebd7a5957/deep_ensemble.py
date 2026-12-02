@@ -25,7 +25,7 @@ class DeepEnsembleRegression(_GaussianRegression):
     _preset = "bayesrul_de"
 
     def __init__(self, *, backbone=None, projector=None, regressor=None, member_factory=None,
-                 ensemble_size=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 ensemble_size=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, predictive_samples=None, configuration=None):
         if member_factory is not None:
             if not callable(member_factory):
@@ -37,7 +37,7 @@ class DeepEnsembleRegression(_GaussianRegression):
         if ensemble_size is not None:
             options["ensemble"] = dict(options.get("ensemble", {}), size=ensemble_size)
         super().__init__(backbone=backbone, projector=projector, regressor=regressor,
-                         epochs=epochs, batch_size=batch_size, lr=lr, seed=seed, device=device,
+                         epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed, device=device,
                          window_size=window_size, feature_extractor=feature_extractor,
                          predictive_samples=predictive_samples, configuration=options)
 

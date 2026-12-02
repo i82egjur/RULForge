@@ -39,7 +39,7 @@ Fixed effective window shape across its parallel convolutional views.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='MVCNN')``.
+Select with ``DirectRegression(model='mvcnn')``.
 
 
 API

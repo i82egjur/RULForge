@@ -23,7 +23,7 @@ class FlipoutRegression(_GaussianRegression):
     _preset = "bayesrul_fo"
 
     def __init__(self, *, backbone=None, projector=None, regressor=None,
-                 epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, draws=None, predictive_samples=None,
                  pretrain_epochs=None, training_draws=None, configuration=None):
         recurrent = backbone in ("lstm", "bayesian_lstm") if isinstance(backbone, str) else (
@@ -35,7 +35,7 @@ class FlipoutRegression(_GaussianRegression):
             if any(option is not None for option in (pretrain_epochs, training_draws, predictive_samples)):
                 raise ValueError("The recurrent Flipout recipe trains directly with weight KL and returns mixture components")
         super().__init__(backbone=backbone, projector=projector, regressor=regressor,
-                         epochs=epochs, batch_size=batch_size, lr=lr, seed=seed, device=device,
+                         epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed, device=device,
                          window_size=window_size, feature_extractor=feature_extractor, draws=draws,
                          predictive_samples=predictive_samples, pretrain_epochs=pretrain_epochs,
                          training_draws=training_draws, configuration=configuration)

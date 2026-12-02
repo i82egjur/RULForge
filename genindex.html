@@ -231,6 +231,8 @@
 <li class="toctree-l2"><a class="reference internal" href="getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="models/index.html">Models</a><ul>
@@ -247,6 +249,9 @@
 <li class="toctree-l2"><a class="reference internal" href="components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/inference/index.html">Inference</a></li>
@@ -303,6 +308,8 @@
 <li class="toctree-l2"><a class="reference internal" href="getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="models/index.html">Models</a><ul>
@@ -319,6 +326,9 @@
 <li class="toctree-l2"><a class="reference internal" href="components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/inference/index.html">Inference</a></li>
@@ -420,23 +430,31 @@
 </li>
       <li><a href="models/representation_learning/reconstruction/AE.html#rulforge.methods.AE">AE (class in rulforge.methods)</a>
 </li>
-      <li><a href="components/regressors/probabilistic/AffineMomentHead.html#rulforge.components.generic.regressors.probabilistic.affine_moments.AffineMomentHead">AffineMomentHead (class in rulforge.components.generic.regressors.probabilistic.affine_moments)</a>
+      <li><a href="components/regressors/probabilistic/AffineMomentHead.html#rulforge.components.AffineMomentHead">AffineMomentHead (class in rulforge.components)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/convolutional/CNN.html#rulforge.components.direct_regression.CNN.align_targets">align_targets() (rulforge.components.direct_regression.CNN static method)</a>
 </li>
       <li><a href="models/direct_regression/probabilistic/RVE/MaskedLSTMOutput.html#rulforge.components.generic.projectors.MaskedLSTMOutput.aligned_sequence">aligned_sequence() (rulforge.components.generic.projectors.MaskedLSTMOutput method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models/representation_learning/generative/SRGAN/Alternating.html#rulforge.components.representation_learning.generative.adversarial.alternating.Alternating">Alternating (class in rulforge.components.representation_learning.generative.adversarial.alternating)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/graph/ASTGCNN.html#rulforge.components.direct_regression.architectures.graph.ASTGCNN">ASTGCNN (class in rulforge.components.direct_regression.architectures.graph)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="components/decoders/attention/AttentionDecoder.html#rulforge.components.AttentionDecoder">AttentionDecoder (class in rulforge.components)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/recurrent/AttentionLSTM.html#rulforge.components.direct_regression.architectures.recurrent.AttentionLSTM">AttentionLSTM (class in rulforge.components.direct_regression.architectures.recurrent)</a>
 </li>
-      <li><a href="models/representation_learning/reconstruction/AE/AutoencoderPretraining.html#rulforge.components.representation_learning.reconstruction.cnn_autoencoder.AutoencoderPretraining">AutoencoderPretraining (class in rulforge.components.representation_learning.reconstruction.cnn_autoencoder)</a>
+      <li><a href="components/networks/AutoencoderPretraining.html#rulforge.components.representation_learning.reconstruction.cnn_autoencoder.AutoencoderPretraining">AutoencoderPretraining (class in rulforge.components.representation_learning.reconstruction.cnn_autoencoder)</a>
+</li>
+      <li><a href="getting-started/api.html#rulforge.losses.available_losses">available_losses() (in module rulforge.losses)</a>
+</li>
+      <li><a href="getting-started/api.html#rulforge.available_methods">available_methods() (in module rulforge)</a>
+</li>
+      <li><a href="getting-started/api.html#rulforge.Evaluator.available_metrics">available_metrics() (rulforge.Evaluator static method)</a>
+</li>
+      <li><a href="getting-started/api.html#rulforge.available_training_protocols">available_training_protocols() (in module rulforge)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -444,23 +462,23 @@
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="components/decoders/BaseDecoder.html#rulforge.components.generic.decoders.BaseDecoder">BaseDecoder (class in rulforge.components.generic.decoders)</a>
+      <li><a href="components/contracts/BaseDecoder.html#rulforge.components.contracts.BaseDecoder">BaseDecoder (class in rulforge.components.contracts)</a>
 </li>
-      <li><a href="components/encoders/BaseEncoder.html#rulforge.components.generic.encoders.BaseEncoder">BaseEncoder (class in rulforge.components.generic.encoders)</a>
+      <li><a href="components/contracts/BaseEncoder.html#rulforge.components.contracts.BaseEncoder">BaseEncoder (class in rulforge.components.contracts)</a>
 </li>
-      <li><a href="components/losses/BaseLoss.html#rulforge.components.generic.losses.base.BaseLoss">BaseLoss (class in rulforge.components.generic.losses.base)</a>
+      <li><a href="components/contracts/BaseLoss.html#rulforge.components.contracts.BaseLoss">BaseLoss (class in rulforge.components.contracts)</a>
 </li>
-      <li><a href="components/projectors/BaseProjector.html#rulforge.components.generic.projectors.BaseProjector">BaseProjector (class in rulforge.components.generic.projectors)</a>
+      <li><a href="components/contracts/BaseProjector.html#rulforge.components.contracts.BaseProjector">BaseProjector (class in rulforge.components.contracts)</a>
 </li>
-      <li><a href="components/regressors/BaseRegressor.html#rulforge.components.generic.regressors.BaseRegressor">BaseRegressor (class in rulforge.components.generic.regressors)</a>
+      <li><a href="components/contracts/BaseRegressor.html#rulforge.components.contracts.BaseRegressor">BaseRegressor (class in rulforge.components.contracts)</a>
 </li>
-      <li><a href="components/layers/network_contracts/BaseRULModel.html#rulforge.components.generic.rul_model.BaseRULModel">BaseRULModel (class in rulforge.components.generic.rul_model)</a>
+      <li><a href="components/contracts/BaseRULModel.html#rulforge.components.contracts.BaseRULModel">BaseRULModel (class in rulforge.components.contracts)</a>
 </li>
       <li><a href="models/direct_regression/probabilistic/FlipoutRegression/bayesian_gaussian.html#rulforge.components.direct_regression.losses.variational.bayesian_gaussian">bayesian_gaussian() (in module rulforge.components.direct_regression.losses.variational)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models/direct_regression/probabilistic/FlipoutRegression/BayesianHead.html#rulforge.components.direct_regression.variational.bayesian_head.BayesianHead">BayesianHead (class in rulforge.components.direct_regression.variational.bayesian_head)</a>
+      <li><a href="models/direct_regression/probabilistic/FlipoutRegression/BayesianHead.html#rulforge.components.BayesianHead">BayesianHead (class in rulforge.components)</a>
 </li>
       <li><a href="models/direct_regression/specific_components/VariationalAffine.html#rulforge.components.direct_regression.variational.variational.VariationalAffine.bayesianize">bayesianize() (rulforge.components.direct_regression.variational.variational.VariationalAffine static method)</a>
 </li>
@@ -468,11 +486,13 @@
 </li>
       <li><a href="components/losses/reconstruction/BCEWithLogitsLoss.html#torch.nn.BCEWithLogitsLoss">BCEWithLogitsLoss (class in torch.nn)</a>
 </li>
-      <li><a href="components/encoders/probabilistic/ProbabilisticLSTM.html#rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM.beta_head">beta_head (rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM property)</a>
+      <li><a href="components/encoders/recurrent/ProbabilisticLSTM.html#rulforge.components.ProbabilisticLSTM.beta_head">beta_head (rulforge.components.ProbabilisticLSTM property)</a>
 </li>
       <li><a href="components/projectors/projection/Linear.html#rulforge.components.generic.projectors.Linear.bias">bias (rulforge.components.generic.projectors.Linear attribute)</a>
 </li>
       <li><a href="models/survival/specific_components/DiscreteLikelihood.html#rulforge.components.survival.losses.DiscreteLikelihood.binary_survival_nll">binary_survival_nll() (rulforge.components.survival.losses.DiscreteLikelihood static method)</a>
+</li>
+      <li><a href="getting-started/api.html#rulforge.losses.build_loss">build_loss() (in module rulforge.losses)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -488,22 +508,26 @@
 </li>
       <li><a href="models/direct_regression/available_architectures/convolutional/CNN.html#rulforge.components.direct_regression.CNN">CNN (class in rulforge.components.direct_regression)</a>
 </li>
-      <li><a href="components/encoders/hybrid/CompactTemporalEncoder.html#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder">CompactTemporalEncoder (class in rulforge.components.generic.encoders.hybrid.qdr)</a>
+      <li><a href="components/encoders/hybrid/CompactTemporalEncoder.html#rulforge.components.CompactTemporalEncoder">CompactTemporalEncoder (class in rulforge.components)</a>
+</li>
+      <li><a href="getting-started/api.html#rulforge.complete_architectures">complete_architectures() (in module rulforge)</a>
+</li>
+      <li><a href="getting-started/api.html#rulforge.component_catalog">component_catalog() (in module rulforge)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/graph/STGNN.html#rulforge.components.direct_regression.architectures.graph.STGNN.compute_adjacency_matrix">compute_adjacency_matrix() (rulforge.components.direct_regression.architectures.graph.STGNN static method)</a>
 </li>
-      <li><a href="models/representation_learning/generative/SRGAN/ConditionalGenerator.html#rulforge.components.representation_learning.generative.conditional_generator.ConditionalGenerator">ConditionalGenerator (class in rulforge.components.representation_learning.generative.conditional_generator)</a>
+      <li><a href="models/representation_learning/generative/SRGAN/ConditionalGenerator.html#rulforge.components.ConditionalGenerator">ConditionalGenerator (class in rulforge.components)</a>
 </li>
       <li><a href="models/representation_learning/metric_learning/KIDM/ConditionedOperator.html#rulforge.components.representation_learning.metric_learning.kidm.conditioned_operator.ConditionedOperator">ConditionedOperator (class in rulforge.components.representation_learning.metric_learning.kidm.conditioned_operator)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/convolutional/CNN.html#rulforge.components.direct_regression.CNN.configure_optimizers">configure_optimizers() (rulforge.components.direct_regression.CNN method)</a>
 </li>
-      <li><a href="models/representation_learning/generative/RBM/ConvolutionalRBM.html#rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM">ConvolutionalRBM (class in rulforge.components.representation_learning.generative.energy_based.rbm)</a>
-</li>
-      <li><a href="models/direct_regression/available_architectures/graph/HAGCN.html#rulforge.components.direct_regression.architectures.graph.HAGCN.cosine_distance">cosine_distance() (rulforge.components.direct_regression.architectures.graph.HAGCN static method)</a>
+      <li><a href="components/encoders/energy_based/ConvolutionalRBM.html#rulforge.components.ConvolutionalRBM">ConvolutionalRBM (class in rulforge.components)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="models/direct_regression/available_architectures/graph/HAGCN.html#rulforge.components.direct_regression.architectures.graph.HAGCN.cosine_distance">cosine_distance() (rulforge.components.direct_regression.architectures.graph.HAGCN static method)</a>
+</li>
       <li><a href="models/survival/CoxPH/CoxLikelihood.html#rulforge.components.survival.losses.CoxLikelihood.cox_cc_nll">cox_cc_nll() (rulforge.components.survival.losses.CoxLikelihood static method)</a>
 </li>
       <li><a href="models/survival/CoxPH/CoxLikelihood.html#rulforge.components.survival.losses.CoxLikelihood.cox_ph_nll">cox_ph_nll() (rulforge.components.survival.losses.CoxLikelihood static method)</a>
@@ -534,7 +558,7 @@
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.generic.decoders.convolutional.Decoder">Decoder (class in rulforge.components.generic.decoders.convolutional)</a>
+      <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.Decoder">Decoder (class in rulforge.components)</a>
 </li>
       <li><a href="models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble.html#rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble">DeepEnsemble (class in rulforge.components.direct_regression.ensemble.ensemble)</a>
 </li>
@@ -544,9 +568,9 @@
 </li>
       <li><a href="models/survival/specific_components/DiscreteLikelihood.html#rulforge.components.survival.losses.DiscreteLikelihood.deephit_ranking">deephit_ranking() (rulforge.components.survival.losses.DiscreteLikelihood static method)</a>
 </li>
-      <li><a href="components/projectors/projection/DenseProjection.html#rulforge.components.generic.layers.DenseProjection">DenseProjection (class in rulforge.components.generic.layers)</a>
+      <li><a href="components/projectors/projection/DenseProjection.html#rulforge.components.DenseProjection">DenseProjection (class in rulforge.components)</a>
 </li>
-      <li><a href="models/representation_learning/generative/CVAE/DenseVariationalEncoder.html#rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder">DenseVariationalEncoder (class in rulforge.components.representation_learning.generative.dense_gaussian)</a>
+      <li><a href="components/encoders/dense/DenseVariationalEncoder.html#rulforge.components.DenseVariationalEncoder">DenseVariationalEncoder (class in rulforge.components)</a>
 </li>
       <li><a href="models/survival/specific_components/SurvivalDistribution.html#rulforge.components.survival.distributions.residual.SurvivalDistribution.density">density() (rulforge.components.survival.distributions.residual.SurvivalDistribution method)</a>
 </li>
@@ -564,9 +588,9 @@
 </li>
       <li><a href="models/survival/DiscreteWeibullRUL.html#rulforge.methods.DiscreteWeibullRUL">DiscreteWeibullRUL (class in rulforge.methods)</a>
 </li>
-      <li><a href="models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor.html#rulforge.components.pseudo_label.distillation_network.DistillationRegressor">DistillationRegressor (class in rulforge.components.pseudo_label.distillation_network)</a>
+      <li><a href="components/networks/DistillationRegressor.html#rulforge.components.pseudo_label.distillation_network.DistillationRegressor">DistillationRegressor (class in rulforge.components.pseudo_label.distillation_network)</a>
 </li>
-      <li><a href="components/regressors/probabilistic/AffineMomentHead.html#rulforge.components.generic.regressors.probabilistic.affine_moments.AffineMomentHead.distribution_parameters">distribution_parameters() (rulforge.components.generic.regressors.probabilistic.affine_moments.AffineMomentHead method)</a>
+      <li><a href="components/regressors/probabilistic/AffineMomentHead.html#rulforge.components.AffineMomentHead.distribution_parameters">distribution_parameters() (rulforge.components.AffineMomentHead method)</a>
 </li>
       <li><a href="components/inference/dropout_inference.html#rulforge.components.generic.inference.mc_dropout.dropout_inference">dropout_inference() (in module rulforge.components.generic.inference.mc_dropout)</a>
 </li>
@@ -580,57 +604,115 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="components/losses/probabilistic/CRPSLoss.html#rulforge.components.generic.losses.CRPSLoss.empirical_crps">empirical_crps() (rulforge.components.generic.losses.CRPSLoss static method)</a>
 </li>
-      <li><a href="components/layers/network_contracts/EncodedRegressor.html#rulforge.components.generic.encoded_regressor.EncodedRegressor.encode">encode() (rulforge.components.generic.encoded_regressor.EncodedRegressor method)</a>
+      <li><a href="components/networks/EncodedRegressor.html#rulforge.components.EncodedRegressor.encode">encode() (rulforge.components.EncodedRegressor method)</a>
 </li>
-      <li><a href="models/direct_regression/available_architectures/graph/ASTGCNN.html#rulforge.components.direct_regression.architectures.graph.ASTGCNN.encode_features">encode_features() (rulforge.components.direct_regression.architectures.graph.ASTGCNN method)</a>
+      <li><a href="components/encoders/hybrid/CompactTemporalEncoder.html#rulforge.components.CompactTemporalEncoder.encode_features">encode_features() (rulforge.components.CompactTemporalEncoder method)</a>
 
       <ul>
-        <li><a href="models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM.html#rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM.encode_features">(rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM method)</a>
+        <li><a href="components/encoders/dense/DenseVariationalEncoder.html#rulforge.components.DenseVariationalEncoder.encode_features">(rulforge.components.DenseVariationalEncoder method)</a>
 </li>
-        <li><a href="components/layers/network_contracts/EncodedRegressor.html#rulforge.components.generic.encoded_regressor.EncodedRegressor.encode_features">(rulforge.components.generic.encoded_regressor.EncodedRegressor method)</a>
+        <li><a href="models/direct_regression/available_architectures/graph/ASTGCNN.html#rulforge.components.direct_regression.architectures.graph.ASTGCNN.encode_features">(rulforge.components.direct_regression.architectures.graph.ASTGCNN method)</a>
 </li>
-        <li><a href="components/encoders/attention_transformer/GatedTransformerEncoder.html#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.encode_features">(rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder method)</a>
+        <li><a href="components/networks/EncodedRegressor.html#rulforge.components.EncodedRegressor.encode_features">(rulforge.components.EncodedRegressor method)</a>
 </li>
-        <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.Encoder.encode_features">(rulforge.components.generic.encoders.convolutional.Encoder method)</a>
+        <li><a href="components/encoders/attention_transformer/GatedTransformerEncoder.html#rulforge.components.GatedTransformerEncoder.encode_features">(rulforge.components.GatedTransformerEncoder method)</a>
 </li>
-        <li><a href="components/encoders/convolutional/PooledConv.html#rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv.encode_features">(rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv method)</a>
-</li>
-        <li><a href="components/encoders/hybrid/CompactTemporalEncoder.html#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.encode_features">(rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder method)</a>
-</li>
-        <li><a href="components/encoders/probabilistic/ProbabilisticLSTM.html#rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM.encode_features">(rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM method)</a>
+        <li><a href="components/encoders/recurrent/GRUEncoder.html#rulforge.components.GRUEncoder.encode_features">(rulforge.components.GRUEncoder method)</a>
 </li>
         <li><a href="components/encoders/recurrent/LSTMEncoder.html#rulforge.components.LSTMEncoder.encode_features">(rulforge.components.LSTMEncoder method)</a>
 </li>
-        <li><a href="models/representation_learning/generative/CVAE/DenseVariationalEncoder.html#rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder.encode_features">(rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder method)</a>
+        <li><a href="components/encoders/recurrent/MaskedVariationalLSTM.html#rulforge.components.MaskedVariationalLSTM.encode_features">(rulforge.components.MaskedVariationalLSTM method)</a>
+</li>
+        <li><a href="components/encoders/convolutional/PooledConv.html#rulforge.components.PooledConv.encode_features">(rulforge.components.PooledConv method)</a>
+</li>
+        <li><a href="components/encoders/recurrent/ProbabilisticLSTM.html#rulforge.components.ProbabilisticLSTM.encode_features">(rulforge.components.ProbabilisticLSTM method)</a>
 </li>
         <li><a href="components/encoders/recurrent/StackedLSTM.html#rulforge.components.StackedLSTM.encode_features">(rulforge.components.StackedLSTM method)</a>
+</li>
+        <li><a href="components/encoders/convolutional/TemporalConvEncoder.html#rulforge.components.TemporalConvEncoder.encode_features">(rulforge.components.TemporalConvEncoder method)</a>
+</li>
+      </ul></li>
+      <li><a href="components/encoders/recurrent/ProbabilisticLSTM.html#rulforge.components.ProbabilisticLSTM.encode_prepared">encode_prepared() (rulforge.components.ProbabilisticLSTM method)</a>
+</li>
+      <li><a href="components/encoders/recurrent/LSTMEncoder.html#rulforge.components.LSTMEncoder.encode_recurrent">encode_recurrent() (rulforge.components.LSTMEncoder method)</a>
+</li>
+      <li><a href="components/networks/EncodedRegressor.html#rulforge.components.EncodedRegressor">EncodedRegressor (class in rulforge.components)</a>
+</li>
+      <li><a href="models/similarity/Similarity/TrajectorySimilarity.html#rulforge.components.similarity.matching.trajectory.TrajectorySimilarity.eval_method_similarity">eval_method_similarity() (rulforge.components.similarity.matching.trajectory.TrajectorySimilarity static method)</a>
+</li>
+      <li><a href="getting-started/api.html#rulforge.Evaluator.evaluate">evaluate() (rulforge.Evaluator method)</a>
+
+      <ul>
+        <li><a href="models/representation_learning/reconstruction/AE.html#rulforge.methods.AE.evaluate">(rulforge.methods.AE method)</a>
+</li>
+        <li><a href="models/representation_learning/metric_learning/CBHRL.html#rulforge.methods.CBHRL.evaluate">(rulforge.methods.CBHRL method)</a>
+</li>
+        <li><a href="models/survival/CoxPH.html#rulforge.methods.CoxPH.evaluate">(rulforge.methods.CoxPH method)</a>
+</li>
+        <li><a href="models/representation_learning/generative/CVAE.html#rulforge.methods.CVAE.evaluate">(rulforge.methods.CVAE method)</a>
+</li>
+        <li><a href="models/direct_regression/probabilistic/DeepEnsembleRegression.html#rulforge.methods.DeepEnsembleRegression.evaluate">(rulforge.methods.DeepEnsembleRegression method)</a>
+</li>
+        <li><a href="models/survival/DeepHit.html#rulforge.methods.DeepHit.evaluate">(rulforge.methods.DeepHit method)</a>
+</li>
+        <li><a href="models/direct_regression/deterministic/DirectRegression.html#rulforge.methods.DirectRegression.evaluate">(rulforge.methods.DirectRegression method)</a>
+</li>
+        <li><a href="models/survival/DiscreteWeibullRUL.html#rulforge.methods.DiscreteWeibullRUL.evaluate">(rulforge.methods.DiscreteWeibullRUL method)</a>
+</li>
+        <li><a href="models/direct_regression/probabilistic/FlipoutRegression.html#rulforge.methods.FlipoutRegression.evaluate">(rulforge.methods.FlipoutRegression method)</a>
+</li>
+        <li><a href="models/direct_regression/probabilistic/HeteroscedasticRegression.html#rulforge.methods.HeteroscedasticRegression.evaluate">(rulforge.methods.HeteroscedasticRegression method)</a>
+</li>
+        <li><a href="models/representation_learning/metric_learning/KIDM.html#rulforge.methods.KIDM.evaluate">(rulforge.methods.KIDM method)</a>
+</li>
+        <li><a href="models/representation_learning/metric_learning/KoopmanVAE.html#rulforge.methods.KoopmanVAE.evaluate">(rulforge.methods.KoopmanVAE method)</a>
+</li>
+        <li><a href="models/direct_regression/probabilistic/LocalReparameterizationRegression.html#rulforge.methods.LocalReparameterizationRegression.evaluate">(rulforge.methods.LocalReparameterizationRegression method)</a>
+</li>
+        <li><a href="models/direct_regression/probabilistic/MCDropoutRegression.html#rulforge.methods.MCDropoutRegression.evaluate">(rulforge.methods.MCDropoutRegression method)</a>
+</li>
+        <li><a href="models/direct_regression/probabilistic/RadialVariationalRegression.html#rulforge.methods.RadialVariationalRegression.evaluate">(rulforge.methods.RadialVariationalRegression method)</a>
+</li>
+        <li><a href="models/representation_learning/generative/RBM.html#rulforge.methods.RBM.evaluate">(rulforge.methods.RBM method)</a>
+</li>
+        <li><a href="models/representation_learning/generative/RVAE.html#rulforge.methods.RVAE.evaluate">(rulforge.methods.RVAE method)</a>
+</li>
+        <li><a href="models/direct_regression/probabilistic/RVE.html#rulforge.methods.RVE.evaluate">(rulforge.methods.RVE method)</a>
+</li>
+        <li><a href="models/representation_learning/generative/SAMSVAE.html#rulforge.methods.SAMSVAE.evaluate">(rulforge.methods.SAMSVAE method)</a>
+</li>
+        <li><a href="models/representation_learning/metric_learning/Siamese.html#rulforge.methods.Siamese.evaluate">(rulforge.methods.Siamese method)</a>
+</li>
+        <li><a href="models/similarity/Similarity.html#rulforge.methods.Similarity.evaluate">(rulforge.methods.Similarity method)</a>
+</li>
+        <li><a href="models/representation_learning/generative/SRGAN.html#rulforge.methods.SRGAN.evaluate">(rulforge.methods.SRGAN method)</a>
+</li>
+        <li><a href="models/representation_learning/metric_learning/SSL.html#rulforge.methods.SSL.evaluate">(rulforge.methods.SSL method)</a>
+</li>
+        <li><a href="models/pseudo_label/StatisticalPseudoLabels.html#rulforge.methods.StatisticalPseudoLabels.evaluate">(rulforge.methods.StatisticalPseudoLabels method)</a>
+</li>
+        <li><a href="models/representation_learning/metric_learning/USL.html#rulforge.methods.USL.evaluate">(rulforge.methods.USL method)</a>
+</li>
+        <li><a href="models/survival/WeibullRUL.html#rulforge.methods.WeibullRUL.evaluate">(rulforge.methods.WeibullRUL method)</a>
 </li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="components/encoders/probabilistic/ProbabilisticLSTM.html#rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM.encode_prepared">encode_prepared() (rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM method)</a>
-</li>
-      <li><a href="components/encoders/recurrent/LSTMEncoder.html#rulforge.components.LSTMEncoder.encode_recurrent">encode_recurrent() (rulforge.components.LSTMEncoder method)</a>
-</li>
-      <li><a href="components/layers/network_contracts/EncodedRegressor.html#rulforge.components.generic.encoded_regressor.EncodedRegressor">EncodedRegressor (class in rulforge.components.generic.encoded_regressor)</a>
-</li>
-      <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.Encoder">Encoder (class in rulforge.components.generic.encoders.convolutional)</a>
-</li>
-      <li><a href="models/similarity/Similarity/TrajectorySimilarity.html#rulforge.components.similarity.matching.trajectory.TrajectorySimilarity.eval_method_similarity">eval_method_similarity() (rulforge.components.similarity.matching.trajectory.TrajectorySimilarity static method)</a>
-</li>
       <li><a href="models/index.html#rulforge.evaluate_predictions">evaluate_predictions() (in module rulforge)</a>
+</li>
+      <li><a href="getting-started/api.html#rulforge.Evaluator">Evaluator (class in rulforge)</a>
 </li>
       <li><a href="models/survival/specific_components/SurvivalDistribution.html#rulforge.components.survival.distributions.residual.SurvivalDistribution.event_mass">event_mass (rulforge.components.survival.distributions.residual.SurvivalDistribution property)</a>
 </li>
       <li><a href="models/representation_learning/generative/SRGAN/evidential_nll.html#rulforge.components.representation_learning.generative.losses.evidential.evidential_nll">evidential_nll() (in module rulforge.components.representation_learning.generative.losses.evidential)</a>
 </li>
-      <li><a href="models/representation_learning/generative/SRGAN/EvidentialHead.html#rulforge.components.representation_learning.generative.evidential_head.EvidentialHead">EvidentialHead (class in rulforge.components.representation_learning.generative.evidential_head)</a>
+      <li><a href="models/representation_learning/generative/SRGAN/EvidentialHead.html#rulforge.components.EvidentialHead">EvidentialHead (class in rulforge.components)</a>
 </li>
       <li><a href="models/representation_learning/metric_learning/USL/ewc_penalty.html#rulforge.components.representation_learning.metric_learning.losses.regularization.ewc_penalty">ewc_penalty() (in module rulforge.components.representation_learning.metric_learning.losses.regularization)</a>
 </li>
       <li><a href="components/projectors/projection/Linear.html#rulforge.components.generic.projectors.Linear.extra_repr">extra_repr() (rulforge.components.generic.projectors.Linear method)</a>
 </li>
-      <li><a href="models/representation_learning/generative/CVAE/DenseVariationalEncoder.html#rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder.extract_features">extract_features() (rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder method)</a>
+      <li><a href="components/encoders/dense/DenseVariationalEncoder.html#rulforge.components.DenseVariationalEncoder.extract_features">extract_features() (rulforge.components.DenseVariationalEncoder method)</a>
 </li>
       <li><a href="models/similarity/Similarity/TrajectorySimilarity.html#rulforge.components.similarity.matching.trajectory.TrajectorySimilarity.extract_hi_training">extract_hi_training() (rulforge.components.similarity.matching.trajectory.TrajectorySimilarity static method)</a>
 </li>
@@ -644,7 +726,7 @@
 </li>
       <li><a href="models/index.html#rulforge.data.FeatureExtractor">FeatureExtractor (class in rulforge.data)</a>
 </li>
-      <li><a href="models/representation_learning/generative/SRGAN/RULDiscriminator.html#rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator.features">features() (rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator method)</a>
+      <li><a href="components/networks/RULDiscriminator.html#rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator.features">features() (rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator method)</a>
 </li>
       <li><a href="models/index.html#rulforge.data.FeatureExtractor.features_per_channel">features_per_channel (rulforge.data.FeatureExtractor attribute)</a>
 </li>
@@ -706,15 +788,41 @@
 </li>
       <li><a href="components/projectors/projection/Flatten.html#rulforge.components.Flatten">Flatten (class in rulforge.components)</a>
 </li>
-      <li><a href="models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder.html#rulforge.components.direct_regression.FlipoutLSTMEncoder">FlipoutLSTMEncoder (class in rulforge.components.direct_regression)</a>
+      <li><a href="components/encoders/recurrent/FlipoutLSTMEncoder.html#rulforge.components.FlipoutLSTMEncoder">FlipoutLSTMEncoder (class in rulforge.components)</a>
 </li>
       <li><a href="models/direct_regression/probabilistic/FlipoutRegression.html#rulforge.methods.FlipoutRegression">FlipoutRegression (class in rulforge.methods)</a>
 </li>
-      <li><a href="components/encoders/probabilistic/ProbabilisticLSTM.html#rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM.format_input">format_input() (rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM method)</a>
+      <li><a href="components/encoders/recurrent/ProbabilisticLSTM.html#rulforge.components.ProbabilisticLSTM.format_input">format_input() (rulforge.components.ProbabilisticLSTM method)</a>
 </li>
-      <li><a href="components/decoders/attention/AttentionDecoder.html#rulforge.components.AttentionDecoder.forward">forward() (rulforge.components.AttentionDecoder method)</a>
+      <li><a href="components/regressors/probabilistic/AffineMomentHead.html#rulforge.components.AffineMomentHead.forward">forward() (rulforge.components.AffineMomentHead method)</a>
 
       <ul>
+        <li><a href="components/decoders/attention/AttentionDecoder.html#rulforge.components.AttentionDecoder.forward">(rulforge.components.AttentionDecoder method)</a>
+</li>
+        <li><a href="models/direct_regression/probabilistic/FlipoutRegression/BayesianHead.html#rulforge.components.BayesianHead.forward">(rulforge.components.BayesianHead method)</a>
+</li>
+        <li><a href="components/encoders/hybrid/CompactTemporalEncoder.html#rulforge.components.CompactTemporalEncoder.forward">(rulforge.components.CompactTemporalEncoder method)</a>
+</li>
+        <li><a href="models/representation_learning/generative/SRGAN/ConditionalGenerator.html#rulforge.components.ConditionalGenerator.forward">(rulforge.components.ConditionalGenerator method)</a>
+</li>
+        <li><a href="components/contracts/BaseDecoder.html#rulforge.components.contracts.BaseDecoder.forward">(rulforge.components.contracts.BaseDecoder method)</a>
+</li>
+        <li><a href="components/contracts/BaseEncoder.html#rulforge.components.contracts.BaseEncoder.forward">(rulforge.components.contracts.BaseEncoder method)</a>
+</li>
+        <li><a href="components/contracts/BaseLoss.html#rulforge.components.contracts.BaseLoss.forward">(rulforge.components.contracts.BaseLoss method)</a>
+</li>
+        <li><a href="components/contracts/BaseProjector.html#rulforge.components.contracts.BaseProjector.forward">(rulforge.components.contracts.BaseProjector method)</a>
+</li>
+        <li><a href="components/contracts/BaseRegressor.html#rulforge.components.contracts.BaseRegressor.forward">(rulforge.components.contracts.BaseRegressor method)</a>
+</li>
+        <li><a href="components/contracts/BaseRULModel.html#rulforge.components.contracts.BaseRULModel.forward">(rulforge.components.contracts.BaseRULModel method)</a>
+</li>
+        <li><a href="components/encoders/energy_based/ConvolutionalRBM.html#rulforge.components.ConvolutionalRBM.forward">(rulforge.components.ConvolutionalRBM method)</a>
+</li>
+        <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.Decoder.forward">(rulforge.components.Decoder method)</a>
+</li>
+        <li><a href="components/encoders/dense/DenseVariationalEncoder.html#rulforge.components.DenseVariationalEncoder.forward">(rulforge.components.DenseVariationalEncoder method)</a>
+</li>
         <li><a href="models/direct_regression/available_architectures/graph/ASTGCNN.html#rulforge.components.direct_regression.architectures.graph.ASTGCNN.forward">(rulforge.components.direct_regression.architectures.graph.ASTGCNN method)</a>
 </li>
         <li><a href="models/direct_regression/available_architectures/graph/DVGTformer.html#rulforge.components.direct_regression.architectures.graph.DVGTformer.forward">(rulforge.components.direct_regression.architectures.graph.DVGTformer method)</a>
@@ -735,17 +843,7 @@
 </li>
         <li><a href="models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble.html#rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble.forward">(rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble method)</a>
 </li>
-        <li><a href="models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder.html#rulforge.components.direct_regression.FlipoutLSTMEncoder.forward">(rulforge.components.direct_regression.FlipoutLSTMEncoder method)</a>
-</li>
-        <li><a href="models/representation_learning/metric_learning/specific_components/GaussianRegressionHead.html#rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead.forward">(rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead method)</a>
-</li>
-        <li><a href="models/direct_regression/specific_components/GaussianRUL.html#rulforge.components.direct_regression.GaussianRUL.forward">(rulforge.components.direct_regression.GaussianRUL method)</a>
-</li>
-        <li><a href="models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM.html#rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM.forward">(rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM method)</a>
-</li>
-        <li><a href="models/direct_regression/specific_components/PositiveGaussianHead.html#rulforge.components.direct_regression.positive_gaussian.PositiveGaussianHead.forward">(rulforge.components.direct_regression.positive_gaussian.PositiveGaussianHead method)</a>
-</li>
-        <li><a href="models/direct_regression/probabilistic/FlipoutRegression/BayesianHead.html#rulforge.components.direct_regression.variational.bayesian_head.BayesianHead.forward">(rulforge.components.direct_regression.variational.bayesian_head.BayesianHead method)</a>
+        <li><a href="components/networks/GaussianRUL.html#rulforge.components.direct_regression.GaussianRUL.forward">(rulforge.components.direct_regression.GaussianRUL method)</a>
 </li>
         <li><a href="models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout.html#rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout.forward">(rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout method)</a>
 </li>
@@ -753,45 +851,27 @@
 </li>
         <li><a href="models/direct_regression/specific_components/VariationalAffine.html#rulforge.components.direct_regression.variational.variational.VariationalAffine.forward">(rulforge.components.direct_regression.variational.variational.VariationalAffine method)</a>
 </li>
+        <li><a href="components/networks/EncodedRegressor.html#rulforge.components.EncodedRegressor.forward">(rulforge.components.EncodedRegressor method)</a>
+</li>
+        <li><a href="models/representation_learning/generative/SRGAN/EvidentialHead.html#rulforge.components.EvidentialHead.forward">(rulforge.components.EvidentialHead method)</a>
+</li>
         <li><a href="components/projectors/projection/Flatten.html#rulforge.components.Flatten.forward">(rulforge.components.Flatten method)</a>
 </li>
-        <li><a href="components/decoders/BaseDecoder.html#rulforge.components.generic.decoders.BaseDecoder.forward">(rulforge.components.generic.decoders.BaseDecoder method)</a>
+        <li><a href="components/encoders/recurrent/FlipoutLSTMEncoder.html#rulforge.components.FlipoutLSTMEncoder.forward">(rulforge.components.FlipoutLSTMEncoder method)</a>
 </li>
-        <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.generic.decoders.convolutional.Decoder.forward">(rulforge.components.generic.decoders.convolutional.Decoder method)</a>
+        <li><a href="components/encoders/attention_transformer/GatedTransformerEncoder.html#rulforge.components.GatedTransformerEncoder.forward">(rulforge.components.GatedTransformerEncoder method)</a>
 </li>
-        <li><a href="components/decoders/recurrent/Seq2SeqDecoder.html#rulforge.components.generic.decoders.recurrent.seq2seq.Seq2SeqDecoder.forward">(rulforge.components.generic.decoders.recurrent.seq2seq.Seq2SeqDecoder method)</a>
+        <li><a href="components/regressors/probabilistic/GaussianNet.html#rulforge.components.GaussianNet.forward">(rulforge.components.GaussianNet method)</a>
 </li>
-        <li><a href="components/layers/network_contracts/EncodedRegressor.html#rulforge.components.generic.encoded_regressor.EncodedRegressor.forward">(rulforge.components.generic.encoded_regressor.EncodedRegressor method)</a>
+        <li><a href="components/projectors/projection/GaussianProjection.html#rulforge.components.GaussianProjection.forward">(rulforge.components.GaussianProjection method)</a>
 </li>
-        <li><a href="components/encoders/attention_transformer/GatedTransformerEncoder.html#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward">(rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder method)</a>
-</li>
-        <li><a href="components/encoders/BaseEncoder.html#rulforge.components.generic.encoders.BaseEncoder.forward">(rulforge.components.generic.encoders.BaseEncoder method)</a>
-</li>
-        <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.Encoder.forward">(rulforge.components.generic.encoders.convolutional.Encoder method)</a>
-</li>
-        <li><a href="components/encoders/convolutional/PooledConv.html#rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv.forward">(rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv method)</a>
-</li>
-        <li><a href="components/encoders/hybrid/CompactTemporalEncoder.html#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.forward">(rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder method)</a>
-</li>
-        <li><a href="components/encoders/probabilistic/ProbabilisticLSTM.html#rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM.forward">(rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM method)</a>
-</li>
-        <li><a href="components/regressors/probabilistic/GaussianNet.html#rulforge.components.generic.layers.distributions.GaussianNet.forward">(rulforge.components.generic.layers.distributions.GaussianNet method)</a>
-</li>
-        <li><a href="components/projectors/projection/GaussianProjection.html#rulforge.components.generic.layers.GaussianProjection.forward">(rulforge.components.generic.layers.GaussianProjection method)</a>
+        <li><a href="models/representation_learning/metric_learning/specific_components/GaussianRegressionHead.html#rulforge.components.GaussianRegressionHead.forward">(rulforge.components.GaussianRegressionHead method)</a>
 </li>
         <li><a href="components/layers/convolution_attention/MultiHeadSelfAttention.html#rulforge.components.generic.layers.multi_head_attention.MultiHeadSelfAttention.forward">(rulforge.components.generic.layers.multi_head_attention.MultiHeadSelfAttention method)</a>
-</li>
-        <li><a href="components/projectors/projection/ProjectionHead.html#rulforge.components.generic.layers.ProjectionHead.forward">(rulforge.components.generic.layers.ProjectionHead method)</a>
 </li>
         <li><a href="components/layers/convolution_attention/SameConv1d.html#rulforge.components.generic.layers.same_conv_1d.SameConv1d.forward">(rulforge.components.generic.layers.same_conv_1d.SameConv1d method)</a>
 </li>
         <li><a href="components/layers/convolution_attention/SameConv2d.html#rulforge.components.generic.layers.same_conv_2d.SameConv2d.forward">(rulforge.components.generic.layers.same_conv_2d.SameConv2d method)</a>
-</li>
-        <li><a href="components/projectors/attention/SelfAttentionPooling.html#rulforge.components.generic.layers.SelfAttentionPooling.forward">(rulforge.components.generic.layers.SelfAttentionPooling method)</a>
-</li>
-        <li><a href="components/projectors/projection/SequenceProjection.html#rulforge.components.generic.layers.SequenceProjection.forward">(rulforge.components.generic.layers.SequenceProjection method)</a>
-</li>
-        <li><a href="components/losses/BaseLoss.html#rulforge.components.generic.losses.base.BaseLoss.forward">(rulforge.components.generic.losses.base.BaseLoss method)</a>
 </li>
         <li><a href="components/losses/regression/MAELoss.html#rulforge.components.generic.losses.MAELoss.forward">(rulforge.components.generic.losses.MAELoss method)</a>
 </li>
@@ -799,67 +879,71 @@
 </li>
         <li><a href="components/losses/regression/SquaredErrorLoss.html#rulforge.components.generic.losses.SquaredErrorLoss.forward">(rulforge.components.generic.losses.SquaredErrorLoss method)</a>
 </li>
-        <li><a href="components/projectors/BaseProjector.html#rulforge.components.generic.projectors.BaseProjector.forward">(rulforge.components.generic.projectors.BaseProjector method)</a>
-</li>
-        <li><a href="components/projectors/projection/LatentProjection.html#rulforge.components.generic.projectors.LatentProjection.forward">(rulforge.components.generic.projectors.LatentProjection method)</a>
-</li>
         <li><a href="components/projectors/projection/Linear.html#rulforge.components.generic.projectors.Linear.forward">(rulforge.components.generic.projectors.Linear method)</a>
 </li>
-        <li><a href="components/regressors/BaseRegressor.html#rulforge.components.generic.regressors.BaseRegressor.forward">(rulforge.components.generic.regressors.BaseRegressor method)</a>
+        <li><a href="components/encoders/recurrent/GRUEncoder.html#rulforge.components.GRUEncoder.forward">(rulforge.components.GRUEncoder method)</a>
 </li>
-        <li><a href="components/regressors/deterministic/GRUReadout.html#rulforge.components.generic.regressors.deterministic.gru.GRUReadout.forward">(rulforge.components.generic.regressors.deterministic.gru.GRUReadout method)</a>
+        <li><a href="components/regressors/deterministic/GRUReadout.html#rulforge.components.GRUReadout.forward">(rulforge.components.GRUReadout method)</a>
 </li>
-        <li><a href="components/regressors/deterministic/RULRegressor.html#rulforge.components.generic.regressors.deterministic.lstm.RULRegressor.forward">(rulforge.components.generic.regressors.deterministic.lstm.RULRegressor method)</a>
-</li>
-        <li><a href="components/regressors/deterministic/SigmoidColumnHead.html#rulforge.components.generic.regressors.deterministic.sigmoid_column.SigmoidColumnHead.forward">(rulforge.components.generic.regressors.deterministic.sigmoid_column.SigmoidColumnHead method)</a>
-</li>
-        <li><a href="components/regressors/probabilistic/AffineMomentHead.html#rulforge.components.generic.regressors.probabilistic.affine_moments.AffineMomentHead.forward">(rulforge.components.generic.regressors.probabilistic.affine_moments.AffineMomentHead method)</a>
-</li>
-        <li><a href="components/layers/network_contracts/BaseRULModel.html#rulforge.components.generic.rul_model.BaseRULModel.forward">(rulforge.components.generic.rul_model.BaseRULModel method)</a>
+        <li><a href="models/representation_learning/metric_learning/KIDM/KoopmanDecoder.html#rulforge.components.KoopmanDecoder.forward">(rulforge.components.KoopmanDecoder method)</a>
 </li>
         <li><a href="components/projectors/selection/LastState.html#rulforge.components.LastState.forward">(rulforge.components.LastState method)</a>
 </li>
         <li><a href="components/projectors/selection/LastStep.html#rulforge.components.LastStep.forward">(rulforge.components.LastStep method)</a>
 </li>
-        <li><a href="models/similarity/Similarity/LSTMAutoencoder.html#rulforge.components.LSTMAutoencoder.forward">(rulforge.components.LSTMAutoencoder method)</a>
+        <li><a href="components/projectors/projection/LatentProjection.html#rulforge.components.LatentProjection.forward">(rulforge.components.LatentProjection method)</a>
+</li>
+        <li><a href="components/networks/LSTMAutoencoder.html#rulforge.components.LSTMAutoencoder.forward">(rulforge.components.LSTMAutoencoder method)</a>
 </li>
         <li><a href="components/encoders/recurrent/LSTMEncoder.html#rulforge.components.LSTMEncoder.forward">(rulforge.components.LSTMEncoder method)</a>
 </li>
+        <li><a href="components/encoders/recurrent/MaskedVariationalLSTM.html#rulforge.components.MaskedVariationalLSTM.forward">(rulforge.components.MaskedVariationalLSTM method)</a>
+</li>
+        <li><a href="components/encoders/convolutional/PooledConv.html#rulforge.components.PooledConv.forward">(rulforge.components.PooledConv method)</a>
+</li>
+        <li><a href="models/direct_regression/specific_components/PositiveGaussianHead.html#rulforge.components.PositiveGaussianHead.forward">(rulforge.components.PositiveGaussianHead method)</a>
+</li>
+        <li><a href="components/encoders/recurrent/ProbabilisticLSTM.html#rulforge.components.ProbabilisticLSTM.forward">(rulforge.components.ProbabilisticLSTM method)</a>
+</li>
+        <li><a href="components/projectors/projection/ProjectionHead.html#rulforge.components.ProjectionHead.forward">(rulforge.components.ProjectionHead method)</a>
+</li>
         <li><a href="components/projectors/ProjectorPipeline.html#rulforge.components.ProjectorPipeline.forward">(rulforge.components.ProjectorPipeline method)</a>
 </li>
-        <li><a href="models/representation_learning/generative/SRGAN/RULDiscriminator.html#rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator.forward">(rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator method)</a>
-</li>
-        <li><a href="models/representation_learning/generative/SAMSVAE/SAMBiGRU.html#rulforge.components.representation_learning.generative.attention_gru.SAMBiGRU.forward">(rulforge.components.representation_learning.generative.attention_gru.SAMBiGRU method)</a>
-</li>
-        <li><a href="models/representation_learning/generative/SRGAN/ConditionalGenerator.html#rulforge.components.representation_learning.generative.conditional_generator.ConditionalGenerator.forward">(rulforge.components.representation_learning.generative.conditional_generator.ConditionalGenerator method)</a>
-</li>
-        <li><a href="models/representation_learning/generative/CVAE/DenseVariationalEncoder.html#rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder.forward">(rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder method)</a>
-</li>
-        <li><a href="models/representation_learning/generative/RBM/ConvolutionalRBM.html#rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM.forward">(rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM method)</a>
-</li>
-        <li><a href="models/representation_learning/generative/SRGAN/EvidentialHead.html#rulforge.components.representation_learning.generative.evidential_head.EvidentialHead.forward">(rulforge.components.representation_learning.generative.evidential_head.EvidentialHead method)</a>
+        <li><a href="components/networks/RULDiscriminator.html#rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator.forward">(rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator method)</a>
 </li>
         <li><a href="models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator.html#rulforge.components.representation_learning.metric_learning.koopman.koopman_operator.KoopmanOperator.forward">(rulforge.components.representation_learning.metric_learning.koopman.koopman_operator.KoopmanOperator method)</a>
 </li>
-        <li><a href="models/representation_learning/metric_learning/KIDM/KoopmanDecoder.html#rulforge.components.representation_learning.metric_learning.koopman_decoder.KoopmanDecoder.forward">(rulforge.components.representation_learning.metric_learning.koopman_decoder.KoopmanDecoder method)</a>
-</li>
         <li><a href="models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss.html#rulforge.components.representation_learning.metric_learning.losses.temporal.TemporalDisplacementCRPSLoss.forward">(rulforge.components.representation_learning.metric_learning.losses.temporal.TemporalDisplacementCRPSLoss method)</a>
 </li>
-        <li><a href="models/representation_learning/reconstruction/AE/AutoencoderPretraining.html#rulforge.components.representation_learning.reconstruction.cnn_autoencoder.AutoencoderPretraining.forward">(rulforge.components.representation_learning.reconstruction.cnn_autoencoder.AutoencoderPretraining method)</a>
+        <li><a href="components/networks/AutoencoderPretraining.html#rulforge.components.representation_learning.reconstruction.cnn_autoencoder.AutoencoderPretraining.forward">(rulforge.components.representation_learning.reconstruction.cnn_autoencoder.AutoencoderPretraining method)</a>
 </li>
-        <li><a href="models/similarity/Similarity/SimilarityDecoder.html#rulforge.components.similarity.autoencoders.decoder.SimilarityDecoder.forward">(rulforge.components.similarity.autoencoders.decoder.SimilarityDecoder method)</a>
+        <li><a href="components/regressors/deterministic/RULRegressor.html#rulforge.components.RULRegressor.forward">(rulforge.components.RULRegressor method)</a>
 </li>
-        <li><a href="models/similarity/Similarity/SimilarityEncoder.html#rulforge.components.similarity.autoencoders.encoder.SimilarityEncoder.forward">(rulforge.components.similarity.autoencoders.encoder.SimilarityEncoder method)</a>
+        <li><a href="components/encoders/recurrent/SAMBiGRU.html#rulforge.components.SAMBiGRU.forward">(rulforge.components.SAMBiGRU method)</a>
 </li>
-        <li><a href="models/similarity/Similarity/SMSAE.html#rulforge.components.SMSAE.forward">(rulforge.components.SMSAE method)</a>
+        <li><a href="components/projectors/attention/SelfAttentionPooling.html#rulforge.components.SelfAttentionPooling.forward">(rulforge.components.SelfAttentionPooling method)</a>
+</li>
+        <li><a href="components/decoders/recurrent/Seq2SeqDecoder.html#rulforge.components.Seq2SeqDecoder.forward">(rulforge.components.Seq2SeqDecoder method)</a>
+</li>
+        <li><a href="components/projectors/projection/SequenceProjection.html#rulforge.components.SequenceProjection.forward">(rulforge.components.SequenceProjection method)</a>
+</li>
+        <li><a href="components/regressors/deterministic/SigmoidColumnHead.html#rulforge.components.SigmoidColumnHead.forward">(rulforge.components.SigmoidColumnHead method)</a>
+</li>
+        <li><a href="models/similarity/Similarity/SimilarityDecoder.html#rulforge.components.SimilarityDecoder.forward">(rulforge.components.SimilarityDecoder method)</a>
+</li>
+        <li><a href="components/encoders/attention_transformer/SimilarityEncoder.html#rulforge.components.SimilarityEncoder.forward">(rulforge.components.SimilarityEncoder method)</a>
+</li>
+        <li><a href="components/networks/SMSAE.html#rulforge.components.SMSAE.forward">(rulforge.components.SMSAE method)</a>
 </li>
         <li><a href="components/encoders/recurrent/StackedLSTM.html#rulforge.components.StackedLSTM.forward">(rulforge.components.StackedLSTM method)</a>
 </li>
-        <li><a href="models/survival/specific_components/SurvivalHead.html#rulforge.components.survival.heads.SurvivalHead.forward">(rulforge.components.survival.heads.SurvivalHead method)</a>
-</li>
-        <li><a href="models/survival/specific_components/WeibullPHHead.html#rulforge.components.survival.heads.weibull_ph.WeibullPHHead.forward">(rulforge.components.survival.heads.weibull_ph.WeibullPHHead method)</a>
+        <li><a href="models/survival/specific_components/SurvivalHead.html#rulforge.components.SurvivalHead.forward">(rulforge.components.SurvivalHead method)</a>
 </li>
         <li><a href="components/projectors/pooling/TemporalAverage.html#rulforge.components.TemporalAverage.forward">(rulforge.components.TemporalAverage method)</a>
+</li>
+        <li><a href="components/encoders/convolutional/TemporalConvEncoder.html#rulforge.components.TemporalConvEncoder.forward">(rulforge.components.TemporalConvEncoder method)</a>
+</li>
+        <li><a href="models/survival/specific_components/WeibullPHHead.html#rulforge.components.WeibullPHHead.forward">(rulforge.components.WeibullPHHead method)</a>
 </li>
         <li><a href="components/losses/reconstruction/BCEWithLogitsLoss.html#torch.nn.BCEWithLogitsLoss.forward">(torch.nn.BCEWithLogitsLoss method)</a>
 </li>
@@ -869,14 +953,14 @@
       <li><a href="models/direct_regression/available_architectures/transformer/GCUTransformer.html#rulforge.components.direct_regression.architectures.transformer.GCUTransformer.forward_encoder">forward_encoder() (rulforge.components.direct_regression.architectures.transformer.GCUTransformer method)</a>
 
       <ul>
-        <li><a href="components/encoders/attention_transformer/GatedTransformerEncoder.html#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward_encoder">(rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder method)</a>
+        <li><a href="components/encoders/attention_transformer/GatedTransformerEncoder.html#rulforge.components.GatedTransformerEncoder.forward_encoder">(rulforge.components.GatedTransformerEncoder method)</a>
 </li>
       </ul></li>
       <li><a href="components/encoders/recurrent/StackedLSTM.html#rulforge.components.StackedLSTM.forward_prepared">forward_prepared() (rulforge.components.StackedLSTM method)</a>
 </li>
       <li><a href="models/survival/index.html#rulforge.data.SurvivalTarget.from_endpoint">from_endpoint() (rulforge.data.SurvivalTarget class method)</a>
 </li>
-      <li><a href="models/representation_learning/fine_tuning/Frozen.html#rulforge.components.representation_learning.fine_tuning.Frozen">Frozen (class in rulforge.components.representation_learning.fine_tuning)</a>
+      <li><a href="components/training/Frozen.html#rulforge.components.representation_learning.fine_tuning.Frozen">Frozen (class in rulforge.components.representation_learning.fine_tuning)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -886,7 +970,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models/representation_learning/generative/SRGAN/gan_censored.html#rulforge.components.representation_learning.generative.losses.censored_adversarial.gan_censored">gan_censored() (in module rulforge.components.representation_learning.generative.losses.censored_adversarial)</a>
 </li>
-      <li><a href="components/encoders/attention_transformer/GatedTransformerEncoder.html#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder">GatedTransformerEncoder (class in rulforge.components.generic.encoders.attention.transformer.gated)</a>
+      <li><a href="components/encoders/attention_transformer/GatedTransformerEncoder.html#rulforge.components.GatedTransformerEncoder">GatedTransformerEncoder (class in rulforge.components)</a>
 </li>
       <li><a href="components/losses/probabilistic/CRPSLoss.html#rulforge.components.generic.losses.CRPSLoss.gaussian_crps">gaussian_crps() (rulforge.components.generic.losses.CRPSLoss static method)</a>
 </li>
@@ -906,13 +990,13 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="components/regressors/probabilistic/GaussianNet.html#rulforge.components.generic.layers.distributions.GaussianNet">GaussianNet (class in rulforge.components.generic.layers.distributions)</a>
+      <li><a href="components/regressors/probabilistic/GaussianNet.html#rulforge.components.GaussianNet">GaussianNet (class in rulforge.components)</a>
 </li>
-      <li><a href="components/projectors/projection/GaussianProjection.html#rulforge.components.generic.layers.GaussianProjection">GaussianProjection (class in rulforge.components.generic.layers)</a>
+      <li><a href="components/projectors/projection/GaussianProjection.html#rulforge.components.GaussianProjection">GaussianProjection (class in rulforge.components)</a>
 </li>
-      <li><a href="models/representation_learning/metric_learning/specific_components/GaussianRegressionHead.html#rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead">GaussianRegressionHead (class in rulforge.components.direct_regression.gaussian_head)</a>
+      <li><a href="models/representation_learning/metric_learning/specific_components/GaussianRegressionHead.html#rulforge.components.GaussianRegressionHead">GaussianRegressionHead (class in rulforge.components)</a>
 </li>
-      <li><a href="models/direct_regression/specific_components/GaussianRUL.html#rulforge.components.direct_regression.GaussianRUL">GaussianRUL (class in rulforge.components.direct_regression)</a>
+      <li><a href="components/networks/GaussianRUL.html#rulforge.components.direct_regression.GaussianRUL">GaussianRUL (class in rulforge.components.direct_regression)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/transformer/GCUTransformer.html#rulforge.components.direct_regression.architectures.transformer.GCUTransformer">GCUTransformer (class in rulforge.components.direct_regression.architectures.transformer)</a>
 </li>
@@ -922,7 +1006,7 @@
 </li>
       <li><a href="components/encoders/recurrent/GRUEncoder.html#rulforge.components.GRUEncoder">GRUEncoder (class in rulforge.components)</a>
 </li>
-      <li><a href="components/regressors/deterministic/GRUReadout.html#rulforge.components.generic.regressors.deterministic.gru.GRUReadout">GRUReadout (class in rulforge.components.generic.regressors.deterministic.gru)</a>
+      <li><a href="components/regressors/deterministic/GRUReadout.html#rulforge.components.GRUReadout">GRUReadout (class in rulforge.components)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -936,7 +1020,7 @@
 </li>
       <li><a href="models/direct_regression/probabilistic/HeteroscedasticRegression.html#rulforge.methods.HeteroscedasticRegression">HeteroscedasticRegression (class in rulforge.methods)</a>
 </li>
-      <li><a href="models/representation_learning/generative/RBM/ConvolutionalRBM.html#rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM.hidden_sample">hidden_sample() (rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM method)</a>
+      <li><a href="components/encoders/energy_based/ConvolutionalRBM.html#rulforge.components.ConvolutionalRBM.hidden_sample">hidden_sample() (rulforge.components.ConvolutionalRBM method)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/graph/HierCorrPool.html#rulforge.components.direct_regression.architectures.graph.HierCorrPool">HierCorrPool (class in rulforge.components.direct_regression.architectures.graph)</a>
 </li>
@@ -1002,23 +1086,23 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="components/projectors/selection/Identity.html#rulforge.components.Identity">Identity (class in rulforge.components)</a>
 </li>
-      <li><a href="models/direct_regression/specific_components/Inception.html#rulforge.components.direct_regression.variational.inception_conv2d.Inception">Inception (class in rulforge.components.direct_regression.variational.inception_conv2d)</a>
+      <li><a href="components/encoders/convolutional/Inception.html#rulforge.components.Inception">Inception (class in rulforge.components)</a>
 </li>
-      <li><a href="components/encoders/convolutional/inception_time.html#rulforge.components.generic.encoders.convolutional.inception_time.inception_module.inception_time">inception_time() (in module rulforge.components.generic.encoders.convolutional.inception_time.inception_module)</a>
+      <li><a href="components/encoders/convolutional/inception_time.html#rulforge.components.inception_time">inception_time() (in module rulforge.components)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/convolutional/InceptionTime.html#rulforge.components.direct_regression.architectures.convolutional.InceptionTime">InceptionTime (class in rulforge.components.direct_regression.architectures.convolutional)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models/direct_regression/specific_components/GaussianRUL.html#rulforge.components.direct_regression.GaussianRUL.initialize_posterior">initialize_posterior() (rulforge.components.direct_regression.GaussianRUL method)</a>
+      <li><a href="components/networks/GaussianRUL.html#rulforge.components.direct_regression.GaussianRUL.initialize_posterior">initialize_posterior() (rulforge.components.direct_regression.GaussianRUL method)</a>
 </li>
-      <li><a href="models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM.html#rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM.initialize_weights">initialize_weights() (rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM method)</a>
+      <li><a href="components/encoders/attention_transformer/GatedTransformerEncoder.html#rulforge.components.GatedTransformerEncoder.initialize_weights">initialize_weights() (rulforge.components.GatedTransformerEncoder method)</a>
 
       <ul>
-        <li><a href="components/encoders/attention_transformer/GatedTransformerEncoder.html#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.initialize_weights">(rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder method)</a>
+        <li><a href="components/encoders/recurrent/MaskedVariationalLSTM.html#rulforge.components.MaskedVariationalLSTM.initialize_weights">(rulforge.components.MaskedVariationalLSTM method)</a>
 </li>
       </ul></li>
-      <li><a href="models/representation_learning/generative/SRGAN/RULDiscriminator.html#rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator.input_layout">input_layout() (rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator method)</a>
+      <li><a href="components/networks/RULDiscriminator.html#rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator.input_layout">input_layout() (rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator method)</a>
 </li>
       <li><a href="models/survival/specific_components/SurvivalDistribution.html#rulforge.components.survival.distributions.residual.SurvivalDistribution.interval">interval() (rulforge.components.survival.distributions.residual.SurvivalDistribution method)</a>
 </li>
@@ -1028,7 +1112,7 @@
 <h2 id="J">J</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models/representation_learning/fine_tuning/Joint.html#rulforge.components.representation_learning.fine_tuning.Joint">Joint (class in rulforge.components.representation_learning.fine_tuning)</a>
+      <li><a href="components/training/Joint.html#rulforge.components.representation_learning.fine_tuning.Joint">Joint (class in rulforge.components.representation_learning.fine_tuning)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1044,23 +1128,23 @@
         <li><a href="models/direct_regression/specific_components/WeightPosterior.html#rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior.kl">(rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior method)</a>
 </li>
       </ul></li>
-      <li><a href="models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder.html#rulforge.components.direct_regression.FlipoutLSTMEncoder.kl_loss">kl_loss() (rulforge.components.direct_regression.FlipoutLSTMEncoder method)</a>
+      <li><a href="models/direct_regression/probabilistic/FlipoutRegression/BayesianHead.html#rulforge.components.BayesianHead.kl_loss">kl_loss() (rulforge.components.BayesianHead method)</a>
 
       <ul>
-        <li><a href="models/direct_regression/specific_components/GaussianRUL.html#rulforge.components.direct_regression.GaussianRUL.kl_loss">(rulforge.components.direct_regression.GaussianRUL method)</a>
-</li>
-        <li><a href="models/direct_regression/probabilistic/FlipoutRegression/BayesianHead.html#rulforge.components.direct_regression.variational.bayesian_head.BayesianHead.kl_loss">(rulforge.components.direct_regression.variational.bayesian_head.BayesianHead method)</a>
+        <li><a href="components/networks/GaussianRUL.html#rulforge.components.direct_regression.GaussianRUL.kl_loss">(rulforge.components.direct_regression.GaussianRUL method)</a>
 </li>
         <li><a href="models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout.html#rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout.kl_loss">(rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout method)</a>
 </li>
         <li><a href="models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell.html#rulforge.components.direct_regression.variational.recurrent.BayesianLSTMCell.kl_loss">(rulforge.components.direct_regression.variational.recurrent.BayesianLSTMCell method)</a>
+</li>
+        <li><a href="components/encoders/recurrent/FlipoutLSTMEncoder.html#rulforge.components.FlipoutLSTMEncoder.kl_loss">(rulforge.components.FlipoutLSTMEncoder method)</a>
 </li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models/representation_learning/metric_learning/KoopmanVAE/koopman_consistency.html#rulforge.components.representation_learning.metric_learning.losses.dynamics.koopman_consistency">koopman_consistency() (in module rulforge.components.representation_learning.metric_learning.losses.dynamics)</a>
 </li>
-      <li><a href="models/representation_learning/metric_learning/KIDM/KoopmanDecoder.html#rulforge.components.representation_learning.metric_learning.koopman_decoder.KoopmanDecoder">KoopmanDecoder (class in rulforge.components.representation_learning.metric_learning.koopman_decoder)</a>
+      <li><a href="models/representation_learning/metric_learning/KIDM/KoopmanDecoder.html#rulforge.components.KoopmanDecoder">KoopmanDecoder (class in rulforge.components)</a>
 </li>
       <li><a href="models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator.html#rulforge.components.representation_learning.metric_learning.koopman.koopman_operator.KoopmanOperator">KoopmanOperator (class in rulforge.components.representation_learning.metric_learning.koopman.koopman_operator)</a>
 </li>
@@ -1076,9 +1160,11 @@
 </li>
       <li><a href="components/projectors/selection/LastStep.html#rulforge.components.LastStep">LastStep (class in rulforge.components)</a>
 </li>
-      <li><a href="components/projectors/projection/LatentProjection.html#rulforge.components.generic.projectors.LatentProjection">LatentProjection (class in rulforge.components.generic.projectors)</a>
+      <li><a href="components/projectors/projection/LatentProjection.html#rulforge.components.LatentProjection">LatentProjection (class in rulforge.components)</a>
 </li>
       <li><a href="models/representation_learning/metric_learning/KIDM/LeastSquaresReadout.html#rulforge.components.representation_learning.metric_learning.least_squares.LeastSquaresReadout">LeastSquaresReadout (class in rulforge.components.representation_learning.metric_learning.least_squares)</a>
+</li>
+      <li><a href="models/direct_regression/probabilistic/RVE/MaskedLSTMOutput.html#rulforge.components.generic.projectors.MaskedLSTMOutput.lengths">lengths (rulforge.components.generic.projectors.MaskedLSTMOutput attribute)</a>
 </li>
       <li><a href="components/projectors/projection/Linear.html#rulforge.components.generic.projectors.Linear">Linear (class in rulforge.components.generic.projectors)</a>
 </li>
@@ -1146,17 +1232,17 @@
 </li>
       <li><a href="models/direct_regression/probabilistic/LocalReparameterizationRegression.html#rulforge.methods.LocalReparameterizationRegression">LocalReparameterizationRegression (class in rulforge.methods)</a>
 </li>
-      <li><a href="models/representation_learning/metric_learning/specific_components/GaussianRegressionHead.html#rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead.location">location() (rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead method)</a>
+      <li><a href="models/representation_learning/metric_learning/specific_components/GaussianRegressionHead.html#rulforge.components.GaussianRegressionHead.location">location() (rulforge.components.GaussianRegressionHead method)</a>
 </li>
-      <li><a href="components/encoders/probabilistic/ProbabilisticLSTM.html#rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM.log_sigma_head">log_sigma_head (rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM property)</a>
+      <li><a href="components/encoders/recurrent/ProbabilisticLSTM.html#rulforge.components.ProbabilisticLSTM.log_sigma_head">log_sigma_head (rulforge.components.ProbabilisticLSTM property)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/graph/LOGO.html#rulforge.components.direct_regression.architectures.graph.LOGO">LOGO (class in rulforge.components.direct_regression.architectures.graph)</a>
 </li>
-      <li><a href="models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM.html#rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM.logvar">logvar (rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM property)</a>
+      <li><a href="components/encoders/recurrent/MaskedVariationalLSTM.html#rulforge.components.MaskedVariationalLSTM.logvar">logvar (rulforge.components.MaskedVariationalLSTM property)</a>
 </li>
-      <li><a href="models/direct_regression/available_architectures/recurrent/LSTM.html#rulforge.components.direct_regression.LSTM">LSTM (class in rulforge.components.direct_regression)</a>
+      <li><a href="models/direct_regression/available_architectures/recurrent/LSTM.html#rulforge.components.LSTM">LSTM (class in rulforge.components)</a>
 </li>
-      <li><a href="models/similarity/Similarity/LSTMAutoencoder.html#rulforge.components.LSTMAutoencoder">LSTMAutoencoder (class in rulforge.components)</a>
+      <li><a href="components/networks/LSTMAutoencoder.html#rulforge.components.LSTMAutoencoder">LSTMAutoencoder (class in rulforge.components)</a>
 </li>
       <li><a href="components/encoders/recurrent/LSTMEncoder.html#rulforge.components.LSTMEncoder">LSTMEncoder (class in rulforge.components)</a>
 </li>
@@ -1168,17 +1254,19 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="components/losses/regression/MAELoss.html#rulforge.components.generic.losses.MAELoss">MAELoss (class in rulforge.components.generic.losses)</a>
 </li>
-      <li><a href="models/similarity/Similarity/SMSAE.html#rulforge.components.SMSAE.make_hidden_dims">make_hidden_dims() (rulforge.components.SMSAE static method)</a>
+      <li><a href="components/networks/SMSAE.html#rulforge.components.SMSAE.make_hidden_dims">make_hidden_dims() (rulforge.components.SMSAE static method)</a>
+</li>
+      <li><a href="models/direct_regression/probabilistic/RVE/MaskedLSTMOutput.html#rulforge.components.generic.projectors.MaskedLSTMOutput.mask">mask (rulforge.components.generic.projectors.MaskedLSTMOutput attribute)</a>
 </li>
       <li><a href="models/direct_regression/probabilistic/RVE/MaskedLSTMOutput.html#rulforge.components.generic.projectors.MaskedLSTMOutput">MaskedLSTMOutput (class in rulforge.components.generic.projectors)</a>
 </li>
-      <li><a href="models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM.html#rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM">MaskedVariationalLSTM (class in rulforge.components.direct_regression.masked_gaussian)</a>
+      <li><a href="components/encoders/recurrent/MaskedVariationalLSTM.html#rulforge.components.MaskedVariationalLSTM">MaskedVariationalLSTM (class in rulforge.components)</a>
 </li>
-      <li><a href="components/losses/BaseLoss.html#rulforge.components.generic.losses.base.BaseLoss.matching">matching() (rulforge.components.generic.losses.base.BaseLoss static method)</a>
+      <li><a href="components/contracts/BaseLoss.html#rulforge.components.contracts.BaseLoss.matching">matching() (rulforge.components.contracts.BaseLoss static method)</a>
 </li>
       <li><a href="models/direct_regression/probabilistic/MCDropoutRegression.html#rulforge.methods.MCDropoutRegression">MCDropoutRegression (class in rulforge.methods)</a>
 </li>
-      <li><a href="models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM.html#rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM.mean">mean (rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM property)</a>
+      <li><a href="components/encoders/recurrent/MaskedVariationalLSTM.html#rulforge.components.MaskedVariationalLSTM.mean">mean (rulforge.components.MaskedVariationalLSTM property)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -1186,15 +1274,17 @@
 </li>
       <li><a href="models/survival/specific_components/SurvivalDistribution.html#rulforge.components.survival.distributions.residual.SurvivalDistribution.median">median() (rulforge.components.survival.distributions.residual.SurvivalDistribution method)</a>
 </li>
-      <li><a href="components/decoders/dense/MLPDecoder.html#rulforge.components.generic.decoders.dense.sequence_mlp.MLPDecoder">MLPDecoder (class in rulforge.components.generic.decoders.dense.sequence_mlp)</a>
+      <li><a href="getting-started/api.html#rulforge.method_catalog">method_catalog() (in module rulforge)</a>
+</li>
+      <li><a href="components/decoders/dense/MLPDecoder.html#rulforge.components.MLPDecoder">MLPDecoder (class in rulforge.components)</a>
 </li>
       <li><a href="components/regressors/deterministic/MLPHead.html#rulforge.components.MLPHead">MLPHead (class in rulforge.components)</a>
 </li>
-      <li><a href="components/encoders/probabilistic/ProbabilisticLSTM.html#rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM.mu_head">mu_head (rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM property)</a>
+      <li><a href="components/encoders/recurrent/ProbabilisticLSTM.html#rulforge.components.ProbabilisticLSTM.mu_head">mu_head (rulforge.components.ProbabilisticLSTM property)</a>
 </li>
       <li><a href="components/layers/convolution_attention/MultiHeadSelfAttention.html#rulforge.components.generic.layers.multi_head_attention.MultiHeadSelfAttention">MultiHeadSelfAttention (class in rulforge.components.generic.layers.multi_head_attention)</a>
 </li>
-      <li><a href="components/encoders/convolutional/multiview_cnn.html#rulforge.components.generic.encoders.convolutional.multiview.multiview_cnn">multiview_cnn() (in module rulforge.components.generic.encoders.convolutional.multiview)</a>
+      <li><a href="components/encoders/convolutional/multiview_cnn.html#rulforge.components.multiview_cnn">multiview_cnn() (in module rulforge.components)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/convolutional/MVCNN.html#rulforge.components.direct_regression.architectures.convolutional.MVCNN">MVCNN (class in rulforge.components.direct_regression.architectures.convolutional)</a>
 </li>
@@ -1290,29 +1380,29 @@
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.generic.decoders.convolutional.Decoder.padding">padding (rulforge.components.generic.decoders.convolutional.Decoder property)</a>
+      <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.Decoder.padding">padding (rulforge.components.Decoder property)</a>
 
       <ul>
-        <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.Encoder.padding">(rulforge.components.generic.encoders.convolutional.Encoder property)</a>
+        <li><a href="components/encoders/convolutional/TemporalConvEncoder.html#rulforge.components.TemporalConvEncoder.padding">(rulforge.components.TemporalConvEncoder property)</a>
 </li>
       </ul></li>
-      <li><a href="models/representation_learning/fine_tuning/ParameterSelection.html#rulforge.components.representation_learning.fine_tuning.ParameterSelection">ParameterSelection (class in rulforge.components.representation_learning.fine_tuning)</a>
+      <li><a href="components/training/ParameterSelection.html#rulforge.components.representation_learning.fine_tuning.ParameterSelection">ParameterSelection (class in rulforge.components.representation_learning.fine_tuning)</a>
 </li>
       <li><a href="models/index.html#rulforge.data.FeatureExtractor.patch_size">patch_size (rulforge.data.FeatureExtractor attribute)</a>
 </li>
-      <li><a href="models/representation_learning/generative/RBM/ConvolutionalRBM.html#rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM.phase_statistics">phase_statistics() (rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM method)</a>
+      <li><a href="components/encoders/energy_based/ConvolutionalRBM.html#rulforge.components.ConvolutionalRBM.phase_statistics">phase_statistics() (rulforge.components.ConvolutionalRBM method)</a>
 </li>
-      <li><a href="models/similarity/Similarity/SMSAE.html#rulforge.components.SMSAE.pick_num_heads">pick_num_heads() (rulforge.components.SMSAE static method)</a>
+      <li><a href="components/networks/SMSAE.html#rulforge.components.SMSAE.pick_num_heads">pick_num_heads() (rulforge.components.SMSAE static method)</a>
 </li>
       <li><a href="models/survival/specific_components/DiscreteLikelihood.html#rulforge.components.survival.losses.DiscreteLikelihood.piecewise_nll">piecewise_nll() (rulforge.components.survival.losses.DiscreteLikelihood static method)</a>
 </li>
       <li><a href="models/survival/specific_components/SurvivalDistribution.html#rulforge.components.survival.distributions.residual.SurvivalDistribution.point">point() (rulforge.components.survival.distributions.residual.SurvivalDistribution method)</a>
 </li>
-      <li><a href="components/encoders/convolutional/PooledConv.html#rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv">PooledConv (class in rulforge.components.generic.encoders.convolutional.pooled_conv)</a>
+      <li><a href="components/encoders/convolutional/PooledConv.html#rulforge.components.PooledConv">PooledConv (class in rulforge.components)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/graph/HAGCN/pooling_kl.html#rulforge.components.direct_regression.losses.graph.pooling_kl">pooling_kl() (in module rulforge.components.direct_regression.losses.graph)</a>
 </li>
-      <li><a href="models/direct_regression/specific_components/PositiveGaussianHead.html#rulforge.components.direct_regression.positive_gaussian.PositiveGaussianHead">PositiveGaussianHead (class in rulforge.components.direct_regression.positive_gaussian)</a>
+      <li><a href="models/direct_regression/specific_components/PositiveGaussianHead.html#rulforge.components.PositiveGaussianHead">PositiveGaussianHead (class in rulforge.components)</a>
 </li>
       <li><a href="models/representation_learning/reconstruction/AE.html#rulforge.methods.AE.predict">predict() (rulforge.methods.AE method)</a>
 
@@ -1373,16 +1463,18 @@
       <li><a href="models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble.html#rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble.predict_conditionals">predict_conditionals() (rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble method)</a>
 
       <ul>
-        <li><a href="models/direct_regression/specific_components/GaussianRUL.html#rulforge.components.direct_regression.GaussianRUL.predict_conditionals">(rulforge.components.direct_regression.GaussianRUL method)</a>
+        <li><a href="components/networks/GaussianRUL.html#rulforge.components.direct_regression.GaussianRUL.predict_conditionals">(rulforge.components.direct_regression.GaussianRUL method)</a>
 </li>
       </ul></li>
       <li><a href="models/similarity/Similarity/predict_health_indicator.html#rulforge.components.similarity.health_indicators.predict_health_indicator">predict_health_indicator() (in module rulforge.components.similarity.health_indicators)</a>
 </li>
       <li><a href="models/similarity/Similarity/TrajectorySimilarity.html#rulforge.components.similarity.matching.trajectory.TrajectorySimilarity.predict_rul">predict_rul() (rulforge.components.similarity.matching.trajectory.TrajectorySimilarity static method)</a>
 </li>
-      <li><a href="models/direct_regression/available_architectures/graph/ASTGCNN.html#rulforge.components.direct_regression.architectures.graph.ASTGCNN.predict_with_representation">predict_with_representation() (rulforge.components.direct_regression.architectures.graph.ASTGCNN method)</a>
+      <li><a href="components/contracts/BaseRULModel.html#rulforge.components.contracts.BaseRULModel.predict_with_representation">predict_with_representation() (rulforge.components.contracts.BaseRULModel method)</a>
 
       <ul>
+        <li><a href="models/direct_regression/available_architectures/graph/ASTGCNN.html#rulforge.components.direct_regression.architectures.graph.ASTGCNN.predict_with_representation">(rulforge.components.direct_regression.architectures.graph.ASTGCNN method)</a>
+</li>
         <li><a href="models/direct_regression/available_architectures/graph/DVGTformer.html#rulforge.components.direct_regression.architectures.graph.DVGTformer.predict_with_representation">(rulforge.components.direct_regression.architectures.graph.DVGTformer method)</a>
 </li>
         <li><a href="models/direct_regression/available_architectures/graph/FCSTGNN.html#rulforge.components.direct_regression.architectures.graph.FCSTGNN.predict_with_representation">(rulforge.components.direct_regression.architectures.graph.FCSTGNN method)</a>
@@ -1411,26 +1503,26 @@
 </li>
         <li><a href="models/direct_regression/available_architectures/convolutional/CNN.html#rulforge.components.direct_regression.CNN.predict_with_representation">(rulforge.components.direct_regression.CNN method)</a>
 </li>
-        <li><a href="components/layers/network_contracts/EncodedRegressor.html#rulforge.components.generic.encoded_regressor.EncodedRegressor.predict_with_representation">(rulforge.components.generic.encoded_regressor.EncodedRegressor method)</a>
-</li>
-        <li><a href="components/layers/network_contracts/BaseRULModel.html#rulforge.components.generic.rul_model.BaseRULModel.predict_with_representation">(rulforge.components.generic.rul_model.BaseRULModel method)</a>
+        <li><a href="components/networks/EncodedRegressor.html#rulforge.components.EncodedRegressor.predict_with_representation">(rulforge.components.EncodedRegressor method)</a>
 </li>
       </ul></li>
       <li><a href="components/inference/prediction_interval.html#rulforge.components.generic.inference.distributions.prediction_interval">prediction_interval() (in module rulforge.components.generic.inference.distributions)</a>
 </li>
-      <li><a href="components/layers/network_contracts/EncodedRegressor.html#rulforge.components.generic.encoded_regressor.EncodedRegressor.prepare_input">prepare_input() (rulforge.components.generic.encoded_regressor.EncodedRegressor method)</a>
+      <li><a href="components/networks/EncodedRegressor.html#rulforge.components.EncodedRegressor.prepare_input">prepare_input() (rulforge.components.EncodedRegressor method)</a>
 </li>
-      <li><a href="models/representation_learning/generative/RBM/ConvolutionalRBM.html#rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM.prepare_visible">prepare_visible() (rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM method)</a>
+      <li><a href="components/encoders/energy_based/ConvolutionalRBM.html#rulforge.components.ConvolutionalRBM.prepare_visible">prepare_visible() (rulforge.components.ConvolutionalRBM method)</a>
 </li>
-      <li><a href="components/encoders/probabilistic/ProbabilisticLSTM.html#rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM">ProbabilisticLSTM (class in rulforge.components.generic.encoders.probabilistic.gaussian_recurrent)</a>
+      <li><a href="components/encoders/recurrent/ProbabilisticLSTM.html#rulforge.components.ProbabilisticLSTM">ProbabilisticLSTM (class in rulforge.components)</a>
 </li>
-      <li><a href="models/representation_learning/fine_tuning/Progressive.html#rulforge.components.representation_learning.fine_tuning.Progressive">Progressive (class in rulforge.components.representation_learning.fine_tuning)</a>
+      <li><a href="components/training/Progressive.html#rulforge.components.representation_learning.fine_tuning.Progressive">Progressive (class in rulforge.components.representation_learning.fine_tuning)</a>
 </li>
-      <li><a href="components/encoders/probabilistic/ProbabilisticLSTM.html#rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM.proj_head">proj_head (rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM property)</a>
+      <li><a href="components/encoders/recurrent/ProbabilisticLSTM.html#rulforge.components.ProbabilisticLSTM.proj_head">proj_head (rulforge.components.ProbabilisticLSTM property)</a>
 </li>
-      <li><a href="models/representation_learning/metric_learning/specific_components/GaussianRegressionHead.html#rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead.projected_diffusion">projected_diffusion() (rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead method)</a>
+      <li><a href="components/distributions/projected_diagonal_variance.html#rulforge.components.distributions.projected_diagonal_variance">projected_diagonal_variance() (in module rulforge.components.distributions)</a>
 </li>
-      <li><a href="components/projectors/projection/ProjectionHead.html#rulforge.components.generic.layers.ProjectionHead">ProjectionHead (class in rulforge.components.generic.layers)</a>
+      <li><a href="models/representation_learning/metric_learning/specific_components/GaussianRegressionHead.html#rulforge.components.GaussianRegressionHead.projected_diffusion">projected_diffusion() (rulforge.components.GaussianRegressionHead method)</a>
+</li>
+      <li><a href="components/projectors/projection/ProjectionHead.html#rulforge.components.ProjectionHead">ProjectionHead (class in rulforge.components)</a>
 </li>
       <li><a href="components/projectors/ProjectorPipeline.html#rulforge.components.ProjectorPipeline">ProjectorPipeline (class in rulforge.components)</a>
 </li>
@@ -1458,11 +1550,11 @@
 </li>
       <li><a href="models/representation_learning/generative/RBM/rbm_contrastive_divergence.html#rulforge.components.representation_learning.generative.losses.energy.rbm_contrastive_divergence">rbm_contrastive_divergence() (in module rulforge.components.representation_learning.generative.losses.energy)</a>
 </li>
-      <li><a href="models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive.html#rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive">ReadoutAfterContrastive (class in rulforge.components.representation_learning.fine_tuning)</a>
+      <li><a href="components/training/ReadoutAfterContrastive.html#rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive">ReadoutAfterContrastive (class in rulforge.components.representation_learning.fine_tuning)</a>
 </li>
-      <li><a href="components/encoders/recurrent/recurrent_projection.html#rulforge.components.generic.encoders.recurrent.projected.recurrent_projection">recurrent_projection() (in module rulforge.components.generic.encoders.recurrent.projected)</a>
+      <li><a href="components/encoders/recurrent/recurrent_projection.html#rulforge.components.recurrent_projection">recurrent_projection() (in module rulforge.components)</a>
 </li>
-      <li><a href="components/losses/BaseLoss.html#rulforge.components.generic.losses.base.BaseLoss.reduce">reduce() (rulforge.components.generic.losses.base.BaseLoss static method)</a>
+      <li><a href="components/contracts/BaseLoss.html#rulforge.components.contracts.BaseLoss.reduce">reduce() (rulforge.components.contracts.BaseLoss static method)</a>
 </li>
       <li><a href="models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout.html#rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout.reset_parameters">reset_parameters() (rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout method)</a>
 
@@ -1478,13 +1570,13 @@
 </li>
       <li><a href="models/survival/specific_components/SurvivalDistribution.html#rulforge.components.survival.distributions.residual.SurvivalDistribution.risk_score">risk_score (rulforge.components.survival.distributions.residual.SurvivalDistribution property)</a>
 </li>
-      <li><a href="components/training/RollingValidationStop.html#rulforge.components.generic.training.rolling_validation_stop.RollingValidationStop">RollingValidationStop (class in rulforge.components.generic.training.rolling_validation_stop)</a>
+      <li><a href="components/training/RollingValidationStop.html#rulforge.components.training.RollingValidationStop">RollingValidationStop (class in rulforge.components.training)</a>
 </li>
       <li><a href="models/direct_regression/specific_components/WeightPosterior.html#rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior.rsample">rsample() (rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior method)</a>
 </li>
-      <li><a href="models/representation_learning/generative/SRGAN/RULDiscriminator.html#rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator">RULDiscriminator (class in rulforge.components.representation_learning.generative.adversarial.discriminator)</a>
+      <li><a href="components/networks/RULDiscriminator.html#rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator">RULDiscriminator (class in rulforge.components.representation_learning.generative.adversarial.discriminator)</a>
 </li>
-      <li><a href="components/regressors/deterministic/RULRegressor.html#rulforge.components.generic.regressors.deterministic.lstm.RULRegressor">RULRegressor (class in rulforge.components.generic.regressors.deterministic.lstm)</a>
+      <li><a href="components/regressors/deterministic/RULRegressor.html#rulforge.components.RULRegressor">RULRegressor (class in rulforge.components)</a>
 </li>
       <li><a href="models/representation_learning/generative/RVAE.html#rulforge.methods.RVAE">RVAE (class in rulforge.methods)</a>
 </li>
@@ -1496,13 +1588,13 @@
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models/representation_learning/generative/SAMSVAE/SAMBiGRU.html#rulforge.components.representation_learning.generative.attention_gru.SAMBiGRU">SAMBiGRU (class in rulforge.components.representation_learning.generative.attention_gru)</a>
+      <li><a href="components/encoders/recurrent/SAMBiGRU.html#rulforge.components.SAMBiGRU">SAMBiGRU (class in rulforge.components)</a>
 </li>
       <li><a href="components/layers/convolution_attention/SameConv1d.html#rulforge.components.generic.layers.same_conv_1d.SameConv1d">SameConv1d (class in rulforge.components.generic.layers.same_conv_1d)</a>
 </li>
       <li><a href="components/layers/convolution_attention/SameConv2d.html#rulforge.components.generic.layers.same_conv_2d.SameConv2d">SameConv2d (class in rulforge.components.generic.layers.same_conv_2d)</a>
 </li>
-      <li><a href="models/representation_learning/generative/CVAE/DenseVariationalEncoder.html#rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder.sample_logvar">sample_logvar() (rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder static method)</a>
+      <li><a href="components/encoders/dense/DenseVariationalEncoder.html#rulforge.components.DenseVariationalEncoder.sample_logvar">sample_logvar() (rulforge.components.DenseVariationalEncoder static method)</a>
 </li>
       <li><a href="components/losses/regularization/GaussianKL.html#rulforge.components.generic.losses.gaussian.GaussianKL.sampled_kl">sampled_kl() (rulforge.components.generic.losses.gaussian.GaussianKL static method)</a>
 </li>
@@ -1566,21 +1658,23 @@
 </li>
       <li><a href="models/direct_regression/specific_components/WeightPosterior.html#rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior.scale">scale (rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior property)</a>
 </li>
-      <li><a href="models/representation_learning/metric_learning/CBHRL/ScheduledReadout.html#rulforge.components.representation_learning.fine_tuning.ScheduledReadout">ScheduledReadout (class in rulforge.components.representation_learning.fine_tuning)</a>
+      <li><a href="components/training/ScheduledReadout.html#rulforge.components.representation_learning.fine_tuning.ScheduledReadout">ScheduledReadout (class in rulforge.components.representation_learning.fine_tuning)</a>
+</li>
+      <li><a href="components/projectors/selection/LastState.html#rulforge.components.LastState.select">select() (rulforge.components.LastState static method)</a>
+</li>
+      <li><a href="components/projectors/attention/SelfAttentionPooling.html#rulforge.components.SelfAttentionPooling">SelfAttentionPooling (class in rulforge.components)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="components/projectors/selection/LastState.html#rulforge.components.LastState.select">select() (rulforge.components.LastState static method)</a>
-</li>
-      <li><a href="components/projectors/attention/SelfAttentionPooling.html#rulforge.components.generic.layers.SelfAttentionPooling">SelfAttentionPooling (class in rulforge.components.generic.layers)</a>
-</li>
       <li><a href="models/index.html#rulforge.data.SensorPartitions">SensorPartitions (class in rulforge.data)</a>
 </li>
-      <li><a href="components/decoders/recurrent/Seq2SeqDecoder.html#rulforge.components.generic.decoders.recurrent.seq2seq.Seq2SeqDecoder">Seq2SeqDecoder (class in rulforge.components.generic.decoders.recurrent.seq2seq)</a>
+      <li><a href="components/decoders/recurrent/Seq2SeqDecoder.html#rulforge.components.Seq2SeqDecoder">Seq2SeqDecoder (class in rulforge.components)</a>
+</li>
+      <li><a href="models/direct_regression/probabilistic/RVE/MaskedLSTMOutput.html#rulforge.components.generic.projectors.MaskedLSTMOutput.sequence">sequence (rulforge.components.generic.projectors.MaskedLSTMOutput attribute)</a>
 </li>
       <li><a href="components/encoders/recurrent/LSTMEncoder.html#rulforge.components.LSTMEncoder.sequence">sequence() (rulforge.components.LSTMEncoder method)</a>
 </li>
-      <li><a href="components/projectors/projection/SequenceProjection.html#rulforge.components.generic.layers.SequenceProjection">SequenceProjection (class in rulforge.components.generic.layers)</a>
+      <li><a href="components/projectors/projection/SequenceProjection.html#rulforge.components.SequenceProjection">SequenceProjection (class in rulforge.components)</a>
 </li>
       <li><a href="models/representation_learning/generative/SAMSVAE/sequential_elbo.html#rulforge.components.representation_learning.generative.losses.sequential.sequential_elbo">sequential_elbo() (in module rulforge.components.representation_learning.generative.losses.sequential)</a>
 </li>
@@ -1588,19 +1682,23 @@
 </li>
       <li><a href="models/representation_learning/metric_learning/Siamese/siamese_mae.html#rulforge.components.representation_learning.metric_learning.losses.paired.siamese_mae">siamese_mae() (in module rulforge.components.representation_learning.metric_learning.losses.paired)</a>
 </li>
-      <li><a href="components/regressors/deterministic/SigmoidColumnHead.html#rulforge.components.generic.regressors.deterministic.sigmoid_column.SigmoidColumnHead">SigmoidColumnHead (class in rulforge.components.generic.regressors.deterministic.sigmoid_column)</a>
+      <li><a href="components/regressors/deterministic/SigmoidColumnHead.html#rulforge.components.SigmoidColumnHead">SigmoidColumnHead (class in rulforge.components)</a>
 </li>
       <li><a href="models/similarity/Similarity.html#rulforge.methods.Similarity">Similarity (class in rulforge.methods)</a>
 </li>
       <li><a href="models/similarity/Similarity/similarity_reconstruction.html#rulforge.components.similarity.losses.reconstruction.similarity_reconstruction">similarity_reconstruction() (in module rulforge.components.similarity.losses.reconstruction)</a>
 </li>
-      <li><a href="models/similarity/Similarity/SimilarityDecoder.html#rulforge.components.similarity.autoencoders.decoder.SimilarityDecoder">SimilarityDecoder (class in rulforge.components.similarity.autoencoders.decoder)</a>
+      <li><a href="models/similarity/Similarity/SimilarityDecoder.html#rulforge.components.SimilarityDecoder">SimilarityDecoder (class in rulforge.components)</a>
 </li>
-      <li><a href="models/similarity/Similarity/SimilarityEncoder.html#rulforge.components.similarity.autoencoders.encoder.SimilarityEncoder">SimilarityEncoder (class in rulforge.components.similarity.autoencoders.encoder)</a>
+      <li><a href="components/encoders/attention_transformer/SimilarityEncoder.html#rulforge.components.SimilarityEncoder">SimilarityEncoder (class in rulforge.components)</a>
 </li>
       <li><a href="components/losses/regression/SmoothL1Loss.html#rulforge.components.generic.losses.SmoothL1Loss">SmoothL1Loss (class in rulforge.components.generic.losses)</a>
 </li>
-      <li><a href="models/similarity/Similarity/SMSAE.html#rulforge.components.SMSAE">SMSAE (class in rulforge.components)</a>
+      <li><a href="components/networks/SMSAE.html#rulforge.components.SMSAE">SMSAE (class in rulforge.components)</a>
+</li>
+      <li><a href="components/distributions/softplus_scale.html#rulforge.components.distributions.softplus_scale">softplus_scale() (in module rulforge.components.distributions)</a>
+</li>
+      <li><a href="models/direct_regression/probabilistic/RVE/MaskedLSTMOutput.html#rulforge.components.generic.projectors.MaskedLSTMOutput.sorted_indices">sorted_indices (rulforge.components.generic.projectors.MaskedLSTMOutput attribute)</a>
 </li>
       <li><a href="components/losses/regression/SquaredErrorLoss.html#rulforge.components.generic.losses.SquaredErrorLoss">SquaredErrorLoss (class in rulforge.components.generic.losses)</a>
 </li>
@@ -1612,20 +1710,22 @@
 </li>
       <li><a href="models/direct_regression/available_architectures/graph/STAGNN.html#rulforge.components.direct_regression.architectures.graph.STAGNN">STAGNN (class in rulforge.components.direct_regression.architectures.graph)</a>
 </li>
-      <li><a href="components/training/Standard.html#rulforge.components.generic.training.standard.Standard">Standard (class in rulforge.components.generic.training.standard)</a>
+      <li><a href="components/training/Standard.html#rulforge.components.training.Standard">Standard (class in rulforge.components.training)</a>
 </li>
       <li><a href="components/losses/regularization/GaussianKL.html#rulforge.components.generic.losses.gaussian.GaussianKL.standard_kl_logvar">standard_kl_logvar() (rulforge.components.generic.losses.gaussian.GaussianKL static method)</a>
 </li>
       <li><a href="components/losses/regularization/GaussianKL.html#rulforge.components.generic.losses.gaussian.GaussianKL.standard_kl_scale">standard_kl_scale() (rulforge.components.generic.losses.gaussian.GaussianKL static method)</a>
 </li>
-      <li><a href="models/representation_learning/fine_tuning/Progressive.html#rulforge.components.representation_learning.fine_tuning.Progressive.start_epoch">start_epoch() (rulforge.components.representation_learning.fine_tuning.Progressive method)</a>
+      <li><a href="components/training/Progressive.html#rulforge.components.representation_learning.fine_tuning.Progressive.start_epoch">start_epoch() (rulforge.components.representation_learning.fine_tuning.Progressive method)</a>
 
       <ul>
-        <li><a href="models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive.html#rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive.start_epoch">(rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive method)</a>
+        <li><a href="components/training/ReadoutAfterContrastive.html#rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive.start_epoch">(rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive method)</a>
 </li>
-        <li><a href="models/representation_learning/metric_learning/CBHRL/ScheduledReadout.html#rulforge.components.representation_learning.fine_tuning.ScheduledReadout.start_epoch">(rulforge.components.representation_learning.fine_tuning.ScheduledReadout method)</a>
+        <li><a href="components/training/ScheduledReadout.html#rulforge.components.representation_learning.fine_tuning.ScheduledReadout.start_epoch">(rulforge.components.representation_learning.fine_tuning.ScheduledReadout method)</a>
 </li>
       </ul></li>
+      <li><a href="models/direct_regression/probabilistic/RVE/MaskedLSTMOutput.html#rulforge.components.generic.projectors.MaskedLSTMOutput.states">states (rulforge.components.generic.projectors.MaskedLSTMOutput attribute)</a>
+</li>
       <li><a href="models/pseudo_label/StatisticalPseudoLabels.html#rulforge.methods.StatisticalPseudoLabels">StatisticalPseudoLabels (class in rulforge.methods)</a>
 </li>
       <li><a href="models/direct_regression/available_architectures/graph/STConv.html#rulforge.components.direct_regression.architectures.graph.STConv">STConv (class in rulforge.components.direct_regression.architectures.graph)</a>
@@ -1640,7 +1740,7 @@
 </li>
       <li><a href="models/survival/specific_components/SurvivalDistribution.html#rulforge.components.survival.distributions.residual.SurvivalDistribution">SurvivalDistribution (class in rulforge.components.survival.distributions.residual)</a>
 </li>
-      <li><a href="models/survival/specific_components/SurvivalHead.html#rulforge.components.survival.heads.SurvivalHead">SurvivalHead (class in rulforge.components.survival.heads)</a>
+      <li><a href="models/survival/specific_components/SurvivalHead.html#rulforge.components.SurvivalHead">SurvivalHead (class in rulforge.components)</a>
 </li>
       <li><a href="models/survival/index.html#rulforge.data.SurvivalTarget">SurvivalTarget (class in rulforge.data)</a>
 </li>
@@ -1652,15 +1752,19 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models/survival/specific_components/SurvivalDistribution.html#rulforge.components.survival.distributions.residual.SurvivalDistribution.tail_mass">tail_mass (rulforge.components.survival.distributions.residual.SurvivalDistribution property)</a>
 </li>
-      <li><a href="components/projectors/BaseProjector.html#rulforge.components.generic.projectors.BaseProjector.temporal_sequence">temporal_sequence() (rulforge.components.generic.projectors.BaseProjector static method)</a>
+      <li><a href="components/contracts/BaseProjector.html#rulforge.components.contracts.BaseProjector.temporal_sequence">temporal_sequence() (rulforge.components.contracts.BaseProjector static method)</a>
 </li>
       <li><a href="components/projectors/pooling/TemporalAverage.html#rulforge.components.TemporalAverage">TemporalAverage (class in rulforge.components)</a>
+</li>
+      <li><a href="components/encoders/convolutional/TemporalConvEncoder.html#rulforge.components.TemporalConvEncoder">TemporalConvEncoder (class in rulforge.components)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss.html#rulforge.components.representation_learning.metric_learning.losses.temporal.TemporalDisplacementCRPSLoss">TemporalDisplacementCRPSLoss (class in rulforge.components.representation_learning.metric_learning.losses.temporal)</a>
 </li>
       <li><a href="components/encoders/recurrent/GRUEncoder.html#rulforge.components.GRUEncoder.terminal">terminal() (rulforge.components.GRUEncoder method)</a>
+</li>
+      <li><a href="getting-started/api.html#rulforge.data.TrajectoryMetadata">TrajectoryMetadata (class in rulforge.data)</a>
 </li>
       <li><a href="models/similarity/Similarity/TrajectorySimilarity.html#rulforge.components.similarity.matching.trajectory.TrajectorySimilarity">TrajectorySimilarity (class in rulforge.components.similarity.matching.trajectory)</a>
 </li>
@@ -1678,8 +1782,12 @@
 <h2 id="V">V</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive.html#rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive.validate">validate() (rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive method)</a>
+      <li><a href="components/training/ReadoutAfterContrastive.html#rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive.validate">validate() (rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive method)</a>
+
+      <ul>
+        <li><a href="getting-started/api.html#rulforge.data.TrajectoryMetadata.validate">(rulforge.data.TrajectoryMetadata method)</a>
 </li>
+      </ul></li>
       <li><a href="models/direct_regression/specific_components/WeightPosterior.html#rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior.variance">variance (rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior property)</a>
 </li>
   </ul></td>
@@ -1688,7 +1796,7 @@
 </li>
       <li><a href="models/direct_regression/specific_components/VariationalAffine.html#rulforge.components.direct_regression.variational.variational.VariationalAffine">VariationalAffine (class in rulforge.components.direct_regression.variational.variational)</a>
 </li>
-      <li><a href="models/representation_learning/generative/RBM/ConvolutionalRBM.html#rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM.visible_sample">visible_sample() (rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM method)</a>
+      <li><a href="components/encoders/energy_based/ConvolutionalRBM.html#rulforge.components.ConvolutionalRBM.visible_sample">visible_sample() (rulforge.components.ConvolutionalRBM method)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1702,7 +1810,7 @@
 </li>
       <li><a href="models/survival/specific_components/WeibullLikelihood.html#rulforge.components.survival.losses.WeibullLikelihood">WeibullLikelihood (class in rulforge.components.survival.losses)</a>
 </li>
-      <li><a href="models/survival/specific_components/WeibullPHHead.html#rulforge.components.survival.heads.weibull_ph.WeibullPHHead">WeibullPHHead (class in rulforge.components.survival.heads.weibull_ph)</a>
+      <li><a href="models/survival/specific_components/WeibullPHHead.html#rulforge.components.WeibullPHHead">WeibullPHHead (class in rulforge.components)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -1714,7 +1822,7 @@
 </li>
       <li><a href="models/similarity/Similarity/TrajectorySimilarity.html#rulforge.components.similarity.matching.trajectory.TrajectorySimilarity.windowed_similarity_predictions">windowed_similarity_predictions() (rulforge.components.similarity.matching.trajectory.TrajectorySimilarity static method)</a>
 </li>
-      <li><a href="components/regressors/deterministic/GRUReadout.html#rulforge.components.generic.regressors.deterministic.gru.GRUReadout.with_representation">with_representation() (rulforge.components.generic.regressors.deterministic.gru.GRUReadout method)</a>
+      <li><a href="components/regressors/deterministic/GRUReadout.html#rulforge.components.GRUReadout.with_representation">with_representation() (rulforge.components.GRUReadout method)</a>
 </li>
   </ul></td>
 </tr></table>

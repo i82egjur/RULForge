@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Regressors &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -21,7 +21,7 @@
     <script defer="defer" src="../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="BaseRegressor" href="BaseRegressor.html" />
+    <link rel="next" title="GRUReadout" href="deterministic/GRUReadout.html" />
     <link rel="prev" title="LastStep" href="../projectors/selection/LastStep.html" />
 
     
@@ -240,6 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../models/index.html">Models</a><ul>
@@ -256,6 +258,9 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
@@ -312,6 +317,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../models/index.html">Models</a><ul>
@@ -328,6 +335,9 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
@@ -399,10 +409,9 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">Regressors</a><ul>
-<li><a class="reference internal" href="#generic-regressors">Generic Regressors</a><ul>
+<li><a class="reference internal" href="#regressors-by-role">Regressors by role</a><ul>
 <li><a class="reference internal" href="#probabilistic">Probabilistic</a></li>
 <li><a class="reference internal" href="#deterministic">Deterministic</a></li>
-<li><a class="reference internal" href="#interfaces">Interfaces</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#method-specific-regressors">Method-specific Regressors</a><ul>
@@ -428,8 +437,8 @@
 
     <section id="regressors">
 <h1 id="lumina-search-regressors">Regressors<a class="headerlink" href="#regressors" title="Link to this heading">¶</a></h1>
-<section id="generic-regressors">
-<h2 id="lumina-search-generic-regressors">Generic Regressors<a class="headerlink" href="#generic-regressors" title="Link to this heading">¶</a></h2>
+<section id="regressors-by-role">
+<h2 id="lumina-search-regressors-by-role">Regressors by role<a class="headerlink" href="#regressors-by-role" title="Link to this heading">¶</a></h2>
 <section id="probabilistic">
 <h3 id="lumina-search-probabilistic">Probabilistic<a class="headerlink" href="#probabilistic" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
@@ -443,10 +452,6 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AffineMomentHead</span></code></p></td>
 <td><p>Predict RUL or propagate diagonal Gaussian moments through an affine readout.</p></td>
 <td><p><a class="reference internal" href="probabilistic/AffineMomentHead.html"><span class="doc">API</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GaussianNet</span></code></p></td>
-<td><p>MLP with Gaussian mean and positive scale outputs.</p></td>
-<td><p><a class="reference internal" href="probabilistic/GaussianNet.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -480,23 +485,6 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SigmoidColumnHead</span></code></p></td>
 <td><p>Apply a sigmoid to a scalar affine readout.</p></td>
 <td><p><a class="reference internal" href="deterministic/SigmoidColumnHead.html"><span class="doc">API</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="interfaces">
-<h3 id="lumina-search-interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Description</p></th>
-<th class="head"><p>Documentation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BaseRegressor</span></code></p></td>
-<td><p>Map a declared input representation to the declared prediction.</p></td>
-<td><p><a class="reference internal" href="BaseRegressor.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -613,10 +601,10 @@
                 </a>
             
             
-                <a href="BaseRegressor.html"
+                <a href="deterministic/GRUReadout.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">BaseRegressor <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">GRUReadout <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -645,10 +633,9 @@
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">Regressors</a><ul>
-<li><a class="reference internal" href="#generic-regressors">Generic Regressors</a><ul>
+<li><a class="reference internal" href="#regressors-by-role">Regressors by role</a><ul>
 <li><a class="reference internal" href="#probabilistic">Probabilistic</a></li>
 <li><a class="reference internal" href="#deterministic">Deterministic</a></li>
-<li><a class="reference internal" href="#interfaces">Interfaces</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#method-specific-regressors">Method-specific Regressors</a><ul>

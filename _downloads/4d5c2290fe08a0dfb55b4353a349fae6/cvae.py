@@ -23,7 +23,7 @@ class CVAE(_FittableModel):
                  pretrain_epochs=None, pretrain_patience=None, beta=None, latent_dim=None,
                  encoder_hidden_dim=None, feature_dim=None, decoder_dims=None, dropout=None,
                  prediction_input=None, decoder_hidden_dim=None, rul_hidden_dim=None, rul_dense_dim=None,
-                 epochs=None, batch_size=None, lr=None, seed=0, device=None, window_size=None,
+                 epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None,
                  feature_extractor=None, encoder="original", projector="original", regressor="original",
                  decoder="original", fine_tuning=None):
         if fine_tuning is not None and fine_tuning not in ("joint", "frozen") and not callable(fine_tuning):
@@ -32,7 +32,7 @@ class CVAE(_FittableModel):
         if decoder is None:
             raise ValueError("CVAE requires a sensor decoder for variational pretraining")
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             regressor=regressor, decoder=decoder,

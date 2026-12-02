@@ -44,18 +44,18 @@ class GCUTransformer(BaseRULModel):
         Architecture specifications keyed by component role. Default is
         ``None``.
     """
-    def __init__(self, seq_size=50, in_chans=14,
+    def __init__(self, seq_size, in_chans,
                  embed_dim=128, depth=2, num_heads=4,
                  feature_extractor=None,
                  head_hidden=50, head_output=10, dropout=0.1, max_positions=1024, gating_kernel=3, selections=None,
                  *, projector="original"):
         super().__init__()
         selections = selections or {}
-        options = dict(embed_dim=embed_dim, depth=depth, num_heads=num_heads, head_hidden=head_hidden,
+        options = dict(embedding_dim=embed_dim, depth=depth, num_heads=num_heads, head_hidden=head_hidden,
                        head_output=head_output, dropout=dropout, max_positions=max_positions,
                        gating_kernel=gating_kernel)
         self.encoder = build_encoder(
-            selections.get("encoder", "gated_transformer"), seq_size=seq_size, in_chans=in_chans,
+            selections.get("encoder", "gated_transformer"), window_shape=(seq_size, in_chans),
             feature_extractor=feature_extractor, initialize=False,
             defaults=("gated_transformer", options))
         backbone = self.encoder

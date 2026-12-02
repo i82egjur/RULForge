@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>CompactTemporalEncoder &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -21,8 +21,8 @@
     <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="ProbabilisticLSTM" href="../probabilistic/ProbabilisticLSTM.html" />
-    <link rel="prev" title="multiview_cnn" href="../convolutional/multiview_cnn.html" />
+    <link rel="next" title="FlipoutLSTMEncoder" href="../recurrent/FlipoutLSTMEncoder.html" />
+    <link rel="prev" title="ConvolutionalRBM" href="../energy_based/ConvolutionalRBM.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -240,6 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -256,6 +258,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -312,6 +317,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -328,6 +335,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -411,9 +421,9 @@
 <li><a class="reference internal" href="#see-also">See also</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.encode_features"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder.<wbr>encode_features()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.forward"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder.<wbr>forward()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.CompactTemporalEncoder"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.CompactTemporalEncoder.encode_features"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder.<wbr>encode_features()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.CompactTemporalEncoder.forward"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder.<wbr>forward()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -431,21 +441,21 @@
 
     <section id="compacttemporalencoder">
 <span id="api-compacttemporalencoder"></span><h1 id="lumina-search-compacttemporalencoder">CompactTemporalEncoder<a class="headerlink" href="#compacttemporalencoder" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.encoders.hybrid.qdr</span> <span class="pre">import</span> <span class="pre">CompactTemporalEncoder</span></code></p>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components</span> <span class="pre">import</span> <span class="pre">CompactTemporalEncoder</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/4e47223f3ce9a7cc66a09059655f134d/qdr.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="computation-and-interfaces">
 <h2 id="lumina-search-computation-and-interfaces">Computation and interfaces<a class="headerlink" href="#computation-and-interfaces" title="Link to this heading">¶</a></h2>
 <p>Input is Sensor windows (B, T, C). The default output is <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">output_size)</span></code>. Output width equals qubits. The quantum bottleneck requires TorchQuantum. Classical controls share the front end.</p>
-<p>Use <code class="docutils literal notranslate"><span class="pre">input_shape=(T,C)</span></code> for fixed window geometry and <code class="docutils literal notranslate"><span class="pre">width</span></code> for the temporal convolution channels. <code class="docutils literal notranslate"><span class="pre">qubits</span></code> is the shared bottleneck width, including the classical controls. Choose <code class="docutils literal notranslate"><span class="pre">bottleneck</span></code> from <code class="docutils literal notranslate"><span class="pre">quantum</span></code>, <code class="docutils literal notranslate"><span class="pre">fourier</span></code>, <code class="docutils literal notranslate"><span class="pre">mlp</span></code> or <code class="docutils literal notranslate"><span class="pre">matched_mlp</span></code>. <code class="docutils literal notranslate"><span class="pre">blocks</span></code> configures reuploading depth, <code class="docutils literal notranslate"><span class="pre">entangle</span></code> and <code class="docutils literal notranslate"><span class="pre">reupload</span></code> control the quantum circuit, <code class="docutils literal notranslate"><span class="pre">hidden</span></code> sizes the classical MLP, and <code class="docutils literal notranslate"><span class="pre">dropout</span></code> applies to the front end.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">input_dim=C</span></code> for the channel count and <code class="docutils literal notranslate"><span class="pre">width</span></code> for the temporal convolution channels. <code class="docutils literal notranslate"><span class="pre">qubits</span></code> is the shared bottleneck width, including the classical controls. Choose <code class="docutils literal notranslate"><span class="pre">bottleneck</span></code> from <code class="docutils literal notranslate"><span class="pre">quantum</span></code>, <code class="docutils literal notranslate"><span class="pre">fourier</span></code>, <code class="docutils literal notranslate"><span class="pre">mlp</span></code> or <code class="docutils literal notranslate"><span class="pre">matched_mlp</span></code>. <code class="docutils literal notranslate"><span class="pre">blocks</span></code> configures reuploading depth, <code class="docutils literal notranslate"><span class="pre">entangle</span></code> and <code class="docutils literal notranslate"><span class="pre">reupload</span></code> control the quantum circuit, <code class="docutils literal notranslate"><span class="pre">hidden</span></code> sizes the classical MLP, and <code class="docutils literal notranslate"><span class="pre">dropout</span></code> applies to the front end.</p>
 </section>
 <section id="examples">
 <h2 id="lumina-search-examples">Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.encoders.hybrid.qdr.qdr</span><span class="w"> </span><span class="kn">import</span> <span class="n">CompactTemporalEncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">CompactTemporalEncoder</span>
 
 <span class="n">windows</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">encoder</span> <span class="o">=</span> <span class="n">CompactTemporalEncoder</span><span class="p">(</span>
-    <span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+    <span class="n">input_dim</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
     <span class="n">bottleneck</span><span class="o">=</span><span class="s1">'mlp'</span><span class="p">,</span>
 <span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
 
@@ -468,18 +478,21 @@
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
-<dt class="sig sig-object py" id="rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.generic.encoders.hybrid.qdr.</span></span><span class="sig-name descname"><span class="pre">CompactTemporalEncoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_shape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qubits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottleneck</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'quantum'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entangle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reupload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder" title="Link to this definition">¶</a></dt>
-<dd><p>Shared temporal front end with interchangeable vector bottlenecks.</p>
+<dt class="sig sig-object py" id="rulforge.components.CompactTemporalEncoder">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.</span></span><span class="sig-name descname"><span class="pre">CompactTemporalEncoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qubits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottleneck</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'quantum'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entangle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reupload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.CompactTemporalEncoder" title="Link to this definition">¶</a></dt>
+<dd><p>Experimental temporal encoder with a quantum or classical bottleneck.</p>
+<p>Takes (B, T, input_dim) sensor windows and returns (B, qubits) vectors.
+The quantum bottleneck requires TorchQuantum. Both classical bottlenecks
+use the same temporal features and work with PyTorch alone.</p>
 <dl class="py method">
-<dt class="sig sig-object py" id="rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.encode_features">
-<span class="sig-name descname"><span class="pre">encode_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">windows</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.encode_features" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.CompactTemporalEncoder.encode_features">
+<span class="sig-name descname"><span class="pre">encode_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">windows</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.CompactTemporalEncoder.encode_features" title="Link to this definition">¶</a></dt>
 <dd><p>Return the temporal map before adaptive pooling and the bottleneck.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.forward">
-<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">windows</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.forward" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.CompactTemporalEncoder.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">windows</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.CompactTemporalEncoder.forward" title="Link to this definition">¶</a></dt>
 <dd><p>Apply the encoder to its declared inputs.</p>
 </dd></dl>
 
@@ -502,17 +515,17 @@
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="../convolutional/multiview_cnn.html"
+                <a href="../energy_based/ConvolutionalRBM.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> multiview_cnn</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> ConvolutionalRBM</span>
                 </a>
             
             
-                <a href="../probabilistic/ProbabilisticLSTM.html"
+                <a href="../recurrent/FlipoutLSTMEncoder.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">ProbabilisticLSTM <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">FlipoutLSTMEncoder <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -546,9 +559,9 @@
 <li><a class="reference internal" href="#see-also">See also</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.encode_features"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder.<wbr>encode_features()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.forward"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder.<wbr>forward()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.CompactTemporalEncoder"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.CompactTemporalEncoder.encode_features"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder.<wbr>encode_features()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.CompactTemporalEncoder.forward"><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder.<wbr>forward()</span></code></a></li>
 </ul>
 </li>
 </ul>

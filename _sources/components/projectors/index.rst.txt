@@ -3,7 +3,7 @@
 Projectors
 ==========
 
-Generic Projectors
+Projectors by role
 ------------------
 
 Pooling
@@ -70,7 +70,7 @@ Projection
      - Map final-axis features to diagonal Gaussian or diffusion parameters.
      - :doc:`API </components/projectors/projection/GaussianProjection>`
    * - ``Linear``
-     - Applies an affine linear transformation to the incoming data: :math:`y = xA^T + b`.
+     - Applies a linear transformation to the incoming data: :math:`y = xA^T + b`
      - :doc:`API </components/projectors/projection/Linear>`
    * - ``SequenceProjection``
      - Project a flat vector to a fixed time-by-channel sequence.
@@ -88,19 +88,6 @@ Composition
    * - ``ProjectorPipeline``
      - Apply ordered modules to one representation at a time.
      - :doc:`API </components/projectors/ProjectorPipeline>`
-
-Interfaces
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``BaseProjector``
-     - Transform one representation and optionally declare its geometry.
-     - :doc:`API </components/projectors/BaseProjector>`
 
 Method-specific Projectors
 --------------------------
@@ -129,7 +116,6 @@ Metric Learning
 .. toctree::
    :hidden:
 
-   /components/projectors/BaseProjector
    /components/projectors/ProjectorPipeline
    /components/projectors/attention/SelfAttentionPooling
    /components/projectors/pooling/TemporalAverage

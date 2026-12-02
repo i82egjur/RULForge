@@ -17,7 +17,13 @@ Components
    * - :doc:`Decoders </components/decoders/index>`
      - Reconstruct signals or produce sequences.
    * - :doc:`Layers </components/layers/index>`
-     - Shared neural layers and network contracts.
+     - Shared neural operators.
+   * - :doc:`Networks </components/networks/index>`
+     - Compositions of neural components.
+   * - :doc:`Contracts </components/contracts/index>`
+     - Interfaces for neural components.
+   * - :doc:`Distributions </components/distributions/index>`
+     - Probability distributions and moment operations.
    * - :doc:`Losses </components/losses/index>`
      - Differentiable training objectives.
    * - :doc:`Training </components/training/index>`
@@ -33,6 +39,9 @@ Components
    /components/regressors/index
    /components/decoders/index
    /components/layers/index
+   /components/networks/index
+   /components/contracts/index
+   /components/distributions/index
    /components/losses/index
    /components/training/index
    /components/inference/index

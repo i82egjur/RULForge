@@ -24,6 +24,8 @@ Generic Components
 
    * - Component type
      - Documentation
+   * - Encoders
+     - :doc:`GRUEncoder </components/encoders/recurrent/GRUEncoder>`
    * - Regressors
      - :doc:`linear </components/regressors/deterministic/linear>`
    * - Losses
@@ -37,7 +39,7 @@ The shared graph fit uses fixed window length and sensor count.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='GRU_CM')``.
+Select with ``DirectRegression(model='gru_cm')``.
 
 
 API

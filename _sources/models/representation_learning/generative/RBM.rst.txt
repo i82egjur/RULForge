@@ -25,7 +25,7 @@ Generic Components
    * - Component type
      - Documentation
    * - Encoders
-     - :doc:`Encoder </components/encoders/convolutional/Encoder>`
+     - :doc:`ConvolutionalRBM </components/encoders/energy_based/ConvolutionalRBM>`, :doc:`TemporalConvEncoder </components/encoders/convolutional/TemporalConvEncoder>`
    * - Projectors
      - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
    * - Regressors
@@ -33,7 +33,7 @@ Generic Components
    * - Losses
      - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
    * - Training Strategies
-     - :doc:`ParameterSelection </models/representation_learning/fine_tuning/ParameterSelection>`
+     - :doc:`ParameterSelection </components/training/ParameterSelection>`
 
 Method-specific Components
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -43,8 +43,6 @@ Method-specific Components
 
    * - Component type
      - Documentation
-   * - Encoders
-     - :doc:`ConvolutionalRBM </models/representation_learning/generative/RBM/ConvolutionalRBM>`
    * - Losses
      - :doc:`rbm_contrastive_divergence </models/representation_learning/generative/RBM/rbm_contrastive_divergence>`
 
@@ -52,5 +50,5 @@ API
 ---
 
 .. autoclass:: rulforge.methods.RBM
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

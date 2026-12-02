@@ -5,7 +5,7 @@
 SequenceProjection
 ==================
 
-Public import: ``from rulforge.components.generic.layers import SequenceProjection``
+Public import: ``from rulforge.components import SequenceProjection``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/sequence.py>`
 
@@ -19,5 +19,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.layers.SequenceProjection
+.. autoclass:: rulforge.components.SequenceProjection
    :members: forward

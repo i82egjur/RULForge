@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>GRUEncoder &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="LSTMEncoder" href="LSTMEncoder.html" />
-    <link rel="prev" title="ProbabilisticLSTM" href="../probabilistic/ProbabilisticLSTM.html" />
+    <link rel="prev" title="FlipoutLSTMEncoder" href="FlipoutLSTMEncoder.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -240,6 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -256,6 +258,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -312,6 +317,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
@@ -328,6 +335,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -409,9 +419,12 @@
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
+<li><a class="reference internal" href="#used-by">Used by</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.GRUEncoder"><code class="docutils literal notranslate"><span class="pre">GRUEncoder</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.GRUEncoder.encode_features"><code class="docutils literal notranslate"><span class="pre">GRUEncoder.<wbr>encode_features()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GRUEncoder.forward"><code class="docutils literal notranslate"><span class="pre">GRUEncoder.<wbr>forward()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.components.GRUEncoder.terminal"><code class="docutils literal notranslate"><span class="pre">GRUEncoder.<wbr>terminal()</span></code></a></li>
 </ul>
 </li>
@@ -440,7 +453,7 @@
 <section id="examples">
 <h2 id="lumina-search-examples">Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.encoders.recurrent.gru_layer</span><span class="w"> </span><span class="kn">import</span> <span class="n">GRUEncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">GRUEncoder</span>
 
 <span class="n">windows</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">encoder</span> <span class="o">=</span> <span class="n">GRUEncoder</span><span class="p">(</span>
@@ -457,6 +470,10 @@
 <h2 id="lumina-search-see-also">See also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
 <p>See <a class="reference internal" href="../../../models/direct_regression/deterministic/DirectRegression.html"><span class="doc">Component injection</span></a> for input and consumer compatibility.</p>
 </section>
+<section id="used-by">
+<h2 id="lumina-search-used-by">Used by<a class="headerlink" href="#used-by" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../../../models/representation_learning/generative/CVAE.html"><span class="doc">CVAE</span></a>, <a class="reference internal" href="../../../models/direct_regression/deterministic/DirectRegression.html"><span class="doc">DirectRegression</span></a> (gru_cm, stgnn), <a class="reference internal" href="../../../models/representation_learning/generative/SAMSVAE.html"><span class="doc">SAMSVAE</span></a>.</p>
+</section>
 <section id="configuration">
 <h2 id="lumina-search-configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -467,10 +484,34 @@
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="rulforge.components.GRUEncoder">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.</span></span><span class="sig-name descname"><span class="pre">GRUEncoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bidirectional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GRUEncoder" title="Link to this definition">¶</a></dt>
-<dd><p>Batch-first GRU with optional bidirectionality and terminal-state readout.</p>
-<p>Forward returns the full sequence and stacked layer states, as PyTorch
-GRU does. Use terminal(states) to concatenate the final layer directions.</p>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.</span></span><span class="sig-name descname"><span class="pre">GRUEncoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bidirectional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">readout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'state'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GRUEncoder" title="Link to this definition">¶</a></dt>
+<dd><p>Encode sensor windows with shape (batch, time, input_dim).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>input_dim</strong> (<em>int</em>) – Input width and hidden width per direction.</p></li>
+<li><p><strong>hidden_dim</strong> (<em>int</em>) – Input width and hidden width per direction.</p></li>
+<li><p><strong>num_layers</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of stacked GRU layers.</p></li>
+<li><p><strong>dropout</strong> (<em>float</em><em>, </em><em>optional</em>) – Dropout between successive recurrent layers.</p></li>
+<li><p><strong>bidirectional</strong> (<em>bool</em><em>, </em><em>optional</em>) – Enable backward recurrence as a second independent direction.</p></li>
+<li><p><strong>readout</strong> (<em>{'state'</em><em>, </em><em>'sequence'</em><em>, </em><em>'terminal'</em><em>, </em><em>'directions'}</em><em>, </em><em>optional</em>) – Return the native sequence/state tuple, the (B,T,D) sequence,
+the (B,D) terminal vector, or two (B,T,hidden_dim) directional
+sequences. Directional readout requires bidirectional recurrence.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="rulforge.components.GRUEncoder.encode_features">
+<span class="sig-name descname"><span class="pre">encode_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GRUEncoder.encode_features" title="Link to this definition">¶</a></dt>
+<dd><p>Return the native GRU sequence and layer states.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="rulforge.components.GRUEncoder.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GRUEncoder.forward" title="Link to this definition">¶</a></dt>
+<dd><p>Apply the configured readout to the native GRU result.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.GRUEncoder.terminal">
 <span class="sig-name descname"><span class="pre">terminal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.GRUEncoder.terminal" title="Link to this definition">¶</a></dt>
@@ -496,10 +537,10 @@ GRU does. Use terminal(states) to concatenate the final layer directions.</p>
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="../probabilistic/ProbabilisticLSTM.html"
+                <a href="FlipoutLSTMEncoder.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> ProbabilisticLSTM</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> FlipoutLSTMEncoder</span>
                 </a>
             
             
@@ -538,9 +579,12 @@ GRU does. Use terminal(states) to concatenate the final layer directions.</p>
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
+<li><a class="reference internal" href="#used-by">Used by</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.GRUEncoder"><code class="docutils literal notranslate"><span class="pre">GRUEncoder</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.GRUEncoder.encode_features"><code class="docutils literal notranslate"><span class="pre">GRUEncoder.<wbr>encode_features()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.GRUEncoder.forward"><code class="docutils literal notranslate"><span class="pre">GRUEncoder.<wbr>forward()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.components.GRUEncoder.terminal"><code class="docutils literal notranslate"><span class="pre">GRUEncoder.<wbr>terminal()</span></code></a></li>
 </ul>
 </li>

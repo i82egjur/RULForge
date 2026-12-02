@@ -5,7 +5,7 @@
 <html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Direct Regression &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -240,6 +240,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
@@ -256,6 +258,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -312,6 +317,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
@@ -328,6 +335,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -487,21 +497,24 @@ each approach.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="../../components/encoders/convolutional/Encoder.html"><span class="doc">Encoder</span></a>, <a class="reference internal" href="../../components/encoders/attention_transformer/GatedTransformerEncoder.html"><span class="doc">GatedTransformerEncoder</span></a>, <a class="reference internal" href="../../components/encoders/convolutional/inception_time.html"><span class="doc">inception_time</span></a>, <a class="reference internal" href="../../components/encoders/recurrent/LSTMEncoder.html"><span class="doc">LSTMEncoder</span></a>, <a class="reference internal" href="../../components/encoders/convolutional/multiview_cnn.html"><span class="doc">multiview_cnn</span></a>, <a class="reference internal" href="../../components/encoders/convolutional/PooledConv.html"><span class="doc">PooledConv</span></a>, <a class="reference internal" href="../../components/encoders/recurrent/recurrent_projection.html"><span class="doc">recurrent_projection</span></a>, <a class="reference internal" href="../../components/encoders/recurrent/StackedLSTM.html"><span class="doc">StackedLSTM</span></a></p></td>
+<td><p><a class="reference internal" href="../../components/encoders/recurrent/FlipoutLSTMEncoder.html"><span class="doc">FlipoutLSTMEncoder</span></a>, <a class="reference internal" href="../../components/encoders/attention_transformer/GatedTransformerEncoder.html"><span class="doc">GatedTransformerEncoder</span></a>, <a class="reference internal" href="../../components/encoders/recurrent/GRUEncoder.html"><span class="doc">GRUEncoder</span></a>, <a class="reference internal" href="../../components/encoders/convolutional/Inception.html"><span class="doc">Inception</span></a>, <a class="reference internal" href="../../components/encoders/convolutional/inception_time.html"><span class="doc">inception_time</span></a>, <a class="reference internal" href="../../components/encoders/recurrent/LSTMEncoder.html"><span class="doc">LSTMEncoder</span></a>, <a class="reference internal" href="../../components/encoders/recurrent/MaskedVariationalLSTM.html"><span class="doc">MaskedVariationalLSTM</span></a>, <a class="reference internal" href="../../components/encoders/convolutional/multiview_cnn.html"><span class="doc">multiview_cnn</span></a>, <a class="reference internal" href="../../components/encoders/convolutional/PooledConv.html"><span class="doc">PooledConv</span></a>, <a class="reference internal" href="../../components/encoders/recurrent/recurrent_projection.html"><span class="doc">recurrent_projection</span></a>, <a class="reference internal" href="../../components/encoders/recurrent/StackedLSTM.html"><span class="doc">StackedLSTM</span></a>, <a class="reference internal" href="../../components/encoders/convolutional/TemporalConvEncoder.html"><span class="doc">TemporalConvEncoder</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Projectors</p></td>
 <td><p><a class="reference internal" href="../../components/projectors/projection/Flatten.html"><span class="doc">Flatten</span></a>, <a class="reference internal" href="../../components/projectors/projection/GaussianProjection.html"><span class="doc">GaussianProjection</span></a>, <a class="reference internal" href="../../components/projectors/ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="../../components/regressors/probabilistic/GaussianNet.html"><span class="doc">GaussianNet</span></a>, <a class="reference internal" href="../../components/regressors/deterministic/linear.html"><span class="doc">linear</span></a>, <a class="reference internal" href="../../components/regressors/deterministic/MLPHead.html"><span class="doc">MLPHead</span></a></p></td>
+<td><p><a class="reference internal" href="../../components/regressors/deterministic/linear.html"><span class="doc">linear</span></a>, <a class="reference internal" href="../../components/regressors/deterministic/MLPHead.html"><span class="doc">MLPHead</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Losses</p></td>
+<tr class="row-odd"><td><p>Networks</p></td>
+<td><p><a class="reference internal" href="../../components/networks/GaussianRUL.html"><span class="doc">GaussianRUL</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Losses</p></td>
 <td><p><a class="reference internal" href="../../components/losses/regression/MAELoss.html"><span class="doc">MAELoss</span></a>, <a class="reference internal" href="../../components/losses/probabilistic/NLLLoss.html"><span class="doc">NLLLoss</span></a>, <a class="reference internal" href="../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">SquaredErrorLoss</span></a>, <a class="reference internal" href="../representation_learning/generative/CVAE/variational_mse.html"><span class="doc">variational_mse</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Training Strategies</p></td>
-<td><p><a class="reference internal" href="../representation_learning/fine_tuning/Frozen.html"><span class="doc">Frozen</span></a>, <a class="reference internal" href="../representation_learning/fine_tuning/Joint.html"><span class="doc">Joint</span></a>, <a class="reference internal" href="../../components/training/Standard.html"><span class="doc">Standard</span></a></p></td>
+<tr class="row-odd"><td><p>Training Strategies</p></td>
+<td><p><a class="reference internal" href="../../components/training/Frozen.html"><span class="doc">Frozen</span></a>, <a class="reference internal" href="../../components/training/Joint.html"><span class="doc">Joint</span></a>, <a class="reference internal" href="../../components/training/Standard.html"><span class="doc">Standard</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Inference Strategies</p></td>
+<tr class="row-even"><td><p>Inference Strategies</p></td>
 <td><p><a class="reference internal" href="../../components/inference/dropout_inference.html"><span class="doc">dropout_inference</span></a></p></td>
 </tr>
 </tbody>
@@ -516,22 +529,25 @@ each approach.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="probabilistic/FlipoutRegression/FlipoutLSTMEncoder.html"><span class="doc">FlipoutLSTMEncoder</span></a>, <a class="reference internal" href="specific_components/Inception.html"><span class="doc">Inception</span></a>, <a class="reference internal" href="probabilistic/RVE/MaskedVariationalLSTM.html"><span class="doc">MaskedVariationalLSTM</span></a></p></td>
+<tr class="row-even"><td><p>Regressors</p></td>
+<td><p><a class="reference internal" href="probabilistic/FlipoutRegression/BayesianHead.html"><span class="doc">BayesianHead</span></a>, <a class="reference internal" href="../../components/regressors/probabilistic/GaussianNet.html"><span class="doc">GaussianNet</span></a>, <a class="reference internal" href="specific_components/PositiveGaussianHead.html"><span class="doc">PositiveGaussianHead</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="probabilistic/FlipoutRegression/BayesianHead.html"><span class="doc">BayesianHead</span></a>, <a class="reference internal" href="specific_components/PositiveGaussianHead.html"><span class="doc">PositiveGaussianHead</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Decoders</p></td>
+<tr class="row-odd"><td><p>Decoders</p></td>
 <td><p><a class="reference internal" href="../../components/decoders/recurrent/Seq2SeqDecoder.html"><span class="doc">Seq2SeqDecoder</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Layers</p></td>
-<td><p><a class="reference internal" href="probabilistic/FlipoutRegression/BayesianLSTMCell.html"><span class="doc">BayesianLSTMCell</span></a>, <a class="reference internal" href="specific_components/GaussianRUL.html"><span class="doc">GaussianRUL</span></a>, <a class="reference internal" href="probabilistic/FlipoutRegression/LinearFlipout.html"><span class="doc">LinearFlipout</span></a>, <a class="reference internal" href="probabilistic/RVE/MaskedLSTMOutput.html"><span class="doc">MaskedLSTMOutput</span></a>, <a class="reference internal" href="specific_components/VariationalAffine.html"><span class="doc">VariationalAffine</span></a>, <a class="reference internal" href="specific_components/WeightPosterior.html"><span class="doc">WeightPosterior</span></a></p></td>
+<tr class="row-even"><td><p>Layers</p></td>
+<td><p><a class="reference internal" href="probabilistic/FlipoutRegression/BayesianLSTMCell.html"><span class="doc">BayesianLSTMCell</span></a>, <a class="reference internal" href="probabilistic/FlipoutRegression/LinearFlipout.html"><span class="doc">LinearFlipout</span></a>, <a class="reference internal" href="specific_components/VariationalAffine.html"><span class="doc">VariationalAffine</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Losses</p></td>
+<tr class="row-odd"><td><p>Contracts</p></td>
+<td><p><a class="reference internal" href="probabilistic/RVE/MaskedLSTMOutput.html"><span class="doc">MaskedLSTMOutput</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Distributions</p></td>
+<td><p><a class="reference internal" href="specific_components/WeightPosterior.html"><span class="doc">WeightPosterior</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Losses</p></td>
 <td><p><a class="reference internal" href="probabilistic/FlipoutRegression/bayesian_gaussian.html"><span class="doc">bayesian_gaussian</span></a>, <a class="reference internal" href="available_architectures/graph/LOGO/graph_smoothness.html"><span class="doc">graph_smoothness</span></a>, <a class="reference internal" href="specific_components/negative_weight_elbo.html"><span class="doc">negative_weight_elbo</span></a>, <a class="reference internal" href="available_architectures/graph/HAGCN/pooling_kl.html"><span class="doc">pooling_kl</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Inference Strategies</p></td>
+<tr class="row-even"><td><p>Inference Strategies</p></td>
 <td><p><a class="reference internal" href="probabilistic/DeepEnsembleRegression/DeepEnsemble.html"><span class="doc">DeepEnsemble</span></a></p></td>
 </tr>
 </tbody>

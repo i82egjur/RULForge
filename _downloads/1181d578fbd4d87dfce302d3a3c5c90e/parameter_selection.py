@@ -1,12 +1,12 @@
 class ParameterSelection:
-    """Enable selected modules and freeze designated modules.
+    """Freeze designated modules and select trainable parameters in caller order.
 
     Parameters
     ----------
     selected : iterable of torch.nn.Module
-        Modules enabled or frozen by the parameter selection policy.
+        Modules from which to select currently trainable parameters.
     frozen : iterable of torch.nn.Module
-        Modules enabled or frozen by the parameter selection policy. Default is
+        Modules whose gradients are disabled before selection. Default is
         ``()``.
     """
     def __init__(self, selected, frozen=()):

@@ -5,7 +5,7 @@
 Decoder
 =======
 
-Public import: ``from rulforge.components.generic.decoders.convolutional import Decoder``
+Public import: ``from rulforge.components import Decoder``
 
 :download:`Implementation source </../rulforge/components/generic/decoders/convolutional/cnn.py>`
 
@@ -19,5 +19,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.decoders.convolutional.Decoder
+.. autoclass:: rulforge.components.Decoder
    :members: padding, forward

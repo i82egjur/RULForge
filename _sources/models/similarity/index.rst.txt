@@ -24,8 +24,12 @@ Generic Components
 
    * - Component type
      - Documentation
+   * - Encoders
+     - :doc:`SimilarityEncoder </components/encoders/attention_transformer/SimilarityEncoder>`
    * - Regressors
      - :doc:`linear </components/regressors/deterministic/linear>`
+   * - Networks
+     - :doc:`LSTMAutoencoder </components/networks/LSTMAutoencoder>`, :doc:`SMSAE </components/networks/SMSAE>`
 
 Method-specific Components
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -35,12 +39,8 @@ Method-specific Components
 
    * - Component type
      - Documentation
-   * - Encoders
-     - :doc:`SimilarityEncoder </models/similarity/Similarity/SimilarityEncoder>`
    * - Decoders
      - :doc:`SimilarityDecoder </models/similarity/Similarity/SimilarityDecoder>`
-   * - Layers
-     - :doc:`LSTMAutoencoder </models/similarity/Similarity/LSTMAutoencoder>`, :doc:`SMSAE </models/similarity/Similarity/SMSAE>`
    * - Losses
      - :doc:`similarity_reconstruction </models/similarity/Similarity/similarity_reconstruction>`
    * - Inference Strategies

@@ -48,11 +48,11 @@ class Siamese(_FittableModel):
 
     def __init__(self, *, evaluation_batch_size=None, early_stopping=None, lambda_pen=None, max_grad_norm=None,
                  embed_dim=None, hidden_dim=None, kernel_size=None, dropout=None, scheduler_factor=None,
-                 scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, lr=None,
+                 scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None,
                  seed=0, device=None, window_size=None, feature_extractor=None, encoder="original",
                  projector="original", regressor="original"):
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             regressor=regressor,

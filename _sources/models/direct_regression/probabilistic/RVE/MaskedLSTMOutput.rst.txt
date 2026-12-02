@@ -13,4 +13,4 @@ API
 ---
 
 .. autoclass:: rulforge.components.generic.projectors.MaskedLSTMOutput
-   :members: aligned_sequence
+   :members: sequence, states, mask, lengths, sorted_indices, aligned_sequence

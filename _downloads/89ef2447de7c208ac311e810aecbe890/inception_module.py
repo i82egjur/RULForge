@@ -10,7 +10,7 @@ from rulforge.components.generic.layers.batch_norm import CatalogBatchNorm
 from rulforge.components.generic.layers.same_conv_1d import SameConv1d
 from rulforge.components.generic.projectors.temporal_average import TemporalAverage
 from rulforge.components.generic.layers.temporal_channels import TemporalChannels
-from rulforge.components.generic.layers.window_shape import WindowShape
+from rulforge.components.generic.layers.window_shape import WindowChannels
 from rulforge.components.generic.layers.feature_sequential import FeatureSequential
 from rulforge.components.generic.encoders.convolutional.components.inception_branches import concatenate_branches
 from rulforge.components.generic.encoders.convolutional.inception_time.inception_residual import _InceptionResidual
@@ -34,14 +34,15 @@ class _InceptionModule(nn.Module):
         return self.normalize(features).relu()
 
     @staticmethod
-    def inception_time(input_shape, nb_filters, use_residual, use_bottleneck,
+    def inception_time(input_dim, nb_filters, use_residual, use_bottleneck,
                        depth, kernel_size, bottleneck_size, inception_number):
         """Encode a time-major window with temporal inception and global averaging.
 
         Parameters
         ----------
-        input_shape : tuple of int
-            Effective (time, channels) shape.
+        input_dim : int
+            Input channel count in (batch, time, channels).
+            The temporal dimension may vary.
         nb_filters : int
             Width of each temporal and pooled branch.
         use_residual, use_bottleneck : bool
@@ -52,9 +53,18 @@ class _InceptionModule(nn.Module):
             Longest temporal kernel and number of progressively halved kernels.
         bottleneck_size : int
             Width of the pointwise channel reduction.
+
+        Returns
+        -------
+        torch.nn.Module
+            Encoder returning (B, D) embeddings after global temporal averaging.
+
+        References
+        ----------
+        Ismail Fawaz et al. (2020). https://doi.org/10.1007/s10618-020-00710-y
         """
-        shape = WindowShape(input_shape)
-        channels = shape.input_shape[1]
+        shape = WindowChannels(input_dim)
+        channels = input_dim
         if any(type(v) is not int or v < 1 for v in
                (nb_filters, bottleneck_size, kernel_size, inception_number)):
             raise ValueError("InceptionTime widths and kernel counts must be positive integers")

@@ -53,15 +53,17 @@ Generic Components
    * - Component type
      - Documentation
    * - Encoders
-     - :doc:`Encoder </components/encoders/convolutional/Encoder>`, :doc:`GatedTransformerEncoder </components/encoders/attention_transformer/GatedTransformerEncoder>`, :doc:`inception_time </components/encoders/convolutional/inception_time>`, :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`multiview_cnn </components/encoders/convolutional/multiview_cnn>`, :doc:`PooledConv </components/encoders/convolutional/PooledConv>`, :doc:`recurrent_projection </components/encoders/recurrent/recurrent_projection>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
+     - :doc:`FlipoutLSTMEncoder </components/encoders/recurrent/FlipoutLSTMEncoder>`, :doc:`GatedTransformerEncoder </components/encoders/attention_transformer/GatedTransformerEncoder>`, :doc:`GRUEncoder </components/encoders/recurrent/GRUEncoder>`, :doc:`Inception </components/encoders/convolutional/Inception>`, :doc:`inception_time </components/encoders/convolutional/inception_time>`, :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`MaskedVariationalLSTM </components/encoders/recurrent/MaskedVariationalLSTM>`, :doc:`multiview_cnn </components/encoders/convolutional/multiview_cnn>`, :doc:`PooledConv </components/encoders/convolutional/PooledConv>`, :doc:`recurrent_projection </components/encoders/recurrent/recurrent_projection>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`, :doc:`TemporalConvEncoder </components/encoders/convolutional/TemporalConvEncoder>`
    * - Projectors
      - :doc:`Flatten </components/projectors/projection/Flatten>`, :doc:`GaussianProjection </components/projectors/projection/GaussianProjection>`, :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
    * - Regressors
-     - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`, :doc:`linear </components/regressors/deterministic/linear>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
+     - :doc:`linear </components/regressors/deterministic/linear>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
+   * - Networks
+     - :doc:`GaussianRUL </components/networks/GaussianRUL>`
    * - Losses
      - :doc:`MAELoss </components/losses/regression/MAELoss>`, :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`, :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
    * - Training Strategies
-     - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`, :doc:`Joint </models/representation_learning/fine_tuning/Joint>`, :doc:`Standard </components/training/Standard>`
+     - :doc:`Frozen </components/training/Frozen>`, :doc:`Joint </components/training/Joint>`, :doc:`Standard </components/training/Standard>`
    * - Inference Strategies
      - :doc:`dropout_inference </components/inference/dropout_inference>`
 
@@ -73,14 +75,16 @@ Method-specific Components
 
    * - Component type
      - Documentation
-   * - Encoders
-     - :doc:`FlipoutLSTMEncoder </models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder>`, :doc:`Inception </models/direct_regression/specific_components/Inception>`, :doc:`MaskedVariationalLSTM </models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM>`
    * - Regressors
-     - :doc:`BayesianHead </models/direct_regression/probabilistic/FlipoutRegression/BayesianHead>`, :doc:`PositiveGaussianHead </models/direct_regression/specific_components/PositiveGaussianHead>`
+     - :doc:`BayesianHead </models/direct_regression/probabilistic/FlipoutRegression/BayesianHead>`, :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`, :doc:`PositiveGaussianHead </models/direct_regression/specific_components/PositiveGaussianHead>`
    * - Decoders
      - :doc:`Seq2SeqDecoder </components/decoders/recurrent/Seq2SeqDecoder>`
    * - Layers
-     - :doc:`BayesianLSTMCell </models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell>`, :doc:`GaussianRUL </models/direct_regression/specific_components/GaussianRUL>`, :doc:`LinearFlipout </models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout>`, :doc:`MaskedLSTMOutput </models/direct_regression/probabilistic/RVE/MaskedLSTMOutput>`, :doc:`VariationalAffine </models/direct_regression/specific_components/VariationalAffine>`, :doc:`WeightPosterior </models/direct_regression/specific_components/WeightPosterior>`
+     - :doc:`BayesianLSTMCell </models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell>`, :doc:`LinearFlipout </models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout>`, :doc:`VariationalAffine </models/direct_regression/specific_components/VariationalAffine>`
+   * - Contracts
+     - :doc:`MaskedLSTMOutput </models/direct_regression/probabilistic/RVE/MaskedLSTMOutput>`
+   * - Distributions
+     - :doc:`WeightPosterior </models/direct_regression/specific_components/WeightPosterior>`
    * - Losses
      - :doc:`bayesian_gaussian </models/direct_regression/probabilistic/FlipoutRegression/bayesian_gaussian>`, :doc:`graph_smoothness </models/direct_regression/available_architectures/graph/LOGO/graph_smoothness>`, :doc:`negative_weight_elbo </models/direct_regression/specific_components/negative_weight_elbo>`, :doc:`pooling_kl </models/direct_regression/available_architectures/graph/HAGCN/pooling_kl>`
    * - Inference Strategies

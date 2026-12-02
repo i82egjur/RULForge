@@ -46,5 +46,5 @@ API
 ---
 
 .. autoclass:: rulforge.methods.Siamese
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

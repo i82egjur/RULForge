@@ -11,12 +11,12 @@ from rulforge.components.generic.encoders.base import BaseEncoder
 from rulforge.components.generic.layers.feature_sequential import FeatureSequential
 
 
-class Encoder(BaseEncoder):
-    """Encode channel-first sensor windows with a 1D convolution stack.
+class TemporalConvEncoder(BaseEncoder):
+    """Encode time-major sensor windows with a 1D convolution stack.
 
     Parameters
     ----------
-    in_channels : int
+    input_dim : int
         Number of input channels.
     base_filters : int
         Width of the convolutional channel dimension.
@@ -24,9 +24,9 @@ class Encoder(BaseEncoder):
         Width of the temporal kernel in samples at the layer input.
     num_layers : int
         Number of stacked layers or blocks.
-    latent_dim : int
+    embedding_dim : int
         Number of latent coordinates.
-    seq_len : int
+    window_size : int
         Number of time steps expected per sequence.
     dropout : float
         Drop probability in [0, 1] for the corresponding layer during training.
@@ -35,30 +35,27 @@ class Encoder(BaseEncoder):
     """
 
     output_kind = "vector"
-    input_layout = "channel_first"
     feature_kind = "channel_first_sequence"
 
     def __init__(
         self,
-        in_channels,
+        input_dim,
         base_filters,
         kernel_size,
         num_layers,
-        latent_dim,
-        seq_len,
+        embedding_dim,
+        window_size,
         dropout,
         norm_outputs,
     ):
         """See the class documentation for initialization parameters."""
         super().__init__()
-
-
-        self.in_channels = in_channels
+        self.in_channels = input_dim
         self.base_filters = base_filters
         self.kernel_size = kernel_size
         self.num_layers = num_layers
-        self.output_size = self.latent_dim = latent_dim
-        self.seq_len = seq_len
+        self.output_size = self.latent_dim = embedding_dim
+        self.seq_len = window_size
         self.dropout = dropout
         self.norm_outputs = norm_outputs
 
@@ -110,23 +107,23 @@ class Encoder(BaseEncoder):
 
     def encode_features(self, inputs):
         """Return the channel-first convolutional map before flattening."""
-        return self.layers.encode_features(inputs)
+        return self.layers.encode_features(inputs.transpose(1, 2))
 
     def forward(self, inputs):
 
-        """Encode each channel-first signal window into a latent vector.
+        """Encode each time-major signal window into a latent vector.
 
         Parameters
         ----------
         inputs : torch.Tensor
-            Floating channel-first windows of shape (batch, in_channels, seq_len).
+            Floating windows of shape (batch, window_size, input_dim).
 
         Returns
         -------
         torch.Tensor
-            Latent vectors of shape (batch, latent_dim).
+            Latent vectors of shape (batch, embedding_dim).
         """
-        outputs = self.layers(inputs)
+        outputs = self.layers(inputs.transpose(1, 2))
         if self.norm_outputs:
             outputs = outputs / torch.norm(outputs, dim=1, keepdim=True)
 

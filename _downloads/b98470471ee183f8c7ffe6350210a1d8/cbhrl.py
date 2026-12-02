@@ -26,14 +26,14 @@ class CBHRL(_FittableModel):
                  proj_dim=None, proj_mlp_hidden=None, reg_hidden_dim=None, reg_dropout=None, reg_act=None,
                  tau=None, pretrain_epochs=None, pretrain_patience=None, early_stopping=None,
                  max_grad_norm=None, unfreeze_epoch=None, scheduler_factor=None, scheduler_patience=None,
-                 scheduler_min_lr=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, encoder="original", projector="original",
                  regressor="original", fine_tuning=None):
         if fine_tuning is not None and not callable(fine_tuning):
             raise TypeError("fine_tuning must select trainable parameters")
         self._fine_tuning = fine_tuning
         super().__init__(
-            epochs=epochs, batch_size=batch_size, lr=lr,
+            epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
             feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             regressor=regressor,

@@ -3,6 +3,52 @@
 Representation Learning
 =======================
 
+Training objectives
+-------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Method
+     - Primary objective
+     - Secondary attributes
+   * - AE
+     - Reconstruction
+     - Downstream point regression
+   * - CBHRL
+     - Contrastive and relational learning
+     - Supervised contrastive gaps and downstream readout
+   * - CVAE
+     - Reconstruction
+     - Semi-supervised Gaussian latent pretraining and frozen-feature readout
+   * - KIDM
+     - Latent dynamics
+     - Window reconstruction and conditioned Koopman rollouts
+   * - KoopmanVAE
+     - Latent dynamics
+     - Variational representation and sampled RUL prediction
+   * - RBM
+     - Generative pretraining
+     - Energy-based contrastive divergence and convolutional transfer
+   * - RVAE
+     - Reconstruction
+     - Joint Gaussian latent inference and sampled RUL prediction
+   * - SAMSVAE
+     - Generative pretraining
+     - Sequential Gaussian ELBO jointly fits labelled prediction and optional reconstruction
+   * - SRGAN
+     - Generative pretraining
+     - Adversarial generation during supervised and censored RUL training
+   * - SSL
+     - Contrastive and relational learning
+     - Unlabelled temporal gaps and downstream CNN regression
+   * - Siamese
+     - Contrastive and relational learning
+     - Pairwise RUL differences and point regression
+   * - USL
+     - Contrastive and relational learning
+     - Observed RUL anchors, temporal refinement and EWC
+
 Metric Learning
 ---------------
 
@@ -68,19 +114,19 @@ Generic Components
    * - Component type
      - Documentation
    * - Encoders
-     - :doc:`Encoder </components/encoders/convolutional/Encoder>`, :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`PooledConv </components/encoders/convolutional/PooledConv>`, :doc:`ProbabilisticLSTM </components/encoders/probabilistic/ProbabilisticLSTM>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
+     - :doc:`ConvolutionalRBM </components/encoders/energy_based/ConvolutionalRBM>`, :doc:`DenseVariationalEncoder </components/encoders/dense/DenseVariationalEncoder>`, :doc:`GRUEncoder </components/encoders/recurrent/GRUEncoder>`, :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`PooledConv </components/encoders/convolutional/PooledConv>`, :doc:`ProbabilisticLSTM </components/encoders/recurrent/ProbabilisticLSTM>`, :doc:`SAMBiGRU </components/encoders/recurrent/SAMBiGRU>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`, :doc:`TemporalConvEncoder </components/encoders/convolutional/TemporalConvEncoder>`
    * - Projectors
      - :doc:`GaussianProjection </components/projectors/projection/GaussianProjection>`, :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
    * - Regressors
-     - :doc:`AffineMomentHead </components/regressors/probabilistic/AffineMomentHead>`, :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`, :doc:`GRUReadout </components/regressors/deterministic/GRUReadout>`, :doc:`linear </components/regressors/deterministic/linear>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`, :doc:`SigmoidColumnHead </components/regressors/deterministic/SigmoidColumnHead>`
+     - :doc:`AffineMomentHead </components/regressors/probabilistic/AffineMomentHead>`, :doc:`GRUReadout </components/regressors/deterministic/GRUReadout>`, :doc:`linear </components/regressors/deterministic/linear>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`, :doc:`SigmoidColumnHead </components/regressors/deterministic/SigmoidColumnHead>`
    * - Decoders
-     - :doc:`AttentionDecoder </components/decoders/attention/AttentionDecoder>`, :doc:`Decoder </components/decoders/convolutional/Decoder>`, :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`, :doc:`MLPDecoder </components/decoders/dense/MLPDecoder>`
-   * - Layers
-     - :doc:`EncodedRegressor </components/layers/network_contracts/EncodedRegressor>`
+     - :doc:`AttentionDecoder </components/decoders/attention/AttentionDecoder>`, :doc:`Decoder </components/decoders/convolutional/Decoder>`, :doc:`MLPDecoder </components/decoders/dense/MLPDecoder>`
+   * - Networks
+     - :doc:`AutoencoderPretraining </components/networks/AutoencoderPretraining>`, :doc:`EncodedRegressor </components/networks/EncodedRegressor>`, :doc:`RULDiscriminator </components/networks/RULDiscriminator>`
    * - Losses
      - :doc:`BCEWithLogitsLoss </components/losses/reconstruction/BCEWithLogitsLoss>`, :doc:`CRPSLoss </components/losses/probabilistic/CRPSLoss>`, :doc:`GaussianKL </components/losses/regularization/GaussianKL>`, :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`, :doc:`SmoothL1Loss </components/losses/regression/SmoothL1Loss>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`, :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
    * - Training Strategies
-     - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`, :doc:`Joint </models/representation_learning/fine_tuning/Joint>`, :doc:`ParameterSelection </models/representation_learning/fine_tuning/ParameterSelection>`
+     - :doc:`Frozen </components/training/Frozen>`, :doc:`Joint </components/training/Joint>`, :doc:`ParameterSelection </components/training/ParameterSelection>`, :doc:`ReadoutAfterContrastive </components/training/ReadoutAfterContrastive>`, :doc:`ScheduledReadout </components/training/ScheduledReadout>`
 
 Method-specific Components
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -90,20 +136,18 @@ Method-specific Components
 
    * - Component type
      - Documentation
-   * - Encoders
-     - :doc:`ConvolutionalRBM </models/representation_learning/generative/RBM/ConvolutionalRBM>`, :doc:`DenseVariationalEncoder </models/representation_learning/generative/CVAE/DenseVariationalEncoder>`, :doc:`SAMBiGRU </models/representation_learning/generative/SAMSVAE/SAMBiGRU>`
    * - Projectors
      - :doc:`LatentProjection </components/projectors/projection/LatentProjection>`, :doc:`ProjectionHead </components/projectors/projection/ProjectionHead>`
    * - Regressors
-     - :doc:`EvidentialHead </models/representation_learning/generative/SRGAN/EvidentialHead>`, :doc:`GaussianRegressionHead </models/representation_learning/metric_learning/specific_components/GaussianRegressionHead>`, :doc:`LeastSquaresReadout </models/representation_learning/metric_learning/KIDM/LeastSquaresReadout>`
+     - :doc:`EvidentialHead </models/representation_learning/generative/SRGAN/EvidentialHead>`, :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`, :doc:`GaussianRegressionHead </models/representation_learning/metric_learning/specific_components/GaussianRegressionHead>`, :doc:`LeastSquaresReadout </models/representation_learning/metric_learning/KIDM/LeastSquaresReadout>`
    * - Decoders
-     - :doc:`ConditionalGenerator </models/representation_learning/generative/SRGAN/ConditionalGenerator>`, :doc:`KoopmanDecoder </models/representation_learning/metric_learning/KIDM/KoopmanDecoder>`
+     - :doc:`ConditionalGenerator </models/representation_learning/generative/SRGAN/ConditionalGenerator>`, :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`, :doc:`KoopmanDecoder </models/representation_learning/metric_learning/KIDM/KoopmanDecoder>`
    * - Layers
-     - :doc:`AutoencoderPretraining </models/representation_learning/reconstruction/AE/AutoencoderPretraining>`, :doc:`ConditionedOperator </models/representation_learning/metric_learning/KIDM/ConditionedOperator>`, :doc:`KoopmanOperator </models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator>`, :doc:`RULDiscriminator </models/representation_learning/generative/SRGAN/RULDiscriminator>`
+     - :doc:`ConditionedOperator </models/representation_learning/metric_learning/KIDM/ConditionedOperator>`, :doc:`KoopmanOperator </models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator>`
    * - Losses
      - :doc:`evidential_nll </models/representation_learning/generative/SRGAN/evidential_nll>`, :doc:`ewc_penalty </models/representation_learning/metric_learning/USL/ewc_penalty>`, :doc:`gan_censored </models/representation_learning/generative/SRGAN/gan_censored>`, :doc:`koopman_consistency </models/representation_learning/metric_learning/KoopmanVAE/koopman_consistency>`, :doc:`rbm_contrastive_divergence </models/representation_learning/generative/RBM/rbm_contrastive_divergence>`, :doc:`sequential_elbo </models/representation_learning/generative/SAMSVAE/sequential_elbo>`, :doc:`siamese_mae </models/representation_learning/metric_learning/Siamese/siamese_mae>`, :doc:`supcr_loss </models/representation_learning/metric_learning/CBHRL/supcr_loss>`, :doc:`TemporalDisplacementCRPSLoss </models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss>`
    * - Training Strategies
-     - :doc:`Alternating </models/representation_learning/generative/SRGAN/Alternating>`, :doc:`ReadoutAfterContrastive </models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive>`, :doc:`ScheduledReadout </models/representation_learning/metric_learning/CBHRL/ScheduledReadout>`
+     - :doc:`Alternating </models/representation_learning/generative/SRGAN/Alternating>`
 
 .. toctree::
    :hidden:

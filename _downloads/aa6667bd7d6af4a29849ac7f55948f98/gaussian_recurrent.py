@@ -15,14 +15,12 @@ class ProbabilisticLSTM(BaseEncoder):
     ----------
     input_dim : int
         Width of each input feature vector.
-    seq_len : int
-        Number of time steps expected per sequence.
-    num_layers_1_lstm : int
+    num_layers : int
         Size of the corresponding recurrent stack. Default is ``3``.
-    num_hidden_1_lstm : int
+    hidden_dim : int
         Width of the first recurrent block. Default is ``32``.
-    num_hidden2_lstm : int
-        Width of the second recurrent block. Default is ``32``.
+    latent_dim : int
+        Number of latent or diffusion coordinates. Default is ``32``.
     attention_size : int
         Hidden width of the corresponding attention scorer. Default is ``4``.
     dropout : float
@@ -47,8 +45,8 @@ class ProbabilisticLSTM(BaseEncoder):
     feature_kind = 'lstm_state'
     bidirectional = False
 
-    def __init__(self, input_dim, seq_len, num_layers_1_lstm=3, num_hidden_1_lstm=32,
-                 num_hidden2_lstm=32, attention_size=4, dropout=0.2,
+    def __init__(self, input_dim, num_layers=3, hidden_dim=32,
+                 latent_dim=32, attention_size=4, dropout=0.2,
                  precomputed_features=False, feature_extractor=None,
                  attention=False, diffusion=False):
         """See the class documentation for initialization parameters."""
@@ -56,23 +54,21 @@ class ProbabilisticLSTM(BaseEncoder):
         self.feature_extractor = feature_extractor
         self.fd = feature_extractor is not None
         self.input_size = feature_extractor.output_channels(input_dim) if self.fd else input_dim
-        self.seq_len = (feature_extractor.output_length(seq_len)
-                        if self.fd and seq_len is not None else seq_len)
-        self.feature_size = num_hidden_1_lstm
-        self.output_size = num_hidden2_lstm
+        self.feature_size = hidden_dim
+        self.output_size = latent_dim
         self.norm = nn.LayerNorm(self.input_size)
         self.precomputed_features = precomputed_features
         self.min_sigma = 1e-4
         self.diffusion = diffusion
         self.output_kind = "diffusion" if diffusion else "normal"
         self.scale_head_name = "beta_head" if diffusion else "log_sigma_head"
-        self.lstm1 = native_lstm(self.input_size, num_hidden_1_lstm, num_layers_1_lstm, dropout)
+        self.lstm1 = native_lstm(self.input_size, hidden_dim, num_layers, dropout)
         self.aggregator = LastStep()
         self.attention = None
         if attention:
-            self.attention = SelfAttentionPooling(num_hidden_1_lstm, attention_size)
+            self.attention = SelfAttentionPooling(hidden_dim, attention_size)
         self.projector = GaussianProjection(
-            num_hidden_1_lstm, num_hidden2_lstm, "diffusion" if diffusion else "scale",
+            hidden_dim, latent_dim, "diffusion" if diffusion else "scale",
             min_sigma=self.min_sigma, spectral=attention,
         )
 

@@ -30,12 +30,12 @@ Generic Components
      - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
    * - Regressors
      - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Layers
-     - :doc:`EncodedRegressor </components/layers/network_contracts/EncodedRegressor>`
+   * - Networks
+     - :doc:`EncodedRegressor </components/networks/EncodedRegressor>`
    * - Losses
      - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
    * - Training Strategies
-     - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`, :doc:`Joint </models/representation_learning/fine_tuning/Joint>`
+     - :doc:`Frozen </components/training/Frozen>`, :doc:`Joint </components/training/Joint>`, :doc:`ReadoutAfterContrastive </components/training/ReadoutAfterContrastive>`, :doc:`ScheduledReadout </components/training/ScheduledReadout>`
 
 Method-specific Components
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -49,12 +49,10 @@ Method-specific Components
      - :doc:`ProjectionHead </components/projectors/projection/ProjectionHead>`
    * - Losses
      - :doc:`supcr_loss </models/representation_learning/metric_learning/CBHRL/supcr_loss>`
-   * - Training Strategies
-     - :doc:`ReadoutAfterContrastive </models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive>`, :doc:`ScheduledReadout </models/representation_learning/metric_learning/CBHRL/ScheduledReadout>`
 
 API
 ---
 
 .. autoclass:: rulforge.methods.CBHRL
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

@@ -5,7 +5,7 @@
 WeibullPHHead
 =============
 
-Public import: ``from rulforge.components.survival.heads.weibull_ph import WeibullPHHead``
+Public import: ``from rulforge.components import WeibullPHHead``
 
 :download:`Implementation source </../rulforge/components/survival/heads/weibull_ph.py>`
 
@@ -19,5 +19,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.survival.heads.weibull_ph.WeibullPHHead
+.. autoclass:: rulforge.components.WeibullPHHead
    :members: forward

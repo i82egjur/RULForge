@@ -11,6 +11,11 @@ Public import: ``from rulforge.components import LSTMEncoder``
 
 .. include:: /_science/components/encoders/recurrent/LSTMEncoder.rst
 
+Used by
+-------
+
+:doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (attention), :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`.
+
 Configuration
 -------------
 

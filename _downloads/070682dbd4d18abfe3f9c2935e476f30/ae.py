@@ -25,7 +25,7 @@ class AE(_FittableModel):
 
     def __init__(self, *, preset=None, encoder=None, projector=None, decoder=None, regressor=None,
                  reconstruction_loss=None, regression_loss=None, fine_tuning=None,
-                 pretrain_epochs=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
+                 pretrain_epochs=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, configuration=None):
         if preset not in (None, "cnn_autoencoder"):
             raise ValueError("Unknown autoencoder preset {!r}. Choose 'cnn_autoencoder'.".format(preset))
@@ -52,7 +52,7 @@ class AE(_FittableModel):
         if losses:
             options["losses"] = losses
         self._fine_tuning = fine_tuning
-        super().__init__(epochs=epochs, batch_size=batch_size, lr=lr, seed=seed, device=device,
+        super().__init__(epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed, device=device,
                          window_size=window_size, feature_extractor=feature_extractor, encoder=encoder,
                          projector="original" if projector is None else projector, decoder=decoder,
                          regressor=regressor, overrides=options)

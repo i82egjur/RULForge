@@ -1,3 +1,6 @@
+.. meta::
+   :description: RULForge is a PyTorch library for remaining useful life estimation from sensor windows and asset trajectories.
+
 .. container:: rulforge-wordmark
 
    .. raw:: html
@@ -22,6 +25,8 @@ Modular, Methodologically Diverse and Research-Oriented
 :doc:`Quickstart <getting-started/quickstart>`
 :doc:`Models <models/index>`
 :doc:`Components <components/index>`
+:doc:`API reference <getting-started/api>`
+`GitHub repository <https://github.com/i82egjur/RULForge>`_
 
 Welcome
 -------
@@ -79,7 +84,7 @@ environment.
 
 .. code-block:: bash
 
-   python -m pip install .
+   python -m pip install --no-deps --no-build-isolation .
 
 See :doc:`getting-started/installation` for dependencies, the Python requirement,
 and the environment used to verify these examples.
@@ -94,7 +99,7 @@ the API.
 .. literalinclude:: getting-started/examples/direct_regression.py
    :language: python
 
-To choose the network components explicitly, continue with the same data and
+To choose the network components explicitly, use the next standalone example and
 pass an initialized :class:`~rulforge.components.LSTMEncoder` and
 :class:`~rulforge.components.MLPHead`.
 
@@ -105,6 +110,23 @@ See :class:`~rulforge.methods.DirectRegression` and
 :func:`~rulforge.evaluate_predictions` for the public API.
 
 .. include:: getting-started/tutorials.inc
+
+Citation
+--------
+
+Cite the software version used in your experiment. The repository provides
+`Citation File Format metadata <https://github.com/i82egjur/RULForge/blob/main/CITATION.cff>`_.
+
+.. code-block:: bibtex
+
+   @software{rulforge,
+     author = {Egea, Rafael},
+     title = {RULForge},
+     version = {0.1.0},
+     url = {https://github.com/i82egjur/RULForge}
+   }
+
+Public redistribution is pending license approval and a third-party code review.
 
 Library architecture
 --------------------

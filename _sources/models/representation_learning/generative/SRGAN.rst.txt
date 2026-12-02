@@ -30,6 +30,8 @@ Generic Components
      - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
    * - Regressors
      - :doc:`SigmoidColumnHead </components/regressors/deterministic/SigmoidColumnHead>`
+   * - Networks
+     - :doc:`RULDiscriminator </components/networks/RULDiscriminator>`
    * - Losses
      - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
 
@@ -45,8 +47,6 @@ Method-specific Components
      - :doc:`EvidentialHead </models/representation_learning/generative/SRGAN/EvidentialHead>`
    * - Decoders
      - :doc:`ConditionalGenerator </models/representation_learning/generative/SRGAN/ConditionalGenerator>`
-   * - Layers
-     - :doc:`RULDiscriminator </models/representation_learning/generative/SRGAN/RULDiscriminator>`
    * - Losses
      - :doc:`evidential_nll </models/representation_learning/generative/SRGAN/evidential_nll>`, :doc:`gan_censored </models/representation_learning/generative/SRGAN/gan_censored>`
    * - Training Strategies
@@ -56,5 +56,5 @@ API
 ---
 
 .. autoclass:: rulforge.methods.SRGAN
-   :members: fit, predict, save_checkpoint, load_checkpoint, network, history
+   :members: fit, predict, evaluate, save_checkpoint, load_checkpoint, network, history
    :inherited-members:

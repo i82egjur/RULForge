@@ -2,6 +2,7 @@ import torch
 import torch.nn as nn
 from rulforge.components.generic.encoder_readout import (
     _select_projector,
+    _window_input,
     _with_encoder_readout,
 )
 from rulforge.components._registry import build_encoder, build_regressor, require_output
@@ -89,9 +90,9 @@ class CNN(nn.Module):
             raise ValueError("Unknown encoder type: " + self.encoder_type)
         encoder_selection = selections.get("encoder", "convolutional")
         self.encoder = build_encoder(
-            encoder_selection, in_channels=in_channels, seq_len=seq_len,
+            encoder_selection, window_shape=(seq_len, in_channels),
             defaults=("convolutional", dict(num_layers=num_layers, kernel_size=kernel_size,
-                                           base_filters=base_filters, latent_dim=latent_dim,
+                                           base_filters=base_filters, embedding_dim=latent_dim,
                                            dropout=dropout, norm_outputs=normalize_embeddings)))
         self.encoder = _with_encoder_readout(self.encoder, _select_projector(selections, projector))
         require_output(self.encoder, "vector")
@@ -145,15 +146,12 @@ class CNN(nn.Module):
         tuple of torch.Tensor
             Point RUL (batch,) and CNN state (batch, latent_dim).
         """
-        channel_first = getattr(self.encoder, "input_layout", "time_major") == "channel_first"
         if self.fd:
             inputs = self.norm(self.feature_extractor(inputs))
-            if channel_first:
-                inputs = inputs.transpose(1, 2)
-        elif channel_first and inputs.shape[1] != self.in_channels:
+        elif inputs.shape[1] == self.in_channels and inputs.shape[-1] != self.in_channels:
             inputs = inputs.transpose(1, 2)
 
-        latent_code = self.encoder(inputs)
+        latent_code = self.encoder(_window_input(self.encoder, inputs))
         prediction = self.regressor(latent_code)
         return prediction, latent_code
 
