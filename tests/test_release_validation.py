@@ -45,10 +45,10 @@ class ValidationPolicyTest(unittest.TestCase):
         self.assertEqual(result["metrics"]["deterministic"]["rmse"]["status"], "ok")
 
     def test_cnn_and_inception_aliases_resolve_historical_presets(self):
-        self.assertEqual(DirectRegression(model="cnn")._preset,
-                         DirectRegression(model="vae")._preset)
-        self.assertEqual(DirectRegression(model="inception_time")._preset,
-                         DirectRegression(model="InceptionTime")._preset)
+        self.assertEqual(DirectRegression(architecture="cnn")._preset,
+                         DirectRegression(architecture="vae")._preset)
+        self.assertEqual(DirectRegression(architecture="inception_time")._preset,
+                         DirectRegression(architecture="InceptionTime")._preset)
 
     def test_public_estimators_can_be_constructed(self):
         survival = dict(epochs=1, batch_size=4, lr=0.001)

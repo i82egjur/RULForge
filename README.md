@@ -10,6 +10,7 @@ the methods, their assumptions, and compatible components.
 
 Install from the checkout in an isolated Python environment. For CPU use,
 select a CPU PyTorch build for your platform before installing RULForge.
+See the [PyTorch installation selector](https://pytorch.org/get-started/locally/).
 
 ```bash
 python -m pip install .
@@ -27,7 +28,7 @@ X_train = rng.normal(size=(12, 8, 3)).astype(np.float32)
 y_train = np.arange(12, 0, -1, dtype=np.float32)
 X_test = rng.normal(size=(6, 8, 3)).astype(np.float32)
 
-model = DirectRegression(model="lstm", epochs=1, batch_size=4, device="cpu")
+model = DirectRegression(architecture="lstm", epochs=1, batch_size=4, device="cpu")
 model.fit(X_train, y_train)
 predictions = model.predict(X_test)["y_pred"]
 print(predictions.shape)

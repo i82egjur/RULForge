@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.identity import Identity
+   from rulforge.components.projectors import Identity
 
    component = Identity().eval()
    with torch.no_grad():

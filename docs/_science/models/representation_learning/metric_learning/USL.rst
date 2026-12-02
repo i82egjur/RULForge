@@ -57,7 +57,7 @@ Example B. Replace one component
 .. code-block:: python
 
    from rulforge.methods import USL
-   from rulforge.components.generic.regressors.deterministic.mlp.mlp import MLPHead
+   from rulforge.components.regressors import MLPHead
 
    model = USL(regressor=MLPHead(64, (24,), squeeze=True))
 

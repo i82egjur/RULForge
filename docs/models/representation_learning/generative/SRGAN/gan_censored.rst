@@ -5,7 +5,7 @@
 gan_censored
 ============
 
-Public import. ``from rulforge.components.representation_learning.generative.losses.censored_adversarial import gan_censored``
+Public import. ``from rulforge.components.losses import gan_censored``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/losses/censored_adversarial.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** censored adversarial training.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`SRGAN </models/representation_learning/generative/SRGAN>`.
+:doc:`SRGAN </models/representation_learning/generative/SRGAN>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.representation_learning.generative.losses.censored_adversarial.gan_censored
+.. autofunction:: rulforge.components.losses.gan_censored

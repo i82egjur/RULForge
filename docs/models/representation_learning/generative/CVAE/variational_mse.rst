@@ -5,7 +5,7 @@
 variational_mse
 ===============
 
-Public import. ``from rulforge.components.generic.losses import variational_mse``
+Public import. ``from rulforge.components.losses import variational_mse``
 
 :download:`Implementation source </../rulforge/components/generic/losses/variational.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** diagonal Gaussian latent parameters.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`CVAE </models/representation_learning/generative/CVAE>`, :doc:`RVE </models/direct_regression/probabilistic/RVE>`.
+:doc:`CVAE </models/representation_learning/generative/CVAE>`, :doc:`RVE </models/direct_regression/probabilistic/RVE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.generic.losses.variational_mse
+.. autofunction:: rulforge.components.losses.variational_mse

@@ -8,9 +8,11 @@ class HeteroscedasticRegression(_GaussianRegression):
 
     Parameters
     ----------
-    backbone : str or torch.nn.Module or None
+    encoder : str or torch.nn.Module or None
         Built-in encoder selection or initialized network providing features
         to the prediction readout.
+    backbone : str or torch.nn.Module or None
+        Deprecated alias for encoder.
     projector : str, torch.nn.Module, or sequence or None
         Built-in selection, initialized transformation or ordered stages
         that convert encoder output to the representation used by this

@@ -1,453 +1,380 @@
 object,page,signature,kind,parameter_count,documented_count,missing,unexpected,empty,required_returns,has_returns,rendered
 rulforge.methods.AE,models/representation_learning/reconstruction/AE,"(*, architecture=None, preset=None, encoder=None, projector=None, decoder=None, regressor=None, reconstruction_loss=None, regression_loss=None, fine_tuning=None, pretrain_epochs=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, configuration=None)",class,19,19,,,,False,False,True
-rulforge.methods.AE.evaluate,models/representation_learning/reconstruction/AE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.AE.fit,models/representation_learning/reconstruction/AE,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.AE.load_checkpoint,models/representation_learning/reconstruction/AE,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.AE.predict,models/representation_learning/reconstruction/AE,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.AE.evaluate,models/representation_learning/reconstruction/AE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.AE.save_checkpoint,models/representation_learning/reconstruction/AE,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.AE.load_checkpoint,models/representation_learning/reconstruction/AE,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.CBHRL,models/representation_learning/metric_learning/CBHRL,"(*, evaluation_batch_size=None, enc_hidden_dim=None, enc_layers=None, enc_dropout=None, proj_dim=None, proj_mlp_hidden=None, reg_hidden_dim=None, reg_dropout=None, reg_act=None, tau=None, pretrain_epochs=None, pretrain_patience=None, early_stopping=None, max_grad_norm=None, unfreeze_epoch=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', fine_tuning=None, encoder_hidden_dim=None, encoder_layers=None, encoder_dropout=None, projector_dim=None, projector_hidden_dim=None, regressor_hidden_dim=None, regressor_dropout=None, regressor_activation=None)",class,38,38,,,,False,False,True
-rulforge.methods.CBHRL.evaluate,models/representation_learning/metric_learning/CBHRL,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.CBHRL.fit,models/representation_learning/metric_learning/CBHRL,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.CBHRL.load_checkpoint,models/representation_learning/metric_learning/CBHRL,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.CBHRL.predict,models/representation_learning/metric_learning/CBHRL,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.CBHRL.evaluate,models/representation_learning/metric_learning/CBHRL,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.CBHRL.save_checkpoint,models/representation_learning/metric_learning/CBHRL,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.CBHRL.load_checkpoint,models/representation_learning/metric_learning/CBHRL,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.KIDM,models/representation_learning/metric_learning/KIDM,"(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, control_dim=None, hidden_dim=None, obsdim=None, subsampling_step=None, sigma=None, reg_dropout=None, scheduler_factor=None, scheduler_patience=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', decoder='original', observable_dim=None, regressor_dropout=None)",class,24,24,,,,False,False,True
-rulforge.methods.KIDM.evaluate,models/representation_learning/metric_learning/KIDM,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.KIDM.fit,models/representation_learning/metric_learning/KIDM,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.KIDM.load_checkpoint,models/representation_learning/metric_learning/KIDM,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.KIDM.predict,models/representation_learning/metric_learning/KIDM,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.KIDM.evaluate,models/representation_learning/metric_learning/KIDM,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.KIDM.save_checkpoint,models/representation_learning/metric_learning/KIDM,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.KIDM.load_checkpoint,models/representation_learning/metric_learning/KIDM,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.KoopmanVAE,models/representation_learning/metric_learning/KoopmanVAE,"(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, kl_weight=None, koopman_weight=None, checkpoint_warmup=None, training_draws=None, num_layers_1_lstm=None, num_hidden_1_lstm=None, num_hidden2_lstm=None, attention_size=None, dropout=None, hidden_dims=None, regressor_dropout=None, koopman_dim=None, exponential_smoothing=None, smoothing_span=None, draws=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', observable_projector='original', encoder_lstm_layers=None, encoder_first_lstm_hidden_dim=None, encoder_second_lstm_hidden_dim=None)",class,36,36,,,,False,False,True
-rulforge.methods.KoopmanVAE.evaluate,models/representation_learning/metric_learning/KoopmanVAE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.KoopmanVAE.fit,models/representation_learning/metric_learning/KoopmanVAE,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.KoopmanVAE.load_checkpoint,models/representation_learning/metric_learning/KoopmanVAE,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.KoopmanVAE.predict,models/representation_learning/metric_learning/KoopmanVAE,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.KoopmanVAE.evaluate,models/representation_learning/metric_learning/KoopmanVAE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.KoopmanVAE.save_checkpoint,models/representation_learning/metric_learning/KoopmanVAE,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.KoopmanVAE.load_checkpoint,models/representation_learning/metric_learning/KoopmanVAE,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.Siamese,models/representation_learning/metric_learning/Siamese,"(*, evaluation_batch_size=None, early_stopping=None, lambda_pen=None, max_grad_norm=None, embed_dim=None, hidden_dim=None, kernel_size=None, dropout=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original')",class,22,22,,,,False,False,True
-rulforge.methods.Siamese.evaluate,models/representation_learning/metric_learning/Siamese,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.Siamese.fit,models/representation_learning/metric_learning/Siamese,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.Siamese.load_checkpoint,models/representation_learning/metric_learning/Siamese,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.Siamese.predict,models/representation_learning/metric_learning/Siamese,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.Siamese.evaluate,models/representation_learning/metric_learning/Siamese,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.Siamese.save_checkpoint,models/representation_learning/metric_learning/Siamese,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.Siamese.load_checkpoint,models/representation_learning/metric_learning/Siamese,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.SSL,models/representation_learning/metric_learning/SSL,"(*, evaluation_batch_size=None, num_layers=None, base_filters=None, latent_dim=None, dropout=None, kernel_size=None, weight_decay=None, early_stopping=None, pretrain_epochs=None, pretrain_lr=None, pretrain_weight_decay=None, max_grad_norm=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder=None, projector='original', regressor=None, fine_tuning=None)",class,27,27,,,,False,False,True
-rulforge.methods.SSL.evaluate,models/representation_learning/metric_learning/SSL,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.SSL.fit,models/representation_learning/metric_learning/SSL,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.SSL.load_checkpoint,models/representation_learning/metric_learning/SSL,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.SSL.predict,models/representation_learning/metric_learning/SSL,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.SSL.evaluate,models/representation_learning/metric_learning/SSL,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.SSL.save_checkpoint,models/representation_learning/metric_learning/SSL,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.SSL.load_checkpoint,models/representation_learning/metric_learning/SSL,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.USL,models/representation_learning/metric_learning/USL,"(*, evaluation_batch_size=None, h1=None, h2=None, d1=None, d2=None, dropout=None, pretrain_epochs=None, alpha_A=None, target_ratio=None, beta_huber=None, pretrain_patience=None, early_stopping=None, regression_lr=None, alpha_E=None, max_grad_norm=None, ewc_clip=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', first_lstm_hidden_dim=None, second_lstm_hidden_dim=None, first_dense_dim=None, second_dense_dim=None, anchor_weight=None)",class,32,32,,,,False,False,True
-rulforge.methods.USL.evaluate,models/representation_learning/metric_learning/USL,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.USL.fit,models/representation_learning/metric_learning/USL,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.USL.load_checkpoint,models/representation_learning/metric_learning/USL,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.USL.predict,models/representation_learning/metric_learning/USL,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.USL.evaluate,models/representation_learning/metric_learning/USL,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.USL.save_checkpoint,models/representation_learning/metric_learning/USL,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.USL.load_checkpoint,models/representation_learning/metric_learning/USL,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.CoxPH,models/survival/CoxPH,"(*, epochs, batch_size, learning_rate=None, lr=None, encoder='lstm', projector='original', head=None, representation_size=None, feature_extractor=None, window_size=None, bins=None, optimizer=None, seed=0, device=None)",class,14,14,,,,False,False,True
-rulforge.methods.CoxPH.evaluate,models/survival/CoxPH,"(self, X, y, *, terminal=False, landmark=None, metrics=None)",callable,5,5,,,,True,True,True
 rulforge.methods.CoxPH.fit,models/survival/CoxPH,"(self, X, y, *, landmark=None, validation_data=None)",callable,4,4,,,,True,True,True
-rulforge.methods.CoxPH.load_checkpoint,models/survival/CoxPH,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.CoxPH.predict,models/survival/CoxPH,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.CoxPH.evaluate,models/survival/CoxPH,"(self, X, y, *, terminal=False, landmark=None, metrics=None)",callable,5,5,,,,True,True,True
 rulforge.methods.CoxPH.save_checkpoint,models/survival/CoxPH,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.CoxPH.load_checkpoint,models/survival/CoxPH,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.DeepHit,models/survival/DeepHit,"(*, bins, likelihood_weight, sigma, epochs, batch_size, learning_rate=None, lr=None, encoder='lstm', projector='original', head=None, representation_size=None, feature_extractor=None, window_size=None, optimizer=None, seed=0, device=None)",class,16,16,,,,False,False,True
-rulforge.methods.DeepHit.evaluate,models/survival/DeepHit,"(self, X, y, *, terminal=False, landmark=None, metrics=None)",callable,5,5,,,,True,True,True
 rulforge.methods.DeepHit.fit,models/survival/DeepHit,"(self, X, y, *, landmark=None, validation_data=None)",callable,4,4,,,,True,True,True
-rulforge.methods.DeepHit.load_checkpoint,models/survival/DeepHit,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.DeepHit.predict,models/survival/DeepHit,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.DeepHit.evaluate,models/survival/DeepHit,"(self, X, y, *, terminal=False, landmark=None, metrics=None)",callable,5,5,,,,True,True,True
 rulforge.methods.DeepHit.save_checkpoint,models/survival/DeepHit,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.DeepHit.load_checkpoint,models/survival/DeepHit,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.DiscreteWeibullRUL,models/survival/DiscreteWeibullRUL,"(*, epochs, batch_size, learning_rate=None, lr=None, encoder='lstm', projector='original', head=None, representation_size=None, feature_extractor=None, window_size=None, bins=None, optimizer=None, seed=0, device=None)",class,14,14,,,,False,False,True
-rulforge.methods.DiscreteWeibullRUL.evaluate,models/survival/DiscreteWeibullRUL,"(self, X, y, *, terminal=False, landmark=None, metrics=None)",callable,5,5,,,,True,True,True
 rulforge.methods.DiscreteWeibullRUL.fit,models/survival/DiscreteWeibullRUL,"(self, X, y, *, landmark=None, validation_data=None)",callable,4,4,,,,True,True,True
-rulforge.methods.DiscreteWeibullRUL.load_checkpoint,models/survival/DiscreteWeibullRUL,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.DiscreteWeibullRUL.predict,models/survival/DiscreteWeibullRUL,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.DiscreteWeibullRUL.evaluate,models/survival/DiscreteWeibullRUL,"(self, X, y, *, terminal=False, landmark=None, metrics=None)",callable,5,5,,,,True,True,True
 rulforge.methods.DiscreteWeibullRUL.save_checkpoint,models/survival/DiscreteWeibullRUL,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.DiscreteWeibullRUL.load_checkpoint,models/survival/DiscreteWeibullRUL,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.WeibullRUL,models/survival/WeibullRUL,"(*, epochs, batch_size, learning_rate=None, lr=None, encoder='lstm', projector='original', head=None, representation_size=None, feature_extractor=None, window_size=None, bins=None, optimizer=None, seed=0, device=None)",class,14,14,,,,False,False,True
-rulforge.methods.WeibullRUL.evaluate,models/survival/WeibullRUL,"(self, X, y, *, terminal=False, landmark=None, metrics=None)",callable,5,5,,,,True,True,True
 rulforge.methods.WeibullRUL.fit,models/survival/WeibullRUL,"(self, X, y, *, landmark=None, validation_data=None)",callable,4,4,,,,True,True,True
-rulforge.methods.WeibullRUL.load_checkpoint,models/survival/WeibullRUL,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.WeibullRUL.predict,models/survival/WeibullRUL,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.WeibullRUL.evaluate,models/survival/WeibullRUL,"(self, X, y, *, terminal=False, landmark=None, metrics=None)",callable,5,5,,,,True,True,True
 rulforge.methods.WeibullRUL.save_checkpoint,models/survival/WeibullRUL,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.WeibullRUL.load_checkpoint,models/survival/WeibullRUL,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.CVAE,models/representation_learning/generative/CVAE,"(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, hidden_dim=None, pretrain_epochs=None, pretrain_patience=None, beta=None, latent_dim=None, encoder_hidden_dim=None, feature_dim=None, decoder_dims=None, dropout=None, prediction_input=None, decoder_hidden_dim=None, rul_hidden_dim=None, rul_dense_dim=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', decoder='original', fine_tuning=None)",class,29,29,,,,False,False,True
-rulforge.methods.CVAE.evaluate,models/representation_learning/generative/CVAE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.CVAE.fit,models/representation_learning/generative/CVAE,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.CVAE.load_checkpoint,models/representation_learning/generative/CVAE,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.CVAE.predict,models/representation_learning/generative/CVAE,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.CVAE.evaluate,models/representation_learning/generative/CVAE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.CVAE.save_checkpoint,models/representation_learning/generative/CVAE,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.CVAE.load_checkpoint,models/representation_learning/generative/CVAE,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.RBM,models/representation_learning/generative/RBM,"(*, evaluation_batch_size=None, num_layers=None, base_filters=None, latent_dim=None, dropout=None, kernel_size=None, weight_decay=None, early_stopping=None, pretrain_epochs=None, pretrain_lr=None, pretrain_weight_decay=None, max_grad_norm=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder=None, projector='original', regressor=None, fine_tuning=None)",class,27,27,,,,False,False,True
-rulforge.methods.RBM.evaluate,models/representation_learning/generative/RBM,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.RBM.fit,models/representation_learning/generative/RBM,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.RBM.load_checkpoint,models/representation_learning/generative/RBM,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.RBM.predict,models/representation_learning/generative/RBM,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.RBM.evaluate,models/representation_learning/generative/RBM,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.RBM.save_checkpoint,models/representation_learning/generative/RBM,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.RBM.load_checkpoint,models/representation_learning/generative/RBM,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.RVAE,models/representation_learning/generative/RVAE,"(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, kl_weight=None, reconstruction_weight=None, checkpoint_warmup=None, kl_epsilon=None, training_draws=None, num_layers_1_lstm=None, num_hidden_1_lstm=None, num_hidden2_lstm=None, attention_size=None, encoder_dropout=None, num_layers_lstm=None, num_hidden_lstm=None, decoder_dropout=None, hidden_dims=None, exponential_smoothing=None, smoothing_span=None, draws=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', decoder='original', encoder_lstm_layers=None, encoder_first_lstm_hidden_dim=None, encoder_second_lstm_hidden_dim=None, decoder_lstm_layers=None, decoder_lstm_hidden_dim=None)",class,40,40,,,,False,False,True
-rulforge.methods.RVAE.evaluate,models/representation_learning/generative/RVAE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.RVAE.fit,models/representation_learning/generative/RVAE,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.RVAE.load_checkpoint,models/representation_learning/generative/RVAE,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.RVAE.predict,models/representation_learning/generative/RVAE,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.RVAE.evaluate,models/representation_learning/generative/RVAE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.RVAE.save_checkpoint,models/representation_learning/generative/RVAE,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.RVAE.load_checkpoint,models/representation_learning/generative/RVAE,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.SAMSVAE,models/representation_learning/generative/SAMSVAE,"(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, lambda_u=None, max_grad_norm=None, hidden_dim=None, latent_dim=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', decoder='original')",class,22,22,,,,False,False,True
-rulforge.methods.SAMSVAE.evaluate,models/representation_learning/generative/SAMSVAE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.SAMSVAE.fit,models/representation_learning/generative/SAMSVAE,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.SAMSVAE.load_checkpoint,models/representation_learning/generative/SAMSVAE,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.SAMSVAE.predict,models/representation_learning/generative/SAMSVAE,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.SAMSVAE.evaluate,models/representation_learning/generative/SAMSVAE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.SAMSVAE.save_checkpoint,models/representation_learning/generative/SAMSVAE,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.SAMSVAE.load_checkpoint,models/representation_learning/generative/SAMSVAE,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.SRGAN,models/representation_learning/generative/SRGAN,"(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, use_generator=None, evidential=None, dropout=None, channels_first=None, hidden_sizes=None, generator_hidden_sizes=None, noise_dim=None, k_neighbors=None, lambda_ft=None, lambda_st=None, lambda_matching=None, lambda_generated=None, evidential_regularization=None, lambda_neighbor=None, grad_clip=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', decoder='original')",class,33,33,,,,False,False,True
-rulforge.methods.SRGAN.evaluate,models/representation_learning/generative/SRGAN,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.SRGAN.fit,models/representation_learning/generative/SRGAN,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.SRGAN.load_checkpoint,models/representation_learning/generative/SRGAN,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.SRGAN.predict,models/representation_learning/generative/SRGAN,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.SRGAN.evaluate,models/representation_learning/generative/SRGAN,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.SRGAN.save_checkpoint,models/representation_learning/generative/SRGAN,"(self, path)",callable,1,1,,,,False,True,True
-rulforge.methods.DeepEnsembleRegression,models/direct_regression/probabilistic/DeepEnsembleRegression,"(*, backbone=None, projector=None, regressor=None, member_factory=None, ensemble_size=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, predictive_samples=None, configuration=None)",class,15,15,,,,False,False,True
-rulforge.methods.DeepEnsembleRegression.evaluate,models/direct_regression/probabilistic/DeepEnsembleRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
+rulforge.methods.SRGAN.load_checkpoint,models/representation_learning/generative/SRGAN,"(self, path)",callable,1,1,,,,True,True,True
+rulforge.methods.DeepEnsembleRegression,models/direct_regression/probabilistic/DeepEnsembleRegression,"(*, encoder=None, projector=None, regressor=None, member_factory=None, ensemble_size=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, predictive_samples=None, configuration=None, backbone=None)",class,16,16,,,,False,False,True
 rulforge.methods.DeepEnsembleRegression.fit,models/direct_regression/probabilistic/DeepEnsembleRegression,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.DeepEnsembleRegression.load_checkpoint,models/direct_regression/probabilistic/DeepEnsembleRegression,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.DeepEnsembleRegression.predict,models/direct_regression/probabilistic/DeepEnsembleRegression,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.DeepEnsembleRegression.evaluate,models/direct_regression/probabilistic/DeepEnsembleRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.DeepEnsembleRegression.save_checkpoint,models/direct_regression/probabilistic/DeepEnsembleRegression,"(self, path)",callable,1,1,,,,False,True,True
-rulforge.methods.FlipoutRegression,models/direct_regression/probabilistic/FlipoutRegression,"(*, backbone=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None)",class,16,16,,,,False,False,True
-rulforge.methods.FlipoutRegression.evaluate,models/direct_regression/probabilistic/FlipoutRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
+rulforge.methods.DeepEnsembleRegression.load_checkpoint,models/direct_regression/probabilistic/DeepEnsembleRegression,"(self, path)",callable,1,1,,,,True,True,True
+rulforge.methods.FlipoutRegression,models/direct_regression/probabilistic/FlipoutRegression,"(*, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None, backbone=None)",class,17,17,,,,False,False,True
 rulforge.methods.FlipoutRegression.fit,models/direct_regression/probabilistic/FlipoutRegression,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.FlipoutRegression.load_checkpoint,models/direct_regression/probabilistic/FlipoutRegression,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.FlipoutRegression.predict,models/direct_regression/probabilistic/FlipoutRegression,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.FlipoutRegression.evaluate,models/direct_regression/probabilistic/FlipoutRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.FlipoutRegression.save_checkpoint,models/direct_regression/probabilistic/FlipoutRegression,"(self, path)",callable,1,1,,,,False,True,True
-rulforge.methods.HeteroscedasticRegression,models/direct_regression/probabilistic/HeteroscedasticRegression,"(*, backbone=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None)",class,16,16,,,,False,False,True
-rulforge.methods.HeteroscedasticRegression.evaluate,models/direct_regression/probabilistic/HeteroscedasticRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
+rulforge.methods.FlipoutRegression.load_checkpoint,models/direct_regression/probabilistic/FlipoutRegression,"(self, path)",callable,1,1,,,,True,True,True
+rulforge.methods.HeteroscedasticRegression,models/direct_regression/probabilistic/HeteroscedasticRegression,"(*, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None, backbone=None)",class,17,17,,,,False,False,True
 rulforge.methods.HeteroscedasticRegression.fit,models/direct_regression/probabilistic/HeteroscedasticRegression,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.HeteroscedasticRegression.load_checkpoint,models/direct_regression/probabilistic/HeteroscedasticRegression,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.HeteroscedasticRegression.predict,models/direct_regression/probabilistic/HeteroscedasticRegression,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.HeteroscedasticRegression.evaluate,models/direct_regression/probabilistic/HeteroscedasticRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.HeteroscedasticRegression.save_checkpoint,models/direct_regression/probabilistic/HeteroscedasticRegression,"(self, path)",callable,1,1,,,,False,True,True
-rulforge.methods.LocalReparameterizationRegression,models/direct_regression/probabilistic/LocalReparameterizationRegression,"(*, backbone=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None)",class,16,16,,,,False,False,True
-rulforge.methods.LocalReparameterizationRegression.evaluate,models/direct_regression/probabilistic/LocalReparameterizationRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
+rulforge.methods.HeteroscedasticRegression.load_checkpoint,models/direct_regression/probabilistic/HeteroscedasticRegression,"(self, path)",callable,1,1,,,,True,True,True
+rulforge.methods.LocalReparameterizationRegression,models/direct_regression/probabilistic/LocalReparameterizationRegression,"(*, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None, backbone=None)",class,17,17,,,,False,False,True
 rulforge.methods.LocalReparameterizationRegression.fit,models/direct_regression/probabilistic/LocalReparameterizationRegression,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.LocalReparameterizationRegression.load_checkpoint,models/direct_regression/probabilistic/LocalReparameterizationRegression,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.LocalReparameterizationRegression.predict,models/direct_regression/probabilistic/LocalReparameterizationRegression,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.LocalReparameterizationRegression.evaluate,models/direct_regression/probabilistic/LocalReparameterizationRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.LocalReparameterizationRegression.save_checkpoint,models/direct_regression/probabilistic/LocalReparameterizationRegression,"(self, path)",callable,1,1,,,,False,True,True
-rulforge.methods.MCDropoutRegression,models/direct_regression/probabilistic/MCDropoutRegression,"(*, backbone=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None)",class,16,16,,,,False,False,True
-rulforge.methods.MCDropoutRegression.evaluate,models/direct_regression/probabilistic/MCDropoutRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
+rulforge.methods.LocalReparameterizationRegression.load_checkpoint,models/direct_regression/probabilistic/LocalReparameterizationRegression,"(self, path)",callable,1,1,,,,True,True,True
+rulforge.methods.MCDropoutRegression,models/direct_regression/probabilistic/MCDropoutRegression,"(*, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None, backbone=None)",class,17,17,,,,False,False,True
 rulforge.methods.MCDropoutRegression.fit,models/direct_regression/probabilistic/MCDropoutRegression,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.MCDropoutRegression.load_checkpoint,models/direct_regression/probabilistic/MCDropoutRegression,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.MCDropoutRegression.predict,models/direct_regression/probabilistic/MCDropoutRegression,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.MCDropoutRegression.evaluate,models/direct_regression/probabilistic/MCDropoutRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.MCDropoutRegression.save_checkpoint,models/direct_regression/probabilistic/MCDropoutRegression,"(self, path)",callable,1,1,,,,False,True,True
-rulforge.methods.RadialVariationalRegression,models/direct_regression/probabilistic/RadialVariationalRegression,"(*, backbone=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None)",class,16,16,,,,False,False,True
-rulforge.methods.RadialVariationalRegression.evaluate,models/direct_regression/probabilistic/RadialVariationalRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
+rulforge.methods.MCDropoutRegression.load_checkpoint,models/direct_regression/probabilistic/MCDropoutRegression,"(self, path)",callable,1,1,,,,True,True,True
+rulforge.methods.RadialVariationalRegression,models/direct_regression/probabilistic/RadialVariationalRegression,"(*, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None, backbone=None)",class,17,17,,,,False,False,True
 rulforge.methods.RadialVariationalRegression.fit,models/direct_regression/probabilistic/RadialVariationalRegression,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.RadialVariationalRegression.load_checkpoint,models/direct_regression/probabilistic/RadialVariationalRegression,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.RadialVariationalRegression.predict,models/direct_regression/probabilistic/RadialVariationalRegression,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.RadialVariationalRegression.evaluate,models/direct_regression/probabilistic/RadialVariationalRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.RadialVariationalRegression.save_checkpoint,models/direct_regression/probabilistic/RadialVariationalRegression,"(self, path)",callable,1,1,,,,False,True,True
-rulforge.methods.RVE,models/direct_regression/probabilistic/RVE,"(*, evaluation_batch_size=None, early_stopping=None, kl_weight=None, max_grad_norm=None, hidden_dim=None, latent_dim=None, readout_hidden_dim=None, exponential_smoothing=None, smoothing_span=None, draws=None, optimizer_betas=None, optimizer_eps=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, backbone=None, projector='original', regressor='original')",class,23,23,,,,False,False,True
-rulforge.methods.RVE.evaluate,models/direct_regression/probabilistic/RVE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
+rulforge.methods.RadialVariationalRegression.load_checkpoint,models/direct_regression/probabilistic/RadialVariationalRegression,"(self, path)",callable,1,1,,,,True,True,True
+rulforge.methods.RVE,models/direct_regression/probabilistic/RVE,"(*, evaluation_batch_size=None, early_stopping=None, kl_weight=None, max_grad_norm=None, hidden_dim=None, latent_dim=None, readout_hidden_dim=None, exponential_smoothing=None, smoothing_span=None, draws=None, optimizer_betas=None, optimizer_eps=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder=None, projector='original', regressor='original', backbone=None)",class,24,24,,,,False,False,True
 rulforge.methods.RVE.fit,models/direct_regression/probabilistic/RVE,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.RVE.load_checkpoint,models/direct_regression/probabilistic/RVE,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.RVE.predict,models/direct_regression/probabilistic/RVE,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.RVE.evaluate,models/direct_regression/probabilistic/RVE,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.RVE.save_checkpoint,models/direct_regression/probabilistic/RVE,"(self, path)",callable,1,1,,,,False,True,True
-rulforge.methods.DirectRegression,models/direct_regression/deterministic/DirectRegression,"(model=None, *, backbone=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, configuration=None, optimization=None)",class,14,14,,,,False,False,True
-rulforge.methods.DirectRegression.evaluate,models/direct_regression/deterministic/DirectRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
+rulforge.methods.RVE.load_checkpoint,models/direct_regression/probabilistic/RVE,"(self, path)",callable,1,1,,,,True,True,True
+rulforge.methods.DirectRegression,models/direct_regression/deterministic/DirectRegression,"(architecture=None, *, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, configuration=None, optimization=None, model=None, backbone=None)",class,16,16,,,,False,False,True
 rulforge.methods.DirectRegression.fit,models/direct_regression/deterministic/DirectRegression,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.DirectRegression.load_checkpoint,models/direct_regression/deterministic/DirectRegression,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.DirectRegression.predict,models/direct_regression/deterministic/DirectRegression,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.DirectRegression.evaluate,models/direct_regression/deterministic/DirectRegression,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.DirectRegression.save_checkpoint,models/direct_regression/deterministic/DirectRegression,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.DirectRegression.load_checkpoint,models/direct_regression/deterministic/DirectRegression,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.Similarity,models/similarity/Similarity,"(*, evaluation_batch_size=None, omega_1=None, omega_2=None, min_dim=None, reduction_factor=None, max_heads=None, dropout=None, alpha=None, delta_T=None, lam=None, gamma=None, top_k=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, autoencoder=None, encoder='original', projector='original', regressor='original', decoder='original', time_step=None, variance_penalty=None, reconstruction_weight=None, supervision_weight=None, architecture=None)",class,30,30,,,,False,False,True
-rulforge.methods.Similarity.evaluate,models/similarity/Similarity,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.Similarity.fit,models/similarity/Similarity,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.Similarity.load_checkpoint,models/similarity/Similarity,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.Similarity.predict,models/similarity/Similarity,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.Similarity.evaluate,models/similarity/Similarity,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.Similarity.save_checkpoint,models/similarity/Similarity,"(self, path)",callable,1,1,,,,False,True,True
+rulforge.methods.Similarity.load_checkpoint,models/similarity/Similarity,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.StatisticalPseudoLabels,models/pseudo_label/StatisticalPseudoLabels,"(*, evaluation_batch_size=None, teacher_epochs=None, teacher_lr=None, alpha=None, teacher_hidden_dim=None, teacher_num_layers=None, dense_dim=None, student_hidden_dim=None, student_num_layers=None, exponential_smoothing=None, smoothing_span=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', teacher_encoder='original', teacher_projector='original', teacher_regressor='original')",class,24,24,,,,False,False,True
-rulforge.methods.StatisticalPseudoLabels.evaluate,models/pseudo_label/StatisticalPseudoLabels,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.StatisticalPseudoLabels.fit,models/pseudo_label/StatisticalPseudoLabels,"(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",callable,5,5,,,,True,True,True
-rulforge.methods.StatisticalPseudoLabels.load_checkpoint,models/pseudo_label/StatisticalPseudoLabels,"(self, path)",callable,1,1,,,,True,True,True
 rulforge.methods.StatisticalPseudoLabels.predict,models/pseudo_label/StatisticalPseudoLabels,"(self, X, *, terminal=False)",callable,2,2,,,,True,True,True
+rulforge.methods.StatisticalPseudoLabels.evaluate,models/pseudo_label/StatisticalPseudoLabels,"(self, X, y, *, terminal=False, metrics=None)",callable,4,4,,,,True,True,True
 rulforge.methods.StatisticalPseudoLabels.save_checkpoint,models/pseudo_label/StatisticalPseudoLabels,"(self, path)",callable,1,1,,,,False,True,True
-rulforge.components.DeVolInceptionEncoder,models/direct_regression/specific_components/Inception,"(input_shape, activation='relu', dropout=0.0, bias=True, require_18_sensors=False)",class,5,5,,,,False,False,True
-rulforge.components.PositiveGaussianHead,models/direct_regression/specific_components/PositiveGaussianHead,"(input_dim, minimum=1e-09)",class,2,2,,,,False,False,True
-rulforge.components.PositiveGaussianHead.forward,models/direct_regression/specific_components/PositiveGaussianHead,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.GaussianRUL,models/direct_regression/specific_components/GaussianRUL,"(input_shape, encoder='devol_inception_18', regressor='positive_gaussian', activation='relu', dropout=0.0, bias=True, method='hnn', posterior=None, feature_extractor=None, *, projector='original')",class,10,10,,,,False,False,True
-rulforge.components.direct_regression.GaussianRUL.forward,models/direct_regression/specific_components/GaussianRUL,"(self, x, *, sampling=None, extracted=False)",callable,3,3,,,,True,True,True
-rulforge.components.direct_regression.GaussianRUL.initialize_posterior,models/direct_regression/specific_components/GaussianRUL,"(self, source)",callable,1,1,,,,False,True,True
-rulforge.components.direct_regression.GaussianRUL.kl_loss,models/direct_regression/specific_components/GaussianRUL,"(self, radial_estimator='analytic')",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.GaussianRUL.predict_conditionals,models/direct_regression/specific_components/GaussianRUL,"(self, x, draws=1, stochastic=True)",callable,3,3,,,,True,True,True
-rulforge.components.direct_regression.losses.variational.negative_weight_elbo,models/direct_regression/specific_components/negative_weight_elbo,"(mean_nll, kl, dataset_size, input_elements=1)",callable,4,4,,,,True,True,True
-rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior,models/direct_regression/specific_components/WeightPosterior,"(location, initial_scale, radial=False)",class,3,3,,,,False,False,True
-rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior.kl,models/direct_regression/specific_components/WeightPosterior,"(self, prior_loc, prior_scale, radial_estimator='analytic')",callable,3,3,,,,True,True,True
-rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior.rsample,models/direct_regression/specific_components/WeightPosterior,"(self, samples=None)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.variational.variational.VariationalAffine,models/direct_regression/specific_components/VariationalAffine,"(layer, method, initial_scale, prior_loc=0.0, prior_scale=1.0, from_weights=True)",class,6,6,,,,False,False,True
-rulforge.components.direct_regression.variational.variational.VariationalAffine.activation_moments,models/direct_regression/specific_components/VariationalAffine,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.variational.variational.VariationalAffine.bayesianize,models/direct_regression/specific_components/VariationalAffine,"(module, **options)",callable,2,2,,,,True,True,True
-rulforge.components.direct_regression.variational.variational.VariationalAffine.forward,models/direct_regression/specific_components/VariationalAffine,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.variational.variational.VariationalAffine.kl,models/direct_regression/specific_components/VariationalAffine,"(self, radial_estimator='analytic')",callable,1,1,,,,True,True,True
-rulforge.components.DenseVariationalEncoder,models/representation_learning/generative/CVAE/DenseVariationalEncoder,"(input_dim, hidden_dim=10, feature_dim=None, latent_dim=7, dropout=0.5, dropout_last=False, module_names=('features', 'mu', 'logvar'))",class,7,7,,,,False,False,True
-rulforge.components.DenseVariationalEncoder.encode_features,models/representation_learning/generative/CVAE/DenseVariationalEncoder,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.DenseVariationalEncoder.extract_features,models/representation_learning/generative/CVAE/DenseVariationalEncoder,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.DenseVariationalEncoder.forward,models/representation_learning/generative/CVAE/DenseVariationalEncoder,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.DenseVariationalEncoder.sample_logvar,models/representation_learning/generative/CVAE/DenseVariationalEncoder,"(mean, logvar)",callable,2,2,,,,True,True,True
-rulforge.components.generic.losses.variational_mse,models/representation_learning/generative/CVAE/variational_mse,"(prediction, target, mean, logvar, kl_weight=1.0, kl_dim=1)",callable,6,6,,,,True,True,True
-rulforge.components.FlipoutLSTMEncoder,models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder,"(input_dim, hidden_dim=32, *, flipout=None)",class,3,3,,,,False,False,True
-rulforge.components.FlipoutLSTMEncoder.forward,models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder,"(self, x, sample=True)",callable,2,2,,,,True,True,True
-rulforge.components.FlipoutLSTMEncoder.kl_loss,models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder,(self),callable,0,0,,,,True,True,True
+rulforge.methods.StatisticalPseudoLabels.load_checkpoint,models/pseudo_label/StatisticalPseudoLabels,"(self, path)",callable,1,1,,,,True,True,True
+rulforge.components.decoders.KoopmanDecoder,models/representation_learning/metric_learning/KIDM/KoopmanDecoder,"(latent_dim, seq_len, output_dim, hidden_dim=128, num_layers=2, dropout=0.1)",class,6,6,,,,False,False,True
+rulforge.components.decoders.KoopmanDecoder.forward,models/representation_learning/metric_learning/KIDM/KoopmanDecoder,"(self, latent)",callable,1,1,,,,True,True,True
+rulforge.components.operators.ConditionedOperator,models/representation_learning/metric_learning/KIDM/ConditionedOperator,"(input_dim, hidden_dim=128)",class,2,2,,,,False,False,True
+rulforge.components.regressors.LeastSquaresReadout,models/representation_learning/metric_learning/KIDM/LeastSquaresReadout,(),class,0,0,,,,False,False,True
+rulforge.components.regressors.LeastSquaresReadout.fit_latent_readout,models/representation_learning/metric_learning/KIDM/LeastSquaresReadout,"(latents, targets)",callable,2,2,,,,True,True,True
+rulforge.components.decoders.SimilarityDecoder,models/similarity/Similarity/SimilarityDecoder,"(latent_dim, output_dim, hidden_dims, num_heads, dropout=0.2)",class,5,5,,,,False,False,True
+rulforge.components.decoders.SimilarityDecoder.forward,models/similarity/Similarity/SimilarityDecoder,"(self, x, mask=None)",callable,2,2,,,,True,True,True
+rulforge.components.encoders.SimilarityEncoder,models/similarity/Similarity/SimilarityEncoder,"(input_dim, hidden_dims, num_heads, dropout=0.2)",class,4,4,,,,False,False,True
+rulforge.components.encoders.SimilarityEncoder.forward,models/similarity/Similarity/SimilarityEncoder,"(self, x, mask=None)",callable,2,2,,,,True,True,True
+rulforge.components.inference.TrajectorySimilarity,models/similarity/Similarity/TrajectorySimilarity,(),class,0,0,,,,False,False,True
+rulforge.components.inference.TrajectorySimilarity.eval_method_similarity,models/similarity/Similarity/TrajectorySimilarity,"(test_loader, H_train_pred, model)",callable,3,3,,,,True,True,True
+rulforge.components.inference.TrajectorySimilarity.extract_hi_training,models/similarity/Similarity/TrajectorySimilarity,"(model, train_loader)",callable,2,2,,,,True,True,True
+rulforge.components.inference.TrajectorySimilarity.predict_rul,models/similarity/Similarity/TrajectorySimilarity,"(H_test, H_library, T_library, delta_T=None, lam=None, gamma=None, top_k=None)",callable,7,7,,,,True,True,True
+rulforge.components.inference.TrajectorySimilarity.windowed_similarity_predictions,models/similarity/Similarity/TrajectorySimilarity,"(model, partition, device)",callable,3,3,,,,True,True,True
+rulforge.components.inference.predict_health_indicator,models/similarity/Similarity/predict_health_indicator,"(model, loader, device)",callable,3,3,,,,True,True,True
+rulforge.components.losses.similarity_reconstruction,models/similarity/Similarity/similarity_reconstruction,"(reconstruction, signal, prediction, target, mask, reconstruction_weight=1.0, supervision_weight=1.0)",callable,7,7,,,,True,True,True
+rulforge.components.networks.LSTMAutoencoder,models/similarity/Similarity/LSTMAutoencoder,"(input_dim, hidden_dim=32, feature_extractor=None)",class,3,3,,,,False,False,True
+rulforge.components.networks.LSTMAutoencoder.forward,models/similarity/Similarity/LSTMAutoencoder,"(self, x, mask=None, return_context=False)",callable,3,3,,,,True,True,True
+rulforge.components.networks.SMSAE,models/similarity/Similarity/SMSAE,"(input_dim, hidden_dims, num_heads, dropout=0.2, feature_extractor=None, selections=None)",class,6,6,,,,False,False,True
+rulforge.components.networks.SMSAE.forward,models/similarity/Similarity/SMSAE,"(self, x, mask=None, return_context=False)",callable,3,3,,,,True,True,True
+rulforge.components.networks.SMSAE.make_hidden_dims,models/similarity/Similarity/SMSAE,"(input_dim: int, min_dim: int = 2, reduction_factor: float = 2.0)",callable,3,3,,,,True,True,True
+rulforge.components.networks.SMSAE.pick_num_heads,models/similarity/Similarity/SMSAE,"(embed_dim: int, max_heads: int = 4) -> int",callable,2,2,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution,models/survival/specific_components/SurvivalDistribution,"(output, fitted)",class,2,2,,,,False,False,True
+rulforge.components.distributions.SurvivalDistribution.cdf,models/survival/specific_components/SurvivalDistribution,"(self, times)",callable,1,1,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.crps,models/survival/specific_components/SurvivalDistribution,"(self, duration, *, rows=slice(None, None, None))",callable,2,2,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.cumulative_hazard,models/survival/specific_components/SurvivalDistribution,"(self, times)",callable,1,1,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.density,models/survival/specific_components/SurvivalDistribution,"(self, times)",callable,1,1,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.hazard,models/survival/specific_components/SurvivalDistribution,"(self, times)",callable,1,1,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.interval,models/survival/specific_components/SurvivalDistribution,"(self, confidence=0.9)",callable,1,1,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.mean,models/survival/specific_components/SurvivalDistribution,(self),callable,0,0,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.median,models/survival/specific_components/SurvivalDistribution,(self),callable,0,0,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.negative_log_likelihood,models/survival/specific_components/SurvivalDistribution,"(self, duration, event)",callable,2,2,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.point,models/survival/specific_components/SurvivalDistribution,(self),callable,0,0,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.quantiles,models/survival/specific_components/SurvivalDistribution,"(self, probabilities)",callable,1,1,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.restricted_mean,models/survival/specific_components/SurvivalDistribution,"(self, horizon)",callable,1,1,,,,True,True,True
+rulforge.components.distributions.SurvivalDistribution.survival,models/survival/specific_components/SurvivalDistribution,"(self, times, *, rows=slice(None, None, None))",callable,2,2,,,,True,True,True
+rulforge.components.losses.DiscreteLikelihood,models/survival/specific_components/DiscreteLikelihood,(),class,0,0,,,,False,False,True
+rulforge.components.losses.DiscreteLikelihood.binary_survival_nll,models/survival/specific_components/DiscreteLikelihood,"(output, event_bin, survived, event)",callable,4,4,,,,True,True,True
+rulforge.components.losses.DiscreteLikelihood.deephit_ranking,models/survival/specific_components/DiscreteLikelihood,"(log_mass, event_bin, survived, duration, event, sigma, block=32)",callable,7,7,,,,True,True,True
+rulforge.components.losses.DiscreteLikelihood.discrete_indices,models/survival/specific_components/DiscreteLikelihood,"(edges, duration)",callable,2,2,,,,True,True,True
+rulforge.components.losses.DiscreteLikelihood.discrete_log_mass,models/survival/specific_components/DiscreteLikelihood,"(output, kind)",callable,2,2,,,,True,True,True
+rulforge.components.losses.DiscreteLikelihood.discrete_nll,models/survival/specific_components/DiscreteLikelihood,"(log_mass, event_bin, survived, event)",callable,4,4,,,,True,True,True
+rulforge.components.losses.DiscreteLikelihood.piecewise_nll,models/survival/specific_components/DiscreteLikelihood,"(output, edges, duration, event)",callable,4,4,,,,True,True,True
+rulforge.components.losses.WeibullLikelihood,models/survival/specific_components/WeibullLikelihood,(),class,0,0,,,,False,False,True
+rulforge.components.losses.WeibullLikelihood.weibull_nll,models/survival/specific_components/WeibullLikelihood,"(scale, shape, duration, event, step=None)",callable,5,5,,,,True,True,True
+rulforge.components.losses.WeibullLikelihood.weibull_parameters,models/survival/specific_components/WeibullLikelihood,"(output, kind)",callable,2,2,,,,True,True,True
+rulforge.components.regressors.SurvivalHead,models/survival/specific_components/SurvivalHead,"(input_dim, output_dim)",class,2,2,,,,False,False,True
+rulforge.components.regressors.SurvivalHead.forward,models/survival/specific_components/SurvivalHead,"(self, features)",callable,1,1,,,,True,True,True
+rulforge.components.regressors.WeibullPHHead,models/survival/specific_components/WeibullPHHead,(input_dim),class,1,1,,,,False,False,True
+rulforge.components.regressors.WeibullPHHead.forward,models/survival/specific_components/WeibullPHHead,"(self, features)",callable,1,1,,,,True,True,True
+rulforge.components.distributions.WeightPosterior,models/direct_regression/specific_components/WeightPosterior,"(location, initial_scale, radial=False)",class,3,3,,,,False,False,True
+rulforge.components.distributions.WeightPosterior.kl,models/direct_regression/specific_components/WeightPosterior,"(self, prior_loc, prior_scale, radial_estimator='analytic')",callable,3,3,,,,True,True,True
+rulforge.components.distributions.WeightPosterior.rsample,models/direct_regression/specific_components/WeightPosterior,"(self, samples=None)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.DeVolInceptionEncoder,models/direct_regression/specific_components/Inception,"(input_shape, activation='relu', dropout=0.0, bias=True, require_18_sensors=False)",class,5,5,,,,False,False,True
+rulforge.components.encoders.DeVolInceptionEncoder.forward,models/direct_regression/specific_components/Inception,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.layers.VariationalAffine,models/direct_regression/specific_components/VariationalAffine,"(layer, method, initial_scale, prior_loc=0.0, prior_scale=1.0, from_weights=True)",class,6,6,,,,False,False,True
+rulforge.components.layers.VariationalAffine.activation_moments,models/direct_regression/specific_components/VariationalAffine,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.layers.VariationalAffine.bayesianize,models/direct_regression/specific_components/VariationalAffine,"(module, **options)",callable,2,2,,,,True,True,True
+rulforge.components.layers.VariationalAffine.forward,models/direct_regression/specific_components/VariationalAffine,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.layers.VariationalAffine.kl,models/direct_regression/specific_components/VariationalAffine,"(self, radial_estimator='analytic')",callable,1,1,,,,True,True,True
+rulforge.components.losses.negative_weight_elbo,models/direct_regression/specific_components/negative_weight_elbo,"(mean_nll, kl, dataset_size, input_elements=1)",callable,4,4,,,,True,True,True
+rulforge.components.networks.GaussianRUL,models/direct_regression/specific_components/GaussianRUL,"(input_shape, encoder='devol_inception_18', regressor='positive_gaussian', activation='relu', dropout=0.0, bias=True, method='hnn', posterior=None, feature_extractor=None, *, projector='original')",class,10,10,,,,False,False,True
+rulforge.components.networks.GaussianRUL.forward,models/direct_regression/specific_components/GaussianRUL,"(self, x, *, sampling=None, extracted=False)",callable,3,3,,,,True,True,True
+rulforge.components.networks.GaussianRUL.initialize_posterior,models/direct_regression/specific_components/GaussianRUL,"(self, source)",callable,1,1,,,,False,True,True
+rulforge.components.networks.GaussianRUL.kl_loss,models/direct_regression/specific_components/GaussianRUL,"(self, radial_estimator='analytic')",callable,1,1,,,,True,True,True
+rulforge.components.networks.GaussianRUL.predict_conditionals,models/direct_regression/specific_components/GaussianRUL,"(self, x, draws=1, stochastic=True)",callable,3,3,,,,True,True,True
+rulforge.components.regressors.PositiveGaussianHead,models/direct_regression/specific_components/PositiveGaussianHead,"(input_dim, minimum=1e-09)",class,2,2,,,,False,False,True
+rulforge.components.regressors.PositiveGaussianHead.forward,models/direct_regression/specific_components/PositiveGaussianHead,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.ConvolutionalRBM,models/representation_learning/generative/RBM/ConvolutionalRBM,"(channels, filters, feature_extractor=None)",class,3,3,,,,False,False,True
+rulforge.components.encoders.ConvolutionalRBM.forward,models/representation_learning/generative/RBM/ConvolutionalRBM,"(self, inputs)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.ConvolutionalRBM.hidden_sample,models/representation_learning/generative/RBM/ConvolutionalRBM,"(self, visible)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.ConvolutionalRBM.phase_statistics,models/representation_learning/generative/RBM/ConvolutionalRBM,"(self, visible, hidden)",callable,2,2,,,,True,True,True
+rulforge.components.encoders.ConvolutionalRBM.prepare_visible,models/representation_learning/generative/RBM/ConvolutionalRBM,"(self, inputs)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.ConvolutionalRBM.visible_sample,models/representation_learning/generative/RBM/ConvolutionalRBM,"(self, hidden, noise)",callable,2,2,,,,True,True,True
+rulforge.components.losses.rbm_contrastive_divergence,models/representation_learning/generative/RBM/rbm_contrastive_divergence,"(positive, negative)",callable,2,2,,,,True,True,True
+rulforge.components.encoders.DenseVariationalEncoder,models/representation_learning/generative/CVAE/DenseVariationalEncoder,"(input_dim, hidden_dim=10, feature_dim=None, latent_dim=7, dropout=0.5, dropout_last=False, module_names=('features', 'mu', 'logvar'))",class,7,7,,,,False,False,True
+rulforge.components.encoders.DenseVariationalEncoder.encode_features,models/representation_learning/generative/CVAE/DenseVariationalEncoder,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.DenseVariationalEncoder.extract_features,models/representation_learning/generative/CVAE/DenseVariationalEncoder,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.DenseVariationalEncoder.forward,models/representation_learning/generative/CVAE/DenseVariationalEncoder,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.DenseVariationalEncoder.sample_logvar,models/representation_learning/generative/CVAE/DenseVariationalEncoder,"(mean, logvar)",callable,2,2,,,,True,True,True
+rulforge.components.losses.variational_mse,models/representation_learning/generative/CVAE/variational_mse,"(prediction, target, mean, logvar, kl_weight=1.0, kl_dim=1)",callable,6,6,,,,True,True,True
+rulforge.components.encoders.FlipoutLSTMEncoder,models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder,"(input_dim, hidden_dim=32, *, flipout=None)",class,3,3,,,,False,False,True
+rulforge.components.encoders.FlipoutLSTMEncoder.forward,models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder,"(self, x, sample=True)",callable,2,2,,,,True,True,True
+rulforge.components.encoders.FlipoutLSTMEncoder.kl_loss,models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder,(self),callable,0,0,,,,True,True,True
+rulforge.components.layers.LinearFlipout,models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout,"(in_features, out_features, prior_std=1.0, initial_rho=-5.0)",class,4,4,,,,False,False,True
+rulforge.components.layers.LinearFlipout.forward,models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout,"(self, x, sample=True)",callable,2,2,,,,True,True,True
+rulforge.components.layers.LinearFlipout.kl_loss,models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout,(self),callable,0,0,,,,True,True,True
+rulforge.components.layers.LinearFlipout.reset_parameters,models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout,(self),callable,0,0,,,,False,True,True
+rulforge.components.losses.bayesian_gaussian,models/direct_regression/probabilistic/FlipoutRegression/bayesian_gaussian,"(mean, std, target, kl, kl_weight=1e-06, reduction='mean')",callable,6,6,,,,True,True,True
+rulforge.components.regressors.BayesianHead,models/direct_regression/probabilistic/FlipoutRegression/BayesianHead,"(input_dim, dense_size1=32, dense_size2=16, min_std=0.0001, flipout=None)",class,5,5,,,,False,False,True
+rulforge.components.regressors.BayesianHead.forward,models/direct_regression/probabilistic/FlipoutRegression/BayesianHead,"(self, x, sample=True)",callable,2,2,,,,True,True,True
+rulforge.components.regressors.BayesianHead.kl_loss,models/direct_regression/probabilistic/FlipoutRegression/BayesianHead,(self),callable,0,0,,,,True,True,True
 rulforge.components.direct_regression.variational.recurrent.BayesianLSTMCell,models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell,"(input_dim, hidden_dim, **flipout)",class,3,3,,,,False,False,True
 rulforge.components.direct_regression.variational.recurrent.BayesianLSTMCell.forward,models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell,"(self, x, state, sample=True)",callable,3,3,,,,True,True,True
 rulforge.components.direct_regression.variational.recurrent.BayesianLSTMCell.kl_loss,models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell,(self),callable,0,0,,,,True,True,True
-rulforge.components.direct_regression.variational.bayesian_head.BayesianHead,models/direct_regression/probabilistic/FlipoutRegression/BayesianHead,"(input_dim, dense_size1=32, dense_size2=16, min_std=0.0001, flipout=None)",class,5,5,,,,False,False,True
-rulforge.components.direct_regression.variational.bayesian_head.BayesianHead.forward,models/direct_regression/probabilistic/FlipoutRegression/BayesianHead,"(self, x, sample=True)",callable,2,2,,,,True,True,True
-rulforge.components.direct_regression.variational.bayesian_head.BayesianHead.kl_loss,models/direct_regression/probabilistic/FlipoutRegression/BayesianHead,(self),callable,0,0,,,,True,True,True
-rulforge.components.direct_regression.losses.variational.bayesian_gaussian,models/direct_regression/probabilistic/FlipoutRegression/bayesian_gaussian,"(mean, std, target, kl, kl_weight=1e-06, reduction='mean')",callable,6,6,,,,True,True,True
-rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout,models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout,"(in_features, out_features, prior_std=1.0, initial_rho=-5.0)",class,4,4,,,,False,False,True
-rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout.forward,models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout,"(self, x, sample=True)",callable,2,2,,,,True,True,True
-rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout.kl_loss,models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout,(self),callable,0,0,,,,True,True,True
-rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout.reset_parameters,models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout,(self),callable,0,0,,,,False,True,True
-rulforge.components.LSTMAutoencoder,models/similarity/Similarity/LSTMAutoencoder,"(input_dim, hidden_dim=32, feature_extractor=None)",class,3,3,,,,False,False,True
-rulforge.components.LSTMAutoencoder.forward,models/similarity/Similarity/LSTMAutoencoder,"(self, x, mask=None, return_context=False)",callable,3,3,,,,True,True,True
-rulforge.components.SMSAE,models/similarity/Similarity/SMSAE,"(input_dim, hidden_dims, num_heads, dropout=0.2, feature_extractor=None, selections=None)",class,6,6,,,,False,False,True
-rulforge.components.SMSAE.forward,models/similarity/Similarity/SMSAE,"(self, x, mask=None, return_context=False)",callable,3,3,,,,True,True,True
-rulforge.components.SMSAE.make_hidden_dims,models/similarity/Similarity/SMSAE,"(input_dim: int, min_dim: int = 2, reduction_factor: float = 2.0)",callable,3,3,,,,True,True,True
-rulforge.components.SMSAE.pick_num_heads,models/similarity/Similarity/SMSAE,"(embed_dim: int, max_heads: int = 4) -> int",callable,2,2,,,,True,True,True
-rulforge.components.SimilarityEncoder,models/similarity/Similarity/SimilarityEncoder,"(input_dim, hidden_dims, num_heads, dropout=0.2)",class,4,4,,,,False,False,True
-rulforge.components.SimilarityEncoder.forward,models/similarity/Similarity/SimilarityEncoder,"(self, x, mask=None)",callable,2,2,,,,True,True,True
-rulforge.components.similarity.health_indicators.predict_health_indicator,models/similarity/Similarity/predict_health_indicator,"(model, loader, device)",callable,3,3,,,,True,True,True
-rulforge.components.similarity.autoencoders.decoder.SimilarityDecoder,models/similarity/Similarity/SimilarityDecoder,"(latent_dim, output_dim, hidden_dims, num_heads, dropout=0.2)",class,5,5,,,,False,False,True
-rulforge.components.similarity.autoencoders.decoder.SimilarityDecoder.forward,models/similarity/Similarity/SimilarityDecoder,"(self, x, mask=None)",callable,2,2,,,,True,True,True
-rulforge.components.similarity.losses.reconstruction.similarity_reconstruction,models/similarity/Similarity/similarity_reconstruction,"(reconstruction, signal, prediction, target, mask, reconstruction_weight=1.0, supervision_weight=1.0)",callable,7,7,,,,True,True,True
-rulforge.components.similarity.matching.trajectory.TrajectorySimilarity,models/similarity/Similarity/TrajectorySimilarity,(),class,0,0,,,,False,False,True
-rulforge.components.similarity.matching.trajectory.TrajectorySimilarity.eval_method_similarity,models/similarity/Similarity/TrajectorySimilarity,"(test_loader, H_train_pred, model)",callable,3,3,,,,True,True,True
-rulforge.components.similarity.matching.trajectory.TrajectorySimilarity.extract_hi_training,models/similarity/Similarity/TrajectorySimilarity,"(model, train_loader)",callable,2,2,,,,True,True,True
-rulforge.components.similarity.matching.trajectory.TrajectorySimilarity.predict_rul,models/similarity/Similarity/TrajectorySimilarity,"(H_test, H_library, T_library, delta_T=None, lam=None, gamma=None, top_k=None)",callable,7,7,,,,True,True,True
-rulforge.components.similarity.matching.trajectory.TrajectorySimilarity.windowed_similarity_predictions,models/similarity/Similarity/TrajectorySimilarity,"(model, partition, device)",callable,3,3,,,,True,True,True
-rulforge.components.MaskedVariationalLSTM,models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM,"(input_dim, hidden_dim=300, latent_dim=2, *, mask_value=-99.0)",class,4,4,,,,False,False,True
-rulforge.components.MaskedVariationalLSTM.encode_features,models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM,"(self, sequence)",callable,1,1,,,,True,True,True
-rulforge.components.MaskedVariationalLSTM.forward,models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM,"(self, sequence)",callable,1,1,,,,True,True,True
-rulforge.components.MaskedVariationalLSTM.initialize_weights,models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM,(self),callable,0,0,,,,False,True,True
+rulforge.components.encoders.MaskedVariationalLSTM,models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM,"(input_dim, hidden_dim=300, latent_dim=2, *, mask_value=-99.0)",class,4,4,,,,False,False,True
+rulforge.components.encoders.MaskedVariationalLSTM.encode_features,models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM,"(self, sequence)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.MaskedVariationalLSTM.forward,models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM,"(self, sequence)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.MaskedVariationalLSTM.initialize_weights,models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM,(self),callable,0,0,,,,False,True,True
 rulforge.components.generic.projectors.MaskedLSTMOutput,models/direct_regression/probabilistic/RVE/MaskedLSTMOutput,"(sequence: Union[torch.Tensor, torch.nn.utils.rnn.PackedSequence], states: tuple, mask: torch.Tensor, lengths: torch.Tensor, sorted_indices: Optional[torch.Tensor])",class,5,5,,,,False,False,True
 rulforge.components.generic.projectors.MaskedLSTMOutput.aligned_sequence,models/direct_regression/probabilistic/RVE/MaskedLSTMOutput,(self),callable,0,0,,,,True,True,True
-rulforge.components.direct_regression.CNN,models/direct_regression/available_architectures/convolutional/CNN,"(in_channels, seq_len, num_layers, kernel_size, base_filters, latent_dim, dropout=0.0, optim_type='adam', lr=0.001, encoder='cnn', feature_extractor=None, selections=None, normalize_embeddings=False, *, projector='original')",class,14,14,,,,False,False,True
-rulforge.components.direct_regression.CNN.align_targets,models/direct_regression/available_architectures/convolutional/CNN,"(predictions, labels)",callable,2,2,,,,True,True,True
-rulforge.components.direct_regression.CNN.configure_optimizers,models/direct_regression/available_architectures/convolutional/CNN,(self),callable,0,0,,,,True,True,True
-rulforge.components.direct_regression.CNN.forward,models/direct_regression/available_architectures/convolutional/CNN,"(self, inputs)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.CNN.predict_with_representation,models/direct_regression/available_architectures/convolutional/CNN,"(self, inputs)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.convolutional.InceptionTime,models/direct_regression/available_architectures/convolutional/InceptionTime,"(input_shape, *, encoder=None, projector='original', regressor=None, feature_extractor=None, **architecture)",class,6,6,,,,False,False,True
-rulforge.components.direct_regression.architectures.convolutional.MVCNN,models/direct_regression/available_architectures/convolutional/MVCNN,"(input_shape, *, feature_extractor=None, encoder=None, regressor=None, projector='original', **architecture)",class,6,6,,,,False,False,True
-rulforge.components.direct_regression.LSTM,models/direct_regression/available_architectures/recurrent/LSTM,"(input_size, hidden_size1=32, hidden_size2=64, dense_size1=32, dense_size2=16, dropout=0.2, feature_extractor=None, sigmoid=False, selections=None, *, encoder=None, projector='original', regressor=None)",class,12,12,,,,False,False,True
-rulforge.components.direct_regression.architectures.recurrent.AttentionLSTM,models/direct_regression/available_architectures/recurrent/AttentionLSTM,"(encoder, decoder, input_size, feature_extractor=None, feature_attention_size=4, *, projector='original')",class,6,6,,,,False,False,True
-rulforge.components.direct_regression.architectures.recurrent.AttentionLSTM.forward,models/direct_regression/available_architectures/recurrent/AttentionLSTM,"(self, encoder_x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.recurrent.AttentionLSTM.predict_with_representation,models/direct_regression/available_architectures/recurrent/AttentionLSTM,"(self, encoder_x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.recurrent.CNLSTM,models/direct_regression/available_architectures/recurrent/CNLSTM,"(input_shape, *, encoder=None, projector='original', regressor=None, feature_extractor=None, **architecture)",class,6,6,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.ASTGCNN,models/direct_regression/available_architectures/graph/ASTGCNN,"(num_nodes, time_length, encoder_out_dim, output_dim, K, tcn_kernel=6, regressor=None, *, projector='original')",class,8,8,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.ASTGCNN.encode_features,models/direct_regression/available_architectures/graph/ASTGCNN,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.ASTGCNN.forward,models/direct_regression/available_architectures/graph/ASTGCNN,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.ASTGCNN.predict_with_representation,models/direct_regression/available_architectures/graph/ASTGCNN,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.DVGTformer,models/direct_regression/available_architectures/graph/DVGTformer,"(num_nodes, time_length, d_model, num_heads, lambda_param, d_ff, dropout, num_blocks, feature_extractor=None, regressor=None)",class,10,10,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.DVGTformer.create_positional_encoding,models/direct_regression/available_architectures/graph/DVGTformer,"(self, N, d_model)",callable,2,2,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.DVGTformer.forward,models/direct_regression/available_architectures/graph/DVGTformer,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.DVGTformer.predict_with_representation,models/direct_regression/available_architectures/graph/DVGTformer,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.FCSTGNN,models/direct_regression/available_architectures/graph/FCSTGNN,"(patch_size, num_patch, encoder_time_out, encoder_hidden_dim, encoder_out_dim, encoder_conv_kernel, hidden_dim, num_sequential, num_node, num_windows, pooling_choice='mean', decay=0.7, moving_window=(2, 2), stride=(1, 2), positional_dropout=0.1, max_positions=5000, encoder_dropout=0.0, regressor=None)",class,18,18,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.FCSTGNN.forward,models/direct_regression/available_architectures/graph/FCSTGNN,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.FCSTGNN.predict_with_representation,models/direct_regression/available_architectures/graph/FCSTGNN,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.GRUCM,models/direct_regression/available_architectures/graph/GRUCM,"(time_length, num_nodes, gru_hidden_dim=128, dropout=0.2, regressor=None)",class,5,5,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.GRUCM.predict_with_representation,models/direct_regression/available_architectures/graph/GRUCM,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.HAGCN,models/direct_regression/available_architectures/graph/HAGCN,"(patch_size, num_patch, encoder_hidden_dim, hidden_dim, output_dim, dropout=0.2, pool_nodes=(10, 5, 1), regressor=None)",class,8,8,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.HAGCN.cosine_distance,models/direct_regression/available_architectures/graph/HAGCN,(matrix1),callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.HAGCN.forward,models/direct_regression/available_architectures/graph/HAGCN,"(self, X, return_regularization_inputs=False)",callable,2,2,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.HAGCN.predict_with_representation,models/direct_regression/available_architectures/graph/HAGCN,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.HierCorrPool,models/direct_regression/available_architectures/graph/HierCorrPool,"(patch_size, num_patch, input_dim, hidden_dim, embedding_dim, num_nodes, encoder_conv_kernel, num_nodes_out, feature_extractor=None, cnn_kernel=8, cnn_dropout=0.35, regressor=None)",class,12,12,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.HierCorrPool.forward,models/direct_regression/available_architectures/graph/HierCorrPool,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.HierCorrPool.predict_with_representation,models/direct_regression/available_architectures/graph/HierCorrPool,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.LOGO,models/direct_regression/available_architectures/graph/LOGO,"(patch_size, num_patch, num_nodes, hidden_dim, feature_extractor=None, dropout=0.2, dense_dims=(16, 8), regressor=None)",class,8,8,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.LOGO.forward,models/direct_regression/available_architectures/graph/LOGO,"(self, X, return_regularization_inputs=False)",callable,2,2,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.LOGO.predict_with_representation,models/direct_regression/available_architectures/graph/LOGO,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.RGCNU,models/direct_regression/available_architectures/graph/RGCNU,"(num_nodes, time_length, hidden_dim, encoder_hidden_dim, kernel_size, alpha, dropout=0.5, regressor=None, scale_regressor=None)",class,9,9,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.RGCNU.forward,models/direct_regression/available_architectures/graph/RGCNU,"(self, X, train=False)",callable,2,2,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.RGCNU.predict_with_representation,models/direct_regression/available_architectures/graph/RGCNU,"(self, X)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.STAGNN,models/direct_regression/available_architectures/graph/STAGNN,"(num_nodes, time_length, hidden_dim, output_dim, num_heads, threshold, dropout=0.0, regressor=None)",class,8,8,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.STAGNN.create_adjacency_matrix,models/direct_regression/available_architectures/graph/STAGNN,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.STAGNN.predict_with_representation,models/direct_regression/available_architectures/graph/STAGNN,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.STConv,models/direct_regression/available_architectures/graph/STConv,"(num_nodes, time_length, kernel_size, regressor=None)",class,4,4,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.STConv.predict_with_representation,models/direct_regression/available_architectures/graph/STConv,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.STFA,models/direct_regression/available_architectures/graph/STFA,"(patch_size, num_patch, num_nodes, hidden_dim, output_dim, encoder_hidden_dim, device, num_heads, dropout, adjacency=None, regressor=None)",class,11,11,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.STFA.predict_with_representation,models/direct_regression/available_architectures/graph/STFA,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.STGNN,models/direct_regression/available_architectures/graph/STGNN,"(patch_size, num_patch, num_nodes, hidden_dim, K, top_k, regressor=None)",class,7,7,,,,False,False,True
-rulforge.components.direct_regression.architectures.graph.STGNN.compute_adjacency_matrix,models/direct_regression/available_architectures/graph/STGNN,"(input, top_k)",callable,2,2,,,,True,True,True
-rulforge.components.direct_regression.architectures.graph.STGNN.predict_with_representation,models/direct_regression/available_architectures/graph/STGNN,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.transformer.GCUTransformer,models/direct_regression/available_architectures/transformer/GCUTransformer,"(seq_size=50, in_chans=14, embed_dim=128, depth=2, num_heads=4, feature_extractor=None, head_hidden=50, head_output=10, dropout=0.1, max_positions=1024, gating_kernel=3, selections=None, *, projector='original')",class,13,13,,,,False,False,True
-rulforge.components.direct_regression.architectures.transformer.GCUTransformer.forward_encoder,models/direct_regression/available_architectures/transformer/GCUTransformer,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.architectures.transformer.GCUTransformer.predict_with_representation,models/direct_regression/available_architectures/transformer/GCUTransformer,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.representation_learning.fine_tuning.Joint,models/representation_learning/fine_tuning/Joint,(),class,0,0,,,,False,False,True
-rulforge.components.representation_learning.fine_tuning.Frozen,models/representation_learning/fine_tuning/Frozen,"(encoder=None, regressor=None)",class,2,2,,,,False,False,True
-rulforge.components.representation_learning.fine_tuning.ParameterSelection,models/representation_learning/fine_tuning/ParameterSelection,"(selected, frozen=())",class,2,2,,,,False,False,True
-rulforge.components.representation_learning.fine_tuning.Progressive,models/representation_learning/fine_tuning/Progressive,"(encoder, schedule)",class,2,2,,,,False,False,True
-rulforge.components.representation_learning.fine_tuning.Progressive.start_epoch,models/representation_learning/fine_tuning/Progressive,"(self, epoch)",callable,1,1,,,,False,True,True
-rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive,models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive,"(encoder, regressor, unfreeze_epoch)",class,3,3,,,,False,False,True
-rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive.start_epoch,models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive,"(self, epoch)",callable,1,1,,,,False,True,True
-rulforge.components.representation_learning.fine_tuning.ReadoutAfterContrastive.validate,models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive,"(self, model)",callable,1,1,,,,False,True,True
-rulforge.components.representation_learning.fine_tuning.ScheduledReadout,models/representation_learning/metric_learning/CBHRL/ScheduledReadout,"(encoder, regressor, config)",class,3,3,,,,False,False,True
-rulforge.components.representation_learning.fine_tuning.ScheduledReadout.start_epoch,models/representation_learning/metric_learning/CBHRL/ScheduledReadout,"(self, epoch)",callable,1,1,,,,False,True,True
-rulforge.components.representation_learning.metric_learning.losses.contrastive.supcr_loss,models/representation_learning/metric_learning/CBHRL/supcr_loss,"(z1, z2, y, tau=0.5, normalize=False, squared=True)",callable,6,6,,,,True,True,True
-rulforge.components.survival.heads.SurvivalHead,models/survival/specific_components/SurvivalHead,"(input_dim, output_dim)",class,2,2,,,,False,False,True
-rulforge.components.survival.heads.SurvivalHead.forward,models/survival/specific_components/SurvivalHead,"(self, features)",callable,1,1,,,,True,True,True
-rulforge.components.survival.losses.WeibullLikelihood,models/survival/specific_components/WeibullLikelihood,(),class,0,0,,,,False,False,True
-rulforge.components.survival.losses.WeibullLikelihood.weibull_nll,models/survival/specific_components/WeibullLikelihood,"(scale, shape, duration, event, step=None)",callable,5,5,,,,True,True,True
-rulforge.components.survival.losses.WeibullLikelihood.weibull_parameters,models/survival/specific_components/WeibullLikelihood,"(output, kind)",callable,2,2,,,,True,True,True
-rulforge.components.survival.losses.DiscreteLikelihood,models/survival/specific_components/DiscreteLikelihood,(),class,0,0,,,,False,False,True
-rulforge.components.survival.losses.DiscreteLikelihood.binary_survival_nll,models/survival/specific_components/DiscreteLikelihood,"(output, event_bin, survived, event)",callable,4,4,,,,True,True,True
-rulforge.components.survival.losses.DiscreteLikelihood.deephit_ranking,models/survival/specific_components/DiscreteLikelihood,"(log_mass, event_bin, survived, duration, event, sigma, block=32)",callable,7,7,,,,True,True,True
-rulforge.components.survival.losses.DiscreteLikelihood.discrete_indices,models/survival/specific_components/DiscreteLikelihood,"(edges, duration)",callable,2,2,,,,True,True,True
-rulforge.components.survival.losses.DiscreteLikelihood.discrete_log_mass,models/survival/specific_components/DiscreteLikelihood,"(output, kind)",callable,2,2,,,,True,True,True
-rulforge.components.survival.losses.DiscreteLikelihood.discrete_nll,models/survival/specific_components/DiscreteLikelihood,"(log_mass, event_bin, survived, event)",callable,4,4,,,,True,True,True
-rulforge.components.survival.losses.DiscreteLikelihood.piecewise_nll,models/survival/specific_components/DiscreteLikelihood,"(output, edges, duration, event)",callable,4,4,,,,True,True,True
-rulforge.components.survival.heads.weibull_ph.WeibullPHHead,models/survival/specific_components/WeibullPHHead,(input_dim),class,1,1,,,,False,False,True
-rulforge.components.survival.heads.weibull_ph.WeibullPHHead.forward,models/survival/specific_components/WeibullPHHead,"(self, features)",callable,1,1,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution,models/survival/specific_components/SurvivalDistribution,"(output, fitted)",class,2,2,,,,False,False,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.cdf,models/survival/specific_components/SurvivalDistribution,"(self, times)",callable,1,1,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.crps,models/survival/specific_components/SurvivalDistribution,"(self, duration, *, rows=slice(None, None, None))",callable,2,2,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.cumulative_hazard,models/survival/specific_components/SurvivalDistribution,"(self, times)",callable,1,1,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.density,models/survival/specific_components/SurvivalDistribution,"(self, times)",callable,1,1,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.hazard,models/survival/specific_components/SurvivalDistribution,"(self, times)",callable,1,1,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.interval,models/survival/specific_components/SurvivalDistribution,"(self, confidence=0.9)",callable,1,1,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.mean,models/survival/specific_components/SurvivalDistribution,(self),callable,0,0,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.median,models/survival/specific_components/SurvivalDistribution,(self),callable,0,0,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.negative_log_likelihood,models/survival/specific_components/SurvivalDistribution,"(self, duration, event)",callable,2,2,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.point,models/survival/specific_components/SurvivalDistribution,(self),callable,0,0,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.quantiles,models/survival/specific_components/SurvivalDistribution,"(self, probabilities)",callable,1,1,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.restricted_mean,models/survival/specific_components/SurvivalDistribution,"(self, horizon)",callable,1,1,,,,True,True,True
-rulforge.components.survival.distributions.residual.SurvivalDistribution.survival,models/survival/specific_components/SurvivalDistribution,"(self, times, *, rows=slice(None, None, None))",callable,2,2,,,,True,True,True
-rulforge.components.survival.losses.CoxLikelihood,models/survival/CoxPH/CoxLikelihood,(),class,0,0,,,,False,False,True
-rulforge.components.survival.losses.CoxLikelihood.cox_cc_nll,models/survival/CoxPH/CoxLikelihood,"(scores, duration, event, rng, controls)",callable,5,5,,,,True,True,True
-rulforge.components.survival.losses.CoxLikelihood.cox_ph_nll,models/survival/CoxPH/CoxLikelihood,"(scores, duration, event)",callable,3,3,,,,True,True,True
-rulforge.components.survival.losses.CoxLikelihood.cox_risk_sets,models/survival/CoxPH/CoxLikelihood,(duration),callable,1,1,,,,True,True,True
-rulforge.components.survival.losses.CoxLikelihood.cox_time_nll,models/survival/CoxPH/CoxLikelihood,"(coefficients, duration, event, scale)",callable,4,4,,,,True,True,True
-rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM,models/representation_learning/generative/RBM/ConvolutionalRBM,"(channels, filters, feature_extractor=None)",class,3,3,,,,False,False,True
-rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM.forward,models/representation_learning/generative/RBM/ConvolutionalRBM,"(self, inputs)",callable,1,1,,,,True,True,True
-rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM.hidden_sample,models/representation_learning/generative/RBM/ConvolutionalRBM,"(self, visible)",callable,1,1,,,,True,True,True
-rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM.phase_statistics,models/representation_learning/generative/RBM/ConvolutionalRBM,"(self, visible, hidden)",callable,2,2,,,,True,True,True
-rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM.prepare_visible,models/representation_learning/generative/RBM/ConvolutionalRBM,"(self, inputs)",callable,1,1,,,,True,True,True
-rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM.visible_sample,models/representation_learning/generative/RBM/ConvolutionalRBM,"(self, hidden, noise)",callable,2,2,,,,True,True,True
-rulforge.components.representation_learning.generative.losses.energy.rbm_contrastive_divergence,models/representation_learning/generative/RBM/rbm_contrastive_divergence,"(positive, negative)",callable,2,2,,,,True,True,True
-rulforge.components.representation_learning.generative.attention_gru.SAMBiGRU,models/representation_learning/generative/SAMSVAE/SAMBiGRU,"(input_dim, hidden_dim=128)",class,2,2,,,,False,False,True
-rulforge.components.representation_learning.generative.attention_gru.SAMBiGRU.forward,models/representation_learning/generative/SAMSVAE/SAMBiGRU,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.representation_learning.generative.losses.sequential.sequential_elbo,models/representation_learning/generative/SAMSVAE/sequential_elbo,"(output, target, kl_weight=1.0)",callable,3,3,,,,True,True,True
-rulforge.components.representation_learning.metric_learning.koopman_decoder.KoopmanDecoder,models/representation_learning/metric_learning/KIDM/KoopmanDecoder,"(latent_dim, seq_len, output_dim, hidden_dim=128, num_layers=2, dropout=0.1)",class,6,6,,,,False,False,True
-rulforge.components.representation_learning.metric_learning.koopman_decoder.KoopmanDecoder.forward,models/representation_learning/metric_learning/KIDM/KoopmanDecoder,"(self, latent)",callable,1,1,,,,True,True,True
-rulforge.components.representation_learning.metric_learning.kidm.conditioned_operator.ConditionedOperator,models/representation_learning/metric_learning/KIDM/ConditionedOperator,"(input_dim, hidden_dim=128)",class,2,2,,,,False,False,True
-rulforge.components.representation_learning.metric_learning.least_squares.LeastSquaresReadout,models/representation_learning/metric_learning/KIDM/LeastSquaresReadout,(),class,0,0,,,,False,False,True
-rulforge.components.representation_learning.metric_learning.least_squares.LeastSquaresReadout.fit_latent_readout,models/representation_learning/metric_learning/KIDM/LeastSquaresReadout,"(latents, targets)",callable,2,2,,,,True,True,True
-rulforge.components.representation_learning.generative.conditional_generator.ConditionalGenerator,models/representation_learning/generative/SRGAN/ConditionalGenerator,"(n_features, seq_len, noise_dim=200, hidden_sizes=(200, 100), channels_first=True)",class,5,5,,,,False,False,True
-rulforge.components.representation_learning.generative.conditional_generator.ConditionalGenerator.forward,models/representation_learning/generative/SRGAN/ConditionalGenerator,"(self, z, p)",callable,2,2,,,,True,True,True
-rulforge.components.representation_learning.generative.evidential_head.EvidentialHead,models/representation_learning/generative/SRGAN/EvidentialHead,(input_dim),class,1,1,,,,False,False,True
-rulforge.components.representation_learning.generative.evidential_head.EvidentialHead.forward,models/representation_learning/generative/SRGAN/EvidentialHead,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.representation_learning.generative.losses.evidential.evidential_nll,models/representation_learning/generative/SRGAN/evidential_nll,"(params, y, regularization=1.0, eps=1e-06)",callable,4,4,,,,True,True,True
-rulforge.components.representation_learning.generative.losses.censored_adversarial.gan_censored,models/representation_learning/generative/SRGAN/gan_censored,"(prediction, time, censor_time, scale, real_features, neighbor_features, generated_features, failure_weight=1.0, censor_weight=1.0, matching_weight=0.0, generated_weight=0.0, epsilon=1e-06)",callable,12,12,,,,True,True,True
-rulforge.components.representation_learning.generative.adversarial.alternating.Alternating,models/representation_learning/generative/SRGAN/Alternating,"(factory, discriminator, generator, scheduler, clip)",class,5,5,,,,False,False,True
-rulforge.components.representation_learning.generative.adversarial.alternating.Alternating.configure,models/representation_learning/generative/SRGAN/Alternating,"(self, parameters)",callable,1,1,,,,True,True,True
-rulforge.components.representation_learning.generative.adversarial.alternating.Alternating.update_component,models/representation_learning/generative/SRGAN/Alternating,"(self, optimizer, objective, module)",callable,3,3,,,,True,True,True
-rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator,models/representation_learning/generative/SRGAN/RULDiscriminator,"(input_dim, hidden_sizes=(30, 10), evidential=False, dropout=0.0, channels_first=True, feature_extractor=None, encoder=None, regressor=None, projector='original')",class,9,9,,,,False,False,True
-rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator.features,models/representation_learning/generative/SRGAN/RULDiscriminator,"(self, x, extracted=False)",callable,2,2,,,,True,True,True
-rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator.forward,models/representation_learning/generative/SRGAN/RULDiscriminator,"(self, x, return_features=False, extracted=False, return_input=False)",callable,4,4,,,,True,True,True
-rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator.input_layout,models/representation_learning/generative/SRGAN/RULDiscriminator,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead,models/representation_learning/metric_learning/specific_components/GaussianRegressionHead,(input_dim),class,1,1,,,,False,False,True
-rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead.forward,models/representation_learning/metric_learning/specific_components/GaussianRegressionHead,"(self, mu, sigma)",callable,2,2,,,,True,True,True
-rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead.location,models/representation_learning/metric_learning/specific_components/GaussianRegressionHead,"(self, mu)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead.projected_diffusion,models/representation_learning/metric_learning/specific_components/GaussianRegressionHead,"(self, scale)",callable,1,1,,,,True,True,True
-rulforge.components.representation_learning.metric_learning.losses.temporal.TemporalDisplacementCRPSLoss,models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss,"(latent_dim, eps=1e-08, lambda_reg=5.0)",class,3,3,,,,False,False,True
-rulforge.components.representation_learning.metric_learning.losses.temporal.TemporalDisplacementCRPSLoss.forward,models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss,"(self, mu, beta, i, j, delta_t)",callable,5,5,,,,True,True,True
-rulforge.components.representation_learning.metric_learning.losses.dynamics.koopman_consistency,models/representation_learning/metric_learning/KoopmanVAE/koopman_consistency,"(target, prediction)",callable,2,2,,,,True,True,True
-rulforge.components.representation_learning.metric_learning.koopman.koopman_operator.KoopmanOperator,models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator,(latent_dim=32),class,1,1,,,,False,False,True
-rulforge.components.representation_learning.metric_learning.koopman.koopman_operator.KoopmanOperator.forward,models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator,"(self, z)",callable,1,1,,,,True,True,True
-rulforge.components.representation_learning.metric_learning.losses.regularization.ewc_penalty,models/representation_learning/metric_learning/USL/ewc_penalty,"(parameters, fisher, reference, weight)",callable,4,4,,,,True,True,True
-rulforge.components.direct_regression.losses.graph.graph_smoothness,models/direct_regression/available_architectures/graph/LOGO/graph_smoothness,"(features, adjacency, gamma)",callable,3,3,,,,True,True,True
-rulforge.components.direct_regression.losses.graph.pooling_kl,models/direct_regression/available_architectures/graph/HAGCN/pooling_kl,"(log_prior, score, reduction='batchmean')",callable,3,3,,,,True,True,True
-rulforge.components.representation_learning.metric_learning.losses.paired.siamese_mae,models/representation_learning/metric_learning/Siamese/siamese_mae,"(first, second, gap, target_first, target_second, weight=1.0)",callable,6,6,,,,True,True,True
-rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble,models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble,"(members, seeds)",class,2,2,,,,False,False,True
-rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble.forward,models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble.load_members,models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble,"(self, paths)",callable,1,1,,,,False,True,True
-rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble.predict_conditionals,models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble,"(self, x, draws=None, stochastic=True)",callable,3,3,,,,True,True,True
-rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble.save_members,models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble,"(self, directory)",callable,1,1,,,,True,True,True
-rulforge.components.pseudo_label.distillation_network.DistillationRegressor,models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor,"(input_dim, hidden_dim=32, num_layers=2, feature_extractor=None, encoder=None, regressor=None, dense_dim=None, encoder_name='lstm_inc', *, projector='original')",class,9,9,,,,False,False,True
-rulforge.components.representation_learning.reconstruction.cnn_autoencoder.AutoencoderPretraining,models/representation_learning/reconstruction/AE/AutoencoderPretraining,"(in_channels, seq_len, num_layers, kernel_size, base_filters, latent_dim, dropout, domain_tradeoff, feature_extractor=None, selections=None, *, projector='original', reconstruction_encoder=None)",class,12,12,,,,False,False,True
-rulforge.components.representation_learning.reconstruction.cnn_autoencoder.AutoencoderPretraining.forward,models/representation_learning/reconstruction/AE/AutoencoderPretraining,"(self, inputs, return_context=False)",callable,2,2,,,,True,True,True
-rulforge.components.AttentionDecoder,components/decoders/attention/AttentionDecoder,"(latent_dim, seq_len, output_dim, num_layers_lstm=3, num_hidden_lstm=32, dropout=0.2)",class,6,6,,,,False,False,True
-rulforge.components.AttentionDecoder.forward,components/decoders/attention/AttentionDecoder,"(self, z)",callable,1,1,,,,True,True,True
-rulforge.components.CompactTemporalEncoder,components/encoders/hybrid/CompactTemporalEncoder,"(input_shape, width=8, qubits=4, blocks=2, bottleneck='quantum', hidden=16, dropout=0.0, entangle=True, reupload=True)",class,9,9,,,,False,False,True
-rulforge.components.CompactTemporalEncoder.encode_features,components/encoders/hybrid/CompactTemporalEncoder,"(self, windows)",callable,1,1,,,,True,True,True
-rulforge.components.CompactTemporalEncoder.forward,components/encoders/hybrid/CompactTemporalEncoder,"(self, windows)",callable,1,1,,,,True,True,True
-rulforge.components.DenseProjection,components/projectors/projection/DenseProjection,"(input_dim, output_dim, hidden_dims=(), activation='relu', dropout=None, *, bias=True, glorot_init=False, inplace=False, output_activation=None, output_dropout=None, normalization=None)",class,11,11,,,,False,False,True
-rulforge.components.Flatten,components/projectors/projection/Flatten,(output_size=None),class,1,1,,,,False,False,True
-rulforge.components.Flatten.forward,components/projectors/projection/Flatten,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.GaussianProjection,components/projectors/projection/GaussianProjection,"(input_dim, output_dim, parameter='logvar', *, input_kind='vector', bias=True, min_sigma=0.0001, spectral=False, glorot_init=False)",class,8,8,,,,False,False,True
-rulforge.components.GaussianProjection.forward,components/projectors/projection/GaussianProjection,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.generic.layers.ProjectionHead,components/projectors/projection/ProjectionHead,"(input_dim: int, proj_dim: int = 32, hidden_dim: int = None)",class,3,3,,,,False,False,True
-rulforge.components.generic.layers.ProjectionHead.forward,components/projectors/projection/ProjectionHead,"(self, x: torch.Tensor) -> torch.Tensor",callable,1,1,,,,True,True,True
-rulforge.components.generic.layers.SequenceProjection,components/projectors/projection/SequenceProjection,"(input_size, hidden_size, dropout=None)",class,3,3,,,,False,False,True
-rulforge.components.generic.layers.SequenceProjection.forward,components/projectors/projection/SequenceProjection,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.generic.projectors.LatentProjection,components/projectors/projection/LatentProjection,"(latent_dim=32, koopman_dim=32)",class,2,2,,,,False,False,True
-rulforge.components.generic.projectors.LatentProjection.forward,components/projectors/projection/LatentProjection,"(self, y)",callable,1,1,,,,True,True,True
-rulforge.components.generic.projectors.Linear,components/projectors/projection/Linear,"(in_features: int, out_features: int, bias: bool = True, device=None, dtype=None) -> None",class,5,5,,,,False,False,True
-rulforge.components.generic.projectors.Linear.extra_repr,components/projectors/projection/Linear,(self) -> str,callable,0,0,,,,True,True,True
-rulforge.components.generic.projectors.Linear.forward,components/projectors/projection/Linear,"(self, input: torch.Tensor) -> torch.Tensor",callable,1,1,,,,True,True,True
-rulforge.components.generic.projectors.Linear.reset_parameters,components/projectors/projection/Linear,(self) -> None,callable,0,0,,,,False,True,True
-rulforge.components.EncodedRegressor,components/layers/network_contracts/EncodedRegressor,"(encoder, regressor, feature_extractor=None, *, encoder_name='0', regressor_name='1', projector='original')",class,6,6,,,,False,False,True
-rulforge.components.EncodedRegressor.encode,components/layers/network_contracts/EncodedRegressor,"(self, x, *, extracted=False)",callable,2,2,,,,True,True,True
-rulforge.components.EncodedRegressor.encode_features,components/layers/network_contracts/EncodedRegressor,"(self, x, *, extracted=False)",callable,2,2,,,,True,True,True
-rulforge.components.EncodedRegressor.forward,components/layers/network_contracts/EncodedRegressor,"(self, x, *, extracted=False, return_input=False)",callable,3,3,,,,True,True,True
-rulforge.components.EncodedRegressor.predict_with_representation,components/layers/network_contracts/EncodedRegressor,"(self, x, *, extracted=False)",callable,2,2,,,,True,True,True
-rulforge.components.EncodedRegressor.prepare_input,components/layers/network_contracts/EncodedRegressor,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.contracts.BaseRULModel,components/layers/network_contracts/BaseRULModel,"(*args: Any, **kwargs: Any) -> None",class,0,0,,,,False,False,True
-rulforge.components.contracts.BaseRULModel.forward,components/layers/network_contracts/BaseRULModel,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.contracts.BaseRULModel.predict_with_representation,components/layers/network_contracts/BaseRULModel,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.GRUEncoder,components/encoders/recurrent/GRUEncoder,"(input_dim, hidden_dim, num_layers=1, dropout=0.0, bidirectional=False, *, readout='state')",class,6,6,,,,False,False,True
-rulforge.components.GRUEncoder.encode_features,components/encoders/recurrent/GRUEncoder,"(self, input, hx=None)",callable,2,2,,,,True,True,True
-rulforge.components.GRUEncoder.forward,components/encoders/recurrent/GRUEncoder,"(self, input, hx=None)",callable,2,2,,,,True,True,True
-rulforge.components.GRUEncoder.terminal,components/encoders/recurrent/GRUEncoder,"(self, states)",callable,1,1,,,,True,True,True
-rulforge.components.LSTMEncoder,components/encoders/recurrent/LSTMEncoder,"(input_dim, hidden_dim=32, num_layers=2, dropout=0.0, bidirectional=False, normalize=False, feature_extractor=None, readout='last', projection_dim=None)",class,9,9,,,,False,False,True
-rulforge.components.LSTMEncoder.encode_features,components/encoders/recurrent/LSTMEncoder,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.LSTMEncoder.encode_recurrent,components/encoders/recurrent/LSTMEncoder,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.LSTMEncoder.forward,components/encoders/recurrent/LSTMEncoder,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.LSTMEncoder.sequence,components/encoders/recurrent/LSTMEncoder,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.StackedLSTM,components/encoders/recurrent/StackedLSTM,"(input_dim, hidden_sizes=(32, 64), dropout=0.2, feature_extractor=None, normalize=True, dropout_last=False, *, readout='last')",class,7,7,,,,False,False,True
-rulforge.components.StackedLSTM.encode_features,components/encoders/recurrent/StackedLSTM,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.StackedLSTM.forward,components/encoders/recurrent/StackedLSTM,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.StackedLSTM.forward_prepared,components/encoders/recurrent/StackedLSTM,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.generic.encoders.recurrent.projected.recurrent_projection,components/encoders/recurrent/recurrent_projection,"(input_shape, recurrent_widths, dense_widths, dense_activation, recurrent_dropout=0.0, *, projection_shape=None, convolution_layers=0, convolution_width=None, kernel_size=None, pool_size=None, dropout=None)",callable,11,11,,,,True,True,True
-rulforge.components.GaussianNet,components/regressors/probabilistic/GaussianNet,"(input_dim, output_dim, hidden_dim=128)",class,3,3,,,,False,False,True
-rulforge.components.GaussianNet.forward,components/regressors/probabilistic/GaussianNet,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.generic.regressors.probabilistic.affine_moments.AffineMomentHead,components/regressors/probabilistic/AffineMomentHead,"(input_dim, hidden_dims=(32, 16), out_dim=1)",class,3,3,,,,False,False,True
-rulforge.components.generic.regressors.probabilistic.affine_moments.AffineMomentHead.distribution_parameters,components/regressors/probabilistic/AffineMomentHead,"(self, mu, std)",callable,2,2,,,,True,True,True
-rulforge.components.generic.regressors.probabilistic.affine_moments.AffineMomentHead.forward,components/regressors/probabilistic/AffineMomentHead,"(self, z)",callable,1,1,,,,True,True,True
-rulforge.components.Identity,components/projectors/selection/Identity,(),class,0,0,,,,False,False,True
-rulforge.components.Identity.forward,components/projectors/selection/Identity,"(self, input)",callable,1,1,,,,True,True,True
-rulforge.components.LastState,components/projectors/selection/LastState,(bidirectional=False),class,1,1,,,,False,False,True
-rulforge.components.LastState.forward,components/projectors/selection/LastState,"(self, encoded)",callable,1,1,,,,True,True,True
-rulforge.components.LastState.select,components/projectors/selection/LastState,"(hidden, bidirectional)",callable,2,2,,,,True,True,True
-rulforge.components.LastStep,components/projectors/selection/LastStep,"(*args: Any, **kwargs: Any) -> None",class,0,0,,,,False,False,True
-rulforge.components.LastStep.forward,components/projectors/selection/LastStep,"(self, encoded)",callable,1,1,,,,True,True,True
-rulforge.components.MLPDecoder,components/decoders/dense/MLPDecoder,"(latent_dim, output_dim, hidden_dims=(20, 28), activation='relu', dropout=0.5, dropout_last=False, container_name=None)",class,7,7,,,,False,False,True
-rulforge.components.MLPHead,components/regressors/deterministic/MLPHead,"(input_dim, hidden_dims=(), activation='relu', dropout=None, out_dim=1, squeeze=False, glorot_init=False, *, named=False, inplace=False, names=None, dropout_last=True, after_dropout=None, input_dropout=None, input_batch_norm=False, output_activation=None, container_name=None)",class,16,16,,,,False,False,True
-rulforge.components.generic.regressors.deterministic.linear.linear,components/regressors/deterministic/linear,"(input_dim, activation=None, glorot_init=False)",callable,3,3,,,,True,True,True
-rulforge.components.generic.regressors.deterministic.sigmoid_column.SigmoidColumnHead,components/regressors/deterministic/SigmoidColumnHead,(input_dim),class,1,1,,,,False,False,True
-rulforge.components.generic.regressors.deterministic.sigmoid_column.SigmoidColumnHead.forward,components/regressors/deterministic/SigmoidColumnHead,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.generic.regressors.deterministic.gru.GRUReadout,components/regressors/deterministic/GRUReadout,"(input_dim, hidden_dim=50)",class,2,2,,,,False,False,True
-rulforge.components.generic.regressors.deterministic.gru.GRUReadout.forward,components/regressors/deterministic/GRUReadout,"(self, sequence)",callable,1,1,,,,True,True,True
-rulforge.components.generic.regressors.deterministic.gru.GRUReadout.with_representation,components/regressors/deterministic/GRUReadout,"(self, sequence)",callable,1,1,,,,True,True,True
-rulforge.components.generic.regressors.deterministic.lstm.RULRegressor,components/regressors/deterministic/RULRegressor,"(latent_dim=7, dropout=0.5, hidden_dim=32, dense_dim=8)",class,4,4,,,,False,False,True
-rulforge.components.generic.regressors.deterministic.lstm.RULRegressor.forward,components/regressors/deterministic/RULRegressor,"(self, z)",callable,1,1,,,,True,True,True
-rulforge.components.PooledConv,components/encoders/convolutional/PooledConv,"(input_dim, embed_dim=128, kernel_size=10, feature_extractor=None)",class,4,4,,,,False,False,True
-rulforge.components.PooledConv.encode_features,components/encoders/convolutional/PooledConv,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.PooledConv.forward,components/encoders/convolutional/PooledConv,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.TemporalConvEncoder,components/encoders/convolutional/Encoder,"(in_channels, base_filters, kernel_size, num_layers, latent_dim, seq_len, dropout, norm_outputs)",class,8,8,,,,False,False,True
-rulforge.components.TemporalConvEncoder.encode_features,components/encoders/convolutional/Encoder,"(self, inputs)",callable,1,1,,,,True,True,True
-rulforge.components.TemporalConvEncoder.forward,components/encoders/convolutional/Encoder,"(self, inputs)",callable,1,1,,,,True,True,True
-rulforge.components.generic.encoders.convolutional.inception_time.inception_module.inception_time,components/encoders/convolutional/inception_time,"(input_shape, nb_filters, use_residual, use_bottleneck, depth, kernel_size, bottleneck_size, inception_number)",callable,8,8,,,,True,True,True
-rulforge.components.generic.encoders.convolutional.multiview.multiview_cnn,components/encoders/convolutional/multiview_cnn,"(input_shape, view_kernels, projection=())",callable,3,3,,,,True,True,True
-rulforge.components.ProbabilisticLSTM,components/encoders/probabilistic/ProbabilisticLSTM,"(input_dim, seq_len, num_layers_1_lstm=3, num_hidden_1_lstm=32, num_hidden2_lstm=32, attention_size=4, dropout=0.2, precomputed_features=False, feature_extractor=None, attention=False, diffusion=False)",class,11,11,,,,False,False,True
-rulforge.components.ProbabilisticLSTM.encode_features,components/encoders/probabilistic/ProbabilisticLSTM,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.ProbabilisticLSTM.encode_prepared,components/encoders/probabilistic/ProbabilisticLSTM,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.ProbabilisticLSTM.format_input,components/encoders/probabilistic/ProbabilisticLSTM,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.ProbabilisticLSTM.forward,components/encoders/probabilistic/ProbabilisticLSTM,"(self, x, return_target=False)",callable,2,2,,,,True,True,True
-rulforge.components.ProjectorPipeline,components/projectors/ProjectorPipeline,"(projector, *, input_kind=None, input_size=None, source='encoder', bidirectional=None)",class,5,5,,,,False,False,True
-rulforge.components.ProjectorPipeline.forward,components/projectors/ProjectorPipeline,"(self, encoded)",callable,1,1,,,,True,True,True
-rulforge.components.contracts.BaseProjector,components/projectors/BaseProjector,"(*args: Any, **kwargs: Any) -> None",class,0,0,,,,False,False,True
-rulforge.components.contracts.BaseProjector.forward,components/projectors/BaseProjector,"(self, encoded)",callable,1,1,,,,True,True,True
-rulforge.components.contracts.BaseProjector.temporal_sequence,components/projectors/BaseProjector,(encoded),callable,1,1,,,,True,True,True
-rulforge.components.SelfAttentionPooling,components/projectors/attention/SelfAttentionPooling,"(input_size, attention_size, return_weights=True)",class,3,3,,,,False,False,True
-rulforge.components.SelfAttentionPooling.forward,components/projectors/attention/SelfAttentionPooling,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.TemporalAverage,components/projectors/pooling/TemporalAverage,"(time_dim=-1, bins=None)",class,2,2,,,,False,False,True
-rulforge.components.TemporalAverage.forward,components/projectors/pooling/TemporalAverage,"(self, encoded)",callable,1,1,,,,True,True,True
-rulforge.components.TemporalConvDecoder,components/decoders/convolutional/Decoder,"(in_channels, base_filters, kernel_size, num_layers, latent_dim, seq_len, dropout)",class,7,7,,,,False,False,True
-rulforge.components.TemporalConvDecoder.forward,components/decoders/convolutional/Decoder,"(self, inputs)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.SAMBiGRU,models/representation_learning/generative/SAMSVAE/SAMBiGRU,"(input_dim, hidden_dim=128)",class,2,2,,,,False,False,True
+rulforge.components.encoders.SAMBiGRU.forward,models/representation_learning/generative/SAMSVAE/SAMBiGRU,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.losses.sequential_elbo,models/representation_learning/generative/SAMSVAE/sequential_elbo,"(output, target, kl_weight=1.0)",callable,3,3,,,,True,True,True
+rulforge.components.inference.DeepEnsemble,models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble,"(members, seeds)",class,2,2,,,,False,False,True
+rulforge.components.inference.DeepEnsemble.forward,models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.inference.DeepEnsemble.load_members,models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble,"(self, paths)",callable,1,1,,,,False,True,True
+rulforge.components.inference.DeepEnsemble.predict_conditionals,models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble,"(self, x, draws=None, stochastic=True)",callable,3,3,,,,True,True,True
+rulforge.components.inference.DeepEnsemble.save_members,models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble,"(self, directory)",callable,1,1,,,,True,True,True
+rulforge.components.losses.CoxLikelihood,models/survival/CoxPH/CoxLikelihood,(),class,0,0,,,,False,False,True
+rulforge.components.losses.CoxLikelihood.cox_cc_nll,models/survival/CoxPH/CoxLikelihood,"(scores, duration, event, rng, controls)",callable,5,5,,,,True,True,True
+rulforge.components.losses.CoxLikelihood.cox_ph_nll,models/survival/CoxPH/CoxLikelihood,"(scores, duration, event)",callable,3,3,,,,True,True,True
+rulforge.components.losses.CoxLikelihood.cox_risk_sets,models/survival/CoxPH/CoxLikelihood,(duration),callable,1,1,,,,True,True,True
+rulforge.components.losses.CoxLikelihood.cox_time_nll,models/survival/CoxPH/CoxLikelihood,"(coefficients, duration, event, scale)",callable,4,4,,,,True,True,True
+rulforge.components.losses.TemporalDisplacementCRPSLoss,models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss,"(latent_dim, eps=1e-08, lambda_reg=5.0)",class,3,3,,,,False,False,True
+rulforge.components.losses.TemporalDisplacementCRPSLoss.forward,models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss,"(self, mu, beta, i, j, delta_t)",callable,5,5,,,,True,True,True
+rulforge.components.operators.GaussianRegressionHead,models/representation_learning/metric_learning/specific_components/GaussianRegressionHead,(input_dim),class,1,1,,,,False,False,True
+rulforge.components.operators.GaussianRegressionHead.forward,models/representation_learning/metric_learning/specific_components/GaussianRegressionHead,"(self, mu, sigma)",callable,2,2,,,,True,True,True
+rulforge.components.operators.GaussianRegressionHead.location,models/representation_learning/metric_learning/specific_components/GaussianRegressionHead,"(self, mu)",callable,1,1,,,,True,True,True
+rulforge.components.operators.GaussianRegressionHead.projected_diffusion,models/representation_learning/metric_learning/specific_components/GaussianRegressionHead,"(self, scale)",callable,1,1,,,,True,True,True
+rulforge.components.losses.evidential_nll,models/representation_learning/generative/SRGAN/evidential_nll,"(params, y, regularization=1.0, eps=1e-06)",callable,4,4,,,,True,True,True
+rulforge.components.losses.gan_censored,models/representation_learning/generative/SRGAN/gan_censored,"(prediction, time, censor_time, scale, real_features, neighbor_features, generated_features, failure_weight=1.0, censor_weight=1.0, matching_weight=0.0, generated_weight=0.0, epsilon=1e-06)",callable,12,12,,,,True,True,True
+rulforge.components.networks.ConditionalGenerator,models/representation_learning/generative/SRGAN/ConditionalGenerator,"(n_features, seq_len, noise_dim=200, hidden_sizes=(200, 100), channels_first=True)",class,5,5,,,,False,False,True
+rulforge.components.networks.ConditionalGenerator.forward,models/representation_learning/generative/SRGAN/ConditionalGenerator,"(self, z, p)",callable,2,2,,,,True,True,True
+rulforge.components.networks.RULDiscriminator,models/representation_learning/generative/SRGAN/RULDiscriminator,"(input_dim, hidden_sizes=(30, 10), evidential=False, dropout=0.0, channels_first=True, feature_extractor=None, encoder=None, regressor=None, projector='original')",class,9,9,,,,False,False,True
+rulforge.components.networks.RULDiscriminator.features,models/representation_learning/generative/SRGAN/RULDiscriminator,"(self, x, extracted=False)",callable,2,2,,,,True,True,True
+rulforge.components.networks.RULDiscriminator.forward,models/representation_learning/generative/SRGAN/RULDiscriminator,"(self, x, return_features=False, extracted=False, return_input=False)",callable,4,4,,,,True,True,True
+rulforge.components.networks.RULDiscriminator.input_layout,models/representation_learning/generative/SRGAN/RULDiscriminator,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.regressors.EvidentialHead,models/representation_learning/generative/SRGAN/EvidentialHead,(input_dim),class,1,1,,,,False,False,True
+rulforge.components.regressors.EvidentialHead.forward,models/representation_learning/generative/SRGAN/EvidentialHead,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.training.Alternating,models/representation_learning/generative/SRGAN/Alternating,"(factory, discriminator, generator, scheduler, clip)",class,5,5,,,,False,False,True
+rulforge.components.training.Alternating.configure,models/representation_learning/generative/SRGAN/Alternating,"(self, parameters)",callable,1,1,,,,True,True,True
+rulforge.components.training.Alternating.update_component,models/representation_learning/generative/SRGAN/Alternating,"(self, optimizer, objective, module)",callable,3,3,,,,True,True,True
+rulforge.components.losses.ewc_penalty,models/representation_learning/metric_learning/USL/ewc_penalty,"(parameters, fisher, reference, weight)",callable,4,4,,,,True,True,True
+rulforge.components.losses.graph_smoothness,models/direct_regression/available_architectures/graph/LOGO/graph_smoothness,"(features, adjacency, gamma)",callable,3,3,,,,True,True,True
+rulforge.components.losses.koopman_consistency,models/representation_learning/metric_learning/KoopmanVAE/koopman_consistency,"(target, prediction)",callable,2,2,,,,True,True,True
+rulforge.components.operators.KoopmanOperator,models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator,(latent_dim=32),class,1,1,,,,False,False,True
+rulforge.components.operators.KoopmanOperator.forward,models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator,"(self, z)",callable,1,1,,,,True,True,True
+rulforge.components.losses.pooling_kl,models/direct_regression/available_architectures/graph/HAGCN/pooling_kl,"(log_prior, score, reduction='batchmean')",callable,3,3,,,,True,True,True
+rulforge.components.losses.siamese_mae,models/representation_learning/metric_learning/Siamese/siamese_mae,"(first, second, gap, target_first, target_second, weight=1.0)",callable,6,6,,,,True,True,True
+rulforge.components.losses.supcr_loss,models/representation_learning/metric_learning/CBHRL/supcr_loss,"(z1, z2, y, tau=0.5, normalize=False, squared=True)",callable,6,6,,,,True,True,True
+rulforge.components.training.ReadoutAfterContrastive,models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive,"(encoder, regressor, unfreeze_epoch)",class,3,3,,,,False,False,True
+rulforge.components.training.ReadoutAfterContrastive.start_epoch,models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive,"(self, epoch)",callable,1,1,,,,False,True,True
+rulforge.components.training.ReadoutAfterContrastive.validate,models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive,"(self, model)",callable,1,1,,,,False,True,True
+rulforge.components.training.ScheduledReadout,models/representation_learning/metric_learning/CBHRL/ScheduledReadout,"(encoder, regressor, config)",class,3,3,,,,False,False,True
+rulforge.components.training.ScheduledReadout.start_epoch,models/representation_learning/metric_learning/CBHRL/ScheduledReadout,"(self, epoch)",callable,1,1,,,,False,True,True
+rulforge.components.networks.ASTGCNN,models/direct_regression/available_architectures/graph/ASTGCNN,"(num_nodes, time_length, encoder_out_dim, output_dim, K, tcn_kernel=6, regressor=None, *, projector='original')",class,8,8,,,,False,False,True
+rulforge.components.networks.ASTGCNN.encode_features,models/direct_regression/available_architectures/graph/ASTGCNN,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.ASTGCNN.forward,models/direct_regression/available_architectures/graph/ASTGCNN,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.ASTGCNN.predict_with_representation,models/direct_regression/available_architectures/graph/ASTGCNN,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.DVGTformer,models/direct_regression/available_architectures/graph/DVGTformer,"(num_nodes, time_length, d_model, num_heads, lambda_param, d_ff, dropout, num_blocks, feature_extractor=None, regressor=None)",class,10,10,,,,False,False,True
+rulforge.components.networks.DVGTformer.create_positional_encoding,models/direct_regression/available_architectures/graph/DVGTformer,"(self, N, d_model)",callable,2,2,,,,True,True,True
+rulforge.components.networks.DVGTformer.forward,models/direct_regression/available_architectures/graph/DVGTformer,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.DVGTformer.predict_with_representation,models/direct_regression/available_architectures/graph/DVGTformer,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.FCSTGNN,models/direct_regression/available_architectures/graph/FCSTGNN,"(patch_size, num_patch, encoder_time_out, encoder_hidden_dim, encoder_out_dim, encoder_conv_kernel, hidden_dim, num_sequential, num_node, num_windows, pooling_choice='mean', decay=0.7, moving_window=(2, 2), stride=(1, 2), positional_dropout=0.1, max_positions=5000, encoder_dropout=0.0, regressor=None)",class,18,18,,,,False,False,True
+rulforge.components.networks.FCSTGNN.forward,models/direct_regression/available_architectures/graph/FCSTGNN,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.FCSTGNN.predict_with_representation,models/direct_regression/available_architectures/graph/FCSTGNN,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.GRUCM,models/direct_regression/available_architectures/graph/GRUCM,"(time_length, num_nodes, gru_hidden_dim=128, dropout=0.2, regressor=None)",class,5,5,,,,False,False,True
+rulforge.components.networks.GRUCM.forward,models/direct_regression/available_architectures/graph/GRUCM,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.GRUCM.predict_with_representation,models/direct_regression/available_architectures/graph/GRUCM,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.HAGCN,models/direct_regression/available_architectures/graph/HAGCN,"(patch_size, num_patch, encoder_hidden_dim, hidden_dim, output_dim, dropout=0.2, pool_nodes=(10, 5, 1), regressor=None)",class,8,8,,,,False,False,True
+rulforge.components.networks.HAGCN.cosine_distance,models/direct_regression/available_architectures/graph/HAGCN,(matrix1),callable,1,1,,,,True,True,True
+rulforge.components.networks.HAGCN.forward,models/direct_regression/available_architectures/graph/HAGCN,"(self, X, return_regularization_inputs=False)",callable,2,2,,,,True,True,True
+rulforge.components.networks.HAGCN.predict_with_representation,models/direct_regression/available_architectures/graph/HAGCN,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.HierCorrPool,models/direct_regression/available_architectures/graph/HierCorrPool,"(patch_size, num_patch, input_dim, hidden_dim, embedding_dim, num_nodes, encoder_conv_kernel, num_nodes_out, feature_extractor=None, cnn_kernel=8, cnn_dropout=0.35, regressor=None)",class,12,12,,,,False,False,True
+rulforge.components.networks.HierCorrPool.forward,models/direct_regression/available_architectures/graph/HierCorrPool,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.HierCorrPool.predict_with_representation,models/direct_regression/available_architectures/graph/HierCorrPool,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.LOGO,models/direct_regression/available_architectures/graph/LOGO,"(patch_size, num_patch, num_nodes, hidden_dim, feature_extractor=None, dropout=0.2, dense_dims=(16, 8), regressor=None)",class,8,8,,,,False,False,True
+rulforge.components.networks.LOGO.forward,models/direct_regression/available_architectures/graph/LOGO,"(self, X, return_regularization_inputs=False)",callable,2,2,,,,True,True,True
+rulforge.components.networks.LOGO.predict_with_representation,models/direct_regression/available_architectures/graph/LOGO,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.RGCNU,models/direct_regression/available_architectures/graph/RGCNU,"(num_nodes, time_length, hidden_dim, encoder_hidden_dim, kernel_size, alpha, dropout=0.5, regressor=None, scale_regressor=None)",class,9,9,,,,False,False,True
+rulforge.components.networks.RGCNU.forward,models/direct_regression/available_architectures/graph/RGCNU,"(self, X, train=False)",callable,2,2,,,,True,True,True
+rulforge.components.networks.RGCNU.predict_with_representation,models/direct_regression/available_architectures/graph/RGCNU,"(self, X)",callable,1,1,,,,True,True,True
+rulforge.components.networks.STAGNN,models/direct_regression/available_architectures/graph/STAGNN,"(num_nodes, time_length, hidden_dim, output_dim, num_heads, threshold, dropout=0.0, regressor=None)",class,8,8,,,,False,False,True
+rulforge.components.networks.STAGNN.create_adjacency_matrix,models/direct_regression/available_architectures/graph/STAGNN,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.STAGNN.forward,models/direct_regression/available_architectures/graph/STAGNN,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.STAGNN.predict_with_representation,models/direct_regression/available_architectures/graph/STAGNN,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.STConv,models/direct_regression/available_architectures/graph/STConv,"(num_nodes, time_length, kernel_size, regressor=None)",class,4,4,,,,False,False,True
+rulforge.components.networks.STConv.forward,models/direct_regression/available_architectures/graph/STConv,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.STConv.predict_with_representation,models/direct_regression/available_architectures/graph/STConv,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.STFA,models/direct_regression/available_architectures/graph/STFA,"(patch_size, num_patch, num_nodes, hidden_dim, output_dim, encoder_hidden_dim, device, num_heads, dropout, adjacency=None, regressor=None)",class,11,11,,,,False,False,True
+rulforge.components.networks.STFA.forward,models/direct_regression/available_architectures/graph/STFA,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.STFA.predict_with_representation,models/direct_regression/available_architectures/graph/STFA,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.STGNN,models/direct_regression/available_architectures/graph/STGNN,"(patch_size, num_patch, num_nodes, hidden_dim, K, top_k, regressor=None)",class,7,7,,,,False,False,True
+rulforge.components.networks.STGNN.compute_adjacency_matrix,models/direct_regression/available_architectures/graph/STGNN,"(input, top_k)",callable,2,2,,,,True,True,True
+rulforge.components.networks.STGNN.forward,models/direct_regression/available_architectures/graph/STGNN,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.STGNN.predict_with_representation,models/direct_regression/available_architectures/graph/STGNN,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.AttentionLSTM,models/direct_regression/available_architectures/recurrent/AttentionLSTM,"(encoder, decoder, input_size, feature_extractor=None, feature_attention_size=4, *, projector='original')",class,6,6,,,,False,False,True
+rulforge.components.networks.AttentionLSTM.forward,models/direct_regression/available_architectures/recurrent/AttentionLSTM,"(self, encoder_x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.AttentionLSTM.predict_with_representation,models/direct_regression/available_architectures/recurrent/AttentionLSTM,"(self, encoder_x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.CNLSTM,models/direct_regression/available_architectures/recurrent/CNLSTM,"(input_shape, *, encoder=None, projector='original', regressor=None, feature_extractor=None, **architecture)",class,6,6,,,,False,False,True
+rulforge.components.networks.CNLSTM.forward,models/direct_regression/available_architectures/recurrent/CNLSTM,"(self, x, *, extracted=False, return_input=False)",callable,3,3,,,,True,True,True
+rulforge.components.networks.LSTM,models/direct_regression/available_architectures/recurrent/LSTM,"(input_size, hidden_size1=32, hidden_size2=64, dense_size1=32, dense_size2=16, dropout=0.2, feature_extractor=None, sigmoid=False, selections=None, *, encoder=None, projector='original', regressor=None)",class,12,12,,,,False,False,True
+rulforge.components.networks.LSTM.forward,models/direct_regression/available_architectures/recurrent/LSTM,"(self, x, *, extracted=False, return_input=False)",callable,3,3,,,,True,True,True
+rulforge.components.networks.AutoencoderPretraining,models/representation_learning/reconstruction/AE/AutoencoderPretraining,"(in_channels, seq_len, num_layers, kernel_size, base_filters, latent_dim, dropout, domain_tradeoff, feature_extractor=None, selections=None, *, projector='original', reconstruction_encoder=None)",class,12,12,,,,False,False,True
+rulforge.components.networks.AutoencoderPretraining.forward,models/representation_learning/reconstruction/AE/AutoencoderPretraining,"(self, inputs, return_context=False)",callable,2,2,,,,True,True,True
+rulforge.components.networks.CNN,models/direct_regression/available_architectures/convolutional/CNN,"(in_channels, seq_len, num_layers, kernel_size, base_filters, latent_dim, dropout=0.0, optim_type='adam', lr=0.001, encoder='cnn', feature_extractor=None, selections=None, normalize_embeddings=False, *, projector='original')",class,14,14,,,,False,False,True
+rulforge.components.networks.CNN.align_targets,models/direct_regression/available_architectures/convolutional/CNN,"(predictions, labels)",callable,2,2,,,,True,True,True
+rulforge.components.networks.CNN.configure_optimizers,models/direct_regression/available_architectures/convolutional/CNN,(self),callable,0,0,,,,True,True,True
+rulforge.components.networks.CNN.forward,models/direct_regression/available_architectures/convolutional/CNN,"(self, inputs)",callable,1,1,,,,True,True,True
+rulforge.components.networks.CNN.predict_with_representation,models/direct_regression/available_architectures/convolutional/CNN,"(self, inputs)",callable,1,1,,,,True,True,True
+rulforge.components.networks.InceptionTime,models/direct_regression/available_architectures/convolutional/InceptionTime,"(input_shape, *, encoder=None, projector='original', regressor=None, feature_extractor=None, **architecture)",class,6,6,,,,False,False,True
+rulforge.components.networks.InceptionTime.forward,models/direct_regression/available_architectures/convolutional/InceptionTime,"(self, x, *, extracted=False, return_input=False)",callable,3,3,,,,True,True,True
+rulforge.components.networks.MVCNN,models/direct_regression/available_architectures/convolutional/MVCNN,"(input_shape, *, feature_extractor=None, encoder=None, regressor=None, projector='original', **architecture)",class,6,6,,,,False,False,True
+rulforge.components.networks.MVCNN.forward,models/direct_regression/available_architectures/convolutional/MVCNN,"(self, x, *, extracted=False, return_input=False)",callable,3,3,,,,True,True,True
+rulforge.components.networks.DistillationRegressor,models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor,"(input_dim, hidden_dim=32, num_layers=2, feature_extractor=None, encoder=None, regressor=None, dense_dim=None, encoder_name='lstm_inc', *, projector='original')",class,9,9,,,,False,False,True
+rulforge.components.networks.DistillationRegressor.forward,models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor,"(self, x, *, extracted=False, return_input=False)",callable,3,3,,,,True,True,True
+rulforge.components.networks.GCUTransformer,models/direct_regression/available_architectures/transformer/GCUTransformer,"(seq_size=50, in_chans=14, embed_dim=128, depth=2, num_heads=4, feature_extractor=None, head_hidden=50, head_output=10, dropout=0.1, max_positions=1024, gating_kernel=3, selections=None, *, projector='original')",class,13,13,,,,False,False,True
+rulforge.components.networks.GCUTransformer.forward,models/direct_regression/available_architectures/transformer/GCUTransformer,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.GCUTransformer.forward_encoder,models/direct_regression/available_architectures/transformer/GCUTransformer,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.GCUTransformer.predict_with_representation,models/direct_regression/available_architectures/transformer/GCUTransformer,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.training.Frozen,models/representation_learning/fine_tuning/Frozen,"(encoder=None, regressor=None)",class,2,2,,,,False,False,True
+rulforge.components.training.Frozen.__call__,models/representation_learning/fine_tuning/Frozen,"(self, model)",callable,1,1,,,,True,True,True
+rulforge.components.training.Joint,models/representation_learning/fine_tuning/Joint,(),class,0,0,,,,False,False,True
+rulforge.components.training.Joint.__call__,models/representation_learning/fine_tuning/Joint,"(self, module)",callable,1,1,,,,True,True,True
+rulforge.components.training.ParameterSelection,models/representation_learning/fine_tuning/ParameterSelection,"(selected, frozen=())",class,2,2,,,,False,False,True
+rulforge.components.training.ParameterSelection.__call__,models/representation_learning/fine_tuning/ParameterSelection,"(self, model)",callable,1,1,,,,True,True,True
+rulforge.components.training.Progressive,models/representation_learning/fine_tuning/Progressive,"(encoder, schedule)",class,2,2,,,,False,False,True
+rulforge.components.training.Progressive.__call__,models/representation_learning/fine_tuning/Progressive,"(self, model)",callable,1,1,,,,True,True,True
+rulforge.components.training.Progressive.start_epoch,models/representation_learning/fine_tuning/Progressive,"(self, epoch)",callable,1,1,,,,False,True,True
 rulforge.components.contracts.BaseDecoder,components/decoders/BaseDecoder,"(*args: Any, **kwargs: Any) -> None",class,0,0,,,,False,False,True
 rulforge.components.contracts.BaseDecoder.forward,components/decoders/BaseDecoder,"(self, *inputs)",callable,1,1,,,,True,True,True
 rulforge.components.contracts.BaseEncoder,components/encoders/BaseEncoder,"(*args: Any, **kwargs: Any) -> None",class,0,0,,,,False,False,True
@@ -456,58 +383,148 @@ rulforge.components.contracts.BaseLoss,components/losses/BaseLoss,"(*args: Any, 
 rulforge.components.contracts.BaseLoss.forward,components/losses/BaseLoss,"(self, *inputs)",callable,1,1,,,,True,True,True
 rulforge.components.contracts.BaseLoss.matching,components/losses/BaseLoss,(*values),callable,1,1,,,,False,True,True
 rulforge.components.contracts.BaseLoss.reduce,components/losses/BaseLoss,"(values, reduction)",callable,2,2,,,,True,True,True
+rulforge.components.contracts.BaseProjector,components/projectors/BaseProjector,"(*args: Any, **kwargs: Any) -> None",class,0,0,,,,False,False,True
+rulforge.components.contracts.BaseProjector.forward,components/projectors/BaseProjector,"(self, encoded)",callable,1,1,,,,True,True,True
+rulforge.components.contracts.BaseProjector.temporal_sequence,components/projectors/BaseProjector,(encoded),callable,1,1,,,,True,True,True
+rulforge.components.projectors.ProjectorPipeline,components/projectors/ProjectorPipeline,"(projector, *, input_kind=None, input_size=None, source='encoder', bidirectional=None)",class,5,5,,,,False,False,True
+rulforge.components.projectors.ProjectorPipeline.forward,components/projectors/ProjectorPipeline,"(self, encoded)",callable,1,1,,,,True,True,True
+rulforge.components.contracts.BaseRULModel,components/layers/network_contracts/BaseRULModel,"(*args: Any, **kwargs: Any) -> None",class,0,0,,,,False,False,True
+rulforge.components.contracts.BaseRULModel.forward,components/layers/network_contracts/BaseRULModel,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.contracts.BaseRULModel.predict_with_representation,components/layers/network_contracts/BaseRULModel,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.networks.EncodedRegressor,components/layers/network_contracts/EncodedRegressor,"(encoder, regressor, feature_extractor=None, *, encoder_name='0', regressor_name='1', projector='original')",class,6,6,,,,False,False,True
+rulforge.components.networks.EncodedRegressor.encode,components/layers/network_contracts/EncodedRegressor,"(self, x, *, extracted=False)",callable,2,2,,,,True,True,True
+rulforge.components.networks.EncodedRegressor.encode_features,components/layers/network_contracts/EncodedRegressor,"(self, x, *, extracted=False)",callable,2,2,,,,True,True,True
+rulforge.components.networks.EncodedRegressor.forward,components/layers/network_contracts/EncodedRegressor,"(self, x, *, extracted=False, return_input=False)",callable,3,3,,,,True,True,True
+rulforge.components.networks.EncodedRegressor.predict_with_representation,components/layers/network_contracts/EncodedRegressor,"(self, x, *, extracted=False)",callable,2,2,,,,True,True,True
+rulforge.components.networks.EncodedRegressor.prepare_input,components/layers/network_contracts/EncodedRegressor,"(self, x)",callable,1,1,,,,True,True,True
 rulforge.components.contracts.BaseRegressor,components/regressors/BaseRegressor,"(*args: Any, **kwargs: Any) -> None",class,0,0,,,,False,False,True
 rulforge.components.contracts.BaseRegressor.forward,components/regressors/BaseRegressor,"(self, *inputs)",callable,1,1,,,,True,True,True
-rulforge.components.generic.losses.CRPSLoss,components/losses/probabilistic/CRPSLoss,(),class,0,0,,,,False,False,True
-rulforge.components.generic.losses.CRPSLoss.empirical_crps,components/losses/probabilistic/CRPSLoss,"(samples, target, fair=False, reduction='mean')",callable,4,4,,,,True,True,True
-rulforge.components.generic.losses.CRPSLoss.gaussian_crps,components/losses/probabilistic/CRPSLoss,"(mean, std, target, reduction='mean', min_scale=0.0)",callable,5,5,,,,True,True,True
-rulforge.components.generic.losses.CRPSLoss.gaussian_mixture,components/losses/probabilistic/CRPSLoss,"(target, loc, scale, absolute_moment, hypot)",callable,5,5,,,,True,True,True
-rulforge.components.generic.losses.CRPSLoss.normal,components/losses/probabilistic/CRPSLoss,"(delta, std, cdf, exp, *, limit=None)",callable,5,5,,,,True,True,True
-rulforge.components.generic.losses.CRPSLoss.normal_absolute,components/losses/probabilistic/CRPSLoss,"(delta, std, cdf, exp, *, limit=None)",callable,5,5,,,,True,True,True
-rulforge.components.generic.losses.CRPSLoss.normal_absolute_terms,components/losses/probabilistic/CRPSLoss,"(z, cdf, exp)",callable,3,3,,,,True,True,True
-rulforge.components.generic.losses.CRPSLoss.quantiles,components/losses/probabilistic/CRPSLoss,"(target, levels, values)",callable,3,3,,,,True,True,True
-rulforge.components.generic.losses.NLLLoss,components/losses/probabilistic/NLLLoss,(),class,0,0,,,,False,False,True
-rulforge.components.generic.losses.NLLLoss.gaussian_mixture,components/losses/probabilistic/NLLLoss,"(loc, scale, target, log, logsumexp)",callable,5,5,,,,True,True,True
-rulforge.components.generic.losses.NLLLoss.gaussian_nll,components/losses/probabilistic/NLLLoss,"(mean, std, target, reduction='mean', min_scale=0.0, full=True)",callable,6,6,,,,True,True,True
-rulforge.components.generic.losses.NLLLoss.normal_nll_elements,components/losses/probabilistic/NLLLoss,"(mean, std, target, log, *, full=True)",callable,5,5,,,,True,True,True
-rulforge.components.generic.losses.NLLLoss.normal_variance_elements,components/losses/probabilistic/NLLLoss,"(mean, variance, target, log, *, full=True)",callable,5,5,,,,True,True,True
-rulforge.components.generic.losses.MAELoss,components/losses/regression/MAELoss,"(*, reduction='mean')",class,1,1,,,,False,False,True
-rulforge.components.generic.losses.MAELoss.forward,components/losses/regression/MAELoss,"(self, prediction, target)",callable,2,2,,,,True,True,True
-rulforge.components.generic.losses.SmoothL1Loss,components/losses/regression/SmoothL1Loss,"(beta=1.0, reduction='mean')",class,2,2,,,,False,False,True
-rulforge.components.generic.losses.SmoothL1Loss.forward,components/losses/regression/SmoothL1Loss,"(self, prediction, target)",callable,2,2,,,,True,True,True
-rulforge.components.generic.losses.SquaredErrorLoss,components/losses/regression/SquaredErrorLoss,"(*, reduction='mean', root=False, norm=False, sampled=False, epsilon=0.0)",class,5,5,,,,False,False,True
-rulforge.components.generic.losses.SquaredErrorLoss.forward,components/losses/regression/SquaredErrorLoss,"(self, prediction, target)",callable,2,2,,,,True,True,True
+rulforge.components.decoders.AttentionDecoder,components/decoders/attention/AttentionDecoder,"(latent_dim, seq_len, output_dim, num_layers_lstm=3, num_hidden_lstm=32, dropout=0.2)",class,6,6,,,,False,False,True
+rulforge.components.decoders.AttentionDecoder.forward,components/decoders/attention/AttentionDecoder,"(self, z)",callable,1,1,,,,True,True,True
+rulforge.components.decoders.MLPDecoder,components/decoders/dense/MLPDecoder,"(latent_dim, output_dim, hidden_dims=(20, 28), activation='relu', dropout=0.5, dropout_last=False, container_name=None)",class,7,7,,,,False,False,True
+rulforge.components.decoders.Seq2SeqDecoder,components/decoders/recurrent/Seq2SeqDecoder,"(input_size, num_layers, num_hidden, seq_len, attention_size, regressor=None)",class,6,6,,,,False,False,True
+rulforge.components.decoders.Seq2SeqDecoder.forward,components/decoders/recurrent/Seq2SeqDecoder,"(self, decoder_x, encoder_output, encoder_state)",callable,3,3,,,,True,True,True
+rulforge.components.decoders.TemporalConvDecoder,components/decoders/convolutional/Decoder,"(in_channels, base_filters, kernel_size, num_layers, latent_dim, seq_len, dropout)",class,7,7,,,,False,False,True
+rulforge.components.decoders.TemporalConvDecoder.forward,components/decoders/convolutional/Decoder,"(self, inputs)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.CompactTemporalEncoder,components/encoders/hybrid/CompactTemporalEncoder,"(input_shape, width=8, qubits=4, blocks=2, bottleneck='quantum', hidden=16, dropout=0.0, entangle=True, reupload=True)",class,9,9,,,,False,False,True
+rulforge.components.encoders.CompactTemporalEncoder.encode_features,components/encoders/hybrid/CompactTemporalEncoder,"(self, windows)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.CompactTemporalEncoder.forward,components/encoders/hybrid/CompactTemporalEncoder,"(self, windows)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.GRUEncoder,components/encoders/recurrent/GRUEncoder,"(input_dim, hidden_dim, num_layers=1, dropout=0.0, bidirectional=False, *, readout='state')",class,6,6,,,,False,False,True
+rulforge.components.encoders.GRUEncoder.encode_features,components/encoders/recurrent/GRUEncoder,"(self, input, hx=None)",callable,2,2,,,,True,True,True
+rulforge.components.encoders.GRUEncoder.forward,components/encoders/recurrent/GRUEncoder,"(self, input, hx=None)",callable,2,2,,,,True,True,True
+rulforge.components.encoders.GRUEncoder.terminal,components/encoders/recurrent/GRUEncoder,"(self, states)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.LSTMEncoder,components/encoders/recurrent/LSTMEncoder,"(input_dim, hidden_dim=32, num_layers=2, dropout=0.0, bidirectional=False, normalize=False, feature_extractor=None, readout='last', projection_dim=None)",class,9,9,,,,False,False,True
+rulforge.components.encoders.LSTMEncoder.encode_features,components/encoders/recurrent/LSTMEncoder,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.LSTMEncoder.encode_recurrent,components/encoders/recurrent/LSTMEncoder,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.LSTMEncoder.forward,components/encoders/recurrent/LSTMEncoder,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.LSTMEncoder.sequence,components/encoders/recurrent/LSTMEncoder,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.StackedLSTM,components/encoders/recurrent/StackedLSTM,"(input_dim, hidden_sizes=(32, 64), dropout=0.2, feature_extractor=None, normalize=True, dropout_last=False, *, readout='last')",class,7,7,,,,False,False,True
+rulforge.components.encoders.StackedLSTM.encode_features,components/encoders/recurrent/StackedLSTM,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.StackedLSTM.forward,components/encoders/recurrent/StackedLSTM,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.StackedLSTM.forward_prepared,components/encoders/recurrent/StackedLSTM,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.generic.encoders.recurrent.projected.recurrent_projection,components/encoders/recurrent/recurrent_projection,"(input_shape, recurrent_widths, dense_widths, dense_activation, recurrent_dropout=0.0, *, projection_shape=None, convolution_layers=0, convolution_width=None, kernel_size=None, pool_size=None, dropout=None)",callable,11,11,,,,True,True,True
+rulforge.components.encoders.GatedTransformerEncoder,components/encoders/attention_transformer/GatedTransformerEncoder,"(seq_size=50, in_chans=14, embed_dim=128, depth=2, num_heads=4, feature_extractor=None, head_hidden=50, head_output=10, dropout=0.1, max_positions=1024, gating_kernel=3)",class,11,11,,,,False,False,True
+rulforge.components.encoders.GatedTransformerEncoder.encode_features,components/encoders/attention_transformer/GatedTransformerEncoder,"(self, seq)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.GatedTransformerEncoder.forward,components/encoders/attention_transformer/GatedTransformerEncoder,"(self, seq)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.GatedTransformerEncoder.forward_encoder,components/encoders/attention_transformer/GatedTransformerEncoder,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.GatedTransformerEncoder.initialize_weights,components/encoders/attention_transformer/GatedTransformerEncoder,(self),callable,0,0,,,,False,True,True
+rulforge.components.encoders.PooledConv,components/encoders/convolutional/PooledConv,"(input_dim, embed_dim=128, kernel_size=10, feature_extractor=None)",class,4,4,,,,False,False,True
+rulforge.components.encoders.PooledConv.encode_features,components/encoders/convolutional/PooledConv,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.PooledConv.forward,components/encoders/convolutional/PooledConv,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.TemporalConvEncoder,components/encoders/convolutional/Encoder,"(in_channels, base_filters, kernel_size, num_layers, latent_dim, seq_len, dropout, norm_outputs)",class,8,8,,,,False,False,True
+rulforge.components.encoders.TemporalConvEncoder.encode_features,components/encoders/convolutional/Encoder,"(self, inputs)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.TemporalConvEncoder.forward,components/encoders/convolutional/Encoder,"(self, inputs)",callable,1,1,,,,True,True,True
+rulforge.components.generic.encoders.convolutional.inception_time.inception_module.inception_time,components/encoders/convolutional/inception_time,"(input_shape, nb_filters, use_residual, use_bottleneck, depth, kernel_size, bottleneck_size, inception_number)",callable,8,8,,,,True,True,True
+rulforge.components.generic.encoders.convolutional.multiview.multiview_cnn,components/encoders/convolutional/multiview_cnn,"(input_shape, view_kernels, projection=())",callable,3,3,,,,True,True,True
+rulforge.components.encoders.ProbabilisticLSTM,components/encoders/probabilistic/ProbabilisticLSTM,"(input_dim, seq_len, num_layers_1_lstm=3, num_hidden_1_lstm=32, num_hidden2_lstm=32, attention_size=4, dropout=0.2, precomputed_features=False, feature_extractor=None, attention=False, diffusion=False)",class,11,11,,,,False,False,True
+rulforge.components.encoders.ProbabilisticLSTM.encode_features,components/encoders/probabilistic/ProbabilisticLSTM,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.ProbabilisticLSTM.encode_prepared,components/encoders/probabilistic/ProbabilisticLSTM,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.ProbabilisticLSTM.format_input,components/encoders/probabilistic/ProbabilisticLSTM,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.encoders.ProbabilisticLSTM.forward,components/encoders/probabilistic/ProbabilisticLSTM,"(self, x, return_target=False)",callable,2,2,,,,True,True,True
+rulforge.components.inference.dropout_inference,components/inference/dropout_inference,(model),callable,1,1,,,,True,True,True
+rulforge.components.inference.gaussian_moments,components/inference/gaussian_moments,"(loc, scale, variance='population')",callable,3,3,,,,True,True,True
+rulforge.components.inference.prediction_interval,components/inference/prediction_interval,"(prediction, confidence)",callable,2,2,,,,True,True,True
+rulforge.components.layers.MultiHeadSelfAttention,components/layers/convolution_attention/MultiHeadSelfAttention,"(embed_dim: int, num_heads: int, dropout: float = 0.1)",class,3,3,,,,False,False,True
+rulforge.components.layers.MultiHeadSelfAttention.forward,components/layers/convolution_attention/MultiHeadSelfAttention,"(self, x: torch.Tensor, mask: torch.Tensor = None) -> torch.Tensor",callable,2,2,,,,True,True,True
+rulforge.components.layers.SameConv1d,components/layers/convolution_attention/SameConv1d,"(in_channels, out_channels, kernel_size, bias=True)",class,4,4,,,,False,False,True
+rulforge.components.layers.SameConv1d.forward,components/layers/convolution_attention/SameConv1d,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.layers.SameConv2d,components/layers/convolution_attention/SameConv2d,"(in_channels, out_channels, kernel_size)",class,3,3,,,,False,False,True
+rulforge.components.layers.SameConv2d.forward,components/layers/convolution_attention/SameConv2d,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.losses.BCEWithLogitsLoss,components/losses/reconstruction/BCEWithLogitsLoss,"(weight: torch.Tensor | None = None, size_average=None, reduce=None, reduction: str = 'mean', pos_weight: torch.Tensor | None = None) -> None",class,5,5,,,,False,False,True
+rulforge.components.losses.BCEWithLogitsLoss.forward,components/losses/reconstruction/BCEWithLogitsLoss,"(self, input: torch.Tensor, target: torch.Tensor) -> torch.Tensor",callable,2,2,,,,True,True,True
+rulforge.components.losses.CRPSLoss,components/losses/probabilistic/CRPSLoss,(),class,0,0,,,,False,False,True
+rulforge.components.losses.CRPSLoss.empirical_crps,components/losses/probabilistic/CRPSLoss,"(samples, target, fair=False, reduction='mean')",callable,4,4,,,,True,True,True
+rulforge.components.losses.CRPSLoss.gaussian_crps,components/losses/probabilistic/CRPSLoss,"(mean, std, target, reduction='mean', min_scale=0.0)",callable,5,5,,,,True,True,True
+rulforge.components.losses.CRPSLoss.gaussian_mixture,components/losses/probabilistic/CRPSLoss,"(target, loc, scale, absolute_moment, hypot)",callable,5,5,,,,True,True,True
+rulforge.components.losses.CRPSLoss.normal,components/losses/probabilistic/CRPSLoss,"(delta, std, cdf, exp, *, limit=None)",callable,5,5,,,,True,True,True
+rulforge.components.losses.CRPSLoss.normal_absolute,components/losses/probabilistic/CRPSLoss,"(delta, std, cdf, exp, *, limit=None)",callable,5,5,,,,True,True,True
+rulforge.components.losses.CRPSLoss.normal_absolute_terms,components/losses/probabilistic/CRPSLoss,"(z, cdf, exp)",callable,3,3,,,,True,True,True
+rulforge.components.losses.CRPSLoss.quantiles,components/losses/probabilistic/CRPSLoss,"(target, levels, values)",callable,3,3,,,,True,True,True
+rulforge.components.losses.NLLLoss,components/losses/probabilistic/NLLLoss,(),class,0,0,,,,False,False,True
+rulforge.components.losses.NLLLoss.gaussian_mixture,components/losses/probabilistic/NLLLoss,"(loc, scale, target, log, logsumexp)",callable,5,5,,,,True,True,True
+rulforge.components.losses.NLLLoss.gaussian_nll,components/losses/probabilistic/NLLLoss,"(mean, std, target, reduction='mean', min_scale=0.0, full=True)",callable,6,6,,,,True,True,True
+rulforge.components.losses.NLLLoss.normal_nll_elements,components/losses/probabilistic/NLLLoss,"(mean, std, target, log, *, full=True)",callable,5,5,,,,True,True,True
+rulforge.components.losses.NLLLoss.normal_variance_elements,components/losses/probabilistic/NLLLoss,"(mean, variance, target, log, *, full=True)",callable,5,5,,,,True,True,True
+rulforge.components.losses.GaussianKL,components/losses/regularization/GaussianKL,(),class,0,0,,,,False,False,True
+rulforge.components.losses.GaussianKL.gaussian_kl,components/losses/regularization/GaussianKL,"(mean, std, prior_mean, prior_std)",callable,4,4,,,,True,True,True
+rulforge.components.losses.GaussianKL.sampled_kl,components/losses/regularization/GaussianKL,"(samples, epsilon=1e-06)",callable,2,2,,,,True,True,True
+rulforge.components.losses.GaussianKL.standard_kl_logvar,components/losses/regularization/GaussianKL,"(mean, logvar, dim=1)",callable,3,3,,,,True,True,True
+rulforge.components.losses.GaussianKL.standard_kl_scale,components/losses/regularization/GaussianKL,"(mean, std)",callable,2,2,,,,True,True,True
+rulforge.components.losses.MAELoss,components/losses/regression/MAELoss,"(*, reduction='mean')",class,1,1,,,,False,False,True
+rulforge.components.losses.MAELoss.forward,components/losses/regression/MAELoss,"(self, prediction, target)",callable,2,2,,,,True,True,True
+rulforge.components.losses.SmoothL1Loss,components/losses/regression/SmoothL1Loss,"(beta=1.0, reduction='mean')",class,2,2,,,,False,False,True
+rulforge.components.losses.SmoothL1Loss.forward,components/losses/regression/SmoothL1Loss,"(self, prediction, target)",callable,2,2,,,,True,True,True
+rulforge.components.losses.SquaredErrorLoss,components/losses/regression/SquaredErrorLoss,"(*, reduction='mean', root=False, norm=False, sampled=False, epsilon=0.0)",class,5,5,,,,False,False,True
+rulforge.components.losses.SquaredErrorLoss.forward,components/losses/regression/SquaredErrorLoss,"(self, prediction, target)",callable,2,2,,,,True,True,True
+rulforge.components.projectors.DenseProjection,components/projectors/projection/DenseProjection,"(input_dim, output_dim, hidden_dims=(), activation='relu', dropout=None, *, bias=True, glorot_init=False, inplace=False, output_activation=None, output_dropout=None, normalization=None)",class,11,11,,,,False,False,True
+rulforge.components.projectors.Flatten,components/projectors/projection/Flatten,(output_size=None),class,1,1,,,,False,False,True
+rulforge.components.projectors.Flatten.forward,components/projectors/projection/Flatten,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.projectors.GaussianProjection,components/projectors/projection/GaussianProjection,"(input_dim, output_dim, parameter='logvar', *, input_kind='vector', bias=True, min_sigma=0.0001, spectral=False, glorot_init=False)",class,8,8,,,,False,False,True
+rulforge.components.projectors.GaussianProjection.forward,components/projectors/projection/GaussianProjection,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.projectors.LatentProjection,components/projectors/projection/LatentProjection,"(latent_dim=32, koopman_dim=32)",class,2,2,,,,False,False,True
+rulforge.components.projectors.LatentProjection.forward,components/projectors/projection/LatentProjection,"(self, y)",callable,1,1,,,,True,True,True
+rulforge.components.projectors.Linear,components/projectors/projection/Linear,"(in_features: int, out_features: int, bias: bool = True, device=None, dtype=None) -> None",class,5,5,,,,False,False,True
+rulforge.components.projectors.Linear.extra_repr,components/projectors/projection/Linear,(self) -> str,callable,0,0,,,,True,True,True
+rulforge.components.projectors.Linear.forward,components/projectors/projection/Linear,"(self, input: torch.Tensor) -> torch.Tensor",callable,1,1,,,,True,True,True
+rulforge.components.projectors.Linear.reset_parameters,components/projectors/projection/Linear,(self) -> None,callable,0,0,,,,False,True,True
+rulforge.components.projectors.ProjectionHead,components/projectors/projection/ProjectionHead,"(input_dim: int, proj_dim: int = 32, hidden_dim: int = None)",class,3,3,,,,False,False,True
+rulforge.components.projectors.ProjectionHead.forward,components/projectors/projection/ProjectionHead,"(self, x: torch.Tensor) -> torch.Tensor",callable,1,1,,,,True,True,True
+rulforge.components.projectors.SequenceProjection,components/projectors/projection/SequenceProjection,"(input_size, hidden_size, dropout=None)",class,3,3,,,,False,False,True
+rulforge.components.projectors.SequenceProjection.forward,components/projectors/projection/SequenceProjection,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.projectors.Identity,components/projectors/selection/Identity,(),class,0,0,,,,False,False,True
+rulforge.components.projectors.Identity.forward,components/projectors/selection/Identity,"(self, input)",callable,1,1,,,,True,True,True
+rulforge.components.projectors.LastState,components/projectors/selection/LastState,(bidirectional=False),class,1,1,,,,False,False,True
+rulforge.components.projectors.LastState.forward,components/projectors/selection/LastState,"(self, encoded)",callable,1,1,,,,True,True,True
+rulforge.components.projectors.LastState.select,components/projectors/selection/LastState,"(hidden, bidirectional)",callable,2,2,,,,True,True,True
+rulforge.components.projectors.LastStep,components/projectors/selection/LastStep,"(*args: Any, **kwargs: Any) -> None",class,0,0,,,,False,False,True
+rulforge.components.projectors.LastStep.forward,components/projectors/selection/LastStep,"(self, encoded)",callable,1,1,,,,True,True,True
+rulforge.components.projectors.SelfAttentionPooling,components/projectors/attention/SelfAttentionPooling,"(input_size, attention_size, return_weights=True)",class,3,3,,,,False,False,True
+rulforge.components.projectors.SelfAttentionPooling.forward,components/projectors/attention/SelfAttentionPooling,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.projectors.TemporalAverage,components/projectors/pooling/TemporalAverage,"(time_dim=-1, bins=None)",class,2,2,,,,False,False,True
+rulforge.components.projectors.TemporalAverage.forward,components/projectors/pooling/TemporalAverage,"(self, encoded)",callable,1,1,,,,True,True,True
+rulforge.components.regressors.AffineMomentHead,components/regressors/probabilistic/AffineMomentHead,"(input_dim, hidden_dims=(32, 16), out_dim=1)",class,3,3,,,,False,False,True
+rulforge.components.regressors.AffineMomentHead.distribution_parameters,components/regressors/probabilistic/AffineMomentHead,"(self, mu, std)",callable,2,2,,,,True,True,True
+rulforge.components.regressors.AffineMomentHead.forward,components/regressors/probabilistic/AffineMomentHead,"(self, z)",callable,1,1,,,,True,True,True
+rulforge.components.regressors.GaussianNet,components/regressors/probabilistic/GaussianNet,"(input_dim, output_dim, hidden_dim=128)",class,3,3,,,,False,False,True
+rulforge.components.regressors.GaussianNet.forward,components/regressors/probabilistic/GaussianNet,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.regressors.GRUReadout,components/regressors/deterministic/GRUReadout,"(input_dim, hidden_dim=50)",class,2,2,,,,False,False,True
+rulforge.components.regressors.GRUReadout.forward,components/regressors/deterministic/GRUReadout,"(self, sequence)",callable,1,1,,,,True,True,True
+rulforge.components.regressors.GRUReadout.with_representation,components/regressors/deterministic/GRUReadout,"(self, sequence)",callable,1,1,,,,True,True,True
+rulforge.components.regressors.MLPHead,components/regressors/deterministic/MLPHead,"(input_dim, hidden_dims=(), activation='relu', dropout=None, out_dim=1, squeeze=False, glorot_init=False, *, named=False, inplace=False, names=None, dropout_last=True, after_dropout=None, input_dropout=None, input_batch_norm=False, output_activation=None, container_name=None)",class,16,16,,,,False,False,True
+rulforge.components.regressors.RULRegressor,components/regressors/deterministic/RULRegressor,"(latent_dim=7, dropout=0.5, hidden_dim=32, dense_dim=8)",class,4,4,,,,False,False,True
+rulforge.components.regressors.RULRegressor.forward,components/regressors/deterministic/RULRegressor,"(self, z)",callable,1,1,,,,True,True,True
+rulforge.components.regressors.SigmoidColumnHead,components/regressors/deterministic/SigmoidColumnHead,(input_dim),class,1,1,,,,False,False,True
+rulforge.components.regressors.SigmoidColumnHead.forward,components/regressors/deterministic/SigmoidColumnHead,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.components.generic.regressors.deterministic.linear.linear,components/regressors/deterministic/linear,"(input_dim, activation=None, glorot_init=False)",callable,3,3,,,,True,True,True
 rulforge.components.training.RollingValidationStop,components/training/RollingValidationStop,(window),class,1,1,,,,False,False,True
+rulforge.components.training.RollingValidationStop.__call__,components/training/RollingValidationStop,"(self, score)",callable,1,1,,,,True,True,True
 rulforge.components.training.Standard,components/training/Standard,"(factory, scheduler=None, clip=None, skip_singletons=False, clip_kind='norm')",class,5,5,,,,False,False,True
 rulforge.components.training.Standard.accept_batch,components/training/Standard,"(self, batch)",callable,1,1,,,,True,True,True
 rulforge.components.training.Standard.configure,components/training/Standard,"(self, parameters)",callable,1,1,,,,True,True,True
 rulforge.components.training.Standard.update,components/training/Standard,"(self, optimizer, objective, parameters)",callable,3,3,,,,True,True,True
-rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder,components/encoders/attention_transformer/GatedTransformerEncoder,"(seq_size=50, in_chans=14, embed_dim=128, depth=2, num_heads=4, feature_extractor=None, head_hidden=50, head_output=10, dropout=0.1, max_positions=1024, gating_kernel=3)",class,11,11,,,,False,False,True
-rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.encode_features,components/encoders/attention_transformer/GatedTransformerEncoder,"(self, seq)",callable,1,1,,,,True,True,True
-rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward,components/encoders/attention_transformer/GatedTransformerEncoder,"(self, seq)",callable,1,1,,,,True,True,True
-rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.forward_encoder,components/encoders/attention_transformer/GatedTransformerEncoder,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.initialize_weights,components/encoders/attention_transformer/GatedTransformerEncoder,(self),callable,0,0,,,,False,True,True
-rulforge.components.generic.decoders.recurrent.seq2seq.Seq2SeqDecoder,components/decoders/recurrent/Seq2SeqDecoder,"(input_size, num_layers, num_hidden, seq_len, attention_size, regressor=None)",class,6,6,,,,False,False,True
-rulforge.components.generic.decoders.recurrent.seq2seq.Seq2SeqDecoder.forward,components/decoders/recurrent/Seq2SeqDecoder,"(self, decoder_x, encoder_output, encoder_state)",callable,3,3,,,,True,True,True
-torch.nn.BCEWithLogitsLoss,components/losses/reconstruction/BCEWithLogitsLoss,"(weight: torch.Tensor | None = None, size_average=None, reduce=None, reduction: str = 'mean', pos_weight: torch.Tensor | None = None) -> None",class,5,5,,,,False,False,True
-torch.nn.BCEWithLogitsLoss.forward,components/losses/reconstruction/BCEWithLogitsLoss,"(self, input: torch.Tensor, target: torch.Tensor) -> torch.Tensor",callable,2,2,,,,True,True,True
-rulforge.components.generic.losses.gaussian.GaussianKL,components/losses/regularization/GaussianKL,(),class,0,0,,,,False,False,True
-rulforge.components.generic.losses.gaussian.GaussianKL.gaussian_kl,components/losses/regularization/GaussianKL,"(mean, std, prior_mean, prior_std)",callable,4,4,,,,True,True,True
-rulforge.components.generic.losses.gaussian.GaussianKL.sampled_kl,components/losses/regularization/GaussianKL,"(samples, epsilon=1e-06)",callable,2,2,,,,True,True,True
-rulforge.components.generic.losses.gaussian.GaussianKL.standard_kl_logvar,components/losses/regularization/GaussianKL,"(mean, logvar, dim=1)",callable,3,3,,,,True,True,True
-rulforge.components.generic.losses.gaussian.GaussianKL.standard_kl_scale,components/losses/regularization/GaussianKL,"(mean, std)",callable,2,2,,,,True,True,True
-rulforge.components.generic.layers.multi_head_attention.MultiHeadSelfAttention,components/layers/convolution_attention/MultiHeadSelfAttention,"(embed_dim: int, num_heads: int, dropout: float = 0.1)",class,3,3,,,,False,False,True
-rulforge.components.generic.layers.multi_head_attention.MultiHeadSelfAttention.forward,components/layers/convolution_attention/MultiHeadSelfAttention,"(self, x: torch.Tensor, mask: torch.Tensor = None) -> torch.Tensor",callable,2,2,,,,True,True,True
-rulforge.components.generic.layers.same_conv_1d.SameConv1d,components/layers/convolution_attention/SameConv1d,"(in_channels, out_channels, kernel_size, bias=True)",class,4,4,,,,False,False,True
-rulforge.components.generic.layers.same_conv_1d.SameConv1d.forward,components/layers/convolution_attention/SameConv1d,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.generic.layers.same_conv_2d.SameConv2d,components/layers/convolution_attention/SameConv2d,"(in_channels, out_channels, kernel_size)",class,3,3,,,,False,False,True
-rulforge.components.generic.layers.same_conv_2d.SameConv2d.forward,components/layers/convolution_attention/SameConv2d,"(self, x)",callable,1,1,,,,True,True,True
-rulforge.components.generic.inference.mc_dropout.dropout_inference,components/inference/dropout_inference,(model),callable,1,1,,,,True,True,True
-rulforge.components.generic.inference.distributions.gaussian_moments,components/inference/gaussian_moments,"(loc, scale, variance='population')",callable,3,3,,,,True,True,True
-rulforge.components.generic.inference.distributions.prediction_interval,components/inference/prediction_interval,"(prediction, confidence)",callable,2,2,,,,True,True,True
 rulforge.Evaluator,getting-started/api,(),class,0,0,,,,False,False,True
-rulforge.Evaluator.available_metrics,getting-started/api,(),callable,0,0,,,,True,True,True
 rulforge.Evaluator.evaluate,getting-started/api,"(self, y_true, y_pred=None, distribution=None, representations=None, trajectory_ids=None, timestamps=None, dataset=None, metrics=None, output_path=None, evaluation_parameters=None, model_name=None, partition=None, random_seed=None, config=None, censored=None, auxiliary=None, uncertainty=None, predictive_samples=None, evaluation_times=None)",callable,19,19,,,,True,True,True
+rulforge.Evaluator.available_metrics,getting-started/api,(),callable,0,0,,,,True,True,True
 rulforge.available_losses,getting-started/api,(),callable,0,0,,,,True,True,True
 rulforge.available_methods,getting-started/api,(),callable,0,0,,,,True,True,True
 rulforge.available_metrics,getting-started/api,(),callable,0,0,,,,True,True,True
@@ -519,11 +536,19 @@ rulforge.component_catalog,getting-started/api,(category=None),callable,1,1,,,,T
 rulforge.evaluate_predictions,models/index,"(y_true, y_pred=None, *, metrics=None, output_path=None, **inputs)",callable,5,5,,,,True,True,True
 rulforge.method_catalog,getting-started/api,(name=None),callable,1,1,,,,True,True,True
 rulforge.reconstruction_architectures,getting-started/api,(),callable,0,0,,,,True,True,True
-rulforge.losses.available_losses,getting-started/api,(),callable,0,0,,,,True,True,True
 rulforge.losses.build_loss,getting-started/api,"(name, **hyperparameters)",callable,2,2,,,,True,True,True
 rulforge.data.FeatureExtractor,models/index,"(features=None, patch_size=None, sampling_rate=None, band=None, ema_alpha=None, stft_frame=None, spectral_interval=None, spectral_band_width=None)",class,8,8,,,,False,False,True
+rulforge.data.FeatureExtractor.forward,models/index,"(self, x)",callable,1,1,,,,True,True,True
+rulforge.data.FeatureExtractor.hilbert_envelope,models/index,"(signal, spectrum=None)",callable,2,2,,,,True,True,True
+rulforge.data.FeatureExtractor.output_channels,models/index,"(self, raw_channels)",callable,1,1,,,,True,True,True
+rulforge.data.FeatureExtractor.output_length,models/index,"(self, raw_length)",callable,1,1,,,,True,True,True
 rulforge.data.FeatureExtractor.output_shape,models/index,"(self, raw_length, raw_channels)",callable,2,2,,,,True,True,True
+rulforge.data.FeatureExtractor.patch_end_values,models/index,"(self, values)",callable,1,1,,,,True,True,True
+rulforge.data.FeatureExtractor.patch_padding_mask,models/index,"(self, mask)",callable,1,1,,,,True,True,True
 rulforge.data.SensorPartitions,models/index,"(train: tuple, validation: tuple, test: tuple, dataset: Optional[str] = None, validation_labels_known: bool = False, validation_metadata: Optional[rulforge.data.trajectory_metadata.TrajectoryMetadata] = None, test_metadata: Optional[rulforge.data.trajectory_metadata.TrajectoryMetadata] = None, pretraining: Optional[Sequence] = None, training_censored: Optional[Sequence] = None, shared_validation_runs: Optional[bool] = None) -> None",class,10,10,,,,False,False,True
+rulforge.data.SensorPartitions.complete_trajectories,models/index,"(features, labels)",callable,2,2,,,,True,True,True
+rulforge.data.SensorPartitions.evaluation_metadata,models/index,"(self, observed, validation=False)",callable,2,2,,,,True,True,True
+rulforge.data.SensorPartitions.training_label_scale,models/index,(labels),callable,1,1,,,,True,True,True
 rulforge.data.SurvivalTarget,models/survival/index,"(asset_id: object, landmark: numpy.ndarray, duration: numpy.ndarray, event: int) -> None",class,4,4,,,,False,False,True
 rulforge.data.SurvivalTarget.fixed_landmark,models/survival/index,(split),callable,1,1,,,,True,True,True
 rulforge.data.SurvivalTarget.from_endpoint,models/survival/index,"(asset_id, landmark, endpoint, event)",callable,4,4,,,,True,True,True

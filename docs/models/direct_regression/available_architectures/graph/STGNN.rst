@@ -5,11 +5,30 @@
 STGNN
 =====
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import STGNN``
+Public import. ``from rulforge.components.networks import STGNN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/stgnn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/STGNN.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ Set the neighbor count to fit the sensor graph. The default uses 10 neighbors be
 Configuration
 -------------
 
-Select with ``DirectRegression(model='stgnn')``.
+Select with ``DirectRegression(architecture='stgnn')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.STGNN
-   :members: predict_with_representation, compute_adjacency_matrix
+.. autoclass:: rulforge.components.networks.STGNN
+   :members: predict_with_representation, compute_adjacency_matrix, forward

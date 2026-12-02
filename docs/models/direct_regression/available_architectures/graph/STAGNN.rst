@@ -5,11 +5,30 @@
 STAGNN
 ======
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import STAGNN``
+Public import. ``from rulforge.components.networks import STAGNN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/stagnn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/STAGNN.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ The temporal and sensor dimensions must agree with the fixed graph input shape.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='stagnn')``.
+Select with ``DirectRegression(architecture='stagnn')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.STAGNN
-   :members: create_adjacency_matrix, predict_with_representation
+.. autoclass:: rulforge.components.networks.STAGNN
+   :members: create_adjacency_matrix, predict_with_representation, forward

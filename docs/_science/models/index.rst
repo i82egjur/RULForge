@@ -76,6 +76,7 @@ Data contracts
 --------------
 
 .. autoclass:: rulforge.data.SensorPartitions
+   :members: complete_trajectories, evaluation_metadata, training_label_scale
 
 .. autoclass:: rulforge.data.FeatureExtractor
-   :members: output_shape
+   :members: forward, hilbert_envelope, output_channels, output_length, output_shape, patch_end_values, patch_padding_mask

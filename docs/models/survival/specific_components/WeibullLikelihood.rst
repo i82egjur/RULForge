@@ -5,7 +5,7 @@
 WeibullLikelihood
 =================
 
-Public import. ``from rulforge.components.survival.losses import WeibullLikelihood``
+Public import. ``from rulforge.components.losses import WeibullLikelihood``
 
 :download:`Implementation source </../rulforge/components/survival/losses/weibull.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** survival likelihood or residual-life distribution.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`.
+:doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.survival.losses.WeibullLikelihood
+.. autoclass:: rulforge.components.losses.WeibullLikelihood
    :members: weibull_parameters, weibull_nll

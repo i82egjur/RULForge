@@ -49,7 +49,19 @@ class _WindowEncoder(BaseEncoder):
         return encode(self._format(x))
 
     def forward(self, x):
-        """Validate window geometry and return the configured feature vector."""
+        """Validate window geometry and return the configured feature vector.
+
+        Parameters
+        ----------
+        x : torch.Tensor
+            Floating sensor windows of shape (batch, time, channels). The last
+            two dimensions must match the configured input_shape.
+
+        Returns
+        -------
+        torch.Tensor
+            Embedding of shape (batch, output_size), one vector per window.
+        """
         return self.layers(self._format(x))
 
     @staticmethod

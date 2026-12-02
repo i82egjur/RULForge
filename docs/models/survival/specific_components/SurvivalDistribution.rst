@@ -5,7 +5,7 @@
 SurvivalDistribution
 ====================
 
-Public import. ``from rulforge.components.survival.distributions.residual import SurvivalDistribution``
+Public import. ``from rulforge.components.distributions import SurvivalDistribution``
 
 :download:`Implementation source </../rulforge/components/survival/distributions/residual.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Residual-life probabilities and point summaries.
+
 **Required capabilities** survival likelihood or residual-life distribution.
+
+Used by
+-------
+
+:doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.survival.distributions.residual.SurvivalDistribution
+.. autoclass:: rulforge.components.distributions.SurvivalDistribution
    :members: tail_mass, risk_score, survival, cdf, event_mass, density, cumulative_hazard, hazard, quantiles, median, interval, mean, restricted_mean, point, negative_log_likelihood, crps

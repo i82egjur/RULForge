@@ -5,7 +5,7 @@
 prediction_interval
 ===================
 
-Public import. ``from rulforge.components.generic.inference.distributions import prediction_interval``
+Public import. ``from rulforge.components.inference import prediction_interval``
 
 :download:`Implementation source </../rulforge/components/generic/inference/distributions.py>`
 
@@ -16,9 +16,21 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Lower and upper predictive bounds.
+
 **Required capabilities** Gaussian or empirical predictive distributions.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autofunction:: rulforge.components.generic.inference.distributions.prediction_interval
+.. autofunction:: rulforge.components.inference.prediction_interval

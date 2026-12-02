@@ -5,11 +5,30 @@
 RGCNU
 =====
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import RGCNU``
+Public import. ``from rulforge.components.networks import RGCNU``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/rgcnu.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/RGCNU.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ The estimator fits and returns point predictions. The network has an internal di
 Configuration
 -------------
 
-Select with ``DirectRegression(model='rgcnu')``.
+Select with ``DirectRegression(architecture='rgcnu')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.RGCNU
+.. autoclass:: rulforge.components.networks.RGCNU
    :members: forward, predict_with_representation

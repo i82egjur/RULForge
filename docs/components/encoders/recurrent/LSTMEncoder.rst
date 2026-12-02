@@ -5,7 +5,7 @@
 LSTMEncoder
 ===========
 
-Public import. ``from rulforge.components import LSTMEncoder``
+Public import. ``from rulforge.components.encoders import LSTMEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/recurrent/lstm.py>`
 
@@ -15,6 +15,10 @@ Component contract
 ------------------
 
 **Reuse scope** global.
+
+**Output contract** lstm_state, vector.
+
+**Required capabilities** ordered time-major sensor windows and a compatible readout.
 
 .. list-table::
    :header-rows: 1
@@ -40,15 +44,15 @@ Component contract
      - ``vector``
      - (B, output_size)
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`.
+:doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
 
-Compatible consumers
---------------------
+Verified compatible consumers
+-----------------------------
 
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`.
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
 
 Configuration
 -------------
@@ -58,5 +62,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.LSTMEncoder
+.. autoclass:: rulforge.components.encoders.LSTMEncoder
    :members: encode_recurrent, encode_features, sequence, forward

@@ -11,12 +11,15 @@ Latent Dynamics
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`ConditionedOperator </models/representation_learning/metric_learning/KIDM/ConditionedOperator>`
      - Map degradation controls to parameters for a Koopman operator.
+     - Time-dependent observable transition matrix
      - subfamily
    * - :doc:`KoopmanOperator </models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator>`
      - Evolve an observable using a learned linear operator.
+     - Propagated latent observables
      - subfamily
 
 Moment Transformations
@@ -27,9 +30,11 @@ Moment Transformations
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`GaussianRegressionHead </models/representation_learning/metric_learning/specific_components/GaussianRegressionHead>`
      - Map latent location and diffusion to Gaussian RUL moments.
+     - Time-conditioned displacement moments
      - method
 
 .. toctree::

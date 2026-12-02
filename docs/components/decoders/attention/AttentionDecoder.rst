@@ -5,7 +5,7 @@
 AttentionDecoder
 ================
 
-Public import. ``from rulforge.components import AttentionDecoder``
+Public import. ``from rulforge.components.decoders import AttentionDecoder``
 
 :download:`Implementation source </../rulforge/components/generic/decoders/recurrent/attention.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Sensor sequence (B, seq_len, output_dim).
+
 **Required capabilities** recurrent sequence and state.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`.
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.AttentionDecoder
+.. autoclass:: rulforge.components.decoders.AttentionDecoder
    :members: forward

@@ -5,11 +5,30 @@
 ASTGCNN
 =======
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import ASTGCNN``
+Public import. ``from rulforge.components.networks import ASTGCNN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/astgcnn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/ASTGCNN.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ The temporal and flattened graph widths must match the effective window geometry
 Configuration
 -------------
 
-Select with ``DirectRegression(model='astgcnn')``.
+Select with ``DirectRegression(architecture='astgcnn')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.ASTGCNN
+.. autoclass:: rulforge.components.networks.ASTGCNN
    :members: forward, predict_with_representation, encode_features

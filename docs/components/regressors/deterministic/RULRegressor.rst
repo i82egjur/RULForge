@@ -5,7 +5,7 @@
 RULRegressor
 ============
 
-Public import. ``from rulforge.components.generic.regressors.deterministic.lstm import RULRegressor``
+Public import. ``from rulforge.components.regressors import RULRegressor``
 
 :download:`Implementation source </../rulforge/components/generic/regressors/deterministic/lstm.py>`
 
@@ -16,7 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** (B, 1).
+
 **Required capabilities** recurrent sequence and state.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -26,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.regressors.deterministic.lstm.RULRegressor
+.. autoclass:: rulforge.components.regressors.RULRegressor
    :members: forward

@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.regressors.deterministic.lstm import RULRegressor
+   from rulforge.components.regressors import RULRegressor
 
    component = RULRegressor(latent_dim=4).eval()
    with torch.no_grad():

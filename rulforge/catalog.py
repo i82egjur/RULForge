@@ -113,7 +113,7 @@ def complete_architectures():
             preset=preset, name=network.__name__,
             family=family,
             implementation=network.__module__ + "." + network.__name__,
-            constructor="DirectRegression(model={!r})".format(identifier),
+            constructor="DirectRegression(architecture={!r})".format(identifier),
             documentation="models/direct_regression/available_architectures/{}/{}".format(
                 family, network.__name__),
         )
@@ -158,8 +158,8 @@ def method_catalog(name=None):
     from .methods._catalog import method_taxonomy
     from .methods.direct_regression.deterministic.direct_regression import _ARCHITECTURES, _ARCHITECTURE_IDS
 
-    slots = {"model", "architecture", "backbone", "encoder", "projector", "regressor", "decoder",
-             "autoencoder", "head", "teacher_encoder", "teacher_projector", "teacher_regressor",
+    slots = {"architecture", "encoder", "projector", "regressor", "decoder",
+             "head", "teacher_encoder", "teacher_projector", "teacher_regressor",
              "observable_projector", "fine_tuning", "optimization", "member_factory", "reconstruction_loss", "regression_loss"}
     if name is not None and name not in methods.__all__:
         raise ValueError("Unknown method {!r}. See available_methods().".format(name))
@@ -185,7 +185,7 @@ def method_catalog(name=None):
             for preset, network in sorted(_ARCHITECTURES.items()):
                 identifier = _ARCHITECTURE_IDS[preset]
                 configurations[identifier] = _configuration(
-                    preset, "DirectRegression(model={!r})".format(identifier), network)
+                    preset, "DirectRegression(architecture={!r})".format(identifier), network)
         elif public_name == "AE":
             configurations["default"] = _configuration(
                 "modular", constructor, None, overrides={"training": {"protocol": "window_reconstruction"}})
@@ -196,7 +196,7 @@ def method_catalog(name=None):
             configurations[key] = _configuration(cls._preset, constructor, cls._network)
             if public_name == "FlipoutRegression":
                 configurations["recurrent"] = _configuration(
-                    "bayesian_lstm", 'FlipoutRegression(backbone="lstm")', BayesianRUL)
+                    "bayesian_lstm", 'FlipoutRegression(encoder="lstm")', BayesianRUL)
         entries[public_name] = dict(
             name=public_name, implementation=cls.__module__ + "." + cls.__name__,
             constructor=public_name + str(parameters),

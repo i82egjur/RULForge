@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Encoder
      - :doc:`stacked_lstm </components/encoders/recurrent/StackedLSTM>`
@@ -103,6 +103,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - point RUL
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+Pass ``architecture=`` with registered identifier.
+
+Customization arguments include ``encoder``, ``projector``, ``decoder``, ``regressor``, ``reconstruction_loss``, ``regression_loss``, ``fine_tuning``.
 
 **Training objective** Window reconstruction and downstream point regression.
 

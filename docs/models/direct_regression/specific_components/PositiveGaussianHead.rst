@@ -5,7 +5,7 @@
 PositiveGaussianHead
 ====================
 
-Public import. ``from rulforge.components import PositiveGaussianHead``
+Public import. ``from rulforge.components.regressors import PositiveGaussianHead``
 
 :download:`Implementation source </../rulforge/components/direct_regression/positive_gaussian.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Two (B, 1) tensors.
+
 **Required capabilities** conditional Gaussian prediction.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`.
+:doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.PositiveGaussianHead
+.. autoclass:: rulforge.components.regressors.PositiveGaussianHead
    :members: forward

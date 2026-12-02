@@ -26,7 +26,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.losses.nll import NLLLoss
+   from rulforge.components.losses import NLLLoss
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])

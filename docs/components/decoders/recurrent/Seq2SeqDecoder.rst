@@ -5,7 +5,7 @@
 Seq2SeqDecoder
 ==============
 
-Public import. ``from rulforge.components.generic.decoders.recurrent.seq2seq import Seq2SeqDecoder``
+Public import. ``from rulforge.components.decoders import Seq2SeqDecoder``
 
 :download:`Implementation source </../rulforge/components/generic/decoders/recurrent/seq2seq.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Point RUL (B, 1) and temporal attention weights (B, T).
+
 **Required capabilities** recurrent sequence and state.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.decoders.recurrent.seq2seq.Seq2SeqDecoder
+.. autoclass:: rulforge.components.decoders.Seq2SeqDecoder
    :members: forward

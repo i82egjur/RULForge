@@ -11,7 +11,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components import TemporalConvEncoder
+   from rulforge.components.encoders import TemporalConvEncoder
 
    windows = torch.randn(3, 8, 4)
    encoder = TemporalConvEncoder(

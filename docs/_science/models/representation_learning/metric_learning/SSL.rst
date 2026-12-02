@@ -57,7 +57,7 @@ Example B. Replace one component
 .. code-block:: python
 
    from rulforge.methods import SSL
-   from rulforge.components.generic.regressors.deterministic.mlp.mlp import MLPHead
+   from rulforge.components.regressors import MLPHead
 
    model = SSL(regressor=MLPHead(64, (12,), squeeze=True))
 
@@ -66,8 +66,8 @@ Example C. Customize the architecture
 
 .. code-block:: python
 
-   from rulforge.components.generic.encoders.recurrent import LSTMEncoder
-   from rulforge.components.generic.regressors.deterministic.mlp.mlp import MLPHead
+   from rulforge.components.encoders import LSTMEncoder
+   from rulforge.components.regressors import MLPHead
    from rulforge.methods import SSL
 
    model = SSL(

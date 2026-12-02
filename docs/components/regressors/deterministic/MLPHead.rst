@@ -5,7 +5,7 @@
 MLPHead
 =======
 
-Public import. ``from rulforge.components import MLPHead``
+Public import. ``from rulforge.components.regressors import MLPHead``
 
 :download:`Implementation source </../rulforge/components/generic/regressors/deterministic/mlp/mlp.py>`
 
@@ -16,15 +16,19 @@ Component contract
 
 **Reuse scope** global.
 
-Configured methods
-------------------
+**Output contract** (B, 1), (B,).
 
-:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`RVE </models/direct_regression/probabilistic/RVE>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`, :doc:`Siamese </models/representation_learning/metric_learning/Siamese>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`USL </models/representation_learning/metric_learning/USL>`.
+**Required capabilities** representation width matching the configured dense input.
 
-Compatible consumers
---------------------
+Used by
+-------
 
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`AE </models/representation_learning/reconstruction/AE>`.
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`RVE </models/direct_regression/probabilistic/RVE>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`, :doc:`Siamese </models/representation_learning/metric_learning/Siamese>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`USL </models/representation_learning/metric_learning/USL>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Configuration
 -------------
@@ -34,4 +38,4 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.MLPHead
+.. autoclass:: rulforge.components.regressors.MLPHead

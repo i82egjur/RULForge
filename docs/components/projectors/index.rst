@@ -11,9 +11,11 @@ Attention
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`SelfAttentionPooling </components/projectors/attention/SelfAttentionPooling>`
      - Pool time steps with learned additive attention.
+     - Representation produced by the configured transformation
      - subfamily
 
 Composition
@@ -24,10 +26,12 @@ Composition
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
      - Apply ordered modules to one representation at a time.
-     - subfamily
+     - Representation produced by the configured transformation
+     - global
 
 Distribution Parameters
 -----------------------
@@ -37,9 +41,11 @@ Distribution Parameters
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`GaussianProjection </components/projectors/projection/GaussianProjection>`
      - Map final-axis features to diagonal Gaussian or diffusion parameters.
+     - Representation produced by the configured transformation
      - subfamily
 
 Pooling
@@ -50,9 +56,11 @@ Pooling
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`TemporalAverage </components/projectors/pooling/TemporalAverage>`
      - Average time over a channel-first map or batch-first sequence.
+     - Representation produced by the configured transformation
      - subfamily
 
 Projection
@@ -63,24 +71,31 @@ Projection
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`DenseProjection </components/projectors/projection/DenseProjection>`
      - Apply an affine map or MLP on the final axis of vectors or sequences.
-     - subfamily
+     - Representation produced by the configured transformation
+     - global
    * - :doc:`Flatten </components/projectors/projection/Flatten>`
      - Flatten all nonbatch axes into one feature vector.
+     - Representation produced by the configured transformation
      - global
    * - :doc:`LatentProjection </components/projectors/projection/LatentProjection>`
      - Project latent states into observable Koopman coordinates.
+     - Representation produced by the configured transformation
      - subfamily
    * - :doc:`Linear </components/projectors/projection/Linear>`
      - Apply an affine transformation to the last input axis.
-     - subfamily
+     - Affine output tensor with unchanged leading axes
+     - global
    * - :doc:`ProjectionHead </components/projectors/projection/ProjectionHead>`
      - Two-layer projection into the space used by a contrastive objective.
+     - Representation produced by the configured transformation
      - subfamily
    * - :doc:`SequenceProjection </components/projectors/projection/SequenceProjection>`
      - Project a flat vector to a fixed time-by-channel sequence.
+     - Representation produced by the configured transformation
      - subfamily
 
 Selection
@@ -91,15 +106,19 @@ Selection
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`Identity </components/projectors/selection/Identity>`
      - Pass a representation through unchanged, including structured values.
-     - subfamily
+     - Representation produced by the configured transformation
+     - global
    * - :doc:`LastState </components/projectors/selection/LastState>`
      - Select the last recurrent layer's terminal state.
+     - Representation produced by the configured transformation
      - subfamily
    * - :doc:`LastStep </components/projectors/selection/LastStep>`
      - Select time index -1 from a batch-first sequence, including padding.
+     - Representation produced by the configured transformation
      - subfamily
 
 .. include:: /_science/components/projectors/index.rst

@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.encoders.attention.transformer.gated import GatedTransformerEncoder
+   from rulforge.components.encoders import GatedTransformerEncoder
 
    windows = torch.randn(3, 8, 4)
    encoder = GatedTransformerEncoder(

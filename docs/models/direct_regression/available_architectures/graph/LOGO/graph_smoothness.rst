@@ -5,7 +5,7 @@
 graph_smoothness
 ================
 
-Public import. ``from rulforge.components.direct_regression.losses.graph import graph_smoothness``
+Public import. ``from rulforge.components.losses import graph_smoothness``
 
 :download:`Implementation source </../rulforge/components/direct_regression/losses/graph.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** graph construction and objective pairing.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.direct_regression.losses.graph.graph_smoothness
+.. autofunction:: rulforge.components.losses.graph_smoothness

@@ -5,7 +5,7 @@
 DeepEnsemble
 ============
 
-Public import. ``from rulforge.components.direct_regression.ensemble.ensemble import DeepEnsemble``
+Public import. ``from rulforge.components.inference import DeepEnsemble``
 
 :download:`Implementation source </../rulforge/components/direct_regression/ensemble/ensemble.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Independent predictive Gaussian member parameters.
+
 **Required capabilities** independent Gaussian ensemble members.
+
+Used by
+-------
+
+:doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble
+.. autoclass:: rulforge.components.inference.DeepEnsemble
    :members: forward, predict_conditionals, save_members, load_members

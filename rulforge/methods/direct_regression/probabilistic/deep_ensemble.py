@@ -1,5 +1,6 @@
 """Independent Gaussian regressors with predictive mixture aggregation."""
 
+from rulforge.methods._options import deprecated_selector
 from copy import deepcopy
 
 from torch import nn
@@ -23,9 +24,11 @@ class DeepEnsembleRegression(_GaussianRegression):
 
     Parameters
     ----------
-    backbone : str or torch.nn.Module or None
+    encoder : str or torch.nn.Module or None
         Built-in encoder selection or initialized network providing features
         to the prediction readout.
+    backbone : str or torch.nn.Module or None
+        Deprecated alias for encoder.
     projector : str, torch.nn.Module, or sequence or None
         Built-in selection, initialized transformation or ordered stages
         that convert encoder output to the representation used by this
@@ -65,19 +68,20 @@ class DeepEnsembleRegression(_GaussianRegression):
 
     _preset = "bayesrul_de"
 
-    def __init__(self, *, backbone=None, projector=None, regressor=None, member_factory=None,
+    def __init__(self, *, encoder=None, projector=None, regressor=None, member_factory=None,
                  ensemble_size=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
-                 window_size=None, feature_extractor=None, predictive_samples=None, configuration=None):
+                 window_size=None, feature_extractor=None, predictive_samples=None, configuration=None, backbone=None):
+        encoder = deprecated_selector(encoder, backbone, "encoder", "backbone")
         if member_factory is not None:
             if not callable(member_factory):
                 raise TypeError("member_factory must be callable")
-            if any(part is not None for part in (backbone, projector, regressor, feature_extractor)):
+            if any(part is not None for part in (encoder, projector, regressor, feature_extractor)):
                 raise ValueError("Supply member_factory or the components to build each ensemble member")
         self._member_factory = member_factory
         options = dict(configuration or {})
         if ensemble_size is not None:
             options["ensemble"] = dict(options.get("ensemble", {}), size=ensemble_size)
-        super().__init__(backbone=backbone, projector=projector, regressor=regressor,
+        super().__init__(encoder=encoder, projector=projector, regressor=regressor,
                          epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed, device=device,
                          window_size=window_size, feature_extractor=feature_extractor,
                          predictive_samples=predictive_samples, configuration=options)

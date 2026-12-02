@@ -5,7 +5,7 @@
 ProjectionHead
 ==============
 
-Public import. ``from rulforge.components.generic.layers import ProjectionHead``
+Public import. ``from rulforge.components.projectors import ProjectionHead``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/projection_head.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Representation produced by the configured transformation.
+
 **Required capabilities** contrastive or relational embeddings.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`.
+:doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.layers.ProjectionHead
+.. autoclass:: rulforge.components.projectors.ProjectionHead
    :members: forward

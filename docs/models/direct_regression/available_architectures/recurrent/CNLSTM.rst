@@ -5,11 +5,35 @@
 CNLSTM
 ======
 
-Public import. ``from rulforge.components.direct_regression.architectures.recurrent import CNLSTM``
+Public import. ``from rulforge.components.networks import CNLSTM``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/recurrent/cnlstm.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/recurrent/CNLSTM.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Registry construction
+---------------------
+
+The ``recurrent_projection`` encoder configuration uses the :ref:`recurrent_projection builder <api-recurrent_projection>`. The complete architecture includes the configured readout.
 
 Selection requirements
 ----------------------
@@ -19,10 +43,11 @@ The projection and pooling must match the effective window length.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='cnlstm')``.
+Select with ``DirectRegression(architecture='cnlstm')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.recurrent.CNLSTM
+.. autoclass:: rulforge.components.networks.CNLSTM
+   :members: forward

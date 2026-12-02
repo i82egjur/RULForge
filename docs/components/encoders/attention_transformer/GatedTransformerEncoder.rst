@@ -5,7 +5,7 @@
 GatedTransformerEncoder
 =======================
 
-Public import. ``from rulforge.components.generic.encoders.attention.transformer.gated import GatedTransformerEncoder``
+Public import. ``from rulforge.components.encoders import GatedTransformerEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/attention/transformer/gated.py>`
 
@@ -15,6 +15,8 @@ Component contract
 ------------------
 
 **Reuse scope** subfamily.
+
+**Output contract** transformer_vector.
 
 **Required capabilities** vector or temporal features.
 
@@ -30,10 +32,15 @@ Component contract
      - ``transformer_vector``
      - (B, head_output)
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -43,5 +50,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder
+.. autoclass:: rulforge.components.encoders.GatedTransformerEncoder
    :members: initialize_weights, forward_encoder, encode_features, forward

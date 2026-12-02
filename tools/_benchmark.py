@@ -28,11 +28,11 @@ def benchmark_recipe(name, config):
     elif name == "modular":
         recipe = DirectRegression(device="cpu")
     elif name in _ARCHITECTURES:
-        recipe = DirectRegression(model=name, device="cpu")
+        recipe = DirectRegression(architecture=name, device="cpu")
     elif name == "cnn_autoencoder":
         recipe = AE(preset="cnn_autoencoder", device="cpu")
     elif name == "bayesian_lstm":
-        recipe = FlipoutRegression(backbone="lstm", device="cpu")
+        recipe = FlipoutRegression(encoder="lstm", device="cpu")
     else:
         constructor = next((cls for cls in (getattr(methods, public) for public in methods.__all__)
                             if getattr(cls, "_preset", None) == name), None)

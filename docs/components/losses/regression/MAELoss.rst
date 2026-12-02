@@ -5,7 +5,7 @@
 MAELoss
 =======
 
-Public import. ``from rulforge.components.generic.losses import MAELoss``
+Public import. ``from rulforge.components.losses import MAELoss``
 
 :download:`Implementation source </../rulforge/components/generic/losses/mae.py>`
 
@@ -14,14 +14,21 @@ Public import. ``from rulforge.components.generic.losses import MAELoss``
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Loss tensor, reduced according to the objective.
 
 **Required capabilities** pointwise prediction error.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.losses.MAELoss
+.. autoclass:: rulforge.components.losses.MAELoss
    :members: forward

@@ -5,7 +5,7 @@
 StackedLSTM
 ===========
 
-Public import. ``from rulforge.components import StackedLSTM``
+Public import. ``from rulforge.components.encoders import StackedLSTM``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/recurrent/stacked_lstm.py>`
 
@@ -15,6 +15,8 @@ Component contract
 ------------------
 
 **Reuse scope** subfamily.
+
+**Output contract** vector.
 
 **Required capabilities** vector or temporal features.
 
@@ -30,10 +32,15 @@ Component contract
      - ``vector``
      - (B, output_size)
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`SRGAN </models/representation_learning/generative/SRGAN>`, :doc:`USL </models/representation_learning/metric_learning/USL>`.
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`SRGAN </models/representation_learning/generative/SRGAN>`, :doc:`USL </models/representation_learning/metric_learning/USL>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -43,5 +50,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.StackedLSTM
+.. autoclass:: rulforge.components.encoders.StackedLSTM
    :members: forward, encode_features, forward_prepared

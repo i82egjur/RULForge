@@ -3,10 +3,10 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.generic.decoders import BaseDecoder
+   from rulforge.components.contracts import BaseDecoder
 
    import torch
-   from rulforge.components.generic.decoders.dense.sequence_mlp import MLPDecoder
+   from rulforge.components.decoders import MLPDecoder
 
    decoder = MLPDecoder(2, 3, hidden_dims=(4,), dropout=0.)
    assert isinstance(decoder, BaseDecoder)

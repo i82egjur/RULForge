@@ -64,7 +64,7 @@ Example B. Replace one component
 .. code-block:: python
 
    from rulforge.methods import AE
-   from rulforge.components.generic.decoders.convolutional.cnn import TemporalConvDecoder
+   from rulforge.components.decoders import TemporalConvDecoder
 
    model = AE(architecture="cnn_autoencoder", decoder=TemporalConvDecoder(3, 32, 3, 4, 32, 12, dropout=0.1))
 
@@ -103,7 +103,7 @@ Component contracts and configuration
   encoder vector. :ref:`LSTMEncoder <api-LSTMEncoder>` (``lstm``) is a registered encoder
   alternative. The :ref:`projector pipeline <api-ProjectorPipeline>` configures the
   downstream regression readout.
-- **Named CNN preset.** ``preset="cnn_autoencoder"`` uses the convolutional
+- **Named CNN preset.** ``architecture="cnn_autoencoder"`` uses the convolutional
   :ref:`Encoder <api-Encoder>`, :ref:`Decoder <api-Decoder>`, ``convolutional_mlp`` :ref:`MLPHead <api-MLPHead>` and the paired
   :ref:`AutoencoderPretraining <api-AutoencoderPretraining>` network. The paired decoder follows that preset's
   reconstruction geometry.
@@ -133,7 +133,8 @@ to control which parameters the downstream stage updates.
 
    import numpy as np
 
-   from rulforge.components import AttentionDecoder, LSTMEncoder
+   from rulforge.components.decoders import AttentionDecoder
+   from rulforge.components.encoders import LSTMEncoder
    from rulforge.methods import AE
 
    rng = np.random.RandomState(4)

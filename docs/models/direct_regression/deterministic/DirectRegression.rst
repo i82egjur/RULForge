@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Encoder
      - :doc:`stacked_lstm </components/encoders/recurrent/StackedLSTM>`
@@ -51,6 +51,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - point RUL
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+Pass ``architecture=`` with registered identifier, torch.nn.Module.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``, ``optimization``.
 
 **Training objective** Point prediction.
 

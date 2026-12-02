@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture
      - ``sequential_vae``
@@ -67,6 +67,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - Gaussian RUL at the terminal sequence step
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The estimator owns the arrangement of modules required by its scientific training objective.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``, ``decoder``.
 
 **Training objective** Sequential Gaussian ELBO with prediction and optional reconstruction.
 

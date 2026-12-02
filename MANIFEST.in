@@ -1,4 +1,4 @@
-include README.md CHANGELOG.md CONTRIBUTING.md CITATION.cff
+include README.md CHANGELOG.md CONTRIBUTING.md CITATION.cff public_api.json
 include docs/requirements.txt
 recursive-include third_party/licenses *.txt
 global-exclude codex_*.md

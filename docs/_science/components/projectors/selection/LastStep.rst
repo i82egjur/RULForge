@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.last_step import LastStep
+   from rulforge.components.projectors import LastStep
 
    component = LastStep().eval()
    with torch.no_grad():

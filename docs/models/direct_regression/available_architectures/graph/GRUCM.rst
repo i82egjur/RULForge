@@ -5,11 +5,30 @@
 GRUCM
 =====
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import GRUCM``
+Public import. ``from rulforge.components.networks import GRUCM``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/grucm.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/GRUCM.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ The shared graph fit uses fixed window length and sensor count.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='gru_cm')``.
+Select with ``DirectRegression(architecture='gru_cm')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.GRUCM
-   :members: predict_with_representation
+.. autoclass:: rulforge.components.networks.GRUCM
+   :members: predict_with_representation, forward

@@ -5,7 +5,7 @@
 Alternating
 ===========
 
-Public import. ``from rulforge.components.representation_learning.generative.adversarial.alternating import Alternating``
+Public import. ``from rulforge.components.training import Alternating``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/adversarial/alternating.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Parameter selection or training lifecycle policy.
+
 **Required capabilities** censored adversarial training.
+
+Used by
+-------
+
+:doc:`SRGAN </models/representation_learning/generative/SRGAN>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.generative.adversarial.alternating.Alternating
+.. autoclass:: rulforge.components.training.Alternating
    :members: configure, update_component

@@ -27,6 +27,7 @@ from rulforge.components.similarity.matching.trajectory import (
     eval_method_similarity, extract_hi_training, windowed_similarity_predictions,
 )
 from rulforge.methods._prediction import label_scale
+from rulforge.methods._options import deprecated_selector
 from ._plan import similarity_plan
 
 
@@ -98,12 +99,12 @@ class Similarity(_FittableModel):
     feature_extractor : FeatureExtractor or None
         Sensor feature transformation applied to each window before learned
         encoding.
-    architecture : str or None
-        Registered complete health-indicator architecture. The available
-        selections are ``smsae`` and ``lstm_autoencoder``.
+    architecture : str, torch.nn.Module, callable or None
+        Complete health-indicator architecture. Select ``smsae`` or
+        ``lstm_autoencoder``, or supply a module or factory that implements
+        the masked reconstruction and scalar health-indicator contract.
     autoencoder : str, torch.nn.Module, callable or None
-        Initialized health-indicator network implementing reconstruction and
-        RUL readout.
+        Deprecated alias for architecture, including its module and factory forms.
     encoder : str or torch.nn.Module
         Built-in selection or initialized encoder with the output contract
         specified for this estimator.
@@ -152,18 +153,15 @@ class Similarity(_FittableModel):
         variance_penalty = resolve_option(variance_penalty, lam, "variance_penalty", "lam")
         if decoder is None:
             raise ValueError("Similarity requires a sensor decoder for joint health-indicator training")
-        if architecture is not None and autoencoder is not None:
-            raise ValueError("Supply either architecture or autoencoder for Similarity")
-        if architecture is not None or isinstance(autoencoder, str):
-            selection = architecture if architecture is not None else autoencoder
-            if selection == "lstm":
-                selection = "lstm_autoencoder"
-            autoencoder = select_reconstruction(selection, "Similarity", "a masked scalar health-indicator sequence")
-        if autoencoder is not None and not callable(autoencoder):
-            raise TypeError("autoencoder must be a name, torch module or factory")
-        if isinstance(autoencoder, nn.Module) and feature_extractor is not None:
+        architecture = deprecated_selector(architecture, autoencoder, "architecture", "autoencoder")
+        if isinstance(architecture, str):
+            selection = "lstm_autoencoder" if architecture == "lstm" else architecture
+            architecture = select_reconstruction(selection, "Similarity", "a masked scalar health-indicator sequence")
+        if architecture is not None and not callable(architecture):
+            raise TypeError("architecture must be a registered name, torch module or factory")
+        if isinstance(architecture, nn.Module) and feature_extractor is not None:
             raise ValueError("Pass a factory to configure the estimator's feature extractor")
-        self.autoencoder = autoencoder
+        self.autoencoder = architecture
         super().__init__(
             epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
@@ -188,8 +186,8 @@ class Similarity(_FittableModel):
                 ),
             ),
         )
-        if autoencoder is not None and self._components:
-            raise ValueError("Similarity accepts either a complete autoencoder or individual components")
+        if architecture is not None and self._components:
+            raise ValueError("Similarity accepts either a complete architecture or individual components")
 
     _network = SMSAE
 
@@ -200,7 +198,7 @@ class Similarity(_FittableModel):
             if not isinstance(model, nn.Module):
                 model = model(input_dim=input_dim, feature_extractor=feature_extractor)
             if not isinstance(model, nn.Module):
-                raise TypeError("autoencoder factory must return a torch module")
+                raise TypeError("architecture factory must return a torch module")
             config["architectures"] = {
                 "model": type(model).__module__ + "." + type(model).__qualname__,
             }

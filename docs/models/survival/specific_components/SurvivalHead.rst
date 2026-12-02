@@ -5,7 +5,7 @@
 SurvivalHead
 ============
 
-Public import. ``from rulforge.components.survival.heads import SurvivalHead``
+Public import. ``from rulforge.components.regressors import SurvivalHead``
 
 :download:`Implementation source </../rulforge/components/survival/heads/survival_head.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** (B, formulation width).
+
 **Required capabilities** survival likelihood or residual-life distribution.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`.
+:doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.survival.heads.SurvivalHead
+.. autoclass:: rulforge.components.regressors.SurvivalHead
    :members: forward

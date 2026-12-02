@@ -5,11 +5,30 @@
 DVGTformer
 ==========
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import DVGTformer``
+Public import. ``from rulforge.components.networks import DVGTformer``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/dvgtformer.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/DVGTformer.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ Both view embedding widths must be divisible by the number of attention heads.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='dvgtformer')``.
+Select with ``DirectRegression(architecture='dvgtformer')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.DVGTformer
+.. autoclass:: rulforge.components.networks.DVGTformer
    :members: create_positional_encoding, forward, predict_with_representation

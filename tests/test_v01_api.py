@@ -47,37 +47,37 @@ class V01APITest(unittest.TestCase):
         self.assertEqual(len({row["documentation"] for row in catalogue.values()}), len(catalogue))
         for key, row in catalogue.items():
             with self.subTest(key=key):
-                self.assertEqual(methods.DirectRegression(model=key)._preset, row["preset"])
-                self.assertEqual(methods.DirectRegression(model=row["preset"])._preset, row["preset"])
-                self.assertEqual(methods.DirectRegression(model=row["name"])._preset, row["preset"])
+                self.assertEqual(methods.DirectRegression(architecture=key)._preset, row["preset"])
+                self.assertEqual(methods.DirectRegression(architecture=row["preset"])._preset, row["preset"])
+                self.assertEqual(methods.DirectRegression(architecture=row["name"])._preset, row["preset"])
         for key, penalty in (("LOGO", "graph_smoothness"), ("HAGCN", "kl_div")):
-            self.assertEqual(methods.DirectRegression(model=key)._config["losses"]["regularization"]["name"], penalty)
-        with self.assertRaisesRegex(ValueError, "either model or backbone"):
-            methods.DirectRegression(model=PointNetwork(), backbone="lstm")
+            self.assertEqual(methods.DirectRegression(architecture=key)._config["losses"]["regularization"]["name"], penalty)
+        with self.assertRaisesRegex(ValueError, "either architecture or encoder"):
+            methods.DirectRegression(architecture=PointNetwork(), encoder="lstm")
 
     def test_object_and_named_direct_regression(self):
         network = PointNetwork()
         weights = network.head.weight.detach().clone()
-        result = methods.DirectRegression(model=network, **self.options).fit(self.x, self.y)
+        result = methods.DirectRegression(architecture=network, **self.options).fit(self.x, self.y)
         self.assertIs(result.network, network)
         self.assertFalse(torch.equal(weights, network.head.weight.detach()))
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "point.pt"
             expected = result.predict(self.x)["y_pred"]
             result.save_checkpoint(path)
-            restored = methods.DirectRegression(model=PointNetwork(), **self.options).load_checkpoint(path)
+            restored = methods.DirectRegression(architecture=PointNetwork(), **self.options).load_checkpoint(path)
             np.testing.assert_array_equal(expected, restored.predict(self.x)["y_pred"])
-        named = methods.DirectRegression(model="lstm", **self.options).fit(self.x, self.y)
+        named = methods.DirectRegression(architecture="lstm", **self.options).fit(self.x, self.y)
         self.assertIsInstance(named.network, LSTM)
         model = LSTM(input_size=3)
-        complete = methods.DirectRegression(model=model, **self.options).fit(self.x, self.y)
+        complete = methods.DirectRegression(architecture=model, **self.options).fit(self.x, self.y)
         self.assertIs(complete.network, model)
         self.assertEqual(complete.predict(self.x)["y_pred"].shape, (18,))
 
     def test_component_objects_and_ae(self):
         encoder = LSTMEncoder(3, hidden_dim=5)
         regressor = MLPHead(5, (4,))
-        model = methods.DirectRegression(backbone=encoder, regressor=regressor, **self.options).fit(self.x, self.y)
+        model = methods.DirectRegression(encoder=encoder, regressor=regressor, **self.options).fit(self.x, self.y)
         self.assertIs(model.network.encoder, encoder)
         self.assertIs(model.network.regressor, regressor)
         decoder = AttentionDecoder(5, 12, 3, num_layers_lstm=1)
@@ -99,7 +99,7 @@ class V01APITest(unittest.TestCase):
             configured.append(optimizer)
             return optimizer
 
-        point = methods.DirectRegression(model=PointNetwork(), optimization=Standard(optimizer, clip=.5),
+        point = methods.DirectRegression(architecture=PointNetwork(), optimization=Standard(optimizer, clip=.5),
                                          **self.options).fit(self.x, self.y)
         self.assertEqual(len(configured), 1)
         self.assertIs(configured[0].param_groups[0]["params"][0], point.network.head.weight)
@@ -115,7 +115,7 @@ class V01APITest(unittest.TestCase):
         snapshots = Path(__file__).resolve().parent / "fixtures/bayesian-configs"
         for estimator in (methods.HeteroscedasticRegression(), methods.MCDropoutRegression(),
                           methods.DeepEnsembleRegression(), methods.LocalReparameterizationRegression(),
-                          methods.FlipoutRegression(), methods.FlipoutRegression(backbone="lstm"),
+                          methods.FlipoutRegression(), methods.FlipoutRegression(encoder="lstm"),
                           methods.RadialVariationalRegression()):
             with self.subTest(preset=estimator._preset):
                 path = snapshots / (estimator._preset + ".json")
@@ -123,10 +123,10 @@ class V01APITest(unittest.TestCase):
                 # Physical settings belong to a measured signal.
                 expected["feature_extractor"].update(sampling_rate=None, band=None)
                 self.assertEqual(estimator._config, expected)
-        recurrent = methods.FlipoutRegression(backbone="lstm", draws=2, **self.options).fit(self.x, self.y)
+        recurrent = methods.FlipoutRegression(encoder="lstm", draws=2, **self.options).fit(self.x, self.y)
         self.assertEqual(recurrent.predict(self.x)["distribution"]["loc"].shape, (2, 18))
         with self.assertRaisesRegex(ValueError, "Flipout"):
-            methods.FlipoutRegression(backbone=LSTMEncoder(3), **self.options).fit(self.x, self.y)
+            methods.FlipoutRegression(encoder=LSTMEncoder(3), **self.options).fit(self.x, self.y)
 
     def test_ensemble_factory_and_checkpoint(self):
         constructed = []
@@ -154,7 +154,7 @@ class V01APITest(unittest.TestCase):
                                            **self.options).fit(self.x, self.y)
 
     def test_similarity_restores_reference_trajectories(self):
-        factory = dict(autoencoder="lstm", **self.options)
+        factory = dict(architecture="lstm_autoencoder", **self.options)
         estimator = methods.Similarity(**factory).fit(self.x, self.y)
         probe = [self.x[0][:5]]
         expected = estimator.predict(probe)

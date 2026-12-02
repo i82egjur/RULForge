@@ -5,7 +5,7 @@
 SigmoidColumnHead
 =================
 
-Public import. ``from rulforge.components.generic.regressors.deterministic.sigmoid_column import SigmoidColumnHead``
+Public import. ``from rulforge.components.regressors import SigmoidColumnHead``
 
 :download:`Implementation source </../rulforge/components/generic/regressors/deterministic/sigmoid_column.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** (B, 1).
+
 **Required capabilities** point regression on window representations.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`SRGAN </models/representation_learning/generative/SRGAN>`.
+:doc:`SRGAN </models/representation_learning/generative/SRGAN>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.regressors.deterministic.sigmoid_column.SigmoidColumnHead
+.. autoclass:: rulforge.components.regressors.SigmoidColumnHead
    :members: forward

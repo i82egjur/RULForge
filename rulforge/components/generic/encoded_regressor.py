@@ -86,8 +86,7 @@ class EncodedRegressor(nn.Sequential, BaseRULModel):
         return getattr(encoder, "encode_features", encoder)(_window_input(encoder, x))
 
     def forward(self, x, *, extracted=False, return_input=False):
-        """Encode windows and predict point RUL, optionally returning the prepared
-        input.
+        """Encode windows and apply the configured prediction head.
 
         Parameters
         ----------
@@ -103,9 +102,11 @@ class EncodedRegressor(nn.Sequential, BaseRULModel):
 
         Returns
         -------
-        torch.Tensor or tuple of torch.Tensor
-            Point forecasts, or the forecasts and effective input when return_input
-            is true.
+        torch.Tensor or tuple
+            The configured head's predictions with the batch axis first.
+            Point heads return (batch,) or (batch, 1). Distributional heads
+            can return parameters or a tuple of tensors. If return_input is
+            true, the result is paired with the effective input windows.
         """
         if not extracted:
             x = self.prepare_input(x)

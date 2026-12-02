@@ -7,7 +7,7 @@
 TemporalConvDecoder
 ===================
 
-Public import. ``from rulforge.components import TemporalConvDecoder``
+Public import. ``from rulforge.components.decoders import TemporalConvDecoder``
 
 :download:`Implementation source </../rulforge/components/generic/decoders/convolutional/cnn.py>`
 
@@ -18,12 +18,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Channels-first sensor sequence (B, in_channels, reconstructed time).
+
 **Required capabilities** reconstruction through a configured bottleneck.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`AE </models/representation_learning/reconstruction/AE>`.
+:doc:`AE </models/representation_learning/reconstruction/AE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -33,5 +40,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.TemporalConvDecoder
+.. autoclass:: rulforge.components.decoders.TemporalConvDecoder
    :members: padding, forward

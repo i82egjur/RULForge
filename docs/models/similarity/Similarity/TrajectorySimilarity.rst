@@ -5,7 +5,7 @@
 TrajectorySimilarity
 ====================
 
-Public import. ``from rulforge.components.similarity.matching.trajectory import TrajectorySimilarity``
+Public import. ``from rulforge.components.inference import TrajectorySimilarity``
 
 :download:`Implementation source </../rulforge/components/similarity/matching/trajectory.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Matched reference scores and RUL estimate.
+
 **Required capabilities** Similarity alignment and masked trajectory matching.
+
+Used by
+-------
+
+:doc:`Similarity </models/similarity/Similarity>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.similarity.matching.trajectory.TrajectorySimilarity
+.. autoclass:: rulforge.components.inference.TrajectorySimilarity
    :members: eval_method_similarity, predict_rul, extract_hi_training, windowed_similarity_predictions

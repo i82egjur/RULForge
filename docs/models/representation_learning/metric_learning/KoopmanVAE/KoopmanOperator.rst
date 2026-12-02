@@ -5,7 +5,7 @@
 KoopmanOperator
 ===============
 
-Public import. ``from rulforge.components.representation_learning.metric_learning.koopman.koopman_operator import KoopmanOperator``
+Public import. ``from rulforge.components.operators import KoopmanOperator``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/koopman/koopman_operator.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Propagated latent observables.
+
 **Required capabilities** Koopman observable dynamics.
+
+Used by
+-------
+
+:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.metric_learning.koopman.koopman_operator.KoopmanOperator
+.. autoclass:: rulforge.components.operators.KoopmanOperator
    :members: forward

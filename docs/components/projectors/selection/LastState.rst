@@ -5,7 +5,7 @@
 LastState
 =========
 
-Public import. ``from rulforge.components import LastState``
+Public import. ``from rulforge.components.projectors import LastState``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/last_state.py>`
 
@@ -16,7 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Representation produced by the configured transformation.
+
 **Required capabilities** recurrent sequence and state.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -26,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.LastState
+.. autoclass:: rulforge.components.projectors.LastState
    :members: select, forward

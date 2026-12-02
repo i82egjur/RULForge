@@ -5,7 +5,7 @@
 EncodedRegressor
 ================
 
-Public import. ``from rulforge.components import EncodedRegressor``
+Public import. ``from rulforge.components.networks import EncodedRegressor``
 
 :download:`Implementation source </../rulforge/components/generic/encoded_regressor.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** The prediction contract of its configured head.
+
 **Required capabilities** point regression on window representations.
+
+Used by
+-------
+
+:doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.EncodedRegressor
+.. autoclass:: rulforge.components.networks.EncodedRegressor
    :members: prepare_input, encode_features, forward, predict_with_representation, encode

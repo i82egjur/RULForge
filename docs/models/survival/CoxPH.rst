@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Encoder
      - :doc:`lstm </components/encoders/recurrent/LSTMEncoder>`
@@ -47,6 +47,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - residual survival distribution and point RUL
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The estimator owns the likelihood, event target semantics and survival prediction contract.
+
+Customization arguments include ``encoder``, ``projector``, ``head``.
 
 **Training objective** Cox hazard and partial likelihood.
 

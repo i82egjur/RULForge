@@ -5,7 +5,7 @@
 SmoothL1Loss
 ============
 
-Public import. ``from rulforge.components.generic.losses import SmoothL1Loss``
+Public import. ``from rulforge.components.losses import SmoothL1Loss``
 
 :download:`Implementation source </../rulforge/components/generic/losses/smooth_l1.py>`
 
@@ -14,14 +14,21 @@ Public import. ``from rulforge.components.generic.losses import SmoothL1Loss``
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Loss tensor, reduced according to the objective.
 
 **Required capabilities** pointwise prediction error.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`USL </models/representation_learning/metric_learning/USL>`.
+:doc:`USL </models/representation_learning/metric_learning/USL>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.losses.SmoothL1Loss
+.. autoclass:: rulforge.components.losses.SmoothL1Loss
    :members: forward

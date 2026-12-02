@@ -5,7 +5,7 @@
 Flatten
 =======
 
-Public import. ``from rulforge.components import Flatten``
+Public import. ``from rulforge.components.projectors import Flatten``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/flatten.py>`
 
@@ -16,10 +16,19 @@ Component contract
 
 **Reuse scope** global.
 
-Compatible consumers
---------------------
+**Output contract** Representation produced by the configured transformation.
 
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`.
+**Required capabilities** tensor with a batch axis and an inferable flattened width.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
 
 Configuration
 -------------
@@ -29,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.Flatten
+.. autoclass:: rulforge.components.projectors.Flatten
    :members: forward

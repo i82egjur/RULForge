@@ -39,6 +39,7 @@ jobs:
           python -m pip install "torch==${TORCH_VERSION}" --index-url https://download.pytorch.org/whl/cpu
           python -m pip install '.[test]'
           python -m pip check
+      - run: python scripts/generate_public_api.py --check
       - run: python -m unittest discover -s tests -v
       - name: Run installed API smoke test and tutorials
         run: |

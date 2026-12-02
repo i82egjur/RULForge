@@ -10,6 +10,12 @@ class ConditionedOperator(nn.Sequential):
         Width of each input feature vector.
     hidden_dim : int
         Width of the hidden representation. Default is ``128``.
+
+    Notes
+    -----
+    The forward input has shape (..., input_dim). The output has shape
+    (..., input_dim * input_dim). Each final axis contains the flattened
+    coefficients of an input_dim by input_dim transition operator.
     """
     def __init__(self, input_dim, hidden_dim=128):
         """See the class documentation for initialization parameters."""

@@ -5,7 +5,7 @@
 WeightPosterior
 ===============
 
-Public import. ``from rulforge.components.direct_regression.variational.weight_posterior import WeightPosterior``
+Public import. ``from rulforge.components.distributions import WeightPosterior``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/weight_posterior.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Sampled weights, posterior moments and KL.
+
 **Required capabilities** variational Bayesian weights and KL.
+
+Used by
+-------
+
+:doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.variational.weight_posterior.WeightPosterior
+.. autoclass:: rulforge.components.distributions.WeightPosterior
    :members: scale, variance, rsample, kl

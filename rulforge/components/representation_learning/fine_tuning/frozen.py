@@ -21,6 +21,18 @@ class Frozen:
         self.regressor = regressor
 
     def __call__(self, model):
+        """Freeze the encoder and select trainable readout parameters.
+
+        Parameters
+        ----------
+        model : torch.nn.Module
+            Fitted network supplying encoder and regressor when left unbound.
+
+        Returns
+        -------
+        list of torch.nn.Parameter
+            Trainable regressor parameters after the encoder is frozen.
+        """
         encoder = model.encoder if self.encoder is None else self.encoder
         regressor = model.regressor if self.regressor is None else self.regressor
         return ParameterSelection((regressor,), (encoder,))(model)

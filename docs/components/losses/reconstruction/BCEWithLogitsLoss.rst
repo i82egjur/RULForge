@@ -5,21 +5,28 @@
 BCEWithLogitsLoss
 =================
 
-Public import. ``from torch.nn import BCEWithLogitsLoss``
+Public import. ``from rulforge.components.losses import BCEWithLogitsLoss``
 
 .. include:: /_science/components/losses/reconstruction/BCEWithLogitsLoss.rst
 
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Loss tensor, reduced according to the objective.
 
 **Required capabilities** classification logits and targets.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`AE </models/representation_learning/reconstruction/AE>`.
+:doc:`AE </models/representation_learning/reconstruction/AE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -29,5 +36,5 @@ Configuration
 API
 ---
 
-.. autoclass:: torch.nn.BCEWithLogitsLoss
+.. autoclass:: rulforge.components.losses.BCEWithLogitsLoss
    :members: forward

@@ -5,7 +5,7 @@
 ConditionalGenerator
 ====================
 
-Public import. ``from rulforge.components.representation_learning.generative.conditional_generator import ConditionalGenerator``
+Public import. ``from rulforge.components.networks import ConditionalGenerator``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/conditional_generator.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Synthetic sensor windows (B, T, C) or (B, C, T) according to output layout.
+
 **Required capabilities** censored adversarial training.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`SRGAN </models/representation_learning/generative/SRGAN>`.
+:doc:`SRGAN </models/representation_learning/generative/SRGAN>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.generative.conditional_generator.ConditionalGenerator
+.. autoclass:: rulforge.components.networks.ConditionalGenerator
    :members: forward

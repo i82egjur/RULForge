@@ -78,3 +78,8 @@ venv/
 !/reports/PACKAGING_REPORT.md
 !/reports/RELEASE_READINESS.md
 !/reports/FINAL_REPORT.md
+!/reports/API_BASELINE.md
+!/reports/PUBLIC_IMPORT_AUDIT.csv
+!/reports/ARCHITECTURE_SUPPORT.csv
+!/reports/EXAMPLE_IMPORT_AUDIT.csv
+!/reports/EXAMPLE_EXECUTION.csv

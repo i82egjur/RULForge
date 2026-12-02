@@ -5,7 +5,7 @@
 GaussianRegressionHead
 ======================
 
-Public import. ``from rulforge.components.direct_regression.gaussian_head import GaussianRegressionHead``
+Public import. ``from rulforge.components.operators import GaussianRegressionHead``
 
 :download:`Implementation source </../rulforge/components/direct_regression/gaussian_head.py>`
 
@@ -16,7 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Time-conditioned displacement moments.
+
 **Required capabilities** time-conditioned displacement diffusion.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -26,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead
+.. autoclass:: rulforge.components.operators.GaussianRegressionHead
    :members: location, projected_diffusion, forward

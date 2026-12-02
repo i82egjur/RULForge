@@ -11,9 +11,11 @@ Bayesian Weights
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`BayesianHead </models/direct_regression/probabilistic/FlipoutRegression/BayesianHead>`
      - Flipout regression head with Gaussian observation outputs.
+     - Two (B, 1) tensors
      - subfamily
 
 Deterministic
@@ -24,27 +26,31 @@ Deterministic
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`AffineMomentHead </components/regressors/probabilistic/AffineMomentHead>`
      - Predict RUL or propagate diagonal Gaussian moments through an affine readout.
+     - Predictive location and variance
      - subfamily
    * - :doc:`GRUReadout </components/regressors/deterministic/GRUReadout>`
      - Read a point RUL and representation from the final GRU state.
+     - (B, 1)
      - subfamily
    * - :doc:`LeastSquaresReadout </models/representation_learning/metric_learning/KIDM/LeastSquaresReadout>`
      - Fit a minimum-norm affine RUL readout from a latent design matrix.
-     - subfamily
-   * - :doc:`linear </components/regressors/deterministic/linear>`
-     - Construct a scalar affine readout with optional output activation.
+     - Linear coefficients and projected observations
      - subfamily
    * - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
      - Point prediction from a vector, with an empty hidden layout for linear regression.
+     - (B, 1), (B,)
      - global
    * - :doc:`RULRegressor </components/regressors/deterministic/RULRegressor>`
      - Read a point RUL from the final state of a stacked LSTM.
+     - (B, 1)
      - subfamily
    * - :doc:`SigmoidColumnHead </components/regressors/deterministic/SigmoidColumnHead>`
      - Apply a sigmoid to a scalar affine readout.
+     - (B, 1)
      - subfamily
 
 Evidential
@@ -55,9 +61,11 @@ Evidential
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`EvidentialHead </models/representation_learning/generative/SRGAN/EvidentialHead>`
      - Parameterize Normal–Inverse-Gamma predictions with an affine readout.
+     - Four (B, 1) tensors
      - method
 
 Gaussian
@@ -68,12 +76,15 @@ Gaussian
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`
      - MLP with Gaussian mean and positive scale outputs.
+     - Gaussian mean and positive scale, each (..., output_dim), Two (B, output_dim) tensors with output_dim=1 for scalar RUL
      - subfamily
    * - :doc:`PositiveGaussianHead </models/direct_regression/specific_components/PositiveGaussianHead>`
      - Predict positive Gaussian location and scale from a single affine readout.
+     - Two (B, 1) tensors
      - subfamily
 
 Survival
@@ -84,12 +95,15 @@ Survival
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`SurvivalHead </models/survival/specific_components/SurvivalHead>`
      - Affine head with a formulation-specific output width.
+     - (B, formulation width)
      - subfamily
    * - :doc:`WeibullPHHead </models/survival/specific_components/WeibullPHHead>`
      - Return log risk followed by shared baseline log scale and raw shape.
+     - (B, formulation width)
      - subfamily
 
 .. toctree::
@@ -99,7 +113,6 @@ Survival
    /components/regressors/deterministic/MLPHead
    /components/regressors/deterministic/RULRegressor
    /components/regressors/deterministic/SigmoidColumnHead
-   /components/regressors/deterministic/linear
    /components/regressors/probabilistic/AffineMomentHead
    /components/regressors/probabilistic/GaussianNet
    /models/direct_regression/probabilistic/FlipoutRegression/BayesianHead
@@ -108,3 +121,4 @@ Survival
    /models/representation_learning/metric_learning/KIDM/LeastSquaresReadout
    /models/survival/specific_components/SurvivalHead
    /models/survival/specific_components/WeibullPHHead
+   /components/regressors/deterministic/linear

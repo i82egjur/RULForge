@@ -15,7 +15,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.representation_learning.metric_learning.losses.regularization import ewc_penalty
+   from rulforge.components.losses import ewc_penalty
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])

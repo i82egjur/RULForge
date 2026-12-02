@@ -9,7 +9,7 @@ Implementation import. ``from rulforge.components.direct_regression.variational.
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/recurrent/bayesian_lstm_cell.py>`
 
-Architecture reference for an internal implementation detail.
+Implementation reference for developers. The import identifies the source used by the registry.
 
 .. include:: /_science/models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell.rst
 

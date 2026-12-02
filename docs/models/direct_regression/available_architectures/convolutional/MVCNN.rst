@@ -5,11 +5,35 @@
 MVCNN
 =====
 
-Public import. ``from rulforge.components.direct_regression.architectures.convolutional import MVCNN``
+Public import. ``from rulforge.components.networks import MVCNN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/convolutional/mvcnn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/convolutional/MVCNN.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Registry construction
+---------------------
+
+The ``multiview_cnn`` encoder configuration uses the :ref:`multiview_cnn builder <api-multiview_cnn>`. The complete architecture includes the configured readout.
 
 Selection requirements
 ----------------------
@@ -19,10 +43,11 @@ Fixed effective window shape across its parallel convolutional views.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='mvcnn')``.
+Select with ``DirectRegression(architecture='mvcnn')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.convolutional.MVCNN
+.. autoclass:: rulforge.components.networks.MVCNN
+   :members: forward

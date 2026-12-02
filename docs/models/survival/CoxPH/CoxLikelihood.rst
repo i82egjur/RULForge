@@ -5,7 +5,7 @@
 CoxLikelihood
 =============
 
-Public import. ``from rulforge.components.survival.losses import CoxLikelihood``
+Public import. ``from rulforge.components.losses import CoxLikelihood``
 
 :download:`Implementation source </../rulforge/components/survival/losses/cox.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** survival likelihood or residual-life distribution.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`CoxPH </models/survival/CoxPH>`.
+:doc:`CoxPH </models/survival/CoxPH>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.survival.losses.CoxLikelihood
+.. autoclass:: rulforge.components.losses.CoxLikelihood
    :members: cox_risk_sets, cox_ph_nll, cox_cc_nll, cox_time_nll

@@ -57,7 +57,7 @@ Example B. Replace one component
 .. code-block:: python
 
    from rulforge.methods import Siamese
-   from rulforge.components.generic.regressors.deterministic.mlp.mlp import MLPHead
+   from rulforge.components.regressors import MLPHead
 
    model = Siamese(regressor=MLPHead(128, (24,), squeeze=True))
 

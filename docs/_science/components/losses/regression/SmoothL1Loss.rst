@@ -15,7 +15,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.losses.smooth_l1 import SmoothL1Loss
+   from rulforge.components.losses import SmoothL1Loss
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])

@@ -5,7 +5,7 @@
 GRUEncoder
 ==========
 
-Public import. ``from rulforge.components import GRUEncoder``
+Public import. ``from rulforge.components.encoders import GRUEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/recurrent/gru_layer.py>`
 
@@ -15,6 +15,8 @@ Component contract
 ------------------
 
 **Reuse scope** subfamily.
+
+**Output contract** gru_state.
 
 **Required capabilities** vector or temporal features.
 
@@ -30,6 +32,16 @@ Component contract
      - ``gru_state``
      - (B, T, D) and (layers × directions, B, H)
 
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
+
 Configuration
 -------------
 
@@ -38,5 +50,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.GRUEncoder
+.. autoclass:: rulforge.components.encoders.GRUEncoder
    :members: encode_features, forward, terminal

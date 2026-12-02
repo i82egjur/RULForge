@@ -42,7 +42,7 @@ class TestCeRULEo(unittest.TestCase):
         specialized = dict(CNLSTM=CNLSTM, InceptionTime=InceptionTime, MVCNN=MVCNN)
         for name in COUNTS:
             with self.subTest(model=name):
-                self.assertIsInstance(DirectRegression(model=name, device="cpu"), DirectRegression)
+                self.assertIsInstance(DirectRegression(architecture=name, device="cpu"), DirectRegression)
                 self.assertIs(_ARCHITECTURES[name], specialized[name])
 
     def test_catalog_defaults_initializers_and_dimensions(self):
@@ -53,7 +53,7 @@ class TestCeRULEo(unittest.TestCase):
                 with self.subTest(model=name, dataset=dataset):
                     config = load_config(name, dataset)
                     self.assertEqual(config["architectures"]["model"], name)
-                    public_model = DirectRegression(model=name, device="cpu")
+                    public_model = DirectRegression(architecture=name, device="cpu")
                     loaders = SimpleNamespace(train=[(torch.randn(3, *shape), torch.ones(3))])
                     model, _ = public_model._initialize_network(config, loaders, torch.device("cpu"), None)
                     self.assertEqual(sum(p.numel() for p in model.parameters()), count)

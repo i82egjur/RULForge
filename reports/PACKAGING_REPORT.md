@@ -1,38 +1,57 @@
-# Packaging and compatibility
+# Packaging and installation
 
-The normal source install uses `python -m pip install .`. The PEP 517 build
-backend is setuptools, with version markers that retain the legacy build
-tool range. Runtime requirements are NumPy, SciPy, PyTorch and scikit-learn.
-The `docs`, `test` and `quantum` extras declare documentation tools,
-reader test dependencies and TorchQuantum. The source distribution
-includes the documentation requirements used by setup.py, the citation,
-and the existing CeRULEo notice. A wheel built from the source distribution
-contained the same attribution and no raw datasets.
+Use `python -m pip install .` in an isolated environment. Select the CPU
+PyTorch distribution for the platform first for CPU execution. The only
+documented use of `--no-deps --no-build-isolation` is the preconfigured
+Python 3.7 experimental workflow. Quickstart and FD001 examples can be
+downloaded and run from outside the checkout.
+[PyTorch installation selector](https://pytorch.org/get-started/locally/)
 
-## Verification environments
+## Dependency floors
 
-| Target | Evidence |
+| Dependency | Declared minimum | Usage reviewed |
+| --- | --- | --- |
+| NumPy | 1.19.2 | Ordered sensor arrays, percentile and event operations, and independent random generators in examples. Window extraction and trapezoidal integration have version fallbacks. |
+| SciPy | 1.6.2 | Normal CDF and inverse CDF, log-sum-exp, gamma-family functions, quadrature and band-pass filtering. |
+| PyTorch | 1.0.1 | LSTM/GRU and differentiable training, distributions, and compatible tensor or checkpoint branches. Fourier handling is exercised in the legacy and modern suites. |
+| scikit-learn | 1.0.2 | Nearest-neighbor queries for adversarial sampling and isotonic regression for representation scores. |
+
+These minima describe the oldest tested runtime combination in this
+checkout. The full range of newer combinations varies with Python,
+platform and upstream package metadata. NumPy introduced `default_rng`
+earlier than the tested floor. RULForge retains the already-verified
+legacy version. [NumPy 1.17 release notes](https://numpy.org/doc/stable/release/1.17.0-notes.html)
+
+## Version policy
+
+The declared Python range remains `>=3.7` for the established research
+environment. The proposed official minimum for stable maintenance is
+Python 3.11. The repository matrix retains Python 3.9 with PyTorch 2.6.0
+and Python 3.11 and 3.13 with PyTorch 2.15.0 to gather evidence at those
+specific combinations. Other interpreter or accelerator versions need
+their own validation. [CPython release lifecycle](https://www.python.org/downloads/)
+
+Build requirements keep the existing Python-version markers. The
+documentation extra remains on the modern Sphinx stack, the test extra
+brings in benchmark test dependencies, and TorchQuantum is optional.
+The legacy runtime and both existing CI dependency configurations were
+preserved.
+
+## Local verification
+
+| Environment | Result |
 | --- | --- |
-| Python 3.7.12 and PyTorch 1.0.1 | The legacy CPU suite, FD001 and checkpoint tests ran in the existing k40 environment. The wheel was also installed into a separate legacy virtual environment that reads its preinstalled dependencies. |
-| Python 3.13.13 and PyTorch 2.15.0+cpu | The project built and installed in a separate virtual environment using the existing modern dependencies. `pip check` passed. The installed API smoke and documentation example checks run outside the checkout. |
-| Python 3.11 and PyTorch 2.15.0+cpu | Proposed minimum for actively maintained modern Python. The hosted matrix is prepared. |
-| Python 3.9 and PyTorch 2.6.0 CPU | Compatibility probe in the hosted matrix. Python 3.9 has reached end of life and local support has not been established. |
-| CUDA and TorchQuantum | The driver and optional backend were unavailable for validation in this environment. |
+| k40 with Python 3.7.12, PyTorch 1.0.1, NumPy 1.19.2, SciPy 1.6.2 and scikit-learn 1.0.2 | Built and installed a wheel into a separate venv using the existing setuptools and wheel. The installed documentation examples and API checks ran from outside the checkout. |
+| Python 3.13.13, PyTorch 2.15.0+cpu, NumPy 2.5.5, SciPy 1.18.1 and scikit-learn 1.9.1 | Built a source distribution and then a wheel from it. Installed the wheel into a separate venv, ran `pip check` and the installed examples. |
+| Hosted builds | Existing workflows now check the API and documentation inventories and rebuild a wheel from the source distribution. Candidate-hosted runs are pending review. |
 
-The local installs used `--no-build-isolation --no-deps` because shell
-network access prevented dependency resolution. The hosted modern workflow
-uses the normal isolated install with the CPU PyTorch wheel and test extra.
-The legacy inherited environment has pre-existing TensorFlow, TensorBoard,
-NumPy, SciPy, estimator and protobuf conflicts reported by `pip check`.
-The RULForge installed smoke is independent of those libraries.
+The archive checks confirmed the configuration JSON files, the preserved
+CeRULEo MIT notice and the package's new namespace modules. The sdist also
+carries the public manifest and citation metadata. Licensing approval is
+tracked separately in [THIRD_PARTY_REVIEW.md](THIRD_PARTY_REVIEW.md).
 
-Modern PyTorch uses complex FFT and STFT APIs while the k40 code path retains
-the original real-imaginary pair operations and the same normalization.
-Modern NumPy uses `trapezoid` with the original sample axes. Trusted
-checkpoint restore explicitly retains the Python metadata needed by
-survival and trajectory matching on current PyTorch.
+Artifact hashes at the validated code revision
 
-Python metadata retains the legacy installation target. The two untested
-modern matrix combinations and standalone numpydoc validation require hosted
-CI. [Python version status](https://devguide.python.org/versions/)
-[PyTorch CPU wheel index](https://download.pytorch.org/whl/cpu/torch/)
+- legacy wheel SHA-256 `9a5f9cd87b6da2e12db73ce67cec7a73884a5316bb2c495fba8d98f9bfcdf315`.
+- modern wheel SHA-256 `883b0b38f6ee8655662ee9ec97f103b2d45375391425340e54a3e88a8d88759f`.
+- modern sdist SHA-256 `c45a96e2375eac7273d5b3559f6933b9ebeae04384b8c64e4f0784b428e32973`.

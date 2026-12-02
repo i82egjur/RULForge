@@ -11,9 +11,11 @@ Encoder Regressor
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`EncodedRegressor </components/layers/network_contracts/EncodedRegressor>`
      - Compose an encoder and a head, with optional feature readout stages.
+     - The prediction contract of its configured head
      - subfamily
 
 .. toctree::

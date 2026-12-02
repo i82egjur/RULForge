@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.representation_learning.generative.energy_based.rbm import ConvolutionalRBM
+   from rulforge.components.encoders import ConvolutionalRBM
 
    windows = torch.randn(3, 8, 4)
    encoder = ConvolutionalRBM(

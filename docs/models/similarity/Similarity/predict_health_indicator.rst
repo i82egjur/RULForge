@@ -5,7 +5,7 @@
 predict_health_indicator
 ========================
 
-Public import. ``from rulforge.components.similarity.health_indicators import predict_health_indicator``
+Public import. ``from rulforge.components.inference import predict_health_indicator``
 
 :download:`Implementation source </../rulforge/components/similarity/health_indicators/extract.py>`
 
@@ -16,9 +16,21 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Ordered health trajectory.
+
 **Required capabilities** Similarity alignment and masked trajectory matching.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autofunction:: rulforge.components.similarity.health_indicators.predict_health_indicator
+.. autofunction:: rulforge.components.inference.predict_health_indicator

@@ -14,7 +14,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.encoders.probabilistic.gaussian_recurrent import ProbabilisticLSTM
+   from rulforge.components.encoders import ProbabilisticLSTM
 
    windows = torch.randn(3, 8, 4)
    encoder = ProbabilisticLSTM(

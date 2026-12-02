@@ -11,7 +11,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.encoders.hybrid.qdr.qdr import CompactTemporalEncoder
+   from rulforge.components.encoders import CompactTemporalEncoder
 
    windows = torch.randn(3, 8, 4)
    encoder = CompactTemporalEncoder(
@@ -22,7 +22,22 @@ Examples
    with torch.no_grad():
        representation = encoder(windows)
 
-This example uses the classical MLP bottleneck. The quantum bottleneck requires TorchQuantum.
+The preceding example uses the classical MLP bottleneck. The optional
+circuit below uses a TorchQuantum installation with a compatible PyTorch
+build. It uses a simulator on CPU.
+
+.. example-policy: SKIPPED_OPTIONAL_DEPENDENCY Requires TorchQuantum and a compatible PyTorch installation.
+
+.. code-block:: python
+
+   import torch
+   from rulforge.components.encoders import CompactTemporalEncoder
+
+   windows = torch.randn(3, 8, 4)
+   encoder = CompactTemporalEncoder(input_shape=(8, 4), bottleneck="quantum").eval()
+   with torch.no_grad():
+       assert encoder(windows).shape == (3, encoder.output_size)
+
 
 See also
 --------

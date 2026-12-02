@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture
      - ``rve``
@@ -55,6 +55,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - empirical RUL draws
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The recipe requires recurrent latent sampling and the variational regression objective.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``.
 
 **Training objective** Variational latent inference and empirical prediction.
 

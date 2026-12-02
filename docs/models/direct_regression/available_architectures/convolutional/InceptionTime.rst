@@ -5,11 +5,35 @@
 InceptionTime
 =============
 
-Public import. ``from rulforge.components.direct_regression.architectures.convolutional import InceptionTime``
+Public import. ``from rulforge.components.networks import InceptionTime``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/convolutional/inception_time.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/convolutional/InceptionTime.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Registry construction
+---------------------
+
+The ``inception_time`` encoder configuration uses the :ref:`inception_time builder <api-inception_time>`. The complete architecture includes the configured readout.
 
 Selection requirements
 ----------------------
@@ -19,10 +43,11 @@ Fixed effective window shape and a vector-to-point head.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='inception_time')``.
+Select with ``DirectRegression(architecture='inception_time')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.convolutional.InceptionTime
+.. autoclass:: rulforge.components.networks.InceptionTime
+   :members: forward

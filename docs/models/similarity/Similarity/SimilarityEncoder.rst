@@ -5,7 +5,7 @@
 SimilarityEncoder
 =================
 
-Public import. ``from rulforge.components import SimilarityEncoder``
+Public import. ``from rulforge.components.encoders import SimilarityEncoder``
 
 :download:`Implementation source </../rulforge/components/similarity/autoencoders/encoder.py>`
 
@@ -15,6 +15,8 @@ Component contract
 ------------------
 
 **Reuse scope** subfamily.
+
+**Output contract** masked_sequence.
 
 **Required capabilities** masked scalar health trajectory.
 
@@ -30,10 +32,15 @@ Component contract
      - ``masked_sequence``
      - (B, T, hidden_dims[-1])
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`Similarity </models/similarity/Similarity>`.
+:doc:`Similarity </models/similarity/Similarity>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -43,5 +50,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.SimilarityEncoder
+.. autoclass:: rulforge.components.encoders.SimilarityEncoder
    :members: forward

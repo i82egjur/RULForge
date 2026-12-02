@@ -5,7 +5,7 @@
 dropout_inference
 =================
 
-Public import. ``from rulforge.components.generic.inference.mc_dropout import dropout_inference``
+Public import. ``from rulforge.components.inference import dropout_inference``
 
 :download:`Implementation source </../rulforge/components/generic/inference/mc_dropout.py>`
 
@@ -16,9 +16,21 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Prediction samples with module modes restored.
+
 **Required capabilities** standard optimizer and validation lifecycle.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autofunction:: rulforge.components.generic.inference.mc_dropout.dropout_inference
+.. autofunction:: rulforge.components.inference.dropout_inference

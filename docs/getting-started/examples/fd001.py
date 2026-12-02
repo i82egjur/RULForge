@@ -55,8 +55,8 @@ def main():
 
     options = dict(epochs=args.epochs, batch_size=128, seed=args.seed, device=args.device)
     models = {
-        "lstm": lambda: DirectRegression(model="lstm", **options),
-        "gaussian": lambda: HeteroscedasticRegression(backbone="lstm", **options),
+        "lstm": lambda: DirectRegression(architecture="lstm", **options),
+        "gaussian": lambda: HeteroscedasticRegression(encoder="lstm", **options),
         "ae": lambda: AE(pretrain_epochs=args.pretrain_epochs, **options),
         "ssl": lambda: SSL(pretrain_epochs=args.pretrain_epochs, **options),
     }

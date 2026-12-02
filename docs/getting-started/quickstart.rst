@@ -1,7 +1,10 @@
 Quickstart
 ==========
 
-After :doc:`installation`, run either example as a standalone script.
+After :doc:`installation`, download and run either script from any directory.
+
+- :download:`direct_regression.py <examples/direct_regression.py>`
+- :download:`custom_components.py <examples/custom_components.py>`
 
 Fit and evaluate a point estimator
 ----------------------------------
@@ -22,8 +25,8 @@ to the end of each window. Training and evaluation use separate assets.
 Inject components
 -----------------
 
-The :class:`~rulforge.components.LSTMEncoder` emits an eight-element vector
-per window. Use a :class:`~rulforge.components.MLPHead` that accepts that
+The :class:`~rulforge.components.encoders.LSTMEncoder` emits an eight-element vector
+per window. Use a :class:`~rulforge.components.regressors.MLPHead` that accepts that
 width and returns one RUL estimate per window.
 
 .. literalinclude:: examples/custom_components.py

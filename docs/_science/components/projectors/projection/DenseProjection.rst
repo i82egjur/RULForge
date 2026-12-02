@@ -14,7 +14,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.dense_layer import DenseProjection
+   from rulforge.components.projectors import DenseProjection
 
    component = DenseProjection(4, 3, hidden_dims=(6,)).eval()
    with torch.no_grad():

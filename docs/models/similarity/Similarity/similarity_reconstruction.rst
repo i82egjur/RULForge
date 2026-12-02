@@ -5,7 +5,7 @@
 similarity_reconstruction
 =========================
 
-Public import. ``from rulforge.components.similarity.losses.reconstruction import similarity_reconstruction``
+Public import. ``from rulforge.components.losses import similarity_reconstruction``
 
 :download:`Implementation source </../rulforge/components/similarity/losses/reconstruction.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** Similarity alignment and masked trajectory matching.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`Similarity </models/similarity/Similarity>`.
+:doc:`Similarity </models/similarity/Similarity>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.similarity.losses.reconstruction.similarity_reconstruction
+.. autofunction:: rulforge.components.losses.similarity_reconstruction

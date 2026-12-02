@@ -5,35 +5,13 @@
 recurrent_projection
 ====================
 
-Public import. ``from rulforge.components.generic.encoders.recurrent.projected import recurrent_projection``
+Implementation import. ``from rulforge.components.generic.encoders.recurrent.projected import recurrent_projection``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/recurrent/projected.py>`
 
+Implementation reference for developers. The import identifies the source used by the registry.
+
 .. include:: /_science/components/encoders/recurrent/recurrent_projection.rst
-
-Component contract
-------------------
-
-**Reuse scope** subfamily.
-
-**Required capabilities** vector or temporal features.
-
-.. list-table::
-   :header-rows: 1
-
-   * - Registry ID
-     - Input shape
-     - Output contract
-     - Output shape
-   * - ``recurrent_projection``
-     - Sensor windows (B, T, C)
-     - ``vector``
-     - (B, output_size)
-
-Configured methods
-------------------
-
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
 
 Configuration
 -------------

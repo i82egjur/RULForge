@@ -15,7 +15,7 @@ Example
 
 .. code-block:: python
 
-   from torch.nn import BCEWithLogitsLoss
+   from rulforge.components.losses import BCEWithLogitsLoss
 
    import torch
    logits = torch.tensor([0., 0.])

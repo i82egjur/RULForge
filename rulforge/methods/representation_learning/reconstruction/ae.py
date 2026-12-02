@@ -5,7 +5,7 @@ from torch import nn
 from rulforge.components.direct_regression.architectures.convolutional.cnn import CNN
 from rulforge.components._reconstruction import select_reconstruction
 from rulforge.components.representation_learning.fine_tuning import Frozen, Joint
-from rulforge.configs.model_configuration import resolve_option
+from rulforge.methods._options import deprecated_selector
 from rulforge.methods._fitting import _FittableModel
 from rulforge.methods._prediction import gaussian_forecast
 from rulforge.methods._modular import component_predictor
@@ -27,7 +27,7 @@ class AE(_FittableModel):
         Select ``cnn_autoencoder`` for paired-window pretraining and encoder
         transfer. None uses the independently composed window reconstruction.
     preset : str or None
-        Historical spelling of architecture.
+        Deprecated alias for architecture.
     encoder : str or torch.nn.Module or None
         Built-in selection or initialized encoder with the output contract
         specified for this estimator.
@@ -81,7 +81,7 @@ class AE(_FittableModel):
                  reconstruction_loss=None, regression_loss=None, fine_tuning=None,
                  pretrain_epochs=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, configuration=None):
-        architecture = resolve_option(architecture, preset, "architecture", "preset")
+        architecture = deprecated_selector(architecture, preset, "architecture", "preset", allow_same=True)
         if architecture is not None:
             select_reconstruction(architecture, "AE", "a transferable vector encoding")
         if isinstance(fine_tuning, str) and fine_tuning not in ("joint", "frozen"):

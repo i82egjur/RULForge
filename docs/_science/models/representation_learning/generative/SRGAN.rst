@@ -57,7 +57,7 @@ Example B. Replace one component
 .. code-block:: python
 
    from rulforge.methods import SRGAN
-   from rulforge.components.representation_learning.generative.conditional_generator import ConditionalGenerator
+   from rulforge.components.networks import ConditionalGenerator
 
    model = SRGAN(decoder=ConditionalGenerator(3, 12, noise_dim=16))
 

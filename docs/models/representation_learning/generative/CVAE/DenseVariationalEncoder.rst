@@ -5,7 +5,7 @@
 DenseVariationalEncoder
 =======================
 
-Public import. ``from rulforge.components import DenseVariationalEncoder``
+Public import. ``from rulforge.components.encoders import DenseVariationalEncoder``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/dense_gaussian.py>`
 
@@ -15,6 +15,8 @@ Component contract
 ------------------
 
 **Reuse scope** subfamily.
+
+**Output contract** feature_logvar_sequence, logvar_sequence.
 
 **Required capabilities** diagonal Gaussian latent parameters.
 
@@ -34,10 +36,15 @@ Component contract
      - ``logvar_sequence``
      - Two (B, T, latent_dim) tensors
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`CVAE </models/representation_learning/generative/CVAE>`.
+:doc:`CVAE </models/representation_learning/generative/CVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -47,5 +54,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.DenseVariationalEncoder
+.. autoclass:: rulforge.components.encoders.DenseVariationalEncoder
    :members: extract_features, encode_features, forward, sample_logvar

@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.representation_learning.fine_tuning import Progressive
+   from rulforge.components.training import Progressive
 
    from torch import nn
    block = nn.Linear(3, 2)

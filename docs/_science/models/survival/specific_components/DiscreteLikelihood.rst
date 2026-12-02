@@ -35,13 +35,13 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.survival.losses.discrete import binary_survival_nll
+   from rulforge.components.losses import DiscreteLikelihood
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])
    bins = torch.zeros(2, dtype=torch.long)
    event = torch.tensor([1, 0])
-   score = binary_survival_nll(p[:, None], bins, bins + 1, event)
+   score = DiscreteLikelihood.binary_survival_nll(p[:, None], bins, bins + 1, event)
    score.mean().backward()
 
 Notes and limitations
@@ -89,7 +89,7 @@ Examples
 
    import numpy as np
    import torch
-   from rulforge.components.survival.losses.discrete import deephit_ranking
+   from rulforge.components.losses import DiscreteLikelihood
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])
@@ -97,7 +97,7 @@ Examples
    times = np.array([1., 2.])
    observed = np.array([1, 0])
    log_mass = torch.stack((p, p * 0), 1).log_softmax(1)
-   score = deephit_ranking(log_mass, bins, bins + 1, times, observed, 0.1)
+   score = DiscreteLikelihood.deephit_ranking(log_mass, bins, bins + 1, times, observed, 0.1)
    score.mean().backward()
 
 Notes and limitations
@@ -148,14 +148,14 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.survival.losses.discrete import discrete_nll
+   from rulforge.components.losses import DiscreteLikelihood
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])
    bins = torch.zeros(2, dtype=torch.long)
    event = torch.tensor([1, 0])
    log_mass = torch.stack((p, p * 0), 1).log_softmax(1)
-   score = discrete_nll(log_mass, bins, bins + 1, event)
+   score = DiscreteLikelihood.discrete_nll(log_mass, bins, bins + 1, event)
    score.mean().backward()
 
 Notes and limitations
@@ -209,13 +209,13 @@ Examples
 
    import numpy as np
    import torch
-   from rulforge.components.survival.losses.discrete import piecewise_nll
+   from rulforge.components.losses import DiscreteLikelihood
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])
    times = np.array([1., 2.])
    event = torch.tensor([1, 0])
-   score = piecewise_nll(p[:, None], p.new_tensor([0., 3.]), p.new_tensor(times), event)
+   score = DiscreteLikelihood.piecewise_nll(p[:, None], p.new_tensor([0., 3.]), p.new_tensor(times), event)
    score.mean().backward()
 
 Notes and limitations

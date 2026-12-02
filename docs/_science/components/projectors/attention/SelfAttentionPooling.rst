@@ -14,7 +14,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.attention import SelfAttentionPooling
+   from rulforge.components.projectors import SelfAttentionPooling
 
    component = SelfAttentionPooling(4, 3, return_weights=False).eval()
    with torch.no_grad():

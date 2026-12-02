@@ -3,10 +3,10 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.direct_regression.ensemble.ensemble import DeepEnsemble
+   from rulforge.components.inference import DeepEnsemble
 
    import torch
-   from rulforge.components.direct_regression import GaussianRUL
+   from rulforge.components.networks import GaussianRUL
 
    members = [GaussianRUL((9, 3), encoder="devol_inception") for _ in range(2)]
    model = DeepEnsemble(members, seeds=(17, 23)).eval()

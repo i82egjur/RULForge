@@ -5,7 +5,7 @@
 SquaredErrorLoss
 ================
 
-Public import. ``from rulforge.components.generic.losses import SquaredErrorLoss``
+Public import. ``from rulforge.components.losses import SquaredErrorLoss``
 
 :download:`Implementation source </../rulforge/components/generic/losses/squared_error.py>`
 
@@ -14,14 +14,21 @@ Public import. ``from rulforge.components.generic.losses import SquaredErrorLoss
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Loss tensor, reduced according to the objective.
 
 **Required capabilities** pointwise prediction error.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`CVAE </models/representation_learning/generative/CVAE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`, :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`, :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`, :doc:`SRGAN </models/representation_learning/generative/SRGAN>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`USL </models/representation_learning/metric_learning/USL>`.
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`CVAE </models/representation_learning/generative/CVAE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`, :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`, :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`, :doc:`SRGAN </models/representation_learning/generative/SRGAN>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`, :doc:`USL </models/representation_learning/metric_learning/USL>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.losses.SquaredErrorLoss
+.. autoclass:: rulforge.components.losses.SquaredErrorLoss
    :members: forward

@@ -5,16 +5,33 @@
 Linear
 ======
 
-Public import. ``from rulforge.components.generic.projectors import Linear``
+Public import. ``from rulforge.components.projectors import Linear``
 
 .. include:: /_science/components/projectors/projection/Linear.rst
 
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Affine output tensor with unchanged leading axes.
 
 **Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`Similarity </models/similarity/Similarity>`, :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
+
+Registry construction
+---------------------
+
+The :ref:`scalar readout builder <api-linear>` constructs this affine layer with one output and optional activation. Its registry IDs are ``linear`` and ``masked_linear``.
 
 Configuration
 -------------
@@ -24,5 +41,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.projectors.Linear
+.. autoclass:: rulforge.components.projectors.Linear
    :members: reset_parameters, forward, extra_repr

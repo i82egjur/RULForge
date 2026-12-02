@@ -5,7 +5,7 @@
 rbm_contrastive_divergence
 ==========================
 
-Public import. ``from rulforge.components.representation_learning.generative.losses.energy import rbm_contrastive_divergence``
+Public import. ``from rulforge.components.losses import rbm_contrastive_divergence``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/losses/energy.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** RBM positive and negative phases.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`RBM </models/representation_learning/generative/RBM>`.
+:doc:`RBM </models/representation_learning/generative/RBM>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.representation_learning.generative.losses.energy.rbm_contrastive_divergence
+.. autofunction:: rulforge.components.losses.rbm_contrastive_divergence

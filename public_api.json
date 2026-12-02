@@ -1,0 +1,3433 @@
+{
+  "architecture_support": {
+    "AE": {
+      "accepted_architectures": [
+        "registered identifier"
+      ],
+      "aliases": {
+        "lr": "learning_rate",
+        "preset": "architecture"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "decoder",
+        "regressor",
+        "reconstruction_loss",
+        "regression_loss",
+        "fine_tuning"
+      ],
+      "identifiers": [
+        "cnn_autoencoder"
+      ],
+      "reason": null,
+      "selector": "architecture"
+    },
+    "CBHRL": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "fine_tuning"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the arrangement of modules required by its scientific training objective.",
+      "selector": null
+    },
+    "CVAE": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "decoder",
+        "fine_tuning"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the arrangement of modules required by its scientific training objective.",
+      "selector": null
+    },
+    "CoxPH": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "head"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the likelihood, event target semantics and survival prediction contract.",
+      "selector": null
+    },
+    "DeepEnsembleRegression": {
+      "accepted_architectures": [],
+      "aliases": {
+        "backbone": "encoder",
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "member_factory"
+      ],
+      "identifiers": [],
+      "reason": "The ensemble owns member creation, independence checks and aggregation. Use member_factory for a complete member.",
+      "selector": null
+    },
+    "DeepHit": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "head"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the likelihood, event target semantics and survival prediction contract.",
+      "selector": null
+    },
+    "DirectRegression": {
+      "accepted_architectures": [
+        "registered identifier",
+        "torch.nn.Module"
+      ],
+      "aliases": {
+        "backbone": "encoder",
+        "lr": "learning_rate",
+        "model": "architecture"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "optimization"
+      ],
+      "identifiers": [
+        "astgcnn",
+        "attention",
+        "cnlstm",
+        "cnn",
+        "dvgtformer",
+        "fc_stgnn",
+        "gru_cm",
+        "hagcn",
+        "hier_corr_pool",
+        "inception_time",
+        "logo",
+        "lstm",
+        "mvcnn",
+        "rgcnu",
+        "st_conv",
+        "stagnn",
+        "stfa",
+        "stgnn",
+        "transformer"
+      ],
+      "reason": null,
+      "selector": "architecture"
+    },
+    "DiscreteWeibullRUL": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "head"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the likelihood, event target semantics and survival prediction contract.",
+      "selector": null
+    },
+    "FlipoutRegression": {
+      "accepted_architectures": [],
+      "aliases": {
+        "backbone": "encoder",
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor"
+      ],
+      "identifiers": [],
+      "reason": "The recipe owns posterior sampling and weight KL. The sampled recurrent encoder selects the recurrent recipe.",
+      "selector": null
+    },
+    "HeteroscedasticRegression": {
+      "accepted_architectures": [],
+      "aliases": {
+        "backbone": "encoder",
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the conditional Gaussian network and its inference or posterior procedure.",
+      "selector": null
+    },
+    "KIDM": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "decoder"
+      ],
+      "identifiers": [],
+      "reason": "The recipe couples observable dynamics, least-squares readout and reconstruction.",
+      "selector": null
+    },
+    "KoopmanVAE": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "observable_projector"
+      ],
+      "identifiers": [],
+      "reason": "The recipe couples a variational state, Koopman dynamics and reconstruction.",
+      "selector": null
+    },
+    "LocalReparameterizationRegression": {
+      "accepted_architectures": [],
+      "aliases": {
+        "backbone": "encoder",
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the conditional Gaussian network and its inference or posterior procedure.",
+      "selector": null
+    },
+    "MCDropoutRegression": {
+      "accepted_architectures": [],
+      "aliases": {
+        "backbone": "encoder",
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the conditional Gaussian network and its inference or posterior procedure.",
+      "selector": null
+    },
+    "RBM": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "fine_tuning"
+      ],
+      "identifiers": [],
+      "reason": "The recipe owns contrastive divergence and a subsequent supervised readout.",
+      "selector": null
+    },
+    "RVAE": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "decoder"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the arrangement of modules required by its scientific training objective.",
+      "selector": null
+    },
+    "RVE": {
+      "accepted_architectures": [],
+      "aliases": {
+        "backbone": "encoder",
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor"
+      ],
+      "identifiers": [],
+      "reason": "The recipe requires recurrent latent sampling and the variational regression objective.",
+      "selector": null
+    },
+    "RadialVariationalRegression": {
+      "accepted_architectures": [],
+      "aliases": {
+        "backbone": "encoder",
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the conditional Gaussian network and its inference or posterior procedure.",
+      "selector": null
+    },
+    "SAMSVAE": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "decoder"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the arrangement of modules required by its scientific training objective.",
+      "selector": null
+    },
+    "SRGAN": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "decoder"
+      ],
+      "identifiers": [],
+      "reason": "The recipe coordinates separate adversarial networks and evidence-based regression.",
+      "selector": null
+    },
+    "SSL": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "fine_tuning"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the arrangement of modules required by its scientific training objective.",
+      "selector": null
+    },
+    "Siamese": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the arrangement of modules required by its scientific training objective.",
+      "selector": null
+    },
+    "Similarity": {
+      "accepted_architectures": [
+        "registered identifier",
+        "torch.nn.Module",
+        "factory"
+      ],
+      "aliases": {
+        "autoencoder": "architecture",
+        "delta_T": "time_step",
+        "lam": "variance_penalty",
+        "lr": "learning_rate",
+        "omega_1": "reconstruction_weight",
+        "omega_2": "supervision_weight"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "decoder"
+      ],
+      "identifiers": [
+        "lstm_autoencoder",
+        "smsae"
+      ],
+      "reason": null,
+      "selector": "architecture"
+    },
+    "StatisticalPseudoLabels": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor",
+        "teacher_encoder",
+        "teacher_projector",
+        "teacher_regressor"
+      ],
+      "identifiers": [],
+      "reason": "The recipe owns teacher training, pseudo-label generation and student distillation.",
+      "selector": null
+    },
+    "USL": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "regressor"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the arrangement of modules required by its scientific training objective.",
+      "selector": null
+    },
+    "WeibullRUL": {
+      "accepted_architectures": [],
+      "aliases": {
+        "lr": "learning_rate"
+      },
+      "components": [
+        "encoder",
+        "projector",
+        "head"
+      ],
+      "identifiers": [],
+      "reason": "The estimator owns the likelihood, event target semantics and survival prediction contract.",
+      "selector": null
+    }
+  },
+  "registry": {
+    "architecture": {
+      "astgcnn": "rulforge.components.direct_regression.architectures.graph.astgcnn.ASTGCNN",
+      "attention": "rulforge.components.direct_regression.architectures.recurrent.attention_lstm.AttentionLSTM",
+      "cnlstm": "rulforge.components.direct_regression.architectures.recurrent.cnlstm.CNLSTM",
+      "cnn": "rulforge.components.direct_regression.architectures.convolutional.cnn.CNN",
+      "dvgtformer": "rulforge.components.direct_regression.architectures.graph.dvgtformer.DVGTformer",
+      "fc_stgnn": "rulforge.components.direct_regression.architectures.graph.fcstgnn.FCSTGNN",
+      "gru_cm": "rulforge.components.direct_regression.architectures.graph.grucm.GRUCM",
+      "hagcn": "rulforge.components.direct_regression.architectures.graph.hagcn.HAGCN",
+      "hier_corr_pool": "rulforge.components.direct_regression.architectures.graph.hier_corr_pool.HierCorrPool",
+      "inception_time": "rulforge.components.direct_regression.architectures.convolutional.inception_time.InceptionTime",
+      "logo": "rulforge.components.direct_regression.architectures.graph.logo.LOGO",
+      "lstm": "rulforge.components.direct_regression.architectures.recurrent.lstm.LSTM",
+      "mvcnn": "rulforge.components.direct_regression.architectures.convolutional.mvcnn.MVCNN",
+      "rgcnu": "rulforge.components.direct_regression.architectures.graph.rgcnu.RGCNU",
+      "st_conv": "rulforge.components.direct_regression.architectures.graph.st_conv.STConv",
+      "stagnn": "rulforge.components.direct_regression.architectures.graph.stagnn.STAGNN",
+      "stfa": "rulforge.components.direct_regression.architectures.graph.stfa.STFA",
+      "stgnn": "rulforge.components.direct_regression.architectures.graph.stgnn.STGNN",
+      "transformer": "rulforge.components.direct_regression.architectures.transformer.gcu_transformer.GCUTransformer"
+    },
+    "architecture_aliases": {
+      "DirectRegression": {
+        "attentionlstm": "attention",
+        "cnnrul": "cnn",
+        "encoderdecoder": "attention",
+        "fcstgnn": "fc_stgnn",
+        "gcu_transformer": "transformer",
+        "gcutransformer": "transformer",
+        "grucm": "gru_cm",
+        "hiercorrpool": "hier_corr_pool",
+        "inceptiontime": "inception_time",
+        "recurrentrul": "lstm",
+        "stconv": "st_conv",
+        "vae": "cnn"
+      },
+      "Similarity": {
+        "lstm": "lstm_autoencoder"
+      }
+    },
+    "component_aliases": {
+      "encoders": {
+        "inception_conv1d": "devol_inception",
+        "inception_conv2d": "devol_inception_18"
+      }
+    },
+    "decoders": {
+      "conditional_generator": "rulforge.components.representation_learning.generative.conditional_generator.ConditionalGenerator",
+      "convolutional": "rulforge.components.generic.decoders.convolutional.cnn.TemporalConvDecoder",
+      "gaussian_mlp": "rulforge.components.generic.layers.distributions.GaussianNet",
+      "koopman_lstm": "rulforge.components.representation_learning.metric_learning.koopman_decoder.KoopmanDecoder",
+      "one_hidden_sequence_mlp": "rulforge.components.generic.decoders.dense.sequence_mlp.MLPDecoder",
+      "recurrent": "rulforge.components.generic.decoders.recurrent.attention.AttentionDecoder",
+      "seq2seq_lstm": "rulforge.components.generic.decoders.recurrent.seq2seq.Seq2SeqDecoder",
+      "similarity_attention": "rulforge.components.similarity.autoencoders.decoder.SimilarityDecoder",
+      "variational_mlp": "rulforge.components.generic.decoders.dense.sequence_mlp.MLPDecoder"
+    },
+    "encoders": {
+      "bayesian_lstm": "rulforge.components.direct_regression.variational.recurrent.bayesian_lstm.FlipoutLSTMEncoder",
+      "bidirectional_lstm": "rulforge.components.generic.encoders.recurrent.lstm.LSTMEncoder",
+      "convolutional": "rulforge.components.generic.encoders.convolutional.cnn.TemporalConvEncoder",
+      "convolutional_rbm": "rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM",
+      "devol_inception": "rulforge.components.direct_regression.variational.inception_conv2d.inception_conv2d.DeVolInceptionEncoder",
+      "devol_inception_18": "rulforge.components.direct_regression.variational.inception_conv2d.inception_conv2d.DeVolInceptionEncoder",
+      "diffusion_lstm": "rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM",
+      "feature_sequence_mlp": "rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder",
+      "gated_transformer": "rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder",
+      "gru": "rulforge.components.generic.encoders.recurrent.gru_layer.GRUEncoder",
+      "inception_time": "rulforge.components.generic.encoders.convolutional.inception_time.inception_module.inception_time",
+      "lstm": "rulforge.components.generic.encoders.recurrent.lstm.LSTMEncoder",
+      "lstm_state": "rulforge.components.generic.encoders.recurrent.lstm.LSTMEncoder",
+      "masked_variational_lstm": "rulforge.components.direct_regression.masked_gaussian.MaskedVariationalLSTM",
+      "multiview_cnn": "rulforge.components.generic.encoders.convolutional.multiview.multiview_cnn",
+      "pooled_conv": "rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv",
+      "probabilistic_lstm": "rulforge.components.generic.encoders.probabilistic.gaussian_recurrent.ProbabilisticLSTM",
+      "projected_state_lstm": "rulforge.components.generic.encoders.recurrent.lstm.LSTMEncoder",
+      "qdr_temporal": "rulforge.components.generic.encoders.hybrid.qdr.qdr.CompactTemporalEncoder",
+      "recurrent_projection": "rulforge.components.generic.encoders.recurrent.projected.recurrent_projection",
+      "sam_bigru": "rulforge.components.representation_learning.generative.attention_gru.SAMBiGRU",
+      "similarity_attention": "rulforge.components.similarity.autoencoders.encoder.SimilarityEncoder",
+      "stacked_lstm": "rulforge.components.generic.encoders.recurrent.stacked_lstm.StackedLSTM",
+      "variational_dense": "rulforge.components.representation_learning.generative.dense_gaussian.DenseVariationalEncoder"
+    },
+    "evaluation_metrics": {
+      "bayesrul_nll": "rulforge.evaluation.metrics.probabilistic.ProbabilisticMetrics.bayesrul_nll",
+      "concordance_index": "rulforge.evaluation.metrics.representation.RepresentationMetrics.concordance_index",
+      "crps": "rulforge.evaluation.metrics.probabilistic.ProbabilisticMetrics.crps",
+      "integrated_brier_score": "rulforge.evaluation.metrics.survival.SurvivalMetrics.integrated_brier_score",
+      "kruskal_stress": "rulforge.evaluation.metrics.representation.RepresentationMetrics.kruskal_stress",
+      "log_nasa_score": "rulforge.evaluation.metrics.deterministic.DeterministicMetrics.log_nasa_score",
+      "mae": "rulforge.evaluation.metrics.deterministic.DeterministicMetrics.mae",
+      "min_predictive_std": "rulforge.evaluation.metrics.probabilistic.ProbabilisticMetrics.min_predictive_std",
+      "mpiw": "rulforge.evaluation.metrics.probabilistic.ProbabilisticMetrics.mpiw",
+      "mse": "rulforge.evaluation.metrics.deterministic.DeterministicMetrics.mse",
+      "nasa_score": "rulforge.evaluation.metrics.deterministic.DeterministicMetrics.nasa_score",
+      "nasa_tolerance_accuracy": "rulforge.evaluation.metrics.deterministic.DeterministicMetrics.nasa_tolerance_accuracy",
+      "nll": "rulforge.evaluation.metrics.probabilistic.ProbabilisticMetrics.nll",
+      "nmpiw": "rulforge.evaluation.metrics.probabilistic.ProbabilisticMetrics.nmpiw",
+      "phm2012_score": "rulforge.evaluation.metrics.deterministic.DeterministicMetrics.phm2012_score",
+      "picp": "rulforge.evaluation.metrics.probabilistic.ProbabilisticMetrics.picp",
+      "reliability_score": "rulforge.evaluation.metrics.probabilistic.ProbabilisticMetrics.reliability_score",
+      "rmsce": "rulforge.evaluation.metrics.probabilistic.ProbabilisticMetrics.rmsce",
+      "rmse": "rulforge.evaluation.metrics.deterministic.DeterministicMetrics.rmse",
+      "sharpness": "rulforge.evaluation.metrics.probabilistic.ProbabilisticMetrics.sharpness",
+      "survival_concordance": "rulforge.evaluation.metrics.survival.SurvivalMetrics.survival_concordance",
+      "temporal_reference_stress": "rulforge.evaluation.metrics.representation.RepresentationMetrics.temporal_reference_stress",
+      "triplet_accuracy": "rulforge.evaluation.evaluator.Evaluator._triplet",
+      "trustworthiness": "rulforge.evaluation.evaluator.Evaluator._trust"
+    },
+    "method_configurations": {
+      "AE": [
+        "cnn_autoencoder",
+        "default"
+      ],
+      "CBHRL": [
+        "default"
+      ],
+      "CVAE": [
+        "default"
+      ],
+      "CoxPH": [
+        "default"
+      ],
+      "DeepEnsembleRegression": [
+        "default"
+      ],
+      "DeepHit": [
+        "default"
+      ],
+      "DirectRegression": [
+        "astgcnn",
+        "attention",
+        "cnlstm",
+        "cnn",
+        "default",
+        "dvgtformer",
+        "fc_stgnn",
+        "gru_cm",
+        "hagcn",
+        "hier_corr_pool",
+        "inception_time",
+        "logo",
+        "lstm",
+        "mvcnn",
+        "rgcnu",
+        "st_conv",
+        "stagnn",
+        "stfa",
+        "stgnn",
+        "transformer"
+      ],
+      "DiscreteWeibullRUL": [
+        "default"
+      ],
+      "FlipoutRegression": [
+        "convolutional",
+        "recurrent"
+      ],
+      "HeteroscedasticRegression": [
+        "default"
+      ],
+      "KIDM": [
+        "default"
+      ],
+      "KoopmanVAE": [
+        "default"
+      ],
+      "LocalReparameterizationRegression": [
+        "default"
+      ],
+      "MCDropoutRegression": [
+        "default"
+      ],
+      "RBM": [
+        "default"
+      ],
+      "RVAE": [
+        "default"
+      ],
+      "RVE": [
+        "default"
+      ],
+      "RadialVariationalRegression": [
+        "default"
+      ],
+      "SAMSVAE": [
+        "default"
+      ],
+      "SRGAN": [
+        "default"
+      ],
+      "SSL": [
+        "default"
+      ],
+      "Siamese": [
+        "default"
+      ],
+      "Similarity": [
+        "default"
+      ],
+      "StatisticalPseudoLabels": [
+        "default"
+      ],
+      "USL": [
+        "default"
+      ],
+      "WeibullRUL": [
+        "default"
+      ]
+    },
+    "pretraining_losses": {
+      "bce_logits": "torch.nn.modules.loss.BCEWithLogitsLoss",
+      "koopman_consistency": "rulforge.components.representation_learning.metric_learning.losses.dynamics.koopman_consistency",
+      "mae": "rulforge.components.generic.losses.mae.MAELoss",
+      "mse": "rulforge.components.generic.losses.squared_error.SquaredErrorLoss",
+      "norm_rmse": "rulforge.components.generic.losses.squared_error.SquaredErrorLoss",
+      "rbm_contrastive_divergence": "rulforge.components.representation_learning.generative.losses.energy.rbm_contrastive_divergence",
+      "rmse": "rulforge.components.generic.losses.squared_error.SquaredErrorLoss",
+      "sampled_kl": "rulforge.components.generic.losses.gaussian.sampled_kl",
+      "sequential_elbo": "rulforge.components.representation_learning.generative.losses.sequential.sequential_elbo",
+      "similarity_reconstruction": "rulforge.components.similarity.losses.reconstruction.similarity_reconstruction",
+      "smooth_l1": "rulforge.components.generic.losses.smooth_l1.SmoothL1Loss",
+      "standard_kl_scale": "rulforge.components.generic.losses.gaussian.standard_kl_scale",
+      "supcr": "rulforge.components.representation_learning.metric_learning.losses.contrastive.supcr_loss",
+      "temporal_displacement_crps": "rulforge.components.representation_learning.metric_learning.losses.temporal.TemporalDisplacementCRPSLoss",
+      "variational_mse": "rulforge.components.generic.losses.variational.variational_mse"
+    },
+    "projectors": {
+      "attention": "rulforge.components.generic.projectors.attention.SelfAttentionPooling",
+      "attention_pooling": "rulforge.components.generic.projectors.attention.SelfAttentionPooling",
+      "contrastive_projection": "rulforge.components.generic.projectors.projection_head.ProjectionHead",
+      "dense": "rulforge.components.generic.projectors.dense_layer.DenseProjection",
+      "dense_projection": "rulforge.components.generic.projectors.dense_layer.DenseProjection",
+      "flatten": "rulforge.components.generic.projectors.flatten.Flatten",
+      "gaussian_projection": "rulforge.components.generic.projectors.gaussian.GaussianProjection",
+      "identity": "rulforge.components.generic.projectors.identity.Identity",
+      "koopman_projection": "rulforge.components.generic.projectors.latent_projection.LatentProjection",
+      "last_state": "rulforge.components.generic.projectors.last_state.LastState",
+      "last_step": "rulforge.components.generic.projectors.last_step.LastStep",
+      "linear": "torch.nn.modules.linear.Linear",
+      "mean_pooling": "rulforge.components.generic.projectors.temporal_average.TemporalAverage",
+      "sequence_projection": "rulforge.components.generic.projectors.sequence.SequenceProjection",
+      "temporal_average": "rulforge.components.generic.projectors.temporal_average.TemporalAverage"
+    },
+    "reconstruction_architecture": {
+      "cnn_autoencoder": "rulforge.components.representation_learning.reconstruction.cnn_autoencoder.AutoencoderPretraining",
+      "lstm_autoencoder": "rulforge.components.similarity.autoencoders.lstm.LSTMAutoencoder",
+      "smsae": "rulforge.components.similarity.autoencoders.attention.SMSAE"
+    },
+    "regression_losses": {
+      "bayesian_gaussian": "rulforge.components.direct_regression.losses.variational.bayesian_gaussian",
+      "binary_survival_nll": "rulforge.components.survival.losses.discrete.binary_survival_nll",
+      "cox_cc_nll": "rulforge.components.survival.losses.cox.cox_cc_nll",
+      "cox_ph_nll": "rulforge.components.survival.losses.cox.cox_ph_nll",
+      "cox_time_nll": "rulforge.components.survival.losses.cox.cox_time_nll",
+      "deephit_ranking": "rulforge.components.survival.losses.discrete.deephit_ranking",
+      "discrete_nll": "rulforge.components.survival.losses.discrete.discrete_nll",
+      "empirical_crps": "rulforge.components.generic.losses.crps.empirical_crps",
+      "evidential_nll": "rulforge.components.representation_learning.generative.losses.evidential.evidential_nll",
+      "ewc": "rulforge.components.representation_learning.metric_learning.losses.regularization.ewc_penalty",
+      "gan_censored": "rulforge.components.representation_learning.generative.losses.censored_adversarial.gan_censored",
+      "gaussian_crps": "rulforge.components.generic.losses.crps.gaussian_crps",
+      "gaussian_nll": "rulforge.components.generic.losses.nll.gaussian_nll",
+      "graph_smoothness": "rulforge.components.direct_regression.losses.graph.graph_smoothness",
+      "kl_div": "rulforge.components.direct_regression.losses.graph.pooling_kl",
+      "koopman_consistency": "rulforge.components.representation_learning.metric_learning.losses.dynamics.koopman_consistency",
+      "mae": "rulforge.components.generic.losses.mae.MAELoss",
+      "mse": "rulforge.components.generic.losses.squared_error.SquaredErrorLoss",
+      "negative_weight_elbo": "rulforge.components.direct_regression.losses.variational.negative_weight_elbo",
+      "norm_rmse": "rulforge.components.generic.losses.squared_error.SquaredErrorLoss",
+      "piecewise_nll": "rulforge.components.survival.losses.discrete.piecewise_nll",
+      "rmse": "rulforge.components.generic.losses.squared_error.SquaredErrorLoss",
+      "sampled_kl": "rulforge.components.generic.losses.gaussian.sampled_kl",
+      "sampled_rmse": "rulforge.components.generic.losses.squared_error.SquaredErrorLoss",
+      "sequential_elbo": "rulforge.components.representation_learning.generative.losses.sequential.sequential_elbo",
+      "siamese_mae": "rulforge.components.representation_learning.metric_learning.losses.paired.siamese_mae",
+      "similarity_reconstruction": "rulforge.components.similarity.losses.reconstruction.similarity_reconstruction",
+      "smooth_l1": "rulforge.components.generic.losses.smooth_l1.SmoothL1Loss",
+      "standard_kl_scale": "rulforge.components.generic.losses.gaussian.standard_kl_scale",
+      "variational_mse": "rulforge.components.generic.losses.variational.variational_mse",
+      "weibull_nll": "rulforge.components.survival.losses.weibull.weibull_nll"
+    },
+    "regressors": {
+      "affine": "rulforge.components.generic.regressors.probabilistic.affine_moments.AffineMomentHead",
+      "bayesian_mlp": "rulforge.components.direct_regression.variational.bayesian_head.BayesianHead",
+      "contrastive_mlp": "rulforge.components.generic.regressors.deterministic.mlp.mlp.MLPHead",
+      "convolutional_mlp": "rulforge.components.generic.regressors.deterministic.mlp.mlp.MLPHead",
+      "dense_column": "rulforge.components.generic.regressors.deterministic.mlp.mlp.MLPHead",
+      "evidential": "rulforge.components.representation_learning.generative.evidential_head.EvidentialHead",
+      "gaussian_linear": "rulforge.components.direct_regression.gaussian_head.GaussianRegressionHead",
+      "gaussian_mlp": "rulforge.components.generic.layers.distributions.GaussianNet",
+      "gru": "rulforge.components.generic.regressors.deterministic.gru.GRUReadout",
+      "linear": "rulforge.components.generic.regressors.deterministic.linear.linear",
+      "lstm_readout": "rulforge.components.generic.regressors.deterministic.lstm.RULRegressor",
+      "masked_linear": "rulforge.components.generic.regressors.deterministic.linear.linear",
+      "mlp": "rulforge.components.generic.regressors.deterministic.mlp.mlp.MLPHead",
+      "mlp_vector": "rulforge.components.generic.regressors.deterministic.mlp.mlp.MLPHead",
+      "positive_gaussian": "rulforge.components.direct_regression.positive_gaussian.PositiveGaussianHead",
+      "recurrent_mlp": "rulforge.components.generic.regressors.deterministic.mlp.mlp.MLPHead",
+      "siamese_mlp": "rulforge.components.generic.regressors.deterministic.mlp.mlp.MLPHead",
+      "sigmoid_linear": "rulforge.components.generic.regressors.deterministic.sigmoid_column.SigmoidColumnHead",
+      "survival_head": "rulforge.components.survival.heads.survival_head.SurvivalHead",
+      "tanh_mlp": "rulforge.components.generic.regressors.deterministic.mlp.mlp.MLPHead",
+      "weibull_ph_head": "rulforge.components.survival.heads.weibull_ph.WeibullPHHead"
+    },
+    "training_protocols": {
+      "adversarial_censoring": "adversarial_censoring",
+      "anchor_pair_refinement": "anchor_pair_refinement",
+      "conditional_gaussian_regression": "conditional_gaussian_regression",
+      "conditioned_dynamics_reconstruction": "conditioned_dynamics_reconstruction",
+      "contrastive_divergence": "contrastive_divergence",
+      "graph_regression": "graph_regression",
+      "health_indicator_reconstruction": "health_indicator_reconstruction",
+      "joint_variational_reconstruction": "joint_variational_reconstruction",
+      "pair_distance_pretraining": "pair_distance_pretraining",
+      "paired_regression": "paired_regression",
+      "paired_window_reconstruction": "paired_window_reconstruction",
+      "sequential_variational": "sequential_variational",
+      "supervised": "supervised",
+      "supervised_distillation": "supervised_distillation",
+      "survival_likelihood": "survival_likelihood",
+      "target_distance_contrastive": "target_distance_contrastive",
+      "variational_latent_dynamics": "variational_latent_dynamics",
+      "variational_readout": "variational_readout",
+      "variational_reconstruction_transfer": "variational_reconstruction_transfer",
+      "weight_posterior_regression": "weight_posterior_regression",
+      "window_reconstruction": "window_reconstruction"
+    }
+  },
+  "schema_version": 1,
+  "symbols": [
+    {
+      "aliases": [
+        "rulforge.evaluation.Evaluator"
+      ],
+      "callable_signatures": {
+        "available_metrics": "()",
+        "evaluate": "(self, y_true, y_pred=None, distribution=None, representations=None, trajectory_ids=None, timestamps=None, dataset=None, metrics=None, output_path=None, evaluation_parameters=None, model_name=None, partition=None, random_seed=None, config=None, censored=None, auxiliary=None, uncertainty=None, predictive_samples=None, evaluation_times=None)",
+        "evaluate_predictions": "(y_true, y_pred=None, *, metrics=None, output_path=None, **inputs)",
+        "native": "(value)"
+      },
+      "canonical_import": "rulforge.Evaluator",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "Evaluator"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.__version__",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "metadata",
+      "kind": "data",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": null,
+      "symbol": "__version__"
+    },
+    {
+      "aliases": [
+        "rulforge.losses.available_losses"
+      ],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.available_losses",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "available_losses"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.available_methods",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "available_methods"
+    },
+    {
+      "aliases": [
+        "rulforge.evaluation.available_metrics"
+      ],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.available_metrics",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "available_metrics"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.available_pretraining_losses",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "available_pretraining_losses"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.available_regression_losses",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "available_regression_losses"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.available_training_protocols",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, modular_only=False)",
+      "symbol": "available_training_protocols"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.complete_architectures",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "complete_architectures"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.component_catalog",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(category=None)",
+      "symbol": "component_catalog"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, *inputs)"
+      },
+      "canonical_import": "rulforge.components.contracts.BaseDecoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "contracts",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "BaseDecoder"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, *inputs)"
+      },
+      "canonical_import": "rulforge.components.contracts.BaseEncoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "contracts",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "BaseEncoder"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, *inputs)",
+        "matching": "(*values)",
+        "reduce": "(values, reduction)"
+      },
+      "canonical_import": "rulforge.components.contracts.BaseLoss",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "contracts",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "BaseLoss"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, encoded)",
+        "temporal_sequence": "(encoded)"
+      },
+      "canonical_import": "rulforge.components.contracts.BaseProjector",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "contracts",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "BaseProjector"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)",
+        "predict_with_representation": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.contracts.BaseRULModel",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "contracts",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "BaseRULModel"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, *inputs)"
+      },
+      "canonical_import": "rulforge.components.contracts.BaseRegressor",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "contracts",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "BaseRegressor"
+    },
+    {
+      "aliases": [
+        "rulforge.components.AttentionDecoder"
+      ],
+      "callable_signatures": {
+        "forward": "(self, z)"
+      },
+      "canonical_import": "rulforge.components.decoders.AttentionDecoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "decoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(latent_dim, seq_len, output_dim, num_layers_lstm=3, num_hidden_lstm=32, dropout=0.2)",
+      "symbol": "AttentionDecoder"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, latent)"
+      },
+      "canonical_import": "rulforge.components.decoders.KoopmanDecoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "decoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(latent_dim, seq_len, output_dim, hidden_dim=128, num_layers=2, dropout=0.1)",
+      "symbol": "KoopmanDecoder"
+    },
+    {
+      "aliases": [
+        "rulforge.components.MLPDecoder"
+      ],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.decoders.MLPDecoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "decoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(latent_dim, output_dim, hidden_dims=(20, 28), activation='relu', dropout=0.5, dropout_last=False, container_name=None)",
+      "symbol": "MLPDecoder"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, decoder_x, encoder_output, encoder_state)"
+      },
+      "canonical_import": "rulforge.components.decoders.Seq2SeqDecoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "decoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_size, num_layers, num_hidden, seq_len, attention_size, regressor=None)",
+      "symbol": "Seq2SeqDecoder"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x, mask=None)"
+      },
+      "canonical_import": "rulforge.components.decoders.SimilarityDecoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "decoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(latent_dim, output_dim, hidden_dims, num_heads, dropout=0.2)",
+      "symbol": "SimilarityDecoder"
+    },
+    {
+      "aliases": [
+        "rulforge.components.TemporalConvDecoder"
+      ],
+      "callable_signatures": {
+        "forward": "(self, inputs)"
+      },
+      "canonical_import": "rulforge.components.decoders.TemporalConvDecoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "decoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(in_channels, base_filters, kernel_size, num_layers, latent_dim, seq_len, dropout)",
+      "symbol": "TemporalConvDecoder"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "cdf": "(self, times)",
+        "crps": "(self, duration, *, rows=slice(None, None, None))",
+        "cumulative_hazard": "(self, times)",
+        "density": "(self, times)",
+        "hazard": "(self, times)",
+        "interval": "(self, confidence=0.9)",
+        "mean": "(self)",
+        "median": "(self)",
+        "negative_log_likelihood": "(self, duration, event)",
+        "point": "(self)",
+        "quantiles": "(self, probabilities)",
+        "restricted_mean": "(self, horizon)",
+        "survival": "(self, times, *, rows=slice(None, None, None))"
+      },
+      "canonical_import": "rulforge.components.distributions.SurvivalDistribution",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "distributions",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(output, fitted)",
+      "symbol": "SurvivalDistribution"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "kl": "(self, prior_loc, prior_scale, radial_estimator='analytic')",
+        "rsample": "(self, samples=None)"
+      },
+      "canonical_import": "rulforge.components.distributions.WeightPosterior",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "distributions",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(location, initial_scale, radial=False)",
+      "symbol": "WeightPosterior"
+    },
+    {
+      "aliases": [
+        "rulforge.components.CompactTemporalEncoder"
+      ],
+      "callable_signatures": {
+        "encode_features": "(self, windows)",
+        "forward": "(self, windows)"
+      },
+      "canonical_import": "rulforge.components.encoders.CompactTemporalEncoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [
+        "torchquantum"
+      ],
+      "public_status": "public",
+      "signature": "(input_shape, width=8, qubits=4, blocks=2, bottleneck='quantum', hidden=16, dropout=0.0, entangle=True, reupload=True)",
+      "symbol": "CompactTemporalEncoder"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, inputs)",
+        "hidden_sample": "(self, visible)",
+        "phase_statistics": "(self, visible, hidden)",
+        "prepare_visible": "(self, inputs)",
+        "visible_sample": "(self, hidden, noise)"
+      },
+      "canonical_import": "rulforge.components.encoders.ConvolutionalRBM",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(channels, filters, feature_extractor=None)",
+      "symbol": "ConvolutionalRBM"
+    },
+    {
+      "aliases": [
+        "rulforge.components.DeVolInceptionEncoder"
+      ],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.encoders.DeVolInceptionEncoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_shape, activation='relu', dropout=0.0, bias=True, require_18_sensors=False)",
+      "symbol": "DeVolInceptionEncoder"
+    },
+    {
+      "aliases": [
+        "rulforge.components.DenseVariationalEncoder"
+      ],
+      "callable_signatures": {
+        "encode_features": "(self, x)",
+        "extract_features": "(self, x)",
+        "forward": "(self, x)",
+        "sample_logvar": "(mean, logvar)"
+      },
+      "canonical_import": "rulforge.components.encoders.DenseVariationalEncoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dim=10, feature_dim=None, latent_dim=7, dropout=0.5, dropout_last=False, module_names=('features', 'mu', 'logvar'))",
+      "symbol": "DenseVariationalEncoder"
+    },
+    {
+      "aliases": [
+        "rulforge.components.FlipoutLSTMEncoder"
+      ],
+      "callable_signatures": {
+        "forward": "(self, x, sample=True)",
+        "kl_loss": "(self)"
+      },
+      "canonical_import": "rulforge.components.encoders.FlipoutLSTMEncoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dim=32, *, flipout=None)",
+      "symbol": "FlipoutLSTMEncoder"
+    },
+    {
+      "aliases": [
+        "rulforge.components.GRUEncoder"
+      ],
+      "callable_signatures": {
+        "encode_features": "(self, input, hx=None)",
+        "forward": "(self, input, hx=None)",
+        "terminal": "(self, states)"
+      },
+      "canonical_import": "rulforge.components.encoders.GRUEncoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dim, num_layers=1, dropout=0.0, bidirectional=False, *, readout='state')",
+      "symbol": "GRUEncoder"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "encode_features": "(self, seq)",
+        "forward": "(self, seq)",
+        "forward_encoder": "(self, x)",
+        "initialize_weights": "(self)"
+      },
+      "canonical_import": "rulforge.components.encoders.GatedTransformerEncoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(seq_size=50, in_chans=14, embed_dim=128, depth=2, num_heads=4, feature_extractor=None, head_hidden=50, head_output=10, dropout=0.1, max_positions=1024, gating_kernel=3)",
+      "symbol": "GatedTransformerEncoder"
+    },
+    {
+      "aliases": [
+        "rulforge.components.LSTMEncoder"
+      ],
+      "callable_signatures": {
+        "encode_features": "(self, x)",
+        "encode_recurrent": "(self, x)",
+        "forward": "(self, x)",
+        "sequence": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.encoders.LSTMEncoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dim=32, num_layers=2, dropout=0.0, bidirectional=False, normalize=False, feature_extractor=None, readout='last', projection_dim=None)",
+      "symbol": "LSTMEncoder"
+    },
+    {
+      "aliases": [
+        "rulforge.components.MaskedVariationalLSTM"
+      ],
+      "callable_signatures": {
+        "encode_features": "(self, sequence)",
+        "forward": "(self, sequence)",
+        "initialize_weights": "(self)"
+      },
+      "canonical_import": "rulforge.components.encoders.MaskedVariationalLSTM",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dim=300, latent_dim=2, *, mask_value=-99.0)",
+      "symbol": "MaskedVariationalLSTM"
+    },
+    {
+      "aliases": [
+        "rulforge.components.PooledConv"
+      ],
+      "callable_signatures": {
+        "encode_features": "(self, x)",
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.encoders.PooledConv",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, embed_dim=128, kernel_size=10, feature_extractor=None)",
+      "symbol": "PooledConv"
+    },
+    {
+      "aliases": [
+        "rulforge.components.ProbabilisticLSTM"
+      ],
+      "callable_signatures": {
+        "encode_features": "(self, x)",
+        "encode_prepared": "(self, x)",
+        "format_input": "(self, x)",
+        "forward": "(self, x, return_target=False)"
+      },
+      "canonical_import": "rulforge.components.encoders.ProbabilisticLSTM",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, seq_len, num_layers_1_lstm=3, num_hidden_1_lstm=32, num_hidden2_lstm=32, attention_size=4, dropout=0.2, precomputed_features=False, feature_extractor=None, attention=False, diffusion=False)",
+      "symbol": "ProbabilisticLSTM"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.encoders.SAMBiGRU",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dim=128)",
+      "symbol": "SAMBiGRU"
+    },
+    {
+      "aliases": [
+        "rulforge.components.SimilarityEncoder"
+      ],
+      "callable_signatures": {
+        "forward": "(self, x, mask=None)"
+      },
+      "canonical_import": "rulforge.components.encoders.SimilarityEncoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dims, num_heads, dropout=0.2)",
+      "symbol": "SimilarityEncoder"
+    },
+    {
+      "aliases": [
+        "rulforge.components.StackedLSTM"
+      ],
+      "callable_signatures": {
+        "encode_features": "(self, x)",
+        "forward": "(self, x)",
+        "forward_prepared": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.encoders.StackedLSTM",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_sizes=(32, 64), dropout=0.2, feature_extractor=None, normalize=True, dropout_last=False, *, readout='last')",
+      "symbol": "StackedLSTM"
+    },
+    {
+      "aliases": [
+        "rulforge.components.TemporalConvEncoder"
+      ],
+      "callable_signatures": {
+        "encode_features": "(self, inputs)",
+        "forward": "(self, inputs)"
+      },
+      "canonical_import": "rulforge.components.encoders.TemporalConvEncoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "encoders",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(in_channels, base_filters, kernel_size, num_layers, latent_dim, seq_len, dropout, norm_outputs)",
+      "symbol": "TemporalConvEncoder"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)",
+        "load_members": "(self, paths)",
+        "predict_conditionals": "(self, x, draws=None, stochastic=True)",
+        "save_members": "(self, directory)"
+      },
+      "canonical_import": "rulforge.components.inference.DeepEnsemble",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "inference",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(members, seeds)",
+      "symbol": "DeepEnsemble"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "eval_method_similarity": "(test_loader, H_train_pred, model)",
+        "extract_hi_training": "(model, train_loader)",
+        "predict_rul": "(H_test, H_library, T_library, delta_T=None, lam=None, gamma=None, top_k=None)",
+        "windowed_similarity_predictions": "(model, partition, device)"
+      },
+      "canonical_import": "rulforge.components.inference.TrajectorySimilarity",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "inference",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "TrajectorySimilarity"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.inference.dropout_inference",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "inference",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(model)",
+      "symbol": "dropout_inference"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.inference.gaussian_moments",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "inference",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(loc, scale, variance='population')",
+      "symbol": "gaussian_moments"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.inference.predict_health_indicator",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "inference",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(model, loader, device)",
+      "symbol": "predict_health_indicator"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.inference.prediction_interval",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "inference",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(prediction, confidence)",
+      "symbol": "prediction_interval"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x, sample=True)",
+        "kl_loss": "(self)",
+        "reset_parameters": "(self)"
+      },
+      "canonical_import": "rulforge.components.layers.LinearFlipout",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "layers",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(in_features, out_features, prior_std=1.0, initial_rho=-5.0)",
+      "symbol": "LinearFlipout"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x: torch.Tensor, mask: torch.Tensor = None) -> torch.Tensor"
+      },
+      "canonical_import": "rulforge.components.layers.MultiHeadSelfAttention",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "layers",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(embed_dim: int, num_heads: int, dropout: float = 0.1)",
+      "symbol": "MultiHeadSelfAttention"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.layers.SameConv1d",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "layers",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(in_channels, out_channels, kernel_size, bias=True)",
+      "symbol": "SameConv1d"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.layers.SameConv2d",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "layers",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(in_channels, out_channels, kernel_size)",
+      "symbol": "SameConv2d"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "activation_moments": "(self, x)",
+        "bayesianize": "(module, **options)",
+        "forward": "(self, x)",
+        "kl": "(self, radial_estimator='analytic')"
+      },
+      "canonical_import": "rulforge.components.layers.VariationalAffine",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "layers",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(layer, method, initial_scale, prior_loc=0.0, prior_scale=1.0, from_weights=True)",
+      "symbol": "VariationalAffine"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, input, target)"
+      },
+      "canonical_import": "rulforge.components.losses.BCEWithLogitsLoss",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(weight=None, size_average=None, reduce=None, reduction='mean', pos_weight=None)",
+      "symbol": "BCEWithLogitsLoss"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "empirical_crps": "(samples, target, fair=False, reduction='mean')",
+        "gaussian_crps": "(mean, std, target, reduction='mean', min_scale=0.0)",
+        "gaussian_mixture": "(target, loc, scale, absolute_moment, hypot)",
+        "normal": "(delta, std, cdf, exp, *, limit=None)",
+        "normal_absolute": "(delta, std, cdf, exp, *, limit=None)",
+        "normal_absolute_terms": "(z, cdf, exp)",
+        "quantiles": "(target, levels, values)"
+      },
+      "canonical_import": "rulforge.components.losses.CRPSLoss",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "CRPSLoss"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "cox_cc_nll": "(scores, duration, event, rng, controls)",
+        "cox_ph_nll": "(scores, duration, event)",
+        "cox_risk_sets": "(duration)",
+        "cox_time_nll": "(coefficients, duration, event, scale)"
+      },
+      "canonical_import": "rulforge.components.losses.CoxLikelihood",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "CoxLikelihood"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "binary_survival_nll": "(output, event_bin, survived, event)",
+        "deephit_ranking": "(log_mass, event_bin, survived, duration, event, sigma, block=32)",
+        "discrete_indices": "(edges, duration)",
+        "discrete_log_mass": "(output, kind)",
+        "discrete_nll": "(log_mass, event_bin, survived, event)",
+        "piecewise_nll": "(output, edges, duration, event)"
+      },
+      "canonical_import": "rulforge.components.losses.DiscreteLikelihood",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "DiscreteLikelihood"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "gaussian_kl": "(mean, std, prior_mean, prior_std)",
+        "sampled_kl": "(samples, epsilon=1e-06)",
+        "standard_kl_logvar": "(mean, logvar, dim=1)",
+        "standard_kl_scale": "(mean, std)"
+      },
+      "canonical_import": "rulforge.components.losses.GaussianKL",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "GaussianKL"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, prediction, target)"
+      },
+      "canonical_import": "rulforge.components.losses.MAELoss",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, reduction='mean')",
+      "symbol": "MAELoss"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "gaussian_mixture": "(loc, scale, target, log, logsumexp)",
+        "gaussian_nll": "(mean, std, target, reduction='mean', min_scale=0.0, full=True)",
+        "normal_nll_elements": "(mean, std, target, log, *, full=True)",
+        "normal_variance_elements": "(mean, variance, target, log, *, full=True)"
+      },
+      "canonical_import": "rulforge.components.losses.NLLLoss",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "NLLLoss"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, prediction, target)"
+      },
+      "canonical_import": "rulforge.components.losses.SmoothL1Loss",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(beta=1.0, reduction='mean')",
+      "symbol": "SmoothL1Loss"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, prediction, target)"
+      },
+      "canonical_import": "rulforge.components.losses.SquaredErrorLoss",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, reduction='mean', root=False, norm=False, sampled=False, epsilon=0.0)",
+      "symbol": "SquaredErrorLoss"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, mu, beta, i, j, delta_t)"
+      },
+      "canonical_import": "rulforge.components.losses.TemporalDisplacementCRPSLoss",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(latent_dim, eps=1e-08, lambda_reg=5.0)",
+      "symbol": "TemporalDisplacementCRPSLoss"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "weibull_nll": "(scale, shape, duration, event, step=None)",
+        "weibull_parameters": "(output, kind)"
+      },
+      "canonical_import": "rulforge.components.losses.WeibullLikelihood",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "WeibullLikelihood"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.bayesian_gaussian",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(mean, std, target, kl, kl_weight=1e-06, reduction='mean')",
+      "symbol": "bayesian_gaussian"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.evidential_nll",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(params, y, regularization=1.0, eps=1e-06)",
+      "symbol": "evidential_nll"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.ewc_penalty",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(parameters, fisher, reference, weight)",
+      "symbol": "ewc_penalty"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.gan_censored",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(prediction, time, censor_time, scale, real_features, neighbor_features, generated_features, failure_weight=1.0, censor_weight=1.0, matching_weight=0.0, generated_weight=0.0, epsilon=1e-06)",
+      "symbol": "gan_censored"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.graph_smoothness",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(features, adjacency, gamma)",
+      "symbol": "graph_smoothness"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.koopman_consistency",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(target, prediction)",
+      "symbol": "koopman_consistency"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.negative_weight_elbo",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(mean_nll, kl, dataset_size, input_elements=1)",
+      "symbol": "negative_weight_elbo"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.pooling_kl",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(log_prior, score, reduction='batchmean')",
+      "symbol": "pooling_kl"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.rbm_contrastive_divergence",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(positive, negative)",
+      "symbol": "rbm_contrastive_divergence"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.sequential_elbo",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(output, target, kl_weight=1.0)",
+      "symbol": "sequential_elbo"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.siamese_mae",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(first, second, gap, target_first, target_second, weight=1.0)",
+      "symbol": "siamese_mae"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.similarity_reconstruction",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(reconstruction, signal, prediction, target, mask, reconstruction_weight=1.0, supervision_weight=1.0)",
+      "symbol": "similarity_reconstruction"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.supcr_loss",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(z1, z2, y, tau=0.5, normalize=False, squared=True)",
+      "symbol": "supcr_loss"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.losses.variational_mse",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(prediction, target, mean, logvar, kl_weight=1.0, kl_dim=1)",
+      "symbol": "variational_mse"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "encode_features": "(self, X)",
+        "forward": "(self, X)",
+        "predict_with_representation": "(self, X)"
+      },
+      "canonical_import": "rulforge.components.networks.ASTGCNN",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(num_nodes, time_length, encoder_out_dim, output_dim, K, tcn_kernel=6, regressor=None, *, projector='original')",
+      "symbol": "ASTGCNN"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, encoder_x)",
+        "predict_with_representation": "(self, encoder_x)"
+      },
+      "canonical_import": "rulforge.components.networks.AttentionLSTM",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(encoder, decoder, input_size, feature_extractor=None, feature_attention_size=4, *, projector='original')",
+      "symbol": "AttentionLSTM"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, inputs, return_context=False)"
+      },
+      "canonical_import": "rulforge.components.networks.AutoencoderPretraining",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(in_channels, seq_len, num_layers, kernel_size, base_filters, latent_dim, dropout, domain_tradeoff, feature_extractor=None, selections=None, *, projector='original', reconstruction_encoder=None)",
+      "symbol": "AutoencoderPretraining"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x, *, extracted=False, return_input=False)"
+      },
+      "canonical_import": "rulforge.components.networks.CNLSTM",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_shape, *, encoder=None, projector='original', regressor=None, feature_extractor=None, **architecture)",
+      "symbol": "CNLSTM"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "align_targets": "(predictions, labels)",
+        "configure_optimizers": "(self)",
+        "forward": "(self, inputs)",
+        "predict_with_representation": "(self, inputs)"
+      },
+      "canonical_import": "rulforge.components.networks.CNN",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(in_channels, seq_len, num_layers, kernel_size, base_filters, latent_dim, dropout=0.0, optim_type='adam', lr=0.001, encoder='cnn', feature_extractor=None, selections=None, normalize_embeddings=False, *, projector='original')",
+      "symbol": "CNN"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, z, p)"
+      },
+      "canonical_import": "rulforge.components.networks.ConditionalGenerator",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(n_features, seq_len, noise_dim=200, hidden_sizes=(200, 100), channels_first=True)",
+      "symbol": "ConditionalGenerator"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "create_positional_encoding": "(self, N, d_model)",
+        "forward": "(self, X)",
+        "predict_with_representation": "(self, X)"
+      },
+      "canonical_import": "rulforge.components.networks.DVGTformer",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(num_nodes, time_length, d_model, num_heads, lambda_param, d_ff, dropout, num_blocks, feature_extractor=None, regressor=None)",
+      "symbol": "DVGTformer"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x, *, extracted=False, return_input=False)"
+      },
+      "canonical_import": "rulforge.components.networks.DistillationRegressor",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dim=32, num_layers=2, feature_extractor=None, encoder=None, regressor=None, dense_dim=None, encoder_name='lstm_inc', *, projector='original')",
+      "symbol": "DistillationRegressor"
+    },
+    {
+      "aliases": [
+        "rulforge.components.EncodedRegressor"
+      ],
+      "callable_signatures": {
+        "encode": "(self, x, *, extracted=False)",
+        "encode_features": "(self, x, *, extracted=False)",
+        "forward": "(self, x, *, extracted=False, return_input=False)",
+        "predict_with_representation": "(self, x, *, extracted=False)",
+        "prepare_input": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.networks.EncodedRegressor",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(encoder, regressor, feature_extractor=None, *, encoder_name='0', regressor_name='1', projector='original')",
+      "symbol": "EncodedRegressor"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, X)",
+        "predict_with_representation": "(self, X)"
+      },
+      "canonical_import": "rulforge.components.networks.FCSTGNN",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(patch_size, num_patch, encoder_time_out, encoder_hidden_dim, encoder_out_dim, encoder_conv_kernel, hidden_dim, num_sequential, num_node, num_windows, pooling_choice='mean', decay=0.7, moving_window=(2, 2), stride=(1, 2), positional_dropout=0.1, max_positions=5000, encoder_dropout=0.0, regressor=None)",
+      "symbol": "FCSTGNN"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)",
+        "forward_encoder": "(self, x)",
+        "predict_with_representation": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.networks.GCUTransformer",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(seq_size=50, in_chans=14, embed_dim=128, depth=2, num_heads=4, feature_extractor=None, head_hidden=50, head_output=10, dropout=0.1, max_positions=1024, gating_kernel=3, selections=None, *, projector='original')",
+      "symbol": "GCUTransformer"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)",
+        "predict_with_representation": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.networks.GRUCM",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(time_length, num_nodes, gru_hidden_dim=128, dropout=0.2, regressor=None)",
+      "symbol": "GRUCM"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x, *, sampling=None, extracted=False)",
+        "initialize_posterior": "(self, source)",
+        "kl_loss": "(self, radial_estimator='analytic')",
+        "predict_conditionals": "(self, x, draws=1, stochastic=True)"
+      },
+      "canonical_import": "rulforge.components.networks.GaussianRUL",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_shape, encoder='devol_inception_18', regressor='positive_gaussian', activation='relu', dropout=0.0, bias=True, method='hnn', posterior=None, feature_extractor=None, *, projector='original')",
+      "symbol": "GaussianRUL"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "cosine_distance": "(matrix1)",
+        "forward": "(self, X, return_regularization_inputs=False)",
+        "predict_with_representation": "(self, X)"
+      },
+      "canonical_import": "rulforge.components.networks.HAGCN",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(patch_size, num_patch, encoder_hidden_dim, hidden_dim, output_dim, dropout=0.2, pool_nodes=(10, 5, 1), regressor=None)",
+      "symbol": "HAGCN"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, X)",
+        "predict_with_representation": "(self, X)"
+      },
+      "canonical_import": "rulforge.components.networks.HierCorrPool",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(patch_size, num_patch, input_dim, hidden_dim, embedding_dim, num_nodes, encoder_conv_kernel, num_nodes_out, feature_extractor=None, cnn_kernel=8, cnn_dropout=0.35, regressor=None)",
+      "symbol": "HierCorrPool"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x, *, extracted=False, return_input=False)"
+      },
+      "canonical_import": "rulforge.components.networks.InceptionTime",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_shape, *, encoder=None, projector='original', regressor=None, feature_extractor=None, **architecture)",
+      "symbol": "InceptionTime"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, X, return_regularization_inputs=False)",
+        "predict_with_representation": "(self, X)"
+      },
+      "canonical_import": "rulforge.components.networks.LOGO",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(patch_size, num_patch, num_nodes, hidden_dim, feature_extractor=None, dropout=0.2, dense_dims=(16, 8), regressor=None)",
+      "symbol": "LOGO"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x, *, extracted=False, return_input=False)"
+      },
+      "canonical_import": "rulforge.components.networks.LSTM",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_size, hidden_size1=32, hidden_size2=64, dense_size1=32, dense_size2=16, dropout=0.2, feature_extractor=None, sigmoid=False, selections=None, *, encoder=None, projector='original', regressor=None)",
+      "symbol": "LSTM"
+    },
+    {
+      "aliases": [
+        "rulforge.components.LSTMAutoencoder"
+      ],
+      "callable_signatures": {
+        "forward": "(self, x, mask=None, return_context=False)"
+      },
+      "canonical_import": "rulforge.components.networks.LSTMAutoencoder",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dim=32, feature_extractor=None)",
+      "symbol": "LSTMAutoencoder"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x, *, extracted=False, return_input=False)"
+      },
+      "canonical_import": "rulforge.components.networks.MVCNN",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_shape, *, feature_extractor=None, encoder=None, regressor=None, projector='original', **architecture)",
+      "symbol": "MVCNN"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, X, train=False)",
+        "predict_with_representation": "(self, X)"
+      },
+      "canonical_import": "rulforge.components.networks.RGCNU",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(num_nodes, time_length, hidden_dim, encoder_hidden_dim, kernel_size, alpha, dropout=0.5, regressor=None, scale_regressor=None)",
+      "symbol": "RGCNU"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "features": "(self, x, extracted=False)",
+        "forward": "(self, x, return_features=False, extracted=False, return_input=False)",
+        "input_layout": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.networks.RULDiscriminator",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_sizes=(30, 10), evidential=False, dropout=0.0, channels_first=True, feature_extractor=None, encoder=None, regressor=None, projector='original')",
+      "symbol": "RULDiscriminator"
+    },
+    {
+      "aliases": [
+        "rulforge.components.SMSAE"
+      ],
+      "callable_signatures": {
+        "forward": "(self, x, mask=None, return_context=False)",
+        "make_hidden_dims": "(input_dim: int, min_dim: int = 2, reduction_factor: float = 2.0)",
+        "pick_num_heads": "(embed_dim: int, max_heads: int = 4) -> int"
+      },
+      "canonical_import": "rulforge.components.networks.SMSAE",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dims, num_heads, dropout=0.2, feature_extractor=None, selections=None)",
+      "symbol": "SMSAE"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "create_adjacency_matrix": "(self, x)",
+        "forward": "(self, x)",
+        "predict_with_representation": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.networks.STAGNN",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(num_nodes, time_length, hidden_dim, output_dim, num_heads, threshold, dropout=0.0, regressor=None)",
+      "symbol": "STAGNN"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)",
+        "predict_with_representation": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.networks.STConv",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(num_nodes, time_length, kernel_size, regressor=None)",
+      "symbol": "STConv"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)",
+        "predict_with_representation": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.networks.STFA",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(patch_size, num_patch, num_nodes, hidden_dim, output_dim, encoder_hidden_dim, device, num_heads, dropout, adjacency=None, regressor=None)",
+      "symbol": "STFA"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "compute_adjacency_matrix": "(input, top_k)",
+        "forward": "(self, x)",
+        "predict_with_representation": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.networks.STGNN",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "networks",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(patch_size, num_patch, num_nodes, hidden_dim, K, top_k, regressor=None)",
+      "symbol": "STGNN"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.operators.ConditionedOperator",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "operators",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dim=128)",
+      "symbol": "ConditionedOperator"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, mu, sigma)",
+        "location": "(self, mu)",
+        "projected_diffusion": "(self, scale)"
+      },
+      "canonical_import": "rulforge.components.operators.GaussianRegressionHead",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "operators",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim)",
+      "symbol": "GaussianRegressionHead"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, z)"
+      },
+      "canonical_import": "rulforge.components.operators.KoopmanOperator",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "operators",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(latent_dim=32)",
+      "symbol": "KoopmanOperator"
+    },
+    {
+      "aliases": [
+        "rulforge.components.DenseProjection"
+      ],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.projectors.DenseProjection",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, output_dim, hidden_dims=(), activation='relu', dropout=None, *, bias=True, glorot_init=False, inplace=False, output_activation=None, output_dropout=None, normalization=None)",
+      "symbol": "DenseProjection"
+    },
+    {
+      "aliases": [
+        "rulforge.components.Flatten"
+      ],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.projectors.Flatten",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(output_size=None)",
+      "symbol": "Flatten"
+    },
+    {
+      "aliases": [
+        "rulforge.components.GaussianProjection"
+      ],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.projectors.GaussianProjection",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, output_dim, parameter='logvar', *, input_kind='vector', bias=True, min_sigma=0.0001, spectral=False, glorot_init=False)",
+      "symbol": "GaussianProjection"
+    },
+    {
+      "aliases": [
+        "rulforge.components.Identity"
+      ],
+      "callable_signatures": {
+        "forward": "(self, input)"
+      },
+      "canonical_import": "rulforge.components.projectors.Identity",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "Identity"
+    },
+    {
+      "aliases": [
+        "rulforge.components.LastState"
+      ],
+      "callable_signatures": {
+        "forward": "(self, encoded)",
+        "select": "(hidden, bidirectional)"
+      },
+      "canonical_import": "rulforge.components.projectors.LastState",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(bidirectional=False)",
+      "symbol": "LastState"
+    },
+    {
+      "aliases": [
+        "rulforge.components.LastStep"
+      ],
+      "callable_signatures": {
+        "forward": "(self, encoded)"
+      },
+      "canonical_import": "rulforge.components.projectors.LastStep",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "LastStep"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, y)"
+      },
+      "canonical_import": "rulforge.components.projectors.LatentProjection",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(latent_dim=32, koopman_dim=32)",
+      "symbol": "LatentProjection"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "extra_repr": "(self)",
+        "forward": "(self, input)",
+        "reset_parameters": "(self)"
+      },
+      "canonical_import": "rulforge.components.projectors.Linear",
+      "dependency_defined_optional_parameters": [
+        "device",
+        "dtype"
+      ],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(in_features, out_features, bias=True)",
+      "symbol": "Linear"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x: torch.Tensor) -> torch.Tensor"
+      },
+      "canonical_import": "rulforge.components.projectors.ProjectionHead",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim: int, proj_dim: int = 32, hidden_dim: int = None)",
+      "symbol": "ProjectionHead"
+    },
+    {
+      "aliases": [
+        "rulforge.components.ProjectorPipeline"
+      ],
+      "callable_signatures": {
+        "forward": "(self, encoded)"
+      },
+      "canonical_import": "rulforge.components.projectors.ProjectorPipeline",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(projector, *, input_kind=None, input_size=None, source='encoder', bidirectional=None)",
+      "symbol": "ProjectorPipeline"
+    },
+    {
+      "aliases": [
+        "rulforge.components.SelfAttentionPooling"
+      ],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.projectors.SelfAttentionPooling",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_size, attention_size, return_weights=True)",
+      "symbol": "SelfAttentionPooling"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.projectors.SequenceProjection",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_size, hidden_size, dropout=None)",
+      "symbol": "SequenceProjection"
+    },
+    {
+      "aliases": [
+        "rulforge.components.TemporalAverage"
+      ],
+      "callable_signatures": {
+        "forward": "(self, encoded)"
+      },
+      "canonical_import": "rulforge.components.projectors.TemporalAverage",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "projectors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(time_dim=-1, bins=None)",
+      "symbol": "TemporalAverage"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "distribution_parameters": "(self, mu, std)",
+        "forward": "(self, z)"
+      },
+      "canonical_import": "rulforge.components.regressors.AffineMomentHead",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dims=(32, 16), out_dim=1)",
+      "symbol": "AffineMomentHead"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x, sample=True)",
+        "kl_loss": "(self)"
+      },
+      "canonical_import": "rulforge.components.regressors.BayesianHead",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, dense_size1=32, dense_size2=16, min_std=0.0001, flipout=None)",
+      "symbol": "BayesianHead"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.regressors.EvidentialHead",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim)",
+      "symbol": "EvidentialHead"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, sequence)",
+        "with_representation": "(self, sequence)"
+      },
+      "canonical_import": "rulforge.components.regressors.GRUReadout",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dim=50)",
+      "symbol": "GRUReadout"
+    },
+    {
+      "aliases": [
+        "rulforge.components.GaussianNet"
+      ],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.regressors.GaussianNet",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, output_dim, hidden_dim=128)",
+      "symbol": "GaussianNet"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "fit_latent_readout": "(latents, targets)"
+      },
+      "canonical_import": "rulforge.components.regressors.LeastSquaresReadout",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "LeastSquaresReadout"
+    },
+    {
+      "aliases": [
+        "rulforge.components.MLPHead"
+      ],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.components.regressors.MLPHead",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, hidden_dims=(), activation='relu', dropout=None, out_dim=1, squeeze=False, glorot_init=False, *, named=False, inplace=False, names=None, dropout_last=True, after_dropout=None, input_dropout=None, input_batch_norm=False, output_activation=None, container_name=None)",
+      "symbol": "MLPHead"
+    },
+    {
+      "aliases": [
+        "rulforge.components.PositiveGaussianHead"
+      ],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.regressors.PositiveGaussianHead",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, minimum=1e-09)",
+      "symbol": "PositiveGaussianHead"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, z)"
+      },
+      "canonical_import": "rulforge.components.regressors.RULRegressor",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(latent_dim=7, dropout=0.5, hidden_dim=32, dense_dim=8)",
+      "symbol": "RULRegressor"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)"
+      },
+      "canonical_import": "rulforge.components.regressors.SigmoidColumnHead",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim)",
+      "symbol": "SigmoidColumnHead"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, features)"
+      },
+      "canonical_import": "rulforge.components.regressors.SurvivalHead",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim, output_dim)",
+      "symbol": "SurvivalHead"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, features)"
+      },
+      "canonical_import": "rulforge.components.regressors.WeibullPHHead",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "regressors",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(input_dim)",
+      "symbol": "WeibullPHHead"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "configure": "(self, parameters)",
+        "update_component": "(self, optimizer, objective, module)"
+      },
+      "canonical_import": "rulforge.components.training.Alternating",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "training",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(factory, discriminator, generator, scheduler, clip)",
+      "symbol": "Alternating"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "__call__": "(self, model)"
+      },
+      "canonical_import": "rulforge.components.training.Frozen",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "training",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(encoder=None, regressor=None)",
+      "symbol": "Frozen"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "__call__": "(self, module)"
+      },
+      "canonical_import": "rulforge.components.training.Joint",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "training",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "Joint"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "__call__": "(self, model)"
+      },
+      "canonical_import": "rulforge.components.training.ParameterSelection",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "training",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(selected, frozen=())",
+      "symbol": "ParameterSelection"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "__call__": "(self, model)",
+        "start_epoch": "(self, epoch)"
+      },
+      "canonical_import": "rulforge.components.training.Progressive",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "training",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(encoder, schedule)",
+      "symbol": "Progressive"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "start_epoch": "(self, epoch)",
+        "validate": "(self, model)"
+      },
+      "canonical_import": "rulforge.components.training.ReadoutAfterContrastive",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "training",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(encoder, regressor, unfreeze_epoch)",
+      "symbol": "ReadoutAfterContrastive"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "__call__": "(self, score)"
+      },
+      "canonical_import": "rulforge.components.training.RollingValidationStop",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "training",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(window)",
+      "symbol": "RollingValidationStop"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "start_epoch": "(self, epoch)"
+      },
+      "canonical_import": "rulforge.components.training.ScheduledReadout",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "training",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(encoder, regressor, config)",
+      "symbol": "ScheduledReadout"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "accept_batch": "(self, batch)",
+        "configure": "(self, parameters)",
+        "update": "(self, optimizer, objective, parameters)"
+      },
+      "canonical_import": "rulforge.components.training.Standard",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "training",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(factory, scheduler=None, clip=None, skip_singletons=False, clip_kind='norm')",
+      "symbol": "Standard"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "forward": "(self, x)",
+        "hilbert_envelope": "(signal, spectrum=None)",
+        "output_channels": "(self, raw_channels)",
+        "output_length": "(self, raw_length)",
+        "output_shape": "(self, raw_length, raw_channels)",
+        "patch_end_values": "(self, values)",
+        "patch_padding_mask": "(self, mask)"
+      },
+      "canonical_import": "rulforge.data.FeatureExtractor",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "data",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(features=None, patch_size=None, sampling_rate=None, band=None, ema_alpha=None, stft_frame=None, spectral_interval=None, spectral_band_width=None)",
+      "symbol": "FeatureExtractor"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "complete_trajectories": "(features, labels)",
+        "evaluation_metadata": "(self, observed, validation=False)",
+        "training_label_scale": "(labels)"
+      },
+      "canonical_import": "rulforge.data.SensorPartitions",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "data",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(train: tuple, validation: tuple, test: tuple, dataset: Optional[str] = None, validation_labels_known: bool = False, validation_metadata: Optional[rulforge.data.trajectory_metadata.TrajectoryMetadata] = None, test_metadata: Optional[rulforge.data.trajectory_metadata.TrajectoryMetadata] = None, pretraining: Optional[Sequence] = None, training_censored: Optional[Sequence] = None, shared_validation_runs: Optional[bool] = None) -> None",
+      "symbol": "SensorPartitions"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "fixed_landmark": "(split)",
+        "from_endpoint": "(asset_id, landmark, endpoint, event)",
+        "survival_split": "(features, targets, window_size, landmark=None, terminal=False)"
+      },
+      "canonical_import": "rulforge.data.SurvivalTarget",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "data",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(asset_id: object, landmark: numpy.ndarray, duration: numpy.ndarray, event: int) -> None",
+      "symbol": "SurvivalTarget"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "validate": "(self, features)"
+      },
+      "canonical_import": "rulforge.data.TrajectoryMetadata",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "data",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(ids: Optional[Tuple] = None, timestamps: Optional[Tuple] = None, censored: Optional[Tuple] = None) -> None",
+      "symbol": "TrajectoryMetadata"
+    },
+    {
+      "aliases": [
+        "rulforge.evaluation.evaluate_predictions"
+      ],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.evaluate_predictions",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(y_true, y_pred=None, *, metrics=None, output_path=None, **inputs)",
+      "symbol": "evaluate_predictions"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.losses.build_loss",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "losses",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(name, **hyperparameters)",
+      "symbol": "build_loss"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.method_catalog",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(name=None)",
+      "symbol": "method_catalog"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.AE",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, architecture=None, preset=None, encoder=None, projector=None, decoder=None, regressor=None, reconstruction_loss=None, regression_loss=None, fine_tuning=None, pretrain_epochs=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, configuration=None)",
+      "symbol": "AE"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.CBHRL",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, enc_hidden_dim=None, enc_layers=None, enc_dropout=None, proj_dim=None, proj_mlp_hidden=None, reg_hidden_dim=None, reg_dropout=None, reg_act=None, tau=None, pretrain_epochs=None, pretrain_patience=None, early_stopping=None, max_grad_norm=None, unfreeze_epoch=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', fine_tuning=None, encoder_hidden_dim=None, encoder_layers=None, encoder_dropout=None, projector_dim=None, projector_hidden_dim=None, regressor_hidden_dim=None, regressor_dropout=None, regressor_activation=None)",
+      "symbol": "CBHRL"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.CVAE",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, hidden_dim=None, pretrain_epochs=None, pretrain_patience=None, beta=None, latent_dim=None, encoder_hidden_dim=None, feature_dim=None, decoder_dims=None, dropout=None, prediction_input=None, decoder_hidden_dim=None, rul_hidden_dim=None, rul_dense_dim=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', decoder='original', fine_tuning=None)",
+      "symbol": "CVAE"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, landmark=None, metrics=None)",
+        "fit": "(self, X, y, *, landmark=None, validation_data=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.CoxPH",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, epochs, batch_size, learning_rate=None, lr=None, encoder='lstm', projector='original', head=None, representation_size=None, feature_extractor=None, window_size=None, bins=None, optimizer=None, seed=0, device=None)",
+      "symbol": "CoxPH"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.DeepEnsembleRegression",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, encoder=None, projector=None, regressor=None, member_factory=None, ensemble_size=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, predictive_samples=None, configuration=None, backbone=None)",
+      "symbol": "DeepEnsembleRegression"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, landmark=None, metrics=None)",
+        "fit": "(self, X, y, *, landmark=None, validation_data=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.DeepHit",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, bins, likelihood_weight, sigma, epochs, batch_size, learning_rate=None, lr=None, encoder='lstm', projector='original', head=None, representation_size=None, feature_extractor=None, window_size=None, optimizer=None, seed=0, device=None)",
+      "symbol": "DeepHit"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.DirectRegression",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(architecture=None, *, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, configuration=None, optimization=None, model=None, backbone=None)",
+      "symbol": "DirectRegression"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, landmark=None, metrics=None)",
+        "fit": "(self, X, y, *, landmark=None, validation_data=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.DiscreteWeibullRUL",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, epochs, batch_size, learning_rate=None, lr=None, encoder='lstm', projector='original', head=None, representation_size=None, feature_extractor=None, window_size=None, bins=None, optimizer=None, seed=0, device=None)",
+      "symbol": "DiscreteWeibullRUL"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.FlipoutRegression",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None, backbone=None)",
+      "symbol": "FlipoutRegression"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.HeteroscedasticRegression",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None, backbone=None)",
+      "symbol": "HeteroscedasticRegression"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.KIDM",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, control_dim=None, hidden_dim=None, obsdim=None, subsampling_step=None, sigma=None, reg_dropout=None, scheduler_factor=None, scheduler_patience=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', decoder='original', observable_dim=None, regressor_dropout=None)",
+      "symbol": "KIDM"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.KoopmanVAE",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, kl_weight=None, koopman_weight=None, checkpoint_warmup=None, training_draws=None, num_layers_1_lstm=None, num_hidden_1_lstm=None, num_hidden2_lstm=None, attention_size=None, dropout=None, hidden_dims=None, regressor_dropout=None, koopman_dim=None, exponential_smoothing=None, smoothing_span=None, draws=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', observable_projector='original', encoder_lstm_layers=None, encoder_first_lstm_hidden_dim=None, encoder_second_lstm_hidden_dim=None)",
+      "symbol": "KoopmanVAE"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.LocalReparameterizationRegression",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None, backbone=None)",
+      "symbol": "LocalReparameterizationRegression"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.MCDropoutRegression",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None, backbone=None)",
+      "symbol": "MCDropoutRegression"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.RBM",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, num_layers=None, base_filters=None, latent_dim=None, dropout=None, kernel_size=None, weight_decay=None, early_stopping=None, pretrain_epochs=None, pretrain_lr=None, pretrain_weight_decay=None, max_grad_norm=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder=None, projector='original', regressor=None, fine_tuning=None)",
+      "symbol": "RBM"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.RVAE",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, kl_weight=None, reconstruction_weight=None, checkpoint_warmup=None, kl_epsilon=None, training_draws=None, num_layers_1_lstm=None, num_hidden_1_lstm=None, num_hidden2_lstm=None, attention_size=None, encoder_dropout=None, num_layers_lstm=None, num_hidden_lstm=None, decoder_dropout=None, hidden_dims=None, exponential_smoothing=None, smoothing_span=None, draws=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', decoder='original', encoder_lstm_layers=None, encoder_first_lstm_hidden_dim=None, encoder_second_lstm_hidden_dim=None, decoder_lstm_layers=None, decoder_lstm_hidden_dim=None)",
+      "symbol": "RVAE"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.RVE",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, early_stopping=None, kl_weight=None, max_grad_norm=None, hidden_dim=None, latent_dim=None, readout_hidden_dim=None, exponential_smoothing=None, smoothing_span=None, draws=None, optimizer_betas=None, optimizer_eps=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder=None, projector='original', regressor='original', backbone=None)",
+      "symbol": "RVE"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.RadialVariationalRegression",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, encoder=None, projector=None, regressor=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, draws=None, predictive_samples=None, pretrain_epochs=None, training_draws=None, configuration=None, backbone=None)",
+      "symbol": "RadialVariationalRegression"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.SAMSVAE",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, lambda_u=None, max_grad_norm=None, hidden_dim=None, latent_dim=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', decoder='original')",
+      "symbol": "SAMSVAE"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.SRGAN",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, weight_decay=None, early_stopping=None, use_generator=None, evidential=None, dropout=None, channels_first=None, hidden_sizes=None, generator_hidden_sizes=None, noise_dim=None, k_neighbors=None, lambda_ft=None, lambda_st=None, lambda_matching=None, lambda_generated=None, evidential_regularization=None, lambda_neighbor=None, grad_clip=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', decoder='original')",
+      "symbol": "SRGAN"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.SSL",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, num_layers=None, base_filters=None, latent_dim=None, dropout=None, kernel_size=None, weight_decay=None, early_stopping=None, pretrain_epochs=None, pretrain_lr=None, pretrain_weight_decay=None, max_grad_norm=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder=None, projector='original', regressor=None, fine_tuning=None)",
+      "symbol": "SSL"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.Siamese",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, early_stopping=None, lambda_pen=None, max_grad_norm=None, embed_dim=None, hidden_dim=None, kernel_size=None, dropout=None, scheduler_factor=None, scheduler_patience=None, scheduler_min_lr=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original')",
+      "symbol": "Siamese"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.Similarity",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, omega_1=None, omega_2=None, min_dim=None, reduction_factor=None, max_heads=None, dropout=None, alpha=None, delta_T=None, lam=None, gamma=None, top_k=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, autoencoder=None, encoder='original', projector='original', regressor='original', decoder='original', time_step=None, variance_penalty=None, reconstruction_weight=None, supervision_weight=None, architecture=None)",
+      "symbol": "Similarity"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.StatisticalPseudoLabels",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, teacher_epochs=None, teacher_lr=None, alpha=None, teacher_hidden_dim=None, teacher_num_layers=None, dense_dim=None, student_hidden_dim=None, student_num_layers=None, exponential_smoothing=None, smoothing_span=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', teacher_encoder='original', teacher_projector='original', teacher_regressor='original')",
+      "symbol": "StatisticalPseudoLabels"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, metrics=None)",
+        "fit": "(self, X, y=None, *, validation_data=None, unlabelled=None, censored=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.USL",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, evaluation_batch_size=None, h1=None, h2=None, d1=None, d2=None, dropout=None, pretrain_epochs=None, alpha_A=None, target_ratio=None, beta_huber=None, pretrain_patience=None, early_stopping=None, regression_lr=None, alpha_E=None, max_grad_norm=None, ewc_clip=None, epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None, encoder='original', projector='original', regressor='original', first_lstm_hidden_dim=None, second_lstm_hidden_dim=None, first_dense_dim=None, second_dense_dim=None, anchor_weight=None)",
+      "symbol": "USL"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {
+        "evaluate": "(self, X, y, *, terminal=False, landmark=None, metrics=None)",
+        "fit": "(self, X, y, *, landmark=None, validation_data=None)",
+        "load_checkpoint": "(self, path)",
+        "predict": "(self, X, *, terminal=False)",
+        "save_checkpoint": "(self, path)"
+      },
+      "canonical_import": "rulforge.methods.WeibullRUL",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "estimator",
+      "kind": "class",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "(*, epochs, batch_size, learning_rate=None, lr=None, encoder='lstm', projector='original', head=None, representation_size=None, feature_extractor=None, window_size=None, bins=None, optimizer=None, seed=0, device=None)",
+      "symbol": "WeibullRUL"
+    },
+    {
+      "aliases": [],
+      "callable_signatures": {},
+      "canonical_import": "rulforge.reconstruction_architectures",
+      "dependency_defined_optional_parameters": [],
+      "functional_role": "discovery and evaluation",
+      "kind": "function",
+      "optional_dependencies": [],
+      "public_status": "public",
+      "signature": "()",
+      "symbol": "reconstruction_architectures"
+    }
+  ]
+}

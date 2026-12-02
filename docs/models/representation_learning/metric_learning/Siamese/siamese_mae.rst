@@ -5,7 +5,7 @@
 siamese_mae
 ===========
 
-Public import. ``from rulforge.components.representation_learning.metric_learning.losses.paired import siamese_mae``
+Public import. ``from rulforge.components.losses import siamese_mae``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/losses/paired.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** paired RUL differences.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`Siamese </models/representation_learning/metric_learning/Siamese>`.
+:doc:`Siamese </models/representation_learning/metric_learning/Siamese>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.representation_learning.metric_learning.losses.paired.siamese_mae
+.. autofunction:: rulforge.components.losses.siamese_mae

@@ -9,7 +9,7 @@ Implementation import. ``from rulforge.components.generic.projectors import Mask
 
 :download:`Implementation source </../rulforge/components/generic/projectors/masked_lstm_output.py>`
 
-Architecture reference for an internal implementation detail.
+Implementation reference for developers. The import identifies the source used by the registry.
 
 .. include:: /_science/models/direct_regression/probabilistic/RVE/MaskedLSTMOutput.rst
 

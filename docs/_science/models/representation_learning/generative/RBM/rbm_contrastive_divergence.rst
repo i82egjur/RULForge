@@ -15,7 +15,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.representation_learning.generative.losses.energy import rbm_contrastive_divergence
+   from rulforge.components.losses import rbm_contrastive_divergence
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])

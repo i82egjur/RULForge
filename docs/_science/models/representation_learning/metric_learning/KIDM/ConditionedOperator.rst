@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.representation_learning.metric_learning.kidm.conditioned_operator import ConditionedOperator
+   from rulforge.components.operators import ConditionedOperator
 
    import torch
    controls = torch.zeros(3, 2)

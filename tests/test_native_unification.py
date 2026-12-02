@@ -190,7 +190,7 @@ class EncoderCompositionTest(unittest.TestCase):
         self.assertEqual(config["architectures"]["projector"][0], "last_step")
         encoder = LSTMEncoder(3, 4, 1, readout="state")
         projector = DenseProjection(4, 2)
-        model = DirectRegression(backbone=encoder, projector=["last_step", projector],
+        model = DirectRegression(encoder=encoder, projector=["last_step", projector],
                      epochs=1, batch_size=4, device="cpu")
         x = np.random.RandomState(10).normal(size=(8, 5, 3)).astype(np.float32)
         y = np.arange(8, 0, -1, dtype=np.float32)

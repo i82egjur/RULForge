@@ -5,11 +5,30 @@
 HAGCN
 =====
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import HAGCN``
+Public import. ``from rulforge.components.networks import HAGCN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/hagcn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/HAGCN.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ The default expects 50 steps. The fit uses the graph pooling KL penalty.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='hagcn')``.
+Select with ``DirectRegression(architecture='hagcn')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.HAGCN
+.. autoclass:: rulforge.components.networks.HAGCN
    :members: forward, predict_with_representation, cosine_distance

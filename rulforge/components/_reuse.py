@@ -1,7 +1,6 @@
 """Scientific reuse scope independent of source layout and registry aliases."""
 
 
-
 # Named protocols describe the capabilities required when transporting a component.
 _SUBFAMILIES = {
     "vector or temporal features": (
@@ -70,13 +69,29 @@ _METHOD = {
     "packed variational recurrent state": "MaskedLSTMOutput",
 }
 
-_DECLARATIONS = {name: ("global", None) for name in _GLOBAL}
+# These operations consume reusable contracts. Their capabilities still
+# constrain which stages can use them.
+_GLOBAL_OPERATIONS = {
+    "BCEWithLogitsLoss", "DenseProjection", "Frozen", "Identity", "Joint",
+    "Linear", "MAELoss", "MultiHeadSelfAttention", "ParameterSelection",
+    "Progressive", "ProjectorPipeline", "RollingValidationStop", "SameConv1d",
+    "SameConv2d", "SmoothL1Loss", "SquaredErrorLoss", "Standard",
+}
+
+_GLOBAL_CAPABILITIES = {
+    "LSTMEncoder": "ordered time-major sensor windows and a compatible readout",
+    "TemporalConvEncoder": "configured temporal geometry with enough samples for pooling",
+    "PooledConv": "ordered time-major windows long enough for the convolution",
+    "MLPHead": "representation width matching the configured dense input",
+    "Flatten": "tensor with a batch axis and an inferable flattened width",
+}
+_DECLARATIONS = {name: ("global", _GLOBAL_CAPABILITIES[name]) for name in _GLOBAL}
 for scope, groups in (("subfamily", _SUBFAMILIES), ("method", _METHOD)):
     for capability, names in groups.items():
         for name in names.split():
             if name in _DECLARATIONS:
                 raise RuntimeError("Duplicate reuse declaration for " + name)
-            _DECLARATIONS[name] = (scope, capability)
+            _DECLARATIONS[name] = ("global" if name in _GLOBAL_OPERATIONS else scope, capability)
 
 
 def reuse_metadata(implementation):

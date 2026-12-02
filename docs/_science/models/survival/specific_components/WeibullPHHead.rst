@@ -11,7 +11,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.survival.heads.weibull_ph import WeibullPHHead
+   from rulforge.components.regressors import WeibullPHHead
 
    component = WeibullPHHead(4).eval()
    with torch.no_grad():

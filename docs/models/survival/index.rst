@@ -21,14 +21,71 @@ Survival
    /models/survival/continuous_time
    /models/survival/discrete_time
 
-Refer to each estimator's composition for its configured architecture, objectives and inference. The :doc:`component catalogue </components/index>` describes the functional roles.
+Component compatibility
+-----------------------
+
+This table lists public components with configured use or compatibility evidence for this family. Used by includes components the estimator constructs internally. Verified compatibility reflects an exercised selection or injection. Conditional entries require the indicated contract. Estimator composition pages contain illustrative examples.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component role
-     - Examples from configured methods
-   * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
-   * - Regressors
-     - :doc:`SurvivalHead </models/survival/specific_components/SurvivalHead>`
+   * - Component
+     - Role
+     - Reuse scope
+     - Required capabilities
+     - Used by
+     - Compatible methods
+   * - :doc:`CoxLikelihood </models/survival/CoxPH/CoxLikelihood>`
+     - Losses
+     - subfamily
+     - survival likelihood or residual-life distribution
+     - :doc:`CoxPH </models/survival/CoxPH>`
+     - —
+   * - :doc:`DiscreteLikelihood </models/survival/specific_components/DiscreteLikelihood>`
+     - Losses
+     - subfamily
+     - survival likelihood or residual-life distribution
+     - :doc:`DeepHit </models/survival/DeepHit>`
+     - —
+   * - :doc:`EncodedRegressor </components/layers/network_contracts/EncodedRegressor>`
+     - Networks
+     - subfamily
+     - point regression on window representations
+     - :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+     - —
+   * - :doc:`Flatten </components/projectors/projection/Flatten>`
+     - Projectors
+     - global
+     - tensor with a batch axis and an inferable flattened width
+     - —
+     - :doc:`WeibullRUL </models/survival/WeibullRUL>` (verified)
+   * - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
+     - Encoders
+     - global
+     - ordered time-major sensor windows and a compatible readout
+     - :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+     - :doc:`WeibullRUL </models/survival/WeibullRUL>` (verified); :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>` (conditional)
+   * - :doc:`PooledConv </components/encoders/convolutional/PooledConv>`
+     - Encoders
+     - global
+     - ordered time-major windows long enough for the convolution
+     - —
+     - :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>` (verified)
+   * - :doc:`SurvivalDistribution </models/survival/specific_components/SurvivalDistribution>`
+     - Distributions
+     - subfamily
+     - survival likelihood or residual-life distribution
+     - :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+     - —
+   * - :doc:`SurvivalHead </models/survival/specific_components/SurvivalHead>`
+     - Regressors
+     - subfamily
+     - survival likelihood or residual-life distribution
+     - :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+     - :doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>` (conditional)
+   * - :doc:`WeibullLikelihood </models/survival/specific_components/WeibullLikelihood>`
+     - Losses
+     - subfamily
+     - survival likelihood or residual-life distribution
+     - :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
+     - —

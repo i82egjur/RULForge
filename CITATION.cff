@@ -8,3 +8,8 @@ authors:
     given-names: Rafael
 repository-code: "https://github.com/i82egjur/RULForge"
 url: "https://i82egjur.github.io/RULForge/"
+abstract: "A PyTorch library for remaining useful life estimation from sensor windows and asset trajectories."
+keywords:
+  - predictive maintenance
+  - remaining useful life
+  - survival analysis

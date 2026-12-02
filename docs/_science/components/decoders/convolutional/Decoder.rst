@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.decoders.convolutional.cnn import TemporalConvDecoder
+   from rulforge.components.decoders import TemporalConvDecoder
 
    component = TemporalConvDecoder(4, 4, 3, 2, 3, 12, 0.0).eval()
    with torch.no_grad():

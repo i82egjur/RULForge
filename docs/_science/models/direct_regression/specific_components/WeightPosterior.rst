@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.direct_regression.variational.weight_posterior import WeightPosterior
+   from rulforge.components.distributions import WeightPosterior
 
    import torch
    posterior = WeightPosterior(torch.zeros(2, 3), initial_scale=0.1)

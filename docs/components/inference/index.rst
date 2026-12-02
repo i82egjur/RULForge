@@ -11,12 +11,15 @@ Distribution Summaries
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`gaussian_moments </components/inference/gaussian_moments>`
      - Compute moments of equally weighted conditional Gaussian predictions.
+     - Predictive Gaussian location and scale
      - subfamily
    * - :doc:`prediction_interval </components/inference/prediction_interval>`
      - Calculate central prediction interval bounds.
+     - Lower and upper predictive bounds
      - subfamily
 
 Ensemble Aggregation
@@ -27,9 +30,11 @@ Ensemble Aggregation
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`DeepEnsemble </models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble>`
      - Predict with independent Gaussian regressors stored on the CPU.
+     - Independent predictive Gaussian member parameters
      - subfamily
 
 Prediction Modes
@@ -40,9 +45,11 @@ Prediction Modes
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`dropout_inference </components/inference/dropout_inference>`
      - Enable explicit dropout layers for prediction and restore model modes.
+     - Prediction samples with module modes restored
      - subfamily
 
 Trajectory Matching
@@ -53,12 +60,15 @@ Trajectory Matching
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`predict_health_indicator </models/similarity/Similarity/predict_health_indicator>`
      - Predict health indicator.
+     - Ordered health trajectory
      - method
    * - :doc:`TrajectorySimilarity </models/similarity/Similarity/TrajectorySimilarity>`
      - Match observed health-indicator prefixes against complete reference trajectories.
+     - Matched reference scores and RUL estimate
      - method
 
 .. include:: /_science/components/inference/index.rst

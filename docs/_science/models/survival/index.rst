@@ -5,7 +5,7 @@ A survival forecast estimates the time from a landmark to terminal failure,
 conditional on the asset having survived to that landmark. Fit on complete
 trajectories and right-censored prefixes using observed follow-up in a common
 unit such as cycles. The model returns a point estimate and a
-:class:`~rulforge.components.survival.distributions.residual.SurvivalDistribution` in the original units.
+:class:`~rulforge.components.distributions.SurvivalDistribution` in the original units.
 
 Fit external trajectories
 ~~~~~~~~~~~~~~~~~~~~~~~~~

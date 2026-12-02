@@ -3,10 +3,10 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.generic.regressors import BaseRegressor
+   from rulforge.components.contracts import BaseRegressor
 
    import torch
-   from rulforge.components import MLPHead
+   from rulforge.components.regressors import MLPHead
 
    head = MLPHead(3, (4,))
    assert isinstance(head, BaseRegressor)

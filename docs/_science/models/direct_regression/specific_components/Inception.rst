@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components import DeVolInceptionEncoder
+   from rulforge.components.encoders import DeVolInceptionEncoder
 
    windows = torch.randn(3, 11, 18)
    encoder = DeVolInceptionEncoder(

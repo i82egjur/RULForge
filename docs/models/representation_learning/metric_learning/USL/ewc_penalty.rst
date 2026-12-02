@@ -5,7 +5,7 @@
 ewc_penalty
 ===========
 
-Public import. ``from rulforge.components.representation_learning.metric_learning.losses.regularization import ewc_penalty``
+Public import. ``from rulforge.components.losses import ewc_penalty``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/losses/regularization.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** anchored EWC refinement.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`USL </models/representation_learning/metric_learning/USL>`.
+:doc:`USL </models/representation_learning/metric_learning/USL>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.representation_learning.metric_learning.losses.regularization.ewc_penalty
+.. autofunction:: rulforge.components.losses.ewc_penalty

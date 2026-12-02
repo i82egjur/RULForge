@@ -28,9 +28,13 @@ def entries():
 
     yield from sections(inventory()[0])
     for name in rulforge.__all__:
+        if name.startswith("_"):
+            continue
         page = "models/index" if name == "evaluate_predictions" else "getting-started/api"
         yield page, name, "rulforge", getattr(rulforge, name)
     for name in losses.__all__:
+        if getattr(losses, name) is getattr(rulforge, name, None):
+            continue
         yield "getting-started/api", name, "rulforge.losses", getattr(losses, name)
     for name, page in (
         ("FeatureExtractor", "models/index"), ("SensorPartitions", "models/index"),
@@ -140,8 +144,9 @@ def member_names(obj, name, module):
         return ESTIMATOR_MEMBERS
     if name in CENTRAL_MEMBERS:
         return CENTRAL_MEMBERS[name]
-    return tuple(key for key in vars(obj)
-                 if not key.startswith("_") and callable(getattr(obj, key, None)))
+    from scripts.generate_public_api import public_callable_names
+
+    return public_callable_names(obj)
 
 
 def audit(html, use_numpydoc):
@@ -157,7 +162,7 @@ def audit(html, use_numpydoc):
 
             found = {node.get("fullname"): node.parent for node in doctree(page).findall(addnodes.desc_signature)
                      if node.get("module") == module}
-            members = [key.split(".", 1)[1] for key in found if key and key.startswith(name + ".")]
+            members = member_names(obj, name, module)
         else:
             if obj.__module__.startswith("torch."):
                 continue
@@ -203,7 +208,7 @@ def main():
     sys.path[:0] = [str(args.checkout / "scripts"), str(args.checkout / "docs/_ext"), str(args.checkout)]
     rows = list(audit(args.html.resolve() if args.html else None, parse_numpy))
     with args.output.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=tuple(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=tuple(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

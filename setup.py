@@ -17,7 +17,7 @@ setup(
     packages=find_packages(include=("rulforge", "rulforge.*")),
     package_data={"rulforge.configs": ["*.json", "methods/*/*.json"]},
     license_files=["third_party/licenses/*"],
-    install_requires=["numpy", "scipy", "torch", "scikit-learn"],
+    install_requires=["numpy>=1.19.2", "scipy>=1.6.2", "torch>=1.0.1", "scikit-learn>=1.0.2"],
     extras_require={
         "docs": Path(__file__).with_name("docs").joinpath("requirements.txt").read_text(encoding="utf-8").splitlines(),
         "test": ["pandas", "requests", "tqdm"],

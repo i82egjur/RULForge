@@ -5,7 +5,7 @@
 SimilarityDecoder
 =================
 
-Public import. ``from rulforge.components.similarity.autoencoders.decoder import SimilarityDecoder``
+Public import. ``from rulforge.components.decoders import SimilarityDecoder``
 
 :download:`Implementation source </../rulforge/components/similarity/autoencoders/decoder.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Sensor sequence (B, T, output_dim).
+
 **Required capabilities** Similarity alignment and masked trajectory matching.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`Similarity </models/similarity/Similarity>`.
+:doc:`Similarity </models/similarity/Similarity>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.similarity.autoencoders.decoder.SimilarityDecoder
+.. autoclass:: rulforge.components.decoders.SimilarityDecoder
    :members: forward

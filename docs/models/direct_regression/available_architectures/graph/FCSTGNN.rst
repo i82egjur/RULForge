@@ -5,11 +5,30 @@
 FCSTGNN
 =======
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import FCSTGNN``
+Public import. ``from rulforge.components.networks import FCSTGNN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/fcstgnn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/FCSTGNN.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ The default expects 50 steps in two patches. Moving graph windows must fit the p
 Configuration
 -------------
 
-Select with ``DirectRegression(model='fc_stgnn')``.
+Select with ``DirectRegression(architecture='fc_stgnn')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.FCSTGNN
+.. autoclass:: rulforge.components.networks.FCSTGNN
    :members: forward, predict_with_representation

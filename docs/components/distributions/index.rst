@@ -11,9 +11,11 @@ Predictive Distributions
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`SurvivalDistribution </models/survival/specific_components/SurvivalDistribution>`
      - Batch of fitted conditional residual-lifetime distributions.
+     - Residual-life probabilities and point summaries
      - subfamily
 
 Weight Posteriors
@@ -24,9 +26,11 @@ Weight Posteriors
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`WeightPosterior </models/direct_regression/specific_components/WeightPosterior>`
      - One mean-field Gaussian or tensor-wise radial posterior event.
+     - Sampled weights, posterior moments and KL
      - subfamily
 
 .. toctree::

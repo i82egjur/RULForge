@@ -14,7 +14,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.representation_learning.generative.dense_gaussian import DenseVariationalEncoder
+   from rulforge.components.encoders import DenseVariationalEncoder
 
    windows = torch.randn(3, 8, 4)
    encoder = DenseVariationalEncoder(

@@ -4,10 +4,9 @@ class ParameterSelection:
     Parameters
     ----------
     selected : iterable of torch.nn.Module
-        Modules enabled or frozen by the parameter selection policy.
+        Modules whose trainable parameters are selected.
     frozen : iterable of torch.nn.Module
-        Modules enabled or frozen by the parameter selection policy. Default is
-        ``()``.
+        Modules whose parameters are marked as frozen. Default is ``()``.
     """
     def __init__(self, selected, frozen=()):
         """See the class documentation for initialization parameters."""
@@ -20,7 +19,13 @@ class ParameterSelection:
         Parameters
         ----------
         model : torch.nn.Module
-            Model supplying the forward and representation methods used here.
+            Network supplied by the fine-tuning interface. Selection uses the
+            modules bound to this policy.
+
+        Returns
+        -------
+        list of torch.nn.Parameter
+            Parameters still trainable in the selected modules after freezing.
         """
         for module in self.frozen:
             for parameter in module.parameters():

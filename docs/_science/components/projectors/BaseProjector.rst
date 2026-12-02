@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.generic.projectors import BaseProjector
+   from rulforge.components.contracts import BaseProjector
 
    import torch
 

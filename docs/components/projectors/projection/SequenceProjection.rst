@@ -5,7 +5,7 @@
 SequenceProjection
 ==================
 
-Public import. ``from rulforge.components.generic.layers import SequenceProjection``
+Public import. ``from rulforge.components.projectors import SequenceProjection``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/sequence.py>`
 
@@ -16,7 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Representation produced by the configured transformation.
+
 **Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -26,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.layers.SequenceProjection
+.. autoclass:: rulforge.components.projectors.SequenceProjection
    :members: forward

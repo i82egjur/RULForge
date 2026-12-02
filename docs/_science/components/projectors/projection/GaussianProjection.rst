@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.gaussian import GaussianProjection
+   from rulforge.components.projectors import GaussianProjection
 
    component = GaussianProjection(4, 3).eval()
    with torch.no_grad():

@@ -3,11 +3,12 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.generic.rul_model import BaseRULModel
+   from rulforge.components.contracts import BaseRULModel
 
    import torch
-   from rulforge.components import LSTMEncoder, MLPHead
-   from rulforge.components.generic.encoded_regressor import EncodedRegressor
+   from rulforge.components.encoders import LSTMEncoder
+   from rulforge.components.regressors import MLPHead
+   from rulforge.components.networks import EncodedRegressor
 
    model = EncodedRegressor(LSTMEncoder(3, hidden_dim=4, num_layers=1), MLPHead(4))
    assert isinstance(model, BaseRULModel)

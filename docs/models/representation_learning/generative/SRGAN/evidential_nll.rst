@@ -5,7 +5,7 @@
 evidential_nll
 ==============
 
-Public import. ``from rulforge.components.representation_learning.generative.losses.evidential import evidential_nll``
+Public import. ``from rulforge.components.losses import evidential_nll``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/losses/evidential.py>`
 
@@ -16,7 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** censored adversarial training.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -26,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.representation_learning.generative.losses.evidential.evidential_nll
+.. autofunction:: rulforge.components.losses.evidential_nll

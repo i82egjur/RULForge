@@ -20,12 +20,12 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.losses.gaussian import sampled_kl
+   from rulforge.components.losses import GaussianKL
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])
 
-   score = sampled_kl(torch.stack((p[:, None], y[:, None])))
+   score = GaussianKL.sampled_kl(torch.stack((p[:, None], y[:, None])))
    score.mean().backward()
 
 Notes and limitations
@@ -62,12 +62,12 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.losses.gaussian import standard_kl_scale
+   from rulforge.components.losses import GaussianKL
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])
    std = torch.ones_like(p)
-   score = standard_kl_scale(p[:, None], std[:, None])
+   score = GaussianKL.standard_kl_scale(p[:, None], std[:, None])
    score.mean().backward()
 
 Notes and limitations

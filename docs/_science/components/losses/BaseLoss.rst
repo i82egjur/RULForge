@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.generic.losses.base import BaseLoss
+   from rulforge.components.contracts import BaseLoss
 
    import torch
 

@@ -16,7 +16,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.decoders.dense.sequence_mlp import MLPDecoder
+   from rulforge.components.decoders import MLPDecoder
 
    component = MLPDecoder(3, 4).eval()
    with torch.no_grad():

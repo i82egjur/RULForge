@@ -57,7 +57,7 @@ Example B. Replace one component
 .. code-block:: python
 
    from rulforge.methods import KIDM
-   from rulforge.components.generic.decoders.recurrent.attention import AttentionDecoder
+   from rulforge.components.decoders import AttentionDecoder
 
    model = KIDM(decoder=AttentionDecoder(50, 12, 3, num_layers_lstm=1))
 

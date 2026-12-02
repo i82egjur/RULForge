@@ -7,7 +7,7 @@
 TemporalConvEncoder
 ===================
 
-Public import. ``from rulforge.components import TemporalConvEncoder``
+Public import. ``from rulforge.components.encoders import TemporalConvEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/convolutional/cnn.py>`
 
@@ -17,6 +17,10 @@ Component contract
 ------------------
 
 **Reuse scope** global.
+
+**Output contract** vector.
+
+**Required capabilities** configured temporal geometry with enough samples for pooling.
 
 .. list-table::
    :header-rows: 1
@@ -30,15 +34,15 @@ Component contract
      - ``vector``
      - (B, output_size)
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`.
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`
 
-Compatible consumers
---------------------
+Verified compatible consumers
+-----------------------------
 
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`AE </models/representation_learning/reconstruction/AE>`.
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Configuration
 -------------
@@ -48,5 +52,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.TemporalConvEncoder
+.. autoclass:: rulforge.components.encoders.TemporalConvEncoder
    :members: padding, encode_features, forward

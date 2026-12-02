@@ -5,7 +5,7 @@
 DiscreteLikelihood
 ==================
 
-Public import. ``from rulforge.components.survival.losses import DiscreteLikelihood``
+Public import. ``from rulforge.components.losses import DiscreteLikelihood``
 
 :download:`Implementation source </../rulforge/components/survival/losses/discrete.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** survival likelihood or residual-life distribution.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`DeepHit </models/survival/DeepHit>`.
+:doc:`DeepHit </models/survival/DeepHit>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.survival.losses.DiscreteLikelihood
+.. autoclass:: rulforge.components.losses.DiscreteLikelihood
    :members: discrete_log_mass, discrete_indices, discrete_nll, binary_survival_nll, piecewise_nll, deephit_ranking

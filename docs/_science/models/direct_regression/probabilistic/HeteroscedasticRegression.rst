@@ -53,7 +53,7 @@ This example reuses the first three channels of the synthetic windows above.
 
 .. code-block:: python
 
-   adapted = HeteroscedasticRegression(epochs=1, device="cpu", backbone="devol_inception")
+   adapted = HeteroscedasticRegression(epochs=1, device="cpu", encoder="devol_inception")
    adapted.fit(X_train[..., :3], y_train)
    forecast = adapted.predict(X_test[..., :3])
    assert forecast["y_pred"].shape == (4,)

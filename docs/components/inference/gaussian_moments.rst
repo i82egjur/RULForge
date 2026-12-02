@@ -5,7 +5,7 @@
 gaussian_moments
 ================
 
-Public import. ``from rulforge.components.generic.inference.distributions import gaussian_moments``
+Public import. ``from rulforge.components.inference import gaussian_moments``
 
 :download:`Implementation source </../rulforge/components/generic/inference/distributions.py>`
 
@@ -16,9 +16,21 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Predictive Gaussian location and scale.
+
 **Required capabilities** Gaussian or empirical predictive distributions.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autofunction:: rulforge.components.generic.inference.distributions.gaussian_moments
+.. autofunction:: rulforge.components.inference.gaussian_moments

@@ -82,11 +82,12 @@ Installation
 ------------
 
 From the root of the source checkout, install RULForge in your active Python
-environment.
+environment. For CPU use, install the CPU PyTorch build for your platform
+first.
 
 .. code-block:: bash
 
-   python -m pip install --no-deps --no-build-isolation .
+   python -m pip install .
 
 See :doc:`getting-started/installation` for dependencies, the Python requirement,
 and the environment used to verify these examples.

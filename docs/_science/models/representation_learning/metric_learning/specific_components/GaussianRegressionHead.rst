@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.direct_regression.gaussian_head import GaussianRegressionHead
+   from rulforge.components.operators import GaussianRegressionHead
 
    component = GaussianRegressionHead(4).eval()
    with torch.no_grad():

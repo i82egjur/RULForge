@@ -1,6 +1,8 @@
 Example
 -------
 
+.. example-policy: DEVELOPMENT Internal registry or architecture implementation reference.
+
 .. code-block:: python
 
    from rulforge.components.generic.regressors.deterministic.linear import linear

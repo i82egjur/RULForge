@@ -5,7 +5,7 @@
 ScheduledReadout
 ================
 
-Public import. ``from rulforge.components.representation_learning.fine_tuning import ScheduledReadout``
+Public import. ``from rulforge.components.training import ScheduledReadout``
 
 :download:`Implementation source </../rulforge/components/representation_learning/fine_tuning/scheduled_readout.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Parameter selection or training lifecycle policy.
+
 **Required capabilities** supervised contrastive gap and staged readout.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.fine_tuning.ScheduledReadout
+.. autoclass:: rulforge.components.training.ScheduledReadout
    :members: start_epoch

@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.representation_learning.metric_learning.koopman_decoder import KoopmanDecoder
+   from rulforge.components.decoders import KoopmanDecoder
 
    component = KoopmanDecoder(3, 6, 4, hidden_dim=8).eval()
    with torch.no_grad():
