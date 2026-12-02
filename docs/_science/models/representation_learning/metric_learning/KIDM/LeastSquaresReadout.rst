@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.representation_learning.metric_learning.least_squares import LeastSquaresReadout
+   from rulforge.components.regressors import LeastSquaresReadout
 
    import torch
    design = torch.tensor([[0.], [1.], [2.]])

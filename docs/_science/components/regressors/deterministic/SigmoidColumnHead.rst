@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.regressors.deterministic.sigmoid_column import SigmoidColumnHead
+   from rulforge.components.regressors import SigmoidColumnHead
 
    component = SigmoidColumnHead(4).eval()
    with torch.no_grad():

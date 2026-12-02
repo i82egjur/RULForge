@@ -5,7 +5,7 @@
 GaussianKL
 ==========
 
-Public import. ``from rulforge.components.generic.losses.gaussian import GaussianKL``
+Public import. ``from rulforge.components.losses import GaussianKL``
 
 :download:`Implementation source </../rulforge/components/generic/losses/gaussian.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** diagonal Gaussian latent parameters.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`.
+:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.losses.gaussian.GaussianKL
+.. autoclass:: rulforge.components.losses.GaussianKL
    :members: standard_kl_logvar, standard_kl_scale, sampled_kl, gaussian_kl

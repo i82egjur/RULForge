@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture
      - ``gaussian_rul``
@@ -59,6 +59,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - Gaussian mixture RUL with uncertainty decomposition
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The estimator owns the conditional Gaussian network and its inference or posterior procedure.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``.
 
 **Training objective** Bayesian weights with local reparameterization.
 

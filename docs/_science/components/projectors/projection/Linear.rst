@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.generic.projectors import Linear
+   from rulforge.components.projectors import Linear
 
    import torch
    projector = Linear(3, 2, bias=False)

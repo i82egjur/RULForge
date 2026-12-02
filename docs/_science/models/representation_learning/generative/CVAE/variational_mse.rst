@@ -15,7 +15,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.losses.variational import variational_mse
+   from rulforge.components.losses import variational_mse
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])

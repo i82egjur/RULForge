@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.similarity.matching.trajectory import TrajectorySimilarity
+   from rulforge.components.inference import TrajectorySimilarity
 
    import numpy as np
    observed = [np.array([0., 1., 3.])]

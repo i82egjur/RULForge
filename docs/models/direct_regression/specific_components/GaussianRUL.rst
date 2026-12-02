@@ -5,7 +5,7 @@
 GaussianRUL
 ===========
 
-Public import. ``from rulforge.components.direct_regression import GaussianRUL``
+Public import. ``from rulforge.components.networks import GaussianRUL``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/gaussian_rul.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Conditional predictive Gaussian parameters.
+
 **Required capabilities** conditional Gaussian prediction.
+
+Used by
+-------
+
+:doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.GaussianRUL
+.. autoclass:: rulforge.components.networks.GaussianRUL
    :members: forward, initialize_posterior, kl_loss, predict_conditionals

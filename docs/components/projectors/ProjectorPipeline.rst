@@ -5,7 +5,7 @@
 ProjectorPipeline
 =================
 
-Public import. ``from rulforge.components import ProjectorPipeline``
+Public import. ``from rulforge.components.projectors import ProjectorPipeline``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/pipeline.py>`
 
@@ -14,12 +14,24 @@ Public import. ``from rulforge.components import ProjectorPipeline``
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Representation produced by the configured transformation.
 
 **Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.ProjectorPipeline
+.. autoclass:: rulforge.components.projectors.ProjectorPipeline
    :members: forward

@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.decoders.recurrent.seq2seq import Seq2SeqDecoder
+   from rulforge.components.decoders import Seq2SeqDecoder
 
    component = Seq2SeqDecoder(4, 1, 8, 6, 3).eval()
    with torch.no_grad():

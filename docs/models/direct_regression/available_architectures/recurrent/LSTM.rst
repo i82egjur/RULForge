@@ -5,11 +5,35 @@
 LSTM
 ====
 
-Public import. ``from rulforge.components.direct_regression import LSTM``
+Public import. ``from rulforge.components.networks import LSTM``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/recurrent/lstm.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/recurrent/LSTM.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Registry construction
+---------------------
+
+The ``recurrent_projection`` encoder configuration uses the :ref:`recurrent_projection builder <api-recurrent_projection>`. The complete architecture includes the configured readout.
 
 Selection requirements
 ----------------------
@@ -19,10 +43,11 @@ A vector readout of known width and a matching point head.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='lstm')``.
+Select with ``DirectRegression(architecture='lstm')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.LSTM
+.. autoclass:: rulforge.components.networks.LSTM
+   :members: forward

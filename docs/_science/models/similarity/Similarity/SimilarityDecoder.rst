@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.similarity.autoencoders.decoder import SimilarityDecoder
+   from rulforge.components.decoders import SimilarityDecoder
 
    component = SimilarityDecoder(1, 4, [4], 2).eval()
    with torch.no_grad():

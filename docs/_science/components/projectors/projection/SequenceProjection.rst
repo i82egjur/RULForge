@@ -11,7 +11,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.sequence import SequenceProjection
+   from rulforge.components.projectors import SequenceProjection
 
    component = SequenceProjection(4, (6, 3)).eval()
    with torch.no_grad():

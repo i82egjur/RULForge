@@ -11,7 +11,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.regressors.deterministic.gru import GRUReadout
+   from rulforge.components.regressors import GRUReadout
 
    component = GRUReadout(4, hidden_dim=8).eval()
    with torch.no_grad():

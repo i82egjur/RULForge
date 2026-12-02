@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.generic.inference.distributions import gaussian_moments
+   from rulforge.components.inference import gaussian_moments
 
    import numpy as np
    mixture = gaussian_moments([[2.], [4.]], [[1.], [1.]])

@@ -5,7 +5,7 @@
 PooledConv
 ==========
 
-Public import. ``from rulforge.components import PooledConv``
+Public import. ``from rulforge.components.encoders import PooledConv``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/convolutional/pooled_conv.py>`
 
@@ -15,6 +15,10 @@ Component contract
 ------------------
 
 **Reuse scope** global.
+
+**Output contract** vector.
+
+**Required capabilities** ordered time-major windows long enough for the convolution.
 
 .. list-table::
    :header-rows: 1
@@ -28,15 +32,15 @@ Component contract
      - ``vector``
      - (B, output_size)
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`Siamese </models/representation_learning/metric_learning/Siamese>`.
+:doc:`Siamese </models/representation_learning/metric_learning/Siamese>`
 
-Compatible consumers
---------------------
+Verified compatible consumers
+-----------------------------
 
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`.
+:doc:`CoxPH </models/survival/CoxPH>`, :doc:`DeepHit </models/survival/DeepHit>`, :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`DiscreteWeibullRUL </models/survival/DiscreteWeibullRUL>`, :doc:`WeibullRUL </models/survival/WeibullRUL>`
 
 Configuration
 -------------
@@ -46,5 +50,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.PooledConv
+.. autoclass:: rulforge.components.encoders.PooledConv
    :members: forward, encode_features

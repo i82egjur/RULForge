@@ -5,7 +5,7 @@
 DistillationRegressor
 =====================
 
-Public import. ``from rulforge.components.pseudo_label.distillation_network import DistillationRegressor``
+Public import. ``from rulforge.components.networks import DistillationRegressor``
 
 :download:`Implementation source </../rulforge/components/pseudo_label/distillation_network.py>`
 
@@ -16,9 +16,22 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Student point RUL.
+
 **Required capabilities** teacher student distillation.
+
+Used by
+-------
+
+:doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.pseudo_label.distillation_network.DistillationRegressor
+.. autoclass:: rulforge.components.networks.DistillationRegressor
+   :members: forward

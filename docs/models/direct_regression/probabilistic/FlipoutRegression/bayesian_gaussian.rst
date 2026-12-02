@@ -5,7 +5,7 @@
 bayesian_gaussian
 =================
 
-Public import. ``from rulforge.components.direct_regression.losses.variational import bayesian_gaussian``
+Public import. ``from rulforge.components.losses import bayesian_gaussian``
 
 :download:`Implementation source </../rulforge/components/direct_regression/losses/variational.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** variational Bayesian weights and KL.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`.
+:doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.direct_regression.losses.variational.bayesian_gaussian
+.. autofunction:: rulforge.components.losses.bayesian_gaussian

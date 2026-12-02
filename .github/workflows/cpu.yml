@@ -28,6 +28,7 @@ jobs:
       - name: Verify CPU-only PyTorch
         run: |
           python -c "import torch; print(torch.__version__); assert torch.version.cuda is None; print(torch.rand(2, 2))"
+      - run: python scripts/generate_public_api.py --check
       - run: python -m unittest discover -s tests -v
       - run: python -m pip wheel --no-build-isolation --no-deps . --wheel-dir dist
       - run: python -m pip install --no-deps dist/rulforge-*.whl

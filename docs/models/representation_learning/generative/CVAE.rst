@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture
      - ``cvae_rul``
@@ -67,6 +67,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - point RUL
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The estimator owns the arrangement of modules required by its scientific training objective.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``, ``decoder``, ``fine_tuning``.
 
 **Training objective** Semi-supervised Gaussian reconstruction and frozen-feature readout.
 

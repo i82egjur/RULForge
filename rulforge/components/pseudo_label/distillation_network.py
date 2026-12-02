@@ -26,6 +26,12 @@ class DistillationRegressor(EncodedRegressor):
         Submodule prefix for encoder keys in the state dictionary.
     projector : str, mapping, torch.nn.Module, sequence or None
         Convert encoder output into a vector for the regression head.
+
+    Notes
+    -----
+    Forward accepts floating windows shaped (batch, time, input_dim). The
+    default readout returns (batch, 1) with one point RUL estimate per window.
+    The inherited return_input option also includes the effective window.
     """
 
     def __init__(self, input_dim, hidden_dim=32, num_layers=2, feature_extractor=None,

@@ -1,8 +1,6 @@
 """Validate the public documentation against the current checkout."""
 
 import argparse
-import csv
-import json
 import os
 from functools import lru_cache
 from html.parser import HTMLParser
@@ -10,73 +8,10 @@ from inspect import Parameter, signature
 from pathlib import Path
 import re
 import sys
-from tempfile import TemporaryDirectory
-from textwrap import dedent
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-CODE_BLOCK = re.compile(r"^\.\. code-block:: python\n\n((?:^(?:   .*|[ \t]*$)\n)+)", re.MULTILINE)
-
-
-def example_blocks():
-    """Yield the Python examples in documentation order within each source."""
-    science = ROOT / "docs/_science"
-    for path in sorted(science.rglob("*.rst")):
-        blocks = CODE_BLOCK.findall(path.read_text(encoding="utf-8"))
-        if path.name == "DirectRegression.rst":
-            blocks.append('report = named.evaluate(X, y, metrics=["rmse"])\n'
-                          'assert predictions.shape == (2,)\n'
-                          'assert composed.predict(X, terminal=True)["y_pred"].shape == (2,)\n'
-                          'assert injected.predict(X, terminal=True)["y_pred"].shape == (2,)\n')
-        if blocks:
-            yield path, [dedent(block) for block in blocks]
-    examples_dir = ROOT / "docs/getting-started/examples"
-    for path in sorted(examples_dir.glob("*.py")):
-        if path.stem != "fd001":  # FD001 needs the official data files.
-            yield path, [path.read_text(encoding="utf-8")]
-    for path in sorted(examples_dir.glob("*.ipynb")):
-        notebook = json.loads(path.read_text(encoding="utf-8"))
-        yield path, ["".join(cell["source"]) for cell in notebook["cells"] if cell["cell_type"] == "code"]
-    readme = ROOT / "README.md"
-    yield readme, re.findall(r"```python\n(.*?)```", readme.read_text(encoding="utf-8"), re.DOTALL)
-
-
-def examples(output, installed=False):
-    """Run the documented Python examples without leaving artifacts in the source tree."""
-    import numpy as np
-    import torch
-
-    if installed:
-        import rulforge
-
-        if ROOT in Path(rulforge.__file__).resolve().parents:
-            raise RuntimeError("The installed example check must import RULForge from site-packages")
-    torch.set_num_threads(1)
-    original_directory = Path.cwd()
-    results = []
-    with TemporaryDirectory() as directory:
-        try:
-            os.chdir(directory)
-            for path, blocks in example_blocks():
-                example_path = Path(directory) / path.name
-                example_path.write_text("\n\n".join(blocks), encoding="utf-8")
-                np.random.seed(7)
-                torch.manual_seed(7)
-                namespace = {"__name__": "__main__", "__file__": str(example_path)}
-                for index, code in enumerate(blocks, 1):
-                    try:
-                        exec(compile(code, str(path), "exec"), namespace)
-                    except Exception as error:
-                        results.append((path.relative_to(ROOT), index, "FAIL", repr(error)))
-                    else:
-                        results.append((path.relative_to(ROOT), index, "PASS", ""))
-        finally:
-            os.chdir(original_directory)
-    with output.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream)
-        writer.writerow(("source", "example", "status", "error"))
-        writer.writerows(results)
-    return int(any(status == "FAIL" for _, _, status, _ in results))
+from _documentation_examples import run as examples
 
 
 class Page(HTMLParser):
@@ -393,12 +328,14 @@ def main():
     modes.add_argument("--html", type=Path)
     modes.add_argument("--catalogue", type=Path)
     modes.add_argument("--signatures", action="store_true")
+    parser.add_argument("--imports", type=Path, help="Write the AST import audit")
+    parser.add_argument("--imports-only", action="store_true", help="Inspect imports without running examples")
     parser.add_argument("--installed", action="store_true", help="Run examples against an installed package")
     args = parser.parse_args()
     if args.examples:
         if not args.installed:
             sys.path.insert(0, str(ROOT))
-        return examples(args.examples, installed=args.installed)
+        return examples(args.examples, args.imports, installed=args.installed, imports_only=args.imports_only)
     if args.html:
         return html(args.html.resolve())
     if args.catalogue:

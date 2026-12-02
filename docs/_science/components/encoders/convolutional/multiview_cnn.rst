@@ -1,6 +1,8 @@
 Example
 -------
 
+.. example-policy: DEVELOPMENT Internal registry or architecture implementation reference.
+
 .. code-block:: python
 
    from rulforge.components.generic.encoders.convolutional.multiview import multiview_cnn

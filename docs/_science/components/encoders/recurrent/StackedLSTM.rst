@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.encoders.recurrent.stacked_lstm import StackedLSTM
+   from rulforge.components.encoders import StackedLSTM
 
    windows = torch.randn(3, 8, 4)
    encoder = StackedLSTM(

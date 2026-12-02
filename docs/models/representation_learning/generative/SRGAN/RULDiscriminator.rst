@@ -5,7 +5,7 @@
 RULDiscriminator
 ================
 
-Public import. ``from rulforge.components.representation_learning.generative.adversarial.discriminator import RULDiscriminator``
+Public import. ``from rulforge.components.networks import RULDiscriminator``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/adversarial/discriminator.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Real and generated sample logits.
+
 **Required capabilities** censored adversarial training.
+
+Used by
+-------
+
+:doc:`SRGAN </models/representation_learning/generative/SRGAN>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.generative.adversarial.discriminator.RULDiscriminator
+.. autoclass:: rulforge.components.networks.RULDiscriminator
    :members: input_layout, features, forward

@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.representation_learning.fine_tuning import ScheduledReadout
+   from rulforge.components.training import ScheduledReadout
 
    from torch import nn, optim
    encoder, head = nn.Linear(3, 2), nn.Linear(2, 1)

@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.direct_regression.variational.linear_flipout import LinearFlipout
+   from rulforge.components.layers import LinearFlipout
 
    import torch
    layer = LinearFlipout(3, 1)

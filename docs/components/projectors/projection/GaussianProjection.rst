@@ -5,7 +5,7 @@
 GaussianProjection
 ==================
 
-Public import. ``from rulforge.components import GaussianProjection``
+Public import. ``from rulforge.components.projectors import GaussianProjection``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/gaussian.py>`
 
@@ -16,7 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Representation produced by the configured transformation.
+
 **Required capabilities** latent location with declared scale or diffusion.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -26,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.GaussianProjection
+.. autoclass:: rulforge.components.projectors.GaussianProjection
    :members: forward

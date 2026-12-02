@@ -7,7 +7,7 @@ and its consumer. Each stage receives the previous stage's result and can
 change its type, axes, or width. Encoder self-attention and intermediate
 pooling used during feature extraction remain part of the encoder.
 
-Native transformations implement :class:`~rulforge.components.generic.projectors.BaseProjector`.
+Native transformations implement :class:`~rulforge.components.contracts.BaseProjector`.
 A custom stage can use any ``torch.nn.Module`` that accepts the incoming
 representation. Optional ``input_kind``, ``input_size``, ``output_kind``,
 and ``output_size`` attributes let the pipeline check stage compatibility.
@@ -115,12 +115,12 @@ ordered modules, registry selections, or a mix of both as the projector.
 
 .. code-block:: python
 
-   from rulforge.components import LSTMEncoder
-   from rulforge.components.generic.projectors import DenseProjection, SelfAttentionPooling
+   from rulforge.components.encoders import LSTMEncoder
+   from rulforge.components.projectors import DenseProjection, SelfAttentionPooling
    from rulforge.methods import DirectRegression
 
    model = DirectRegression(
-       backbone=LSTMEncoder(3, hidden_dim=8, readout="sequence"),
+       encoder=LSTMEncoder(3, hidden_dim=8, readout="sequence"),
        projector=[
            DenseProjection(input_dim=8, output_dim=16, hidden_dims=(5,)),
            SelfAttentionPooling(input_size=16, attention_size=3, return_weights=False),
@@ -134,11 +134,11 @@ options.
 
 .. code-block:: python
 
-   from rulforge.components import LSTMEncoder
+   from rulforge.components.encoders import LSTMEncoder
    from rulforge.methods import DirectRegression
 
    model = DirectRegression(
-       backbone=LSTMEncoder(3, hidden_dim=8, readout="sequence"),
+       encoder=LSTMEncoder(3, hidden_dim=8, readout="sequence"),
        projector=[
            {"name": "dense_projection", "hyperparameters": {"output_dim": 16, "hidden_dims": [5]}},
            {"name": "attention_pooling", "hyperparameters": {"attention_size": 3}},

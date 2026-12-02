@@ -6,8 +6,8 @@ class Progressive:
     encoder : torch.nn.Module or None
         Encoder whose output shape and kind must match the downstream
         component.
-    schedule : mapping
-        One-based epochs and corresponding encoder blocks to unfreeze.
+    schedule : iterable of tuple
+        Pairs of encoder block and one-based epoch at which to unfreeze it.
     """
     def __init__(self, encoder, schedule):
         """See the class documentation for initialization parameters."""
@@ -19,7 +19,12 @@ class Progressive:
         Parameters
         ----------
         model : torch.nn.Module
-            Model supplying the forward and representation methods used here.
+            Model whose parameters should be registered with the optimizer.
+
+        Returns
+        -------
+        list of torch.nn.Parameter
+            Parameters of the model, including blocks scheduled for later epochs.
         """
         return list(model.parameters())
 

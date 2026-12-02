@@ -11,9 +11,11 @@ Adversarial
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`gan_censored </models/representation_learning/generative/SRGAN/gan_censored>`
      - Penalize inconsistent failure times and censored feature mismatch.
+     - Loss tensor, reduced according to the objective
      - method
 
 Classification
@@ -24,10 +26,12 @@ Classification
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`BCEWithLogitsLoss </components/losses/reconstruction/BCEWithLogitsLoss>`
      - This loss combines a `Sigmoid` layer and the `BCELoss` in one single class.
-     - subfamily
+     - Loss tensor, reduced according to the objective
+     - global
 
 Contrastive And Relational
 --------------------------
@@ -37,21 +41,27 @@ Contrastive And Relational
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`koopman_consistency </models/representation_learning/metric_learning/KoopmanVAE/koopman_consistency>`
      - Average the squared Euclidean error in the predicted observables.
+     - Loss tensor, reduced according to the objective
      - method
    * - :doc:`rbm_contrastive_divergence </models/representation_learning/generative/RBM/rbm_contrastive_divergence>`
      - Subtract the positive phase statistic from the negative phase statistic.
+     - Loss tensor, reduced according to the objective
      - method
    * - :doc:`siamese_mae </models/representation_learning/metric_learning/Siamese/siamese_mae>`
      - Sum endpoint and signed difference errors for a Siamese pair.
+     - Loss tensor, reduced according to the objective
      - method
    * - :doc:`supcr_loss </models/representation_learning/metric_learning/CBHRL/supcr_loss>`
      - Rank paired-view embedding distances by differences in RUL.
+     - Loss tensor, reduced according to the objective
      - method
    * - :doc:`TemporalDisplacementCRPSLoss </models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss>`
      - Projected displacement with a horizon-scaled diffusion variance.
+     - Loss tensor, reduced according to the objective
      - method
 
 Pointwise Regression
@@ -62,10 +72,12 @@ Pointwise Regression
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
      - Score aligned point tensors or draws with squared error.
-     - subfamily
+     - Loss tensor, reduced according to the objective
+     - global
 
 Probabilistic Regression
 ------------------------
@@ -75,15 +87,19 @@ Probabilistic Regression
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`CRPSLoss </components/losses/probabilistic/CRPSLoss>`
      - Gaussian, empirical and evaluation-specific CRPS formulations.
+     - Loss tensor, reduced according to the objective
      - subfamily
    * - :doc:`evidential_nll </models/representation_learning/generative/SRGAN/evidential_nll>`
      - Score Normal–Inverse-Gamma predictions using their Student-t marginal.
+     - Loss tensor, reduced according to the objective
      - method
    * - :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`
      - Gaussian negative log density with explicit reduction and parameterization.
+     - Loss tensor, reduced according to the objective
      - subfamily
 
 Reconstruction
@@ -94,9 +110,11 @@ Reconstruction
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`similarity_reconstruction </models/similarity/Similarity/similarity_reconstruction>`
      - Combine masked sensor reconstruction and health-indicator supervision.
+     - Loss tensor, reduced according to the objective
      - method
 
 Regression
@@ -107,13 +125,16 @@ Regression
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`MAELoss </components/losses/regression/MAELoss>`
      - Mean absolute error with explicit shape validation.
-     - subfamily
+     - Loss tensor, reduced according to the objective
+     - global
    * - :doc:`SmoothL1Loss </components/losses/regression/SmoothL1Loss>`
      - The enhanced trainer's beta-scaled Huber objective.
-     - subfamily
+     - Loss tensor, reduced according to the objective
+     - global
 
 Regularization
 --------------
@@ -123,18 +144,23 @@ Regularization
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`ewc_penalty </models/representation_learning/metric_learning/USL/ewc_penalty>`
      - Penalize deviations from a Fisher-weighted parameter reference.
+     - Loss tensor, reduced according to the objective
      - method
    * - :doc:`GaussianKL </components/losses/regularization/GaussianKL>`
      - Evaluate factorized Gaussian KL terms in the supplied parameterization.
+     - Loss tensor, reduced according to the objective
      - subfamily
    * - :doc:`graph_smoothness </models/direct_regression/available_architectures/graph/LOGO/graph_smoothness>`
      - Penalize large feature differences on strongly connected edges.
+     - Loss tensor, reduced according to the objective
      - method
    * - :doc:`pooling_kl </models/direct_regression/available_architectures/graph/HAGCN/pooling_kl>`
      - Compute the pooling KL with a log-space prior input.
+     - Loss tensor, reduced according to the objective
      - method
 
 Survival
@@ -145,15 +171,19 @@ Survival
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`CoxLikelihood </models/survival/CoxPH/CoxLikelihood>`
      - Cox partial likelihoods with shared risk sets and time-dependent variants.
+     - Loss tensor, reduced according to the objective
      - subfamily
    * - :doc:`DiscreteLikelihood </models/survival/specific_components/DiscreteLikelihood>`
      - Likelihood and ranking operations for discretized event-time distributions.
+     - Loss tensor, reduced according to the objective
      - subfamily
    * - :doc:`WeibullLikelihood </models/survival/specific_components/WeibullLikelihood>`
      - Parameterize Weibull survival and score observed or right-censored follow-up.
+     - Loss tensor, reduced according to the objective
      - subfamily
 
 Variational
@@ -164,18 +194,23 @@ Variational
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`bayesian_gaussian </models/direct_regression/probabilistic/FlipoutRegression/bayesian_gaussian>`
      - Combine Gaussian NLL and a weighted Bayesian parameter KL.
+     - Loss tensor, reduced according to the objective
      - subfamily
    * - :doc:`negative_weight_elbo </models/direct_regression/specific_components/negative_weight_elbo>`
      - Scale minibatch mean NLL and a global weight KL once.
+     - Loss tensor, reduced according to the objective
      - subfamily
    * - :doc:`sequential_elbo </models/representation_learning/generative/SAMSVAE/sequential_elbo>`
      - Compute the negative sequential ELBO for a Gaussian observation model.
+     - Loss tensor, reduced according to the objective
      - method
    * - :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
      - Combine mean squared error and a diagonal latent KL penalty.
+     - Loss tensor, reduced according to the objective
      - subfamily
 
 .. toctree::

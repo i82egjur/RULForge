@@ -5,7 +5,7 @@
 DenseProjection
 ===============
 
-Public import. ``from rulforge.components import DenseProjection``
+Public import. ``from rulforge.components.projectors import DenseProjection``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/dense_layer.py>`
 
@@ -14,9 +14,21 @@ Public import. ``from rulforge.components import DenseProjection``
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Representation produced by the configured transformation.
 
 **Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -26,4 +38,4 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.DenseProjection
+.. autoclass:: rulforge.components.projectors.DenseProjection

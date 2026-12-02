@@ -5,7 +5,7 @@
 Identity
 ========
 
-Public import. ``from rulforge.components import Identity``
+Public import. ``from rulforge.components.projectors import Identity``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/identity.py>`
 
@@ -14,9 +14,21 @@ Public import. ``from rulforge.components import Identity``
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Representation produced by the configured transformation.
 
 **Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -26,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.Identity
+.. autoclass:: rulforge.components.projectors.Identity
    :members: forward

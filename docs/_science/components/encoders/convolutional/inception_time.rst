@@ -1,6 +1,8 @@
 Example
 -------
 
+.. example-policy: DEVELOPMENT Internal registry or architecture implementation reference.
+
 .. code-block:: python
 
    from rulforge.components.generic.encoders.convolutional.inception_time.inception_module import inception_time

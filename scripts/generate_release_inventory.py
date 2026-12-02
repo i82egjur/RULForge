@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 import csv
+import io
 from pathlib import Path
 
 from generate_model_catalog import (
@@ -13,12 +14,12 @@ from generate_model_catalog import (
 
 import rulforge
 from rulforge.components._reuse import reuse_metadata
-from scripts._composition_evidence import REPLACEMENT_EXAMPLES
+from scripts._compatibility import compatibility_rows, output_contract
 
 
 def write_csv(directory, filename, fields, rows):
     with (directory / filename).open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(fields)
         writer.writerows(rows)
 
@@ -27,6 +28,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True, help="Git SHA of the candidate source")
     parser.add_argument("--output", type=Path, default=ROOT / "reports")
+    parser.add_argument("--check", action="store_true", help="Check the committed compatibility matrix")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
 
@@ -38,21 +40,36 @@ def main():
              for objects in grouped.values() for obj in objects}
     catalog = rulforge.component_catalog()
     defaults, compatible = defaultdict(set), defaultdict(set)
-    dependencies, matrix, architectures = [], [], []
+    dependencies, architectures = [], []
 
     def implementation(obj):
         return obj.__module__ + "." + obj.__name__ if obj else ""
 
     def dependency(method, config, role, selection, obj, status, evidence):
         row = (method, config, role, selection, implementation(obj), status, evidence, args.revision)
-        matrix.append(row)
         if status == "DEFAULT":
             dependencies.append(row)
             defaults[obj].add((method, config, role))
-        elif status == "VERIFIED_COMPATIBLE" and obj is not None:
-            compatible[obj].add(method)
 
     configs = rulforge.method_catalog()
+    matrix = compatibility_rows(targets, options, roles, configs, include_untested=True)
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=tuple(matrix[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(matrix)
+    matrix_path = args.output / "COMPATIBILITY_MATRIX.csv"
+    if args.check:
+        if not matrix_path.exists() or matrix_path.read_bytes() != stream.getvalue().encode("utf-8"):
+            parser.exit(1, "Compatibility matrix differs. Regenerate with scripts/generate_release_inventory.py.\n")
+        return
+    matrix_path.write_bytes(stream.getvalue().encode("utf-8"))
+    for row in matrix:
+        obj = by_name.get(row["component"])
+        if row["selectable"] and row["compatibility_status"] == "VERIFIED":
+            compatible[obj].add(row["estimator"])
+        if row["used_by"]:
+            defaults[obj].add((row["estimator"], row["configuration"], row["injection_slot"]))
+
     for name, method in configs.items():
         for variant, config in method["configurations"].items():
             for slot, selected in sorted(configured_architectures(name, config).items()):
@@ -69,13 +86,6 @@ def main():
             dependency(name, variant, "training", config["protocol"], None, "DEFAULT", "method_catalog protocol")
             dependency(name, variant, "inference", config["prediction"], None, "DEFAULT", "method_catalog prediction")
 
-            example, alternatives = REPLACEMENT_EXAMPLES.get((name, variant), ("", {}))
-            for role, key in alternatives.items():
-                registry = ARCHITECTURE_ROLES.get(role.split()[-1].lower())
-                obj = selections.get((registry, key)) or by_name.get(key.split(" with ")[0].rsplit(".", 1)[-1])
-                dependency(name, variant, role, key, obj, "VERIFIED_COMPATIBLE",
-                           "{} in the documented fit/predict composition harness".format(example))
-
     for identifier, row in complete.items():
         architectures.append(("direct_regression", "deterministic", identifier, row["name"],
                               row["implementation"], "DirectRegression", "point RUL",
@@ -87,11 +97,6 @@ def main():
         architectures.append(("representation_learning", "reconstruction", identifier, row["name"],
                               row["implementation"], " ".join(row["consumers"]), row["representation"],
                               targets[obj][0], args.revision))
-        for method in ("AE", "Similarity"):
-            verified = method in row["consumers"]
-            reason = "Registered scientific contract" if verified else "Incompatible scientific representation"
-            dependency(method, identifier, "architecture", identifier, obj,
-                       "VERIFIED_COMPATIBLE" if verified else "REJECTED", reason)
     for (family, group), names in COMPLETE_NETWORKS.items():
         for name in names:
             if name in reconstruction_names:
@@ -109,16 +114,12 @@ def main():
         role = roles.get(obj, "layer" if name in INTERNAL_REFERENCE else "architecture")
         selections_for_obj = sorted(options[obj])
         encoder_contracts = [catalog[registry][key] for registry, key in selections_for_obj if registry == "encoders"]
-        global_consumers = metadata["compatible_consumers"]
-        for method in global_consumers:
-            dependency(method, "injected", role, name, obj, "VERIFIED_COMPATIBLE",
-                       "tests/test_release_integration.py")
         items.append((
-            implementation(obj), module + "." + name, role, metadata["reuse_scope"],
+            implementation(obj), "" if name in INTERNAL_REFERENCE else module + "." + name, role, metadata["reuse_scope"],
             "internal" if name in INTERNAL_REFERENCE else "public",
             " ".join("{}/{}".format(registry, key) for registry, key in selections_for_obj),
             "; ".join(sorted({row["sensor_input"] for row in encoder_contracts})),
-            " ".join(sorted({row["representation"] for row in encoder_contracts})),
+            output_contract(obj, selections_for_obj, catalog, role),
             " ".join(sorted({method for method, _, _ in defaults[obj]})),
             " ".join(sorted(compatible[obj])),
             "; ".join("/".join(row) for row in sorted(defaults[obj])),
@@ -133,7 +134,6 @@ def main():
     ), sorted(items))
     fields = ("method", "configuration", "role", "selection", "implementation", "status", "evidence", "source_sha")
     write_csv(args.output, "COMPONENT_DEPENDENCIES.csv", fields, dependencies)
-    write_csv(args.output, "COMPATIBILITY_MATRIX.csv", fields, matrix)
     write_csv(args.output, "ARCHITECTURE_CATALOG.csv", (
         "family", "group", "id", "architecture", "implementation", "consumers",
         "representation", "documentation", "source_sha",

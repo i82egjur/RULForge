@@ -5,7 +5,7 @@
 MLPDecoder
 ==========
 
-Public import. ``from rulforge.components import MLPDecoder``
+Public import. ``from rulforge.components.decoders import MLPDecoder``
 
 :download:`Implementation source </../rulforge/components/generic/decoders/dense/sequence_mlp.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Sensor sequence (B, T, output_dim).
+
 **Required capabilities** reconstruction through a configured bottleneck.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`CVAE </models/representation_learning/generative/CVAE>`.
+:doc:`CVAE </models/representation_learning/generative/CVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.MLPDecoder
+.. autoclass:: rulforge.components.decoders.MLPDecoder

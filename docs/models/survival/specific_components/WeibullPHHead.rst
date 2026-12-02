@@ -5,7 +5,7 @@
 WeibullPHHead
 =============
 
-Public import. ``from rulforge.components.survival.heads.weibull_ph import WeibullPHHead``
+Public import. ``from rulforge.components.regressors import WeibullPHHead``
 
 :download:`Implementation source </../rulforge/components/survival/heads/weibull_ph.py>`
 
@@ -16,7 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** (B, formulation width).
+
 **Required capabilities** survival likelihood or residual-life distribution.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -26,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.survival.heads.weibull_ph.WeibullPHHead
+.. autoclass:: rulforge.components.regressors.WeibullPHHead
    :members: forward

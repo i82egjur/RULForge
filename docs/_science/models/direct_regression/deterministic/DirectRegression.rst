@@ -11,8 +11,8 @@ initialized PyTorch module that maps windows to scalar predictions.
 Component injection
 -------------------
 
-For a composed predictor, provide a backbone and, optionally, a projector
-and regressor. The projector sits between the backbone and the regressor
+For a composed predictor, provide an encoder and, optionally, a projector
+and regressor. The projector sits between the encoder and the regressor
 and can select a recurrent state, pool a sequence, or apply an ordered
 transformation. Match the encoder output kind and width to the next
 component's input. See :doc:`Projectors </components/projectors/index>`
@@ -21,8 +21,9 @@ for selection rules.
 .. code-block:: python
 
    import numpy as np
-   from rulforge.components import LSTMEncoder, MLPHead
-   from rulforge.components.direct_regression.architectures.recurrent import LSTM
+   from rulforge.components.encoders import LSTMEncoder
+   from rulforge.components.regressors import MLPHead
+   from rulforge.components.networks import LSTM
    from rulforge.methods import DirectRegression
 
    rng = np.random.default_rng(4)
@@ -30,15 +31,19 @@ for selection rules.
    y = [np.arange(n - 1, -1, -1, dtype="float32") for n in (8, 10)]
    options = dict(epochs=1, batch_size=4, device="cpu")
 
-   named = DirectRegression(model="lstm", **options).fit(X, y)
+   named = DirectRegression(architecture="lstm", **options).fit(X, y)
    predictions = named.predict(X, terminal=True)["y_pred"]
 
-   injected = DirectRegression(model=LSTM(input_size=3), **options).fit(X, y)
+   injected = DirectRegression(architecture=LSTM(input_size=3), **options).fit(X, y)
    composed = DirectRegression(
-       backbone=LSTMEncoder(3, hidden_dim=8),
+       encoder=LSTMEncoder(3, hidden_dim=8),
        regressor=MLPHead(8, (4,)),
        **options,
    ).fit(X, y)
+   assert predictions.shape == (2,)
+   assert injected.predict(X, terminal=True)["y_pred"].shape == (2,)
+   report = named.evaluate(X, y, metrics=["rmse"])
+   assert report["metrics"]["deterministic"]["rmse"]["status"] == "ok"
    assert composed.predict(X, terminal=True)["y_pred"].shape == (2,)
 
 Training and prediction
@@ -65,7 +70,7 @@ Component contracts and configuration
   head. See :ref:`ProjectorPipeline <api-ProjectorPipeline>` for registered stages and their input kinds.
   Use a vector readout before a vector-to-point head.
 - **User-supplied components.** Pass initialized PyTorch modules with matching
-  kinds and widths. For a complete object, use ``model=`` on its own.
+  kinds and widths. For a complete object, use ``architecture=`` on its own.
 - **Training and inference.** Point objectives can be selected in the appropriate
   ``configuration["losses"]`` slots, such as :ref:`MAELoss <api-MAELoss>`
   for modular supervision. Use :ref:`Joint <api-Joint>` to train the composed network by default. Set

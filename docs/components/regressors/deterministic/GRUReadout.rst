@@ -5,7 +5,7 @@
 GRUReadout
 ==========
 
-Public import. ``from rulforge.components.generic.regressors.deterministic.gru import GRUReadout``
+Public import. ``from rulforge.components.regressors import GRUReadout``
 
 :download:`Implementation source </../rulforge/components/generic/regressors/deterministic/gru.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** (B, 1).
+
 **Required capabilities** recurrent sequence and state.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`CVAE </models/representation_learning/generative/CVAE>`.
+:doc:`CVAE </models/representation_learning/generative/CVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.regressors.deterministic.gru.GRUReadout
+.. autoclass:: rulforge.components.regressors.GRUReadout
    :members: with_representation, forward

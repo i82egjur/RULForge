@@ -66,7 +66,7 @@ This example reuses the first three channels of the synthetic windows above.
 
 .. code-block:: python
 
-   adapted = RadialVariationalRegression(epochs=1, device="cpu", draws=3, backbone="devol_inception")
+   adapted = RadialVariationalRegression(epochs=1, device="cpu", draws=3, encoder="devol_inception")
    adapted.fit(X_train[..., :3], y_train)
    forecast = adapted.predict(X_test[..., :3])
    assert forecast["y_pred"].shape == (4,)

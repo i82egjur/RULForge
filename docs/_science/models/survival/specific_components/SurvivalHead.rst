@@ -11,7 +11,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.survival.heads.survival_head import SurvivalHead
+   from rulforge.components.regressors import SurvivalHead
 
    component = SurvivalHead(4, 2).eval()
    with torch.no_grad():

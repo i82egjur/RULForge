@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.representation_learning.generative.attention_gru import SAMBiGRU
+   from rulforge.components.encoders import SAMBiGRU
 
    windows = torch.randn(3, 8, 4)
    encoder = SAMBiGRU(

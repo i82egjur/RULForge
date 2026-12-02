@@ -5,7 +5,7 @@
 CompactTemporalEncoder
 ======================
 
-Public import. ``from rulforge.components import CompactTemporalEncoder``
+Public import. ``from rulforge.components.encoders import CompactTemporalEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/hybrid/qdr/qdr.py>`
 
@@ -15,6 +15,8 @@ Component contract
 ------------------
 
 **Reuse scope** subfamily.
+
+**Output contract** vector.
 
 **Required capabilities** vector or temporal features.
 
@@ -32,6 +34,16 @@ Component contract
      - ``vector``
      - (B, output_size)
 
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
+
 Configuration
 -------------
 
@@ -40,5 +52,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.CompactTemporalEncoder
+.. autoclass:: rulforge.components.encoders.CompactTemporalEncoder
    :members: encode_features, forward

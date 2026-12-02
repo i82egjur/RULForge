@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.direct_regression.masked_gaussian import MaskedVariationalLSTM
+   from rulforge.components.encoders import MaskedVariationalLSTM
 
    windows = torch.randn(3, 8, 4)
    encoder = MaskedVariationalLSTM(

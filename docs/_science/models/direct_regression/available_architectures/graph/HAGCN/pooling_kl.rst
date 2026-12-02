@@ -15,7 +15,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.direct_regression.losses.graph import pooling_kl
+   from rulforge.components.losses import pooling_kl
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])

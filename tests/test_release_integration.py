@@ -37,24 +37,24 @@ class ReleaseIntegrationTest(unittest.TestCase):
 
     def test_global_encoders_fit_independent_estimators(self):
         for encoder in (lambda: LSTMEncoder(3, hidden_dim=4), lambda: PooledConv(3, 4, kernel_size=3)):
-            self.fit_regression(DirectRegression(backbone=encoder(), **self.options))
+            self.fit_regression(DirectRegression(encoder=encoder(), **self.options))
             self.fit_survival(encoder())
 
         def cnn():
             return TemporalConvEncoder(3, 4, 3, 4, 4, 12, 0., False)
 
-        self.fit_regression(DirectRegression(backbone=cnn(), **self.options))
+        self.fit_regression(DirectRegression(encoder=cnn(), **self.options))
         ae = AE(architecture="cnn_autoencoder", encoder=cnn(), pretrain_epochs=1, **self.options)
         ae.fit(self.windows, self.targets, unlabelled=self.unlabelled)
         self.assertTrue(np.isfinite(ae.predict(self.windows)["y_pred"]).all())
 
     def test_global_readouts_fit_independent_estimators(self):
-        self.fit_regression(DirectRegression(backbone=LSTMEncoder(3, hidden_dim=4),
+        self.fit_regression(DirectRegression(encoder=LSTMEncoder(3, hidden_dim=4),
                                              regressor=MLPHead(4), **self.options))
         self.fit_regression(AE(encoder=LSTMEncoder(3, hidden_dim=4), regressor=MLPHead(4),
                                decoder=AttentionDecoder(4, 12, 3, num_layers_lstm=1),
                                pretrain_epochs=1, **self.options))
-        self.fit_regression(DirectRegression(backbone=LSTMEncoder(3, hidden_dim=4, readout="sequence"),
+        self.fit_regression(DirectRegression(encoder=LSTMEncoder(3, hidden_dim=4, readout="sequence"),
                                              projector=Flatten(output_size=48), **self.options))
         self.fit_survival(LSTMEncoder(3, hidden_dim=4, readout="sequence"), Flatten(output_size=48))
 

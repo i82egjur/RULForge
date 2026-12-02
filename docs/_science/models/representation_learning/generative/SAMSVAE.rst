@@ -57,7 +57,7 @@ Example B. Replace one component
 .. code-block:: python
 
    from rulforge.methods import SAMSVAE
-   from rulforge.components.generic.layers.distributions import GaussianNet
+   from rulforge.components.regressors import GaussianNet
 
    model = SAMSVAE(regressor=GaussianNet(272, 1, hidden_dim=48))
 

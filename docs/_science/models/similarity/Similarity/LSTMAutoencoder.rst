@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components import LSTMAutoencoder
+   from rulforge.components.networks import LSTMAutoencoder
 
    import torch
    signal = torch.zeros(2, 5, 3)

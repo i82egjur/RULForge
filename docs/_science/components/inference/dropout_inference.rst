@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.generic.inference.mc_dropout import dropout_inference
+   from rulforge.components.inference import dropout_inference
 
    import torch
    from torch import nn

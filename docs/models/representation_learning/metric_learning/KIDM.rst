@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture
      - ``kidm``
@@ -63,6 +63,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - point RUL from a fitted latent readout
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The recipe couples observable dynamics, least-squares readout and reconstruction.
+
+Customization arguments include ``encoder``, ``projector``, ``decoder``.
 
 **Training objective** Window reconstruction and conditioned Koopman rollouts.
 

@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.regressors.probabilistic.affine_moments import AffineMomentHead
+   from rulforge.components.regressors import AffineMomentHead
 
    component = AffineMomentHead(4).eval()
    with torch.no_grad():

@@ -1,4 +1,4 @@
-"""Extension contracts for custom neural components."""
+"""Public contracts for composing RULForge models."""
 
 from ..generic.decoders.base import BaseDecoder
 from ..generic.encoders.base import BaseEncoder
@@ -7,4 +7,11 @@ from ..generic.projectors.base import BaseProjector
 from ..generic.regressors.base import BaseRegressor
 from ..generic.rul_model import BaseRULModel
 
-__all__ = ["BaseDecoder", "BaseEncoder", "BaseLoss", "BaseProjector", "BaseRegressor", "BaseRULModel"]
+__all__ = [
+    "BaseDecoder",
+    "BaseEncoder",
+    "BaseLoss",
+    "BaseProjector",
+    "BaseRULModel",
+    "BaseRegressor",
+]

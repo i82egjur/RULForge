@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.latent_projection import LatentProjection
+   from rulforge.components.projectors import LatentProjection
 
    component = LatentProjection(4, 3).eval()
    with torch.no_grad():

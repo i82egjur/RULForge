@@ -5,7 +5,7 @@
 ConvolutionalRBM
 ================
 
-Public import. ``from rulforge.components.representation_learning.generative.energy_based.rbm import ConvolutionalRBM``
+Public import. ``from rulforge.components.encoders import ConvolutionalRBM``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/energy_based/rbm.py>`
 
@@ -15,6 +15,8 @@ Component contract
 ------------------
 
 **Reuse scope** method.
+
+**Output contract** feature_map.
 
 **Required capabilities** RBM positive and negative phases.
 
@@ -30,6 +32,16 @@ Component contract
      - ``feature_map``
      - (B, filters, T')
 
+Used by
+-------
+
+:doc:`RBM </models/representation_learning/generative/RBM>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
+
 Configuration
 -------------
 
@@ -38,5 +50,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.generative.energy_based.rbm.ConvolutionalRBM
+.. autoclass:: rulforge.components.encoders.ConvolutionalRBM
    :members: hidden_sample, visible_sample, phase_statistics, prepare_visible, forward

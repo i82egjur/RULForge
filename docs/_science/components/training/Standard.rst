@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.generic.training.standard import Standard
+   from rulforge.components.training import Standard
 
    import torch
    from torch import nn, optim

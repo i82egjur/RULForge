@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.representation_learning.generative.adversarial.discriminator import RULDiscriminator
+   from rulforge.components.networks import RULDiscriminator
 
    import torch
    discriminator = RULDiscriminator(3, channels_first=False).eval()

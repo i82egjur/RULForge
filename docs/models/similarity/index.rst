@@ -27,19 +27,68 @@ Available architectures
      - Learn a supervised health indicator with a self-attention autoencoder.
      - ``smsae``
 
-Refer to each estimator's composition for its configured architecture, objectives and inference. The :doc:`component catalogue </components/index>` describes the functional roles.
+Component compatibility
+-----------------------
+
+This table lists public components with configured use or compatibility evidence for this family. Used by includes components the estimator constructs internally. Verified compatibility reflects an exercised selection or injection. Conditional entries require the indicated contract. Estimator composition pages contain illustrative examples.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component role
-     - Examples from configured methods
-   * - Encoders
-     - :doc:`SimilarityEncoder </models/similarity/Similarity/SimilarityEncoder>`
-   * - Regressors
-     - :doc:`linear </components/regressors/deterministic/linear>`
-   * - Decoders
-     - :doc:`SimilarityDecoder </models/similarity/Similarity/SimilarityDecoder>`
+   * - Component
+     - Role
+     - Reuse scope
+     - Required capabilities
+     - Used by
+     - Compatible methods
+   * - :doc:`DenseProjection </components/projectors/projection/DenseProjection>`
+     - Projectors
+     - global
+     - vector or temporal features
+     - —
+     - :doc:`Similarity </models/similarity/Similarity>` (conditional)
+   * - :doc:`LSTMAutoencoder </models/similarity/Similarity/LSTMAutoencoder>`
+     - Networks
+     - subfamily
+     - masked scalar health trajectory
+     - —
+     - :doc:`Similarity </models/similarity/Similarity>` (verified)
+   * - :doc:`Linear </components/projectors/projection/Linear>`
+     - Projectors
+     - global
+     - vector or temporal features
+     - :doc:`Similarity </models/similarity/Similarity>`
+     - :doc:`Similarity </models/similarity/Similarity>` (conditional)
+   * - :doc:`SMSAE </models/similarity/Similarity/SMSAE>`
+     - Networks
+     - subfamily
+     - masked scalar health trajectory
+     - :doc:`Similarity </models/similarity/Similarity>`
+     - :doc:`Similarity </models/similarity/Similarity>` (verified)
+   * - :doc:`SimilarityDecoder </models/similarity/Similarity/SimilarityDecoder>`
+     - Decoders
+     - method
+     - Similarity alignment and masked trajectory matching
+     - :doc:`Similarity </models/similarity/Similarity>`
+     - :doc:`Similarity </models/similarity/Similarity>` (conditional)
+   * - :doc:`SimilarityEncoder </models/similarity/Similarity/SimilarityEncoder>`
+     - Encoders
+     - subfamily
+     - masked scalar health trajectory
+     - :doc:`Similarity </models/similarity/Similarity>`
+     - :doc:`Similarity </models/similarity/Similarity>` (conditional)
+   * - :doc:`TrajectorySimilarity </models/similarity/Similarity/TrajectorySimilarity>`
+     - Inference
+     - method
+     - Similarity alignment and masked trajectory matching
+     - :doc:`Similarity </models/similarity/Similarity>`
+     - —
+   * - :doc:`similarity_reconstruction </models/similarity/Similarity/similarity_reconstruction>`
+     - Losses
+     - method
+     - Similarity alignment and masked trajectory matching
+     - :doc:`Similarity </models/similarity/Similarity>`
+     - —
 
 .. toctree::
    :hidden:

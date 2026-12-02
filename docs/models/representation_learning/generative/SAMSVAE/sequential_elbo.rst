@@ -5,7 +5,7 @@
 sequential_elbo
 ===============
 
-Public import. ``from rulforge.components.representation_learning.generative.losses.sequential import sequential_elbo``
+Public import. ``from rulforge.components.losses import sequential_elbo``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/losses/sequential.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** independent SAM recurrent streams and sequential latent ELBO.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`.
+:doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.representation_learning.generative.losses.sequential.sequential_elbo
+.. autofunction:: rulforge.components.losses.sequential_elbo

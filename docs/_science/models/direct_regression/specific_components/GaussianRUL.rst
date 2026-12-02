@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.direct_regression import GaussianRUL
+   from rulforge.components.networks import GaussianRUL
 
    import torch
    network = GaussianRUL((9, 3), encoder="devol_inception").eval()

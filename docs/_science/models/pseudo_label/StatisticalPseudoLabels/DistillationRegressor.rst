@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.pseudo_label.distillation_network import DistillationRegressor
+   from rulforge.components.networks import DistillationRegressor
 
    import torch
    student = DistillationRegressor(3, hidden_dim=4).eval()

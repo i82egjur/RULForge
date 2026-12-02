@@ -11,10 +11,12 @@ Attention
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`MultiHeadSelfAttention </components/layers/convolution_attention/MultiHeadSelfAttention>`
      - Attend over sequence positions with a configurable number of heads.
-     - subfamily
+     - Contextualized sequence preserving feature width
+     - global
 
 Convolutional
 -------------
@@ -24,13 +26,16 @@ Convolutional
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`SameConv1d </components/layers/convolution_attention/SameConv1d>`
      - Apply stride-one SAME convolution.
-     - subfamily
+     - Convolutional features with SAME padding
+     - global
    * - :doc:`SameConv2d </components/layers/convolution_attention/SameConv2d>`
      - Apply stride-one SAME convolution.
-     - subfamily
+     - Convolutional maps with SAME padding
+     - global
 
 Variational
 -----------
@@ -40,12 +45,15 @@ Variational
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`LinearFlipout </models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout>`
      - Bayesian affine layer with Gaussian weights and Flipout perturbations.
+     - Stochastic affine activations with Flipout sign perturbations
      - subfamily
    * - :doc:`VariationalAffine </models/direct_regression/specific_components/VariationalAffine>`
      - Apply a variational linear, 1-D or 2-D convolutional transformation.
+     - Affine activations with Bayesian weight uncertainty
      - subfamily
 
 .. toctree::

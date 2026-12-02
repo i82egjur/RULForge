@@ -28,14 +28,14 @@ Examples
 
    import numpy as np
    import torch
-   from rulforge.components.survival.losses.weibull import weibull_nll
+   from rulforge.components.losses import WeibullLikelihood
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])
    std = torch.ones_like(p)
    times = np.array([1., 2.])
    event = torch.tensor([1, 0])
-   score = weibull_nll(std + p.exp(), std, p.new_tensor(times), event)
+   score = WeibullLikelihood.weibull_nll(std + p.exp(), std, p.new_tensor(times), event)
    score.mean().backward()
 
 Notes and limitations

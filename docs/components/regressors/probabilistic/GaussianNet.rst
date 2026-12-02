@@ -5,7 +5,7 @@
 GaussianNet
 ===========
 
-Public import. ``from rulforge.components import GaussianNet``
+Public import. ``from rulforge.components.regressors import GaussianNet``
 
 :download:`Implementation source </../rulforge/components/generic/layers/distributions.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Gaussian mean and positive scale, each (..., output_dim), Two (B, output_dim) tensors with output_dim=1 for scalar RUL.
+
 **Required capabilities** conditional Gaussian prediction.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`.
+:doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -32,5 +39,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.GaussianNet
+.. autoclass:: rulforge.components.regressors.GaussianNet
    :members: forward

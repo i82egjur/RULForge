@@ -12,8 +12,10 @@ class BayesianLSTMCell(nn.Module):
         Width of each input feature vector.
     hidden_dim : int
         Width of the hidden representation.
-    **flipout : mapping or None
-        Options forwarded to the Flipout affine layers.
+    **flipout : keyword arguments
+        Set the positive Gaussian prior standard deviation with ``prior_std``
+        and the initial unconstrained posterior scale with ``initial_rho``.
+        Both the input and recurrent affine transforms use these options.
     """
 
     def __init__(self, input_dim, hidden_dim, **flipout):

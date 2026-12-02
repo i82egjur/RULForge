@@ -15,7 +15,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.representation_learning.metric_learning.losses.temporal import TemporalDisplacementCRPSLoss
+   from rulforge.components.losses import TemporalDisplacementCRPSLoss
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])

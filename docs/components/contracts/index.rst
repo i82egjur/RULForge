@@ -11,24 +11,31 @@ Extension Interfaces
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`BaseDecoder </components/decoders/BaseDecoder>`
      - Decode a declared representation into the declared output.
+     - Defined by the concrete implementation
      - subfamily
    * - :doc:`BaseEncoder </components/encoders/BaseEncoder>`
      - Encode model inputs into the declared representation.
+     - Defined by the concrete implementation
      - subfamily
    * - :doc:`BaseLoss </components/losses/BaseLoss>`
      - Evaluate an objective on the inputs required by its loss group.
+     - Defined by the concrete implementation
      - subfamily
    * - :doc:`BaseProjector </components/projectors/BaseProjector>`
      - Transform one representation and optionally declare its geometry.
+     - Defined by the concrete implementation
      - subfamily
    * - :doc:`BaseRegressor </components/regressors/BaseRegressor>`
      - Map a declared input representation to the declared prediction.
+     - Defined by the concrete implementation
      - subfamily
    * - :doc:`BaseRULModel </components/layers/network_contracts/BaseRULModel>`
      - Predict RUL from the same representation exposed for analysis.
+     - Defined by the concrete implementation
      - subfamily
 
 .. toctree::

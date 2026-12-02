@@ -5,11 +5,30 @@
 HierCorrPool
 ============
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import HierCorrPool``
+Public import. ``from rulforge.components.networks import HierCorrPool``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/hier_corr_pool.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/HierCorrPool.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ The default expects 50 steps. The patch grid and temporal pooling widths must ag
 Configuration
 -------------
 
-Select with ``DirectRegression(model='hier_corr_pool')``.
+Select with ``DirectRegression(architecture='hier_corr_pool')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.HierCorrPool
+.. autoclass:: rulforge.components.networks.HierCorrPool
    :members: forward, predict_with_representation

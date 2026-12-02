@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.generic.layers.same_conv_2d import SameConv2d
+   from rulforge.components.layers import SameConv2d
 
    import torch
    layer = SameConv2d(3, 4, kernel_size=(2, 4))

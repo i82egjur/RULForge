@@ -5,7 +5,7 @@
 MultiHeadSelfAttention
 ======================
 
-Public import. ``from rulforge.components.generic.layers.multi_head_attention import MultiHeadSelfAttention``
+Public import. ``from rulforge.components.layers import MultiHeadSelfAttention``
 
 :download:`Implementation source </../rulforge/components/generic/layers/multi_head_attention.py>`
 
@@ -14,12 +14,24 @@ Public import. ``from rulforge.components.generic.layers.multi_head_attention im
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Contextualized sequence preserving feature width.
 
 **Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.layers.multi_head_attention.MultiHeadSelfAttention
+.. autoclass:: rulforge.components.layers.MultiHeadSelfAttention
    :members: forward

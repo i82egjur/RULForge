@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.encoders.convolutional.pooled_conv import PooledConv
+   from rulforge.components.encoders import PooledConv
 
    windows = torch.randn(3, 8, 4)
    encoder = PooledConv(

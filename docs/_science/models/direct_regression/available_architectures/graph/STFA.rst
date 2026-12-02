@@ -45,7 +45,7 @@ Examples
    y_train = [np.arange(n - 1, -1, -1, dtype="float32") for n in lengths]
    X_test = rng.normal(size=(5, T, C)).astype("float32")
 
-   model = DirectRegression(model='STFA', batch_size=4, device="cpu", epochs=1, configuration={'sensor_adjacency': np.ones((14, 14), dtype='float32').tolist()})
+   model = DirectRegression(architecture='STFA', batch_size=4, device="cpu", epochs=1, configuration={'sensor_adjacency': np.ones((14, 14), dtype='float32').tolist()})
    model.fit(X_train, y_train)
    forecast = model.predict(X_test)
    rul = forecast["y_pred"]

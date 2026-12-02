@@ -5,7 +5,7 @@
 SameConv2d
 ==========
 
-Public import. ``from rulforge.components.generic.layers.same_conv_2d import SameConv2d``
+Public import. ``from rulforge.components.layers import SameConv2d``
 
 :download:`Implementation source </../rulforge/components/generic/layers/same_conv_2d.py>`
 
@@ -14,12 +14,24 @@ Public import. ``from rulforge.components.generic.layers.same_conv_2d import Sam
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Convolutional maps with SAME padding.
 
 **Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.layers.same_conv_2d.SameConv2d
+.. autoclass:: rulforge.components.layers.SameConv2d
    :members: forward

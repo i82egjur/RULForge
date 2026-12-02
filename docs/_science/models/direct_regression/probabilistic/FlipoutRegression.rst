@@ -66,7 +66,7 @@ This example reuses the first three channels of the synthetic windows above.
 
 .. code-block:: python
 
-   adapted = FlipoutRegression(epochs=1, device="cpu", draws=3, backbone="devol_inception")
+   adapted = FlipoutRegression(epochs=1, device="cpu", draws=3, encoder="devol_inception")
    adapted.fit(X_train[..., :3], y_train)
    forecast = adapted.predict(X_test[..., :3])
    assert forecast["y_pred"].shape == (4,)
@@ -86,7 +86,7 @@ Component contracts and configuration
   Gaussian head alternative. The weight-posterior path converts trainable ``Linear``, ``Conv1d`` and ``Conv2d`` layers in the backbone and head. It requires at least one convertible layer and zero dropout. Standard recurrent layers and other unsupported trainable operations in those modules are rejected.
 - **Training and inference.** :ref:`Gaussian NLL <api-NLLLoss>` and :ref:`negative_weight_elbo <api-negative_weight_elbo>` fit the :ref:`VariationalAffine <api-VariationalAffine>` layers and :ref:`WeightPosterior <api-WeightPosterior>`. Prediction combines conditional Gaussians across posterior weight draws.
 
-- **Recurrent alternative.** ``backbone="lstm"`` or ``"bayesian_lstm"``
+- **Recurrent alternative.** ``encoder="lstm"`` or ``"bayesian_lstm"``
   selects :ref:`FlipoutLSTMEncoder <api-FlipoutLSTMEncoder>`, an original :ref:`Flatten <api-Flatten>` projector and
   :ref:`BayesianHead <api-BayesianHead>` (``bayesian_mlp``). A custom encoder needs
   ``output_kind="sampled_sequence"`` and ``kl_loss()``. A custom head
@@ -103,7 +103,7 @@ Basora, Viens, Chao and Olive (2024), A Benchmark on Uncertainty Quantification 
 Recurrent backbone
 ------------------
 
-Select ``backbone="lstm"`` for the recurrent Flipout recipe. This configuration trains directly with weight KL and returns mixture components. It does not accept ``pretrain_epochs``, ``training_draws`` or ``predictive_samples``.
+Select ``encoder="lstm"`` for the recurrent Flipout recipe. This configuration trains directly with weight KL and returns mixture components. It does not accept ``pretrain_epochs``, ``training_draws`` or ``predictive_samples``.
 
 Overview
 ~~~~~~~~

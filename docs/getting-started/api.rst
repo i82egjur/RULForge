@@ -6,8 +6,7 @@ input contracts, and method-specific predictions. The
 :doc:`component catalogue </components/index>` covers composition,
 optimization, and evaluation.
 
-A backbone transforms windows into learned features for a prediction head.
-An encoder maps inputs to a representation and can be trained as part of a
+An encoder maps windows to learned representations and can be trained as part of a
 standalone reconstruction or representation objective. A feature extractor
 computes input features such as patch statistics before the encoder. A
 regressor maps the resulting representation to a point or distributional
@@ -27,8 +26,6 @@ readouts, independent directional streams, and convolutional feature maps.
 Gaussian location with scale, Gaussian location with log variance, temporal
 diffusion and Bayesian weight draws are separate output contracts. Estimator
 composition checks the declared contracts before optimization.
-
-.. autofunction:: rulforge.losses.available_losses
 
 .. autofunction:: rulforge.available_losses
 
@@ -63,3 +60,5 @@ Evaluation and trajectory metadata
 
 .. autoclass:: rulforge.data.TrajectoryMetadata
    :members: validate
+
+.. include:: public-api-imports.inc

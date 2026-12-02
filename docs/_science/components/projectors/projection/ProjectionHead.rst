@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.projection_head import ProjectionHead
+   from rulforge.components.projectors import ProjectionHead
 
    component = ProjectionHead(4, proj_dim=3).eval()
    with torch.no_grad():

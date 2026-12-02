@@ -5,7 +5,7 @@
 KoopmanDecoder
 ==============
 
-Public import. ``from rulforge.components.representation_learning.metric_learning.koopman_decoder import KoopmanDecoder``
+Public import. ``from rulforge.components.decoders import KoopmanDecoder``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/koopman_decoder.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Sensor sequence (B, seq_len, output_dim).
+
 **Required capabilities** Koopman observable dynamics.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`KIDM </models/representation_learning/metric_learning/KIDM>`.
+:doc:`KIDM </models/representation_learning/metric_learning/KIDM>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.metric_learning.koopman_decoder.KoopmanDecoder
+.. autoclass:: rulforge.components.decoders.KoopmanDecoder
    :members: forward

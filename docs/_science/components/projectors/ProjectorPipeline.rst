@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.pipeline import ProjectorPipeline
+   from rulforge.components.projectors import ProjectorPipeline
 
    component = ProjectorPipeline(["attention", "dense"], input_kind="sequence", input_size=4).eval()
    with torch.no_grad():

@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture
      - ``siamese``
@@ -55,6 +55,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - point RUL
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The estimator owns the arrangement of modules required by its scientific training objective.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``.
 
 **Training objective** Paired target differences and point regression.
 

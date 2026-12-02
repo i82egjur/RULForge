@@ -5,7 +5,7 @@
 AutoencoderPretraining
 ======================
 
-Public import. ``from rulforge.components.representation_learning.reconstruction.cnn_autoencoder import AutoencoderPretraining``
+Public import. ``from rulforge.components.networks import AutoencoderPretraining``
 
 :download:`Implementation source </../rulforge/components/representation_learning/reconstruction/cnn_autoencoder.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Sensor-window reconstruction and transferable encoding.
+
 **Required capabilities** reconstruction through a configured bottleneck.
+
+Used by
+-------
+
+:doc:`AE </models/representation_learning/reconstruction/AE>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`AE </models/representation_learning/reconstruction/AE>`
 
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.reconstruction.cnn_autoencoder.AutoencoderPretraining
+.. autoclass:: rulforge.components.networks.AutoencoderPretraining
    :members: forward

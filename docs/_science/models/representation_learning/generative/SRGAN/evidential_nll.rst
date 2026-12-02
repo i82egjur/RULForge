@@ -15,7 +15,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.representation_learning.generative.losses.evidential import evidential_nll
+   from rulforge.components.losses import evidential_nll
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])

@@ -5,7 +5,7 @@
 Joint
 =====
 
-Public import. ``from rulforge.components.representation_learning.fine_tuning import Joint``
+Public import. ``from rulforge.components.training import Joint``
 
 :download:`Implementation source </../rulforge/components/representation_learning/fine_tuning/joint.py>`
 
@@ -14,11 +14,24 @@ Public import. ``from rulforge.components.representation_learning.fine_tuning im
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Parameter selection or training lifecycle policy.
 
 **Required capabilities** representation transfer with explicit module ownership.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`CVAE </models/representation_learning/generative/CVAE>`
 
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.fine_tuning.Joint
+.. autoclass:: rulforge.components.training.Joint
+   :special-members: __call__

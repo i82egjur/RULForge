@@ -14,11 +14,24 @@ Public import. ``from rulforge.components.training import RollingValidationStop`
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Parameter selection or training lifecycle policy.
 
 **Required capabilities** standard optimizer and validation lifecycle.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
 .. autoclass:: rulforge.components.training.RollingValidationStop
+   :special-members: __call__

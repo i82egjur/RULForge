@@ -11,12 +11,15 @@ Attention
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`AttentionDecoder </components/decoders/attention/AttentionDecoder>`
      - Decode a latent vector into a reconstructed sequence with an LSTM.
+     - Sensor sequence (B, seq_len, output_dim)
      - subfamily
    * - :doc:`SimilarityDecoder </models/similarity/Similarity/SimilarityDecoder>`
      - Decode a health indicator sequence with masked self-attention layers.
+     - Sensor sequence (B, T, output_dim)
      - method
 
 Convolutional
@@ -27,9 +30,11 @@ Convolutional
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`TemporalConvDecoder </components/decoders/convolutional/Decoder>`
      - Decode a latent vector with transposed temporal convolutions.
+     - Channels-first sensor sequence (B, in_channels, reconstructed time)
      - subfamily
 
 Dense
@@ -40,9 +45,11 @@ Dense
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`MLPDecoder </components/decoders/dense/MLPDecoder>`
      - Map each latent time step to an aligned sensor vector.
+     - Sensor sequence (B, T, output_dim)
      - subfamily
 
 Latent Dynamics
@@ -53,9 +60,11 @@ Latent Dynamics
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`KoopmanDecoder </models/representation_learning/metric_learning/KIDM/KoopmanDecoder>`
      - Decode Koopman observables into a sensor sequence.
+     - Sensor sequence (B, seq_len, output_dim)
      - subfamily
 
 Recurrent
@@ -66,9 +75,11 @@ Recurrent
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`Seq2SeqDecoder </components/decoders/recurrent/Seq2SeqDecoder>`
      - Decode recurrent states and attention context to a RUL readout.
+     - Point RUL (B, 1) and temporal attention weights (B, T)
      - subfamily
 
 .. toctree::

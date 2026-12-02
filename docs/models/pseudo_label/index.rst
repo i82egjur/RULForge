@@ -24,17 +24,50 @@ Available architectures
      - Compose a configurable recurrent encoder and point readout.
      - Method configuration
 
-Refer to each estimator's composition for its configured architecture, objectives and inference. The :doc:`component catalogue </components/index>` describes the functional roles.
+Component compatibility
+-----------------------
+
+This table lists public components with configured use or compatibility evidence for this family. Used by includes components the estimator constructs internally. Verified compatibility reflects an exercised selection or injection. Conditional entries require the indicated contract. Estimator composition pages contain illustrative examples.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component role
-     - Examples from configured methods
-   * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
+   * - Component
+     - Role
+     - Reuse scope
+     - Required capabilities
+     - Used by
+     - Compatible methods
+   * - :doc:`DistillationRegressor </models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor>`
+     - Networks
+     - method
+     - teacher student distillation
+     - :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`
+     - —
+   * - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
+     - Encoders
+     - global
+     - ordered time-major sensor windows and a compatible readout
+     - :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`
+     - :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>` (conditional)
+   * - :doc:`Linear </components/projectors/projection/Linear>`
+     - Projectors
+     - global
+     - vector or temporal features
+     - :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`
+     - :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>` (conditional)
+   * - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
+     - Regressors
+     - global
+     - representation width matching the configured dense input
+     - :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`
+     - :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>` (conditional)
+   * - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
+     - Losses
+     - global
+     - pointwise prediction error
+     - :doc:`StatisticalPseudoLabels </models/pseudo_label/StatisticalPseudoLabels>`
+     - —
 
 .. toctree::
    :hidden:

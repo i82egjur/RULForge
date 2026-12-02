@@ -2,12 +2,12 @@ C-MAPSS FD001 end to end
 ========================
 
 Download NASA C-MAPSS FD001 and unpack the three official files
-``train_FD001.txt``, ``test_FD001.txt`` and ``RUL_FD001.txt``. From the
-checkout root, run the integration exercise.
+``train_FD001.txt``, ``test_FD001.txt`` and ``RUL_FD001.txt``. After :doc:`installation`, download
+:download:`fd001.py <examples/fd001.py>` and run the exercise from any directory.
 
 .. code-block:: bash
 
-   PYTHONPATH=. OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python docs/getting-started/examples/fd001.py /path/to/CMAPSS --method lstm
+   python fd001.py /path/to/CMAPSS --method lstm
 
 The input format is ``X.shape = (N, T, C)``, where ``N`` is the number of
 sensor windows, ``T`` is the number of cycles per window, and ``C`` is the
@@ -22,7 +22,7 @@ the official test files after fitting and predicts from features alone. The
 first observed row supplies left padding when a test history is shorter than
 30 cycles.
 
-Use ``--method gaussian`` for a conditional Gaussian with an LSTM backbone,
+Use ``--method gaussian`` for a conditional Gaussian with an LSTM encoder,
 ``--method ae`` for reconstruction pretraining, or ``--method ssl`` for
 pairwise time-gap pretraining. The Gaussian run reports CRPS and interval
 metrics where available. Each choice uses seed 7 and one epoch per active

@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.representation_learning.fine_tuning import Joint
+   from rulforge.components.training import Joint
 
    from torch import nn
    network = nn.Linear(3, 1)

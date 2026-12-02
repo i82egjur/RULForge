@@ -3,10 +3,10 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.similarity.health_indicators import predict_health_indicator
+   from rulforge.components.inference import predict_health_indicator
 
    import torch
-   from rulforge.components import LSTMAutoencoder
+   from rulforge.components.networks import LSTMAutoencoder
 
    signal = torch.zeros(2, 5, 3)
    valid = torch.ones(2, 5, dtype=torch.uint8)

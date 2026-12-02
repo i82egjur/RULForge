@@ -15,7 +15,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.similarity.losses.reconstruction import similarity_reconstruction
+   from rulforge.components.losses import similarity_reconstruction
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])

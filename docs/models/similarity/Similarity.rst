@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture
      - ``similarity_autoencoder``
@@ -59,6 +59,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - point RUL from health-trajectory matching
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+Pass ``architecture=`` with registered identifier, torch.nn.Module, factory.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``, ``decoder``.
 
 **Training objective** Matching masked scalar health-indicator histories.
 

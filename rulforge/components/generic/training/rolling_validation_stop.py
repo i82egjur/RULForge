@@ -21,7 +21,8 @@ class RollingValidationStop:
         Returns
         -------
         bool
-            Result for the requested option.
+            True after more than a full window of consecutive scores have
+            exceeded the smallest score in their preceding window.
         """
         if self.window < 1:
             return False

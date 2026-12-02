@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture
      - ``cnn_baseline``
@@ -59,6 +59,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - point RUL
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The recipe owns contrastive divergence and a subsequent supervised readout.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``, ``fine_tuning``.
 
 **Training objective** Energy-based contrastive divergence and convolutional transfer.
 

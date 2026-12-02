@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.similarity.autoencoders.encoder import SimilarityEncoder
+   from rulforge.components.encoders import SimilarityEncoder
 
    windows = torch.randn(3, 8, 4)
    encoder = SimilarityEncoder(

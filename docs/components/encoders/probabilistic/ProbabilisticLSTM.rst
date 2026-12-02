@@ -5,7 +5,7 @@
 ProbabilisticLSTM
 =================
 
-Public import. ``from rulforge.components import ProbabilisticLSTM``
+Public import. ``from rulforge.components.encoders import ProbabilisticLSTM``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/probabilistic/gaussian_recurrent.py>`
 
@@ -15,6 +15,8 @@ Component contract
 ------------------
 
 **Reuse scope** subfamily.
+
+**Output contract** diffusion, normal.
 
 **Required capabilities** latent location with declared scale or diffusion.
 
@@ -34,10 +36,15 @@ Component contract
      - ``normal``
      - Two (B, num_hidden2_lstm) tensors
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`.
+:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -47,5 +54,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.ProbabilisticLSTM
+.. autoclass:: rulforge.components.encoders.ProbabilisticLSTM
    :members: proj_head, mu_head, log_sigma_head, beta_head, format_input, encode_features, encode_prepared, forward

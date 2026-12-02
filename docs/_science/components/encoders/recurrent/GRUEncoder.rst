@@ -11,7 +11,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.encoders.recurrent.gru_layer import GRUEncoder
+   from rulforge.components.encoders import GRUEncoder
 
    windows = torch.randn(3, 8, 4)
    encoder = GRUEncoder(

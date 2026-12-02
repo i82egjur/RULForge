@@ -73,7 +73,7 @@ Minimal fit and predict
 
    import numpy as np
    from rulforge.methods import Similarity
-   from rulforge.components.similarity.autoencoders import LSTMAutoencoder
+   from rulforge.components.networks import LSTMAutoencoder
 
    rng = np.random.RandomState(4)
    T, C = 30, 18
@@ -82,7 +82,7 @@ Minimal fit and predict
    y_train = [np.arange(n - 1, -1, -1, dtype="float32") for n in lengths]
    X_test = rng.normal(size=(5, T, C)).astype("float32")
 
-   model = Similarity(batch_size=4, device="cpu", epochs=1, autoencoder=LSTMAutoencoder(input_dim=C))
+   model = Similarity(batch_size=4, device="cpu", epochs=1, architecture=LSTMAutoencoder(input_dim=C))
    model.fit(X_train, y_train)
    forecast = model.predict(X_test)
    rul = forecast["y_pred"]
@@ -99,7 +99,7 @@ Component contracts and configuration
   (both ``similarity_attention``) with their original projector and a
   :ref:`linear <api-linear>` health-indicator head (``masked_linear``).
 - **Named alternative and custom components.** Choose
-  ``autoencoder="lstm"`` for :ref:`LSTMAutoencoder <api-LSTMAutoencoder>`. A complete custom
+  ``architecture="lstm_autoencoder"`` for :ref:`LSTMAutoencoder <api-LSTMAutoencoder>`. A complete custom
   autoencoder can be a module or factory with the mask and context
   contract described in the API below. With SMSAE, component overrides
   must preserve the masked sequence through the projector, return one

@@ -20,7 +20,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.regressors.deterministic.mlp.mlp import MLPHead
+   from rulforge.components.regressors import MLPHead
 
    component = MLPHead(4).eval()
    with torch.no_grad():

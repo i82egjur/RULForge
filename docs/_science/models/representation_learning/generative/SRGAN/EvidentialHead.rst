@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.representation_learning.generative.evidential_head import EvidentialHead
+   from rulforge.components.regressors import EvidentialHead
 
    component = EvidentialHead(4).eval()
    with torch.no_grad():

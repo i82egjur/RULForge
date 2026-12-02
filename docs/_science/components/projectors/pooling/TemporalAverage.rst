@@ -16,7 +16,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.temporal_average import TemporalAverage
+   from rulforge.components.projectors import TemporalAverage
 
    component = TemporalAverage(time_dim=1).eval()
    with torch.no_grad():

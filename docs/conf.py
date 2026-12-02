@@ -79,6 +79,7 @@ nitpick_ignore = [
         "{'mean'", "'sum'", "'none'}", "default='mean'", "collection", "{'population'", "'sample'}", "'max'}",
         "{None", "'mean'", "'weights'}", "{'lrt'", "'fo'", "'rad'}",
         "TrajectoryMetadata", "rulforge.data.trajectory_metadata.TrajectoryMetadata",
+        "rulforge.data.TrajectoryMetadata",
         "{'last'", "'hidden'", "'state'", "'sequence'}",
     )
 ]

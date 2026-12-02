@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture (convolutional)
      - ``gaussian_rul``
@@ -91,6 +91,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - Gaussian mixture from Flipout weight draws
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The recipe owns posterior sampling and weight KL. The sampled recurrent encoder selects the recurrent recipe.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``.
 
 **Training objective** Bayesian weights with Flipout sampling.
 

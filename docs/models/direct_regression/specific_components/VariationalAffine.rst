@@ -5,7 +5,7 @@
 VariationalAffine
 =================
 
-Public import. ``from rulforge.components.direct_regression.variational.variational import VariationalAffine``
+Public import. ``from rulforge.components.layers import VariationalAffine``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/variational.py>`
 
@@ -16,10 +16,22 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Affine activations with Bayesian weight uncertainty.
+
 **Required capabilities** variational Bayesian weights and KL.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.variational.variational.VariationalAffine
+.. autoclass:: rulforge.components.layers.VariationalAffine
    :members: activation_moments, forward, kl, bayesianize

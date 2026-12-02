@@ -57,12 +57,21 @@ jobs:
           if [[ "$RULFORGE_DOCS_EDITION" = stable ]]; then
             test "$GITHUB_REF_NAME" = "v$(python -c 'from importlib.metadata import version; print(version("rulforge"))')"
           fi
-      - run: python scripts/generate_model_catalog.py --check
+      - name: Validate release inventories
+        run: |
+          python scripts/generate_public_api.py --check --reports "${RUNNER_TEMP}"
+          python scripts/generate_release_inventory.py --revision "$RULFORGE_SOURCE_SHA" --check
+          cp reports/COMPATIBILITY_MATRIX.csv "${RUNNER_TEMP}/compatibility.csv"
+          python scripts/generate_model_catalog.py --check
+          python scripts/validate_release_provenance.py
+          if [[ "$RULFORGE_DOCS_EDITION" = stable ]]; then
+            python scripts/validate_release_provenance.py --release
+          fi
       - name: Verify source docstrings and execute the installed examples
         run: |
           python scripts/audit_docstrings.py --source --numpydoc --output "${RUNNER_TEMP}/source-docstrings.csv"
           cd "${RUNNER_TEMP}"
-          python "${GITHUB_WORKSPACE}/scripts/validate_documentation.py" --examples examples.csv --installed
+          python "${GITHUB_WORKSPACE}/scripts/validate_documentation.py" --examples examples.csv --imports example-imports.csv --installed
       - name: Build Sphinx and validate links and API
         run: |
           python -m sphinx -E -a -W --keep-going -b html docs docs/_build/html
@@ -70,6 +79,31 @@ jobs:
           python scripts/validate_documentation.py --catalogue docs/_build/html
           python scripts/audit_docstrings.py --html docs/_build/html --output "${RUNNER_TEMP}/rendered-docstrings.csv"
           test "$(cat docs/_build/html/source-commit.txt)" = "$RULFORGE_SOURCE_SHA"
+          python - <<'PYMETADATA'
+          import json
+          import os
+          from importlib.metadata import version
+          from pathlib import Path
+
+          build = json.loads(Path("docs/_build/html/build-metadata.json").read_text())
+          assert build == dict(source_sha=os.environ["RULFORGE_SOURCE_SHA"],
+                               edition=os.environ["RULFORGE_DOCS_EDITION"],
+                               version=version("rulforge")), build
+          PYMETADATA
+      - name: Validate sdist and wheel installation
+        run: |
+          python -m pip install build
+          python -m build --sdist --outdir "${RUNNER_TEMP}/archives"
+          python -m pip wheel --no-deps "${RUNNER_TEMP}"/archives/rulforge-*.tar.gz --wheel-dir "${RUNNER_TEMP}/archives"
+          python -m pip install --no-deps --force-reinstall "${RUNNER_TEMP}"/archives/rulforge-*.whl
+          python -m pip check
+          cd "${RUNNER_TEMP}"
+          python "${GITHUB_WORKSPACE}/scripts/smoke_installed.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: documentation-audits
+          path: ${{ runner.temp }}/*.csv
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name == 'workflow_dispatch' && inputs.edition != 'validate' && vars.RULFORGE_PAGES_APPROVED == 'true'
         with:

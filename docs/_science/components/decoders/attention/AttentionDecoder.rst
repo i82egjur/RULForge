@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.decoders.recurrent.attention import AttentionDecoder
+   from rulforge.components.decoders import AttentionDecoder
 
    component = AttentionDecoder(3, 6, 4, num_layers_lstm=1, num_hidden_lstm=8).eval()
    with torch.no_grad():

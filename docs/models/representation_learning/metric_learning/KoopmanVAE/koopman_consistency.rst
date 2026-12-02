@@ -5,7 +5,7 @@
 koopman_consistency
 ===================
 
-Public import. ``from rulforge.components.representation_learning.metric_learning.losses.dynamics import koopman_consistency``
+Public import. ``from rulforge.components.losses import koopman_consistency``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/losses/dynamics.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** Koopman consistency constraint.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`.
+:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.representation_learning.metric_learning.losses.dynamics.koopman_consistency
+.. autofunction:: rulforge.components.losses.koopman_consistency

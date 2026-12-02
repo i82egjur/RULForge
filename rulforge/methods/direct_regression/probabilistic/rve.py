@@ -1,4 +1,5 @@
 """RVE with a masked recurrent encoder and sampled latent readout."""
+from rulforge.methods._options import deprecated_selector
 from rulforge.components.generic.inference.distributions import sampled_forecast
 from rulforge.core.inference.batches import collect_predictions
 from functools import partial
@@ -65,9 +66,11 @@ class RVE(_FittableModel):
     feature_extractor : FeatureExtractor or None
         Sensor feature transformation applied to each window before learned
         encoding.
-    backbone : str or torch.nn.Module or None
+    encoder : str or torch.nn.Module or None
         Built-in encoder selection or initialized network providing features
         to the prediction readout.
+    backbone : str or torch.nn.Module or None
+        Deprecated alias for encoder.
     projector : str, torch.nn.Module, or sequence
         Built-in selection, initialized transformation or ordered stages
         that convert encoder output to the representation used by this
@@ -103,11 +106,12 @@ class RVE(_FittableModel):
                  hidden_dim=None, latent_dim=None, readout_hidden_dim=None, exponential_smoothing=None,
                  smoothing_span=None, draws=None, optimizer_betas=None, optimizer_eps=None, epochs=None,
                  batch_size=None, learning_rate=None, lr=None, seed=0, device=None, window_size=None, feature_extractor=None,
-                 backbone=None, projector="original", regressor="original"):
+                 encoder=None, projector="original", regressor="original", backbone=None):
+        encoder = deprecated_selector(encoder, backbone, "encoder", "backbone")
         super().__init__(
             epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr,
             seed=seed, device=device, window_size=window_size,
-            feature_extractor=feature_extractor, encoder=backbone, projector=projector,
+            feature_extractor=feature_extractor, encoder=encoder, projector=projector,
             regressor=regressor,
             overrides=dict(
                 evaluation_batch_size=evaluation_batch_size,

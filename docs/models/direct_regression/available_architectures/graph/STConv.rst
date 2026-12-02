@@ -5,11 +5,30 @@
 STConv
 ======
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import STConv``
+Public import. ``from rulforge.components.networks import STConv``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/st_conv.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/STConv.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ Convolution and readout geometry must match the effective window length.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='st_conv')``.
+Select with ``DirectRegression(architecture='st_conv')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.STConv
-   :members: predict_with_representation
+.. autoclass:: rulforge.components.networks.STConv
+   :members: predict_with_representation, forward

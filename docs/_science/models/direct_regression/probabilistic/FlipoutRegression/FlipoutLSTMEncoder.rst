@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.direct_regression.variational.recurrent.bayesian_lstm import FlipoutLSTMEncoder
+   from rulforge.components.encoders import FlipoutLSTMEncoder
 
    windows = torch.randn(3, 8, 4)
    encoder = FlipoutLSTMEncoder(

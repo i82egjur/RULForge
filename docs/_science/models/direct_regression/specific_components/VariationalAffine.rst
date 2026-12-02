@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.direct_regression.variational.variational import VariationalAffine
+   from rulforge.components.layers import VariationalAffine
 
    import torch
    from torch import nn

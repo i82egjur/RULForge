@@ -5,7 +5,7 @@
 SAMBiGRU
 ========
 
-Public import. ``from rulforge.components.representation_learning.generative.attention_gru import SAMBiGRU``
+Public import. ``from rulforge.components.encoders import SAMBiGRU``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/attention_gru.py>`
 
@@ -15,6 +15,8 @@ Component contract
 ------------------
 
 **Reuse scope** method.
+
+**Output contract** bidirectional_sequence.
 
 **Required capabilities** independent SAM recurrent streams and sequential latent ELBO.
 
@@ -30,10 +32,15 @@ Component contract
      - ``bidirectional_sequence``
      - Two (B, T, hidden_dim) directional streams
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`.
+:doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -43,5 +50,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.generative.attention_gru.SAMBiGRU
+.. autoclass:: rulforge.components.encoders.SAMBiGRU
    :members: forward

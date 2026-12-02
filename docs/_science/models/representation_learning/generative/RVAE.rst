@@ -67,9 +67,9 @@ Example C. Customize the architecture
 .. code-block:: python
 
    from torch import nn
-   from rulforge.components.generic.decoders.recurrent.attention import AttentionDecoder
-   from rulforge.components.generic.encoders.recurrent import LSTMEncoder
-   from rulforge.components.generic.projectors import GaussianProjection
+   from rulforge.components.decoders import AttentionDecoder
+   from rulforge.components.encoders import LSTMEncoder
+   from rulforge.components.projectors import GaussianProjection
    from rulforge.methods import RVAE
 
    # Effective sensor windows have 12 steps and 3 channels.

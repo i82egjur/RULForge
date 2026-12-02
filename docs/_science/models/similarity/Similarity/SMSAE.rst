@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components import SMSAE
+   from rulforge.components.networks import SMSAE
 
    import torch
    model = SMSAE(3, hidden_dims=(4,), num_heads=2).eval()

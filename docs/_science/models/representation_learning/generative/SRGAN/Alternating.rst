@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.representation_learning.generative.adversarial.alternating import Alternating
+   from rulforge.components.training import Alternating
 
    import torch
    from torch import nn, optim

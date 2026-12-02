@@ -16,7 +16,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.encoders.recurrent.lstm import LSTMEncoder
+   from rulforge.components.encoders import LSTMEncoder
 
    windows = torch.randn(3, 8, 4)
    encoder = LSTMEncoder(

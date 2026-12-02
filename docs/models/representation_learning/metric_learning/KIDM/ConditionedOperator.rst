@@ -5,7 +5,7 @@
 ConditionedOperator
 ===================
 
-Public import. ``from rulforge.components.representation_learning.metric_learning.kidm.conditioned_operator import ConditionedOperator``
+Public import. ``from rulforge.components.operators import ConditionedOperator``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/kidm/conditioned_operator.py>`
 
@@ -16,9 +16,21 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Time-dependent observable transition matrix.
+
 **Required capabilities** Koopman observable dynamics.
+
+Used by
+-------
+
+:doc:`KIDM </models/representation_learning/metric_learning/KIDM>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.metric_learning.kidm.conditioned_operator.ConditionedOperator
+.. autoclass:: rulforge.components.operators.ConditionedOperator

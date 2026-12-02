@@ -535,7 +535,7 @@ class FeatureExtractor(nn.Module):
         signal : torch.Tensor
             Real floating signals with time on the last axis.
         spectrum : torch.Tensor or None
-            Two-sided FFT with shape (*signal.shape, 2), storing real and imaginary
+            Two-sided FFT with shape ``(*signal.shape, 2)``, storing real and imaginary
             parts on its last axis. Default is ``None``.
 
         Returns

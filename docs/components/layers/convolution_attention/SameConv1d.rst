@@ -5,7 +5,7 @@
 SameConv1d
 ==========
 
-Public import. ``from rulforge.components.generic.layers.same_conv_1d import SameConv1d``
+Public import. ``from rulforge.components.layers import SameConv1d``
 
 :download:`Implementation source </../rulforge/components/generic/layers/same_conv_1d.py>`
 
@@ -14,12 +14,24 @@ Public import. ``from rulforge.components.generic.layers.same_conv_1d import Sam
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Convolutional features with SAME padding.
 
 **Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.generic.layers.same_conv_1d.SameConv1d
+.. autoclass:: rulforge.components.layers.SameConv1d
    :members: forward

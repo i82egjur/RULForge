@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture
      - ``cnn_baseline``
@@ -59,6 +59,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - point RUL
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The estimator owns the arrangement of modules required by its scientific training objective.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``, ``fine_tuning``.
 
 **Training objective** Unlabelled temporal gaps and supervised regression.
 

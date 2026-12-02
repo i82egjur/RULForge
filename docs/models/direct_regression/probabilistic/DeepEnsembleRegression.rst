@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture
      - ``gaussian_rul``
@@ -51,6 +51,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - Gaussian mixture RUL with uncertainty decomposition
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The ensemble owns member creation, independence checks and aggregation. Use member_factory for a complete member.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``, ``member_factory``.
 
 **Training objective** Mixture of independently trained Gaussian members.
 

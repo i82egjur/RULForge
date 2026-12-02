@@ -1,26 +1,12 @@
-# Public API changes
+# Public API changes for 0.1.0
 
-| Previous API | Candidate API |
-| --- | --- |
-| `predict(X, y, terminal=...)` | Use `predict(X, terminal=...)` for forecasts and `evaluate(X, y, terminal=...)` for scoring. |
-| Survival `predict(X, y, landmark=...)` | Use `evaluate(X, y, landmark=...)` for cohort scoring and `predict(preselected_windows)` for landmark inference. |
-| `lr=` on estimator constructors | Prefer `learning_rate=`. Existing `lr` keywords and the configuration-file fields still resolve. Conflicting arguments raise an error. |
-| `AE(preset="cnn_autoencoder")` | Prefer `AE(architecture="cnn_autoencoder")`. Component composition without a complete named architecture is still available. |
-| `Similarity(autoencoder="lstm")` | Prefer `Similarity(architecture="lstm_autoencoder")` or `architecture="smsae"`. External PyTorch modules and factories still use `autoencoder=`. |
-| The convolutional encoder accepted (batch, channels, time) | `TemporalConvEncoder` accepts (batch, time, channels). It transposes internally before Conv1d. Transpose tensors at direct call sites that supplied the old layout. |
-| DeVol-style Inception selections used convolution-dimension names | Discover `devol_inception` and `devol_inception_18`. The latter retains the historical 18-sensor guard. Archived selection strings resolve as input aliases. |
-| GRU and stacked LSTM had a single output strategy | GRU supports native state, sequence, terminal and directional readouts. StackedLSTM supports last-step or sequence outputs and per-layer dropout. The historical defaults are preserved. |
-
-The supported top-level namespaces are `rulforge`, `rulforge.methods`,
-`rulforge.components`, `rulforge.data`, `rulforge.evaluation` and
-`rulforge.losses`. Extension roles are available under
-`rulforge.components.contracts` and `rulforge.components.training`.
-The shallow component exports point to their existing implementations.
-The `reconstruction_architectures()` discovery function lists complete
-reconstruction selections and their estimator constraints.
-
-Older trusted checkpoints retain their metadata and array support through
-an explicit deserialization path on modern PyTorch. Match the method and
-architecture used when saving. Encoders built with the former invalid
-convolution geometry can have dense weights incompatible with the
-corrected dimensions.
+- `public_api.json` freezes one canonical import for each of 173 exports. It records public constructor and callable signatures, registry identifiers and accepted selector aliases. Generate it with `python scripts/generate_public_api.py --reports reports` and use `--check` to detect API drift.
+- Estimators remain under `rulforge.methods`. Component imports use their role-specific namespace, for example `from rulforge.components.encoders import LSTMEncoder` and `from rulforge.components.networks import InceptionTime`. Existing façade imports keep their object identities. The `operators` namespace houses latent dynamics and moment transformations. `rulforge.losses` is the registry interface and `rulforge.components.losses` contains objective implementations.
+- `DirectRegression(architecture="lstm")` selects the complete point network, its preparation and its preset training plan. A compatible initialized module can be supplied in the same position. Existing positional calls still work. `model=` is a deprecated keyword alias.
+- `encoder=` selects the representation component. The eight estimator constructors that previously exposed `backbone=` accept it as a deprecated alias. Supplying both spellings raises an error. For DirectRegression, complete architecture selection and component injection are mutually exclusive.
+- `AE(architecture="cnn_autoencoder")` retains paired reconstruction and transfer. The default retains modular reconstruction. `preset=` warns. An identical named value in both fields remains accepted for existing callers.
+- `Similarity(architecture=...)` accepts a registered identifier, a specialized initialized module or a factory. A factory receives `input_dim` and `feature_extractor`. It must build a masked reconstruction and scalar health-indicator network. `autoencoder=` has the same accepted forms and warns. A supplied complete architecture and explicit replacement components conflict. The historical string `"lstm"` still resolves to `"lstm_autoencoder"`.
+- The other 23 estimators expose the component and recipe options listed in [ARCHITECTURE_SUPPORT.csv](ARCHITECTURE_SUPPORT.csv). Gaussian point forecasts, Gaussian latent parameters, diffusion, weight posterior sampling and survival probabilities retain distinct contracts.
+- The `inception_time`, `multiview_cnn`, `recurrent_projection`, `linear` and `masked_linear` registry selections retain their builders. The catalogue links the corresponding complete networks or affine layer and describes registry use on the implementation reference pages. Mathematical loss functions remain available through their documented function or loss class.
+- `learning_rate` is canonical. The historical `lr` continues to work. Similarity documents `reconstruction_weight`, `supervision_weight`, `time_step` and `variance_penalty`. Its historical symbols remain compatibility spellings. Layer widths and filter counts that express different scientific geometry retain their own names and defaults.
+- All estimators retain `fit(X, y, ...)`, `predict(X, *, terminal=False)` and `evaluate(X, y, ...)`, including supported per-method keyword arguments. Scientific implementations, configuration files and checkpoint key layouts were preserved.

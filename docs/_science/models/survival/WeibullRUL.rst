@@ -27,7 +27,7 @@ Encoder, optional projector and survival head. Censored likelihood and formulati
 Input and output
 ----------------
 
-Supply chronological raw sensor histories or pre-windowed arrays of shape ``(N,T,C)``, with one :class:`~rulforge.data.SurvivalTarget` per asset. Here ``N`` counts windows, ``T`` is window length and ``C`` is sensor count. Targets carry aligned landmarks, follow-up and a binary event indicator. ``predict`` returns ``y_pred`` of shape ``(N,)`` and a :class:`~rulforge.components.survival.distributions.residual.SurvivalDistribution`. Inference uses the original time unit. See :doc:`Landmarks and censoring </models/survival/index>` for domains and tail handling.
+Supply chronological raw sensor histories or pre-windowed arrays of shape ``(N,T,C)``, with one :class:`~rulforge.data.SurvivalTarget` per asset. Here ``N`` counts windows, ``T`` is window length and ``C`` is sensor count. Targets carry aligned landmarks, follow-up and a binary event indicator. ``predict`` returns ``y_pred`` of shape ``(N,)`` and a :class:`~rulforge.components.distributions.SurvivalDistribution`. Inference uses the original time unit. See :doc:`Landmarks and censoring </models/survival/index>` for domains and tail handling.
 
 Examples
 --------

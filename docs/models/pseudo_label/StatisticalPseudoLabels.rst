@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Teacher Encoder
      - :doc:`lstm </components/encoders/recurrent/LSTMEncoder>`
@@ -63,6 +63,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - point RUL
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The recipe owns teacher training, pseudo-label generation and student distillation.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``, ``teacher_encoder``, ``teacher_projector``, ``teacher_regressor``.
 
 **Training objective** Teacher and student learning.
 

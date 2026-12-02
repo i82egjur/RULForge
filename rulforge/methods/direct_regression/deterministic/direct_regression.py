@@ -13,6 +13,7 @@ from rulforge.components.direct_regression.architectures.graph import (
 )
 from rulforge.components.direct_regression.architectures.recurrent import AttentionLSTM, CNLSTM, LSTM
 from rulforge.components.direct_regression.architectures.transformer import GCUTransformer
+from rulforge.methods._options import deprecated_selector
 from rulforge.methods._fitting import _FittableModel
 from rulforge.methods._prediction import gaussian_forecast, label_scale
 from rulforge.core.training.validation import batch_mean
@@ -46,22 +47,26 @@ _SELECTIONS.update(cnnrul="vae", recurrentrul="lstm", encoderdecoder="attention"
 class DirectRegression(_FittableModel):
     """Fit point RUL predictions using a complete network or composable components.
 
-    A named model selects the corresponding training and input preparation.
-    A custom model is a PyTorch module mapping time-major windows to one point
+    A named architecture selects the corresponding training and input preparation.
+    A custom architecture is a PyTorch module mapping time-major windows to one point
     per window. A registered graph module supplied by object retains its graph
     input layout and regularization. With separate components, the default
-    backbone is a stacked LSTM and the default regressor is an MLP.
+    encoder is a stacked LSTM and the default regressor is an MLP.
 
     Parameters
     ----------
-    model : str or torch.nn.Module, optional
+    architecture : str or torch.nn.Module, optional
         Complete point architecture, supplied by preset name or as an
         initialized network. Use this independently of the component options.
-    backbone : str, mapping or torch.nn.Module, optional
+    encoder : str, mapping or torch.nn.Module, optional
         Representation network for the composed point predictor.
+    model : str or torch.nn.Module, optional
+        Deprecated alias for architecture.
+    backbone : str, mapping or torch.nn.Module, optional
+        Deprecated alias for encoder.
     projector : str, sequence or torch.nn.Module, optional
         Representation selection or transformation before the regressor.
-        None preserves the backbone's original readout.
+        None preserves the encoder's original readout.
     regressor : str, mapping or torch.nn.Module, optional
         Compatible head producing one point estimate per eligible window.
     epochs : int, optional
@@ -79,7 +84,7 @@ class DirectRegression(_FittableModel):
     window_size : int, optional
         Number of rows per window when supplying raw sensor histories.
     feature_extractor : torch.nn.Module, optional
-        Transform applied to incoming windows before a compatible backbone.
+        Transform applied to incoming windows before a compatible encoder.
     configuration : mapping, optional
         Overrides for the selected preset's settings.
     optimization : object, optional
@@ -93,31 +98,34 @@ class DirectRegression(_FittableModel):
     window in the original RUL units under the y_pred key.
     """
 
-    def __init__(self, model=None, *, backbone=None, projector=None, regressor=None,
+    def __init__(self, architecture=None, *, encoder=None, projector=None, regressor=None,
                  epochs=None, batch_size=None, learning_rate=None, lr=None, seed=0, device=None,
-                 window_size=None, feature_extractor=None, configuration=None, optimization=None):
+                 window_size=None, feature_extractor=None, configuration=None, optimization=None,
+                 model=None, backbone=None):
+        architecture = deprecated_selector(architecture, model, "architecture", "model")
+        encoder = deprecated_selector(encoder, backbone, "encoder", "backbone")
         if optimization is not None and not all(callable(getattr(optimization, name, None))
                                                 for name in ("configure", "update")):
             raise TypeError("optimization must provide configure and update")
         self._optimization = optimization
-        if model is not None and any(part is not None for part in (backbone, projector, regressor)):
-            raise ValueError("Supply either model or backbone, projector and regressor components")
-        if model is not None and not isinstance(model, (str, nn.Module)):
-            raise TypeError("model must be a registered architecture name or a torch.nn.Module")
-        self._complete_model = model if isinstance(model, nn.Module) else None
+        if architecture is not None and any(part is not None for part in (encoder, projector, regressor)):
+            raise ValueError("Supply either architecture or encoder, projector and regressor components")
+        if architecture is not None and not isinstance(architecture, (str, nn.Module)):
+            raise TypeError("architecture must be a registered architecture name or a torch.nn.Module")
+        self._complete_model = architecture if isinstance(architecture, nn.Module) else None
         self._preset = "modular"
-        if isinstance(model, str):
-            self._preset = _SELECTIONS.get(model.casefold())
+        if isinstance(architecture, str):
+            self._preset = _SELECTIONS.get(architecture.casefold())
             if self._preset is None:
                 raise ValueError("Unknown complete point architecture {!r}. Choose from {}".format(
-                    model, ", ".join(sorted(_ARCHITECTURE_IDS.values()))))
+                    architecture, ", ".join(sorted(_ARCHITECTURE_IDS.values()))))
         elif self._complete_model is not None:
             self._preset = next((name for name, network in _GRAPH_NETWORKS.items()
-                                 if isinstance(model, network)), "modular")
+                                 if isinstance(architecture, network)), "modular")
         if self._complete_model is not None and feature_extractor is not None and self._preset == "modular":
             raise ValueError("Include feature extraction in the supplied complete model")
         super().__init__(epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, lr=lr, seed=seed, device=device,
-                         window_size=window_size, feature_extractor=feature_extractor, encoder=backbone,
+                         window_size=window_size, feature_extractor=feature_extractor, encoder=encoder,
                          projector="original" if projector is None else projector, regressor=regressor,
                          overrides=configuration)
         if self._config["training"]["objective"] == "gaussian":

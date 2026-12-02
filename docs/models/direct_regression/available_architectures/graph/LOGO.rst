@@ -5,11 +5,30 @@
 LOGO
 ====
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import LOGO``
+Public import. ``from rulforge.components.networks import LOGO``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/logo.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/LOGO.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ The default expects 50 steps. The fit uses local–global graph smoothness.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='logo')``.
+Select with ``DirectRegression(architecture='logo')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.LOGO
+.. autoclass:: rulforge.components.networks.LOGO
    :members: forward, predict_with_representation

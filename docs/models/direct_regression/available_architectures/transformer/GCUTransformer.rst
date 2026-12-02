@@ -5,11 +5,30 @@
 GCUTransformer
 ==============
 
-Public import. ``from rulforge.components.direct_regression.architectures.transformer import GCUTransformer``
+Public import. ``from rulforge.components.networks import GCUTransformer``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/transformer/gcu_transformer.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/transformer/GCUTransformer.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ The embedding width must match the attention configuration and windows must fit 
 Configuration
 -------------
 
-Select with ``DirectRegression(model='transformer')``.
+Select with ``DirectRegression(architecture='transformer')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.transformer.GCUTransformer
-   :members: forward_encoder, predict_with_representation
+.. autoclass:: rulforge.components.networks.GCUTransformer
+   :members: forward_encoder, predict_with_representation, forward

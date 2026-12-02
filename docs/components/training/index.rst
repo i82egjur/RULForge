@@ -13,10 +13,12 @@ Optimization
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`Standard </components/training/Standard>`
      - Apply one gradient update per batch.
-     - subfamily
+     - Parameter selection or training lifecycle policy
+     - global
 
 Parameter Selection
 -------------------
@@ -26,19 +28,24 @@ Parameter Selection
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`
      - Freeze the encoder and optimize the downstream regressor.
-     - subfamily
+     - Parameter selection or training lifecycle policy
+     - global
    * - :doc:`Joint </models/representation_learning/fine_tuning/Joint>`
      - Select all parameters for joint optimization.
-     - subfamily
+     - Parameter selection or training lifecycle policy
+     - global
    * - :doc:`ParameterSelection </models/representation_learning/fine_tuning/ParameterSelection>`
      - Enable selected modules and freeze designated modules.
-     - subfamily
+     - Parameter selection or training lifecycle policy
+     - global
    * - :doc:`Progressive </models/representation_learning/fine_tuning/Progressive>`
      - Release encoder blocks at their scheduled epochs.
-     - subfamily
+     - Parameter selection or training lifecycle policy
+     - global
 
 Scheduling
 ----------
@@ -48,9 +55,11 @@ Scheduling
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`ScheduledReadout </models/representation_learning/metric_learning/CBHRL/ScheduledReadout>`
      - Manage the configured staged readout schedule.
+     - Parameter selection or training lifecycle policy
      - method
 
 Stage Transitions
@@ -61,12 +70,15 @@ Stage Transitions
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`Alternating </models/representation_learning/generative/SRGAN/Alternating>`
      - Configure a discriminator optimizer and an optional generator optimizer.
+     - Parameter selection or training lifecycle policy
      - method
    * - :doc:`ReadoutAfterContrastive </models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive>`
      - Preserve the original head-only optimizer after encoder gradients are enabled.
+     - Parameter selection or training lifecycle policy
      - method
 
 Stopping
@@ -77,10 +89,12 @@ Stopping
 
    * - Component
      - Description
+     - Output contract
      - Reuse scope
    * - :doc:`RollingValidationStop </components/training/RollingValidationStop>`
      - Stop after sustained degradation relative to a rolling score window.
-     - subfamily
+     - Parameter selection or training lifecycle policy
+     - global
 
 .. include:: /_science/components/training/index.rst
 

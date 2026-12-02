@@ -13,5 +13,5 @@ __all__ = [
     "Evaluator", "available_losses", "available_methods", "available_metrics",
     "available_pretraining_losses", "available_regression_losses", "available_training_protocols",
     "complete_architectures", "component_catalog", "evaluate_predictions", "method_catalog",
-    "reconstruction_architectures",
+    "reconstruction_architectures", "__version__",
 ]

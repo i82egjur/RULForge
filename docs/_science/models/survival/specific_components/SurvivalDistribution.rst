@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.survival.distributions.residual import SurvivalDistribution
+   from rulforge.components.distributions import SurvivalDistribution
 
    import torch
    fitted = dict(kind="weibull", scale=10., horizon=50., landmark=None,

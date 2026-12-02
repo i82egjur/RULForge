@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.representation_learning.generative.conditional_generator import ConditionalGenerator
+   from rulforge.components.networks import ConditionalGenerator
 
    component = ConditionalGenerator(4, 6, noise_dim=3).eval()
    with torch.no_grad():

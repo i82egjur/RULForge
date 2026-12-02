@@ -31,13 +31,13 @@ Examples
 
    import numpy as np
    import torch
-   from rulforge.components.survival.losses.cox import cox_cc_nll
+   from rulforge.components.losses import CoxLikelihood
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])
    times = np.array([1., 2.])
    observed = np.array([1, 0])
-   score = cox_cc_nll(p, times, observed, np.random.RandomState(0), 1)
+   score = CoxLikelihood.cox_cc_nll(p, times, observed, np.random.RandomState(0), 1)
    score.mean().backward()
 
 Notes and limitations
@@ -89,13 +89,13 @@ Examples
 
    import numpy as np
    import torch
-   from rulforge.components.survival.losses.cox import cox_ph_nll
+   from rulforge.components.losses import CoxLikelihood
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])
    times = np.array([1., 2.])
    observed = np.array([1, 0])
-   score = cox_ph_nll(p, times, observed)
+   score = CoxLikelihood.cox_ph_nll(p, times, observed)
    score.mean().backward()
 
 Notes and limitations
@@ -141,13 +141,13 @@ Examples
 
    import numpy as np
    import torch
-   from rulforge.components.survival.losses.cox import cox_time_nll
+   from rulforge.components.losses import CoxLikelihood
 
    p = torch.tensor([0.4, 1.5], requires_grad=True)
    y = torch.tensor([0.5, 1.0])
    times = np.array([1., 2.])
    observed = np.array([1, 0])
-   score = cox_time_nll(torch.stack((p, p), 1), times, observed, 2.)
+   score = CoxLikelihood.cox_time_nll(torch.stack((p, p), 1), times, observed, 2.)
    score.mean().backward()
 
 Notes and limitations

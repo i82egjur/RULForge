@@ -19,7 +19,7 @@ class SimilarityAutoencoderTest(unittest.TestCase):
         labels = [np.arange(len(run) - 1, -1, -1, dtype=np.float32) for run in windows]
         options = dict(epochs=1, batch_size=2, device="cpu")
         factory = partial(LSTMAutoencoder, hidden_dim=5)
-        estimator = Similarity(autoencoder=factory, **options).fit(windows, labels)
+        estimator = Similarity(architecture=factory, **options).fit(windows, labels)
         self.assertIsInstance(estimator.network, LSTMAutoencoder)
         self.assertEqual(estimator.network.encoder.hidden_size, 5)
         forecast = estimator.predict([windows[0][:3]])
@@ -31,7 +31,7 @@ class SimilarityAutoencoderTest(unittest.TestCase):
             checkpoint = Path(directory) / "similarity.pt"
             estimator.save_checkpoint(checkpoint)
             instance = LSTMAutoencoder(3, hidden_dim=5)
-            restored = Similarity(autoencoder=instance, **options).fit(windows, labels)
+            restored = Similarity(architecture=instance, **options).fit(windows, labels)
             self.assertIs(restored.network, instance)
             restored.load_checkpoint(checkpoint)
             actual = restored.predict([windows[0][:3]])

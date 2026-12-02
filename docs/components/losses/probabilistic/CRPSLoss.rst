@@ -5,7 +5,7 @@
 CRPSLoss
 ========
 
-Public import. ``from rulforge.components.generic.losses import CRPSLoss``
+Public import. ``from rulforge.components.losses import CRPSLoss``
 
 :download:`Implementation source </../rulforge/components/generic/losses/crps.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** Gaussian or empirical predictive distributions.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`.
+:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.losses.CRPSLoss
+.. autoclass:: rulforge.components.losses.CRPSLoss
    :members: normal_absolute_terms, gaussian_crps, normal, normal_absolute, gaussian_mixture, quantiles, empirical_crps

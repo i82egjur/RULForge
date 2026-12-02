@@ -57,7 +57,7 @@ Example B. Replace one component
 .. code-block:: python
 
    from rulforge.methods import CVAE
-   from rulforge.components.generic.regressors.deterministic.gru import GRUReadout
+   from rulforge.components.regressors import GRUReadout
 
    model = CVAE(regressor=GRUReadout(7, hidden_dim=24))
 
@@ -67,9 +67,9 @@ Example C. Customize the architecture
 .. code-block:: python
 
    from torch import nn
-   from rulforge.components.generic.decoders.dense.sequence_mlp import MLPDecoder
-   from rulforge.components.generic.projectors import GaussianProjection
-   from rulforge.components.generic.regressors.deterministic.gru import GRUReadout
+   from rulforge.components.decoders import MLPDecoder
+   from rulforge.components.projectors import GaussianProjection
+   from rulforge.components.regressors import GRUReadout
    from rulforge.methods import CVAE
 
 

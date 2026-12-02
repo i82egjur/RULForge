@@ -11,7 +11,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.last_state import LastState
+   from rulforge.components.projectors import LastState
 
    component = LastState().eval()
    with torch.no_grad():

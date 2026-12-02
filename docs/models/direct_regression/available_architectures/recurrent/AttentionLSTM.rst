@@ -5,11 +5,30 @@
 AttentionLSTM
 =============
 
-Public import. ``from rulforge.components.direct_regression.architectures.recurrent import AttentionLSTM``
+Public import. ``from rulforge.components.networks import AttentionLSTM``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/recurrent/attention_lstm.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/recurrent/AttentionLSTM.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** vector or temporal features.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ The decoder needs the encoder's full LSTM state even with a custom projector.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='attention')``.
+Select with ``DirectRegression(architecture='attention')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.recurrent.AttentionLSTM
+.. autoclass:: rulforge.components.networks.AttentionLSTM
    :members: forward, predict_with_representation

@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.layers.distributions import GaussianNet
+   from rulforge.components.regressors import GaussianNet
 
    component = GaussianNet(4, 1).eval()
    with torch.no_grad():

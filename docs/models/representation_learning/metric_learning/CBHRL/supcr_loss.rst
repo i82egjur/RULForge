@@ -5,7 +5,7 @@
 supcr_loss
 ==========
 
-Public import. ``from rulforge.components.representation_learning.metric_learning.losses.contrastive import supcr_loss``
+Public import. ``from rulforge.components.losses import supcr_loss``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/losses/contrastive.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Loss tensor, reduced according to the objective.
+
 **Required capabilities** supervised contrastive gap and staged readout.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`.
+:doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,4 +38,4 @@ Configuration
 API
 ---
 
-.. autofunction:: rulforge.components.representation_learning.metric_learning.losses.contrastive.supcr_loss
+.. autofunction:: rulforge.components.losses.supcr_loss

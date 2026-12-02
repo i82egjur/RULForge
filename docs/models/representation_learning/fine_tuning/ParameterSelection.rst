@@ -5,7 +5,7 @@
 ParameterSelection
 ==================
 
-Public import. ``from rulforge.components.representation_learning.fine_tuning import ParameterSelection``
+Public import. ``from rulforge.components.training import ParameterSelection``
 
 :download:`Implementation source </../rulforge/components/representation_learning/fine_tuning/parameter_selection.py>`
 
@@ -14,11 +14,24 @@ Public import. ``from rulforge.components.representation_learning.fine_tuning im
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Parameter selection or training lifecycle policy.
 
 **Required capabilities** representation transfer with explicit module ownership.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.fine_tuning.ParameterSelection
+.. autoclass:: rulforge.components.training.ParameterSelection
+   :special-members: __call__

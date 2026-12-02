@@ -5,11 +5,30 @@
 CNN
 ===
 
-Public import. ``from rulforge.components.direct_regression import CNN``
+Public import. ``from rulforge.components.networks import CNN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/convolutional/cnn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/convolutional/CNN.rst
+
+Component contract
+------------------
+
+**Reuse scope** subfamily.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** reconstruction through a configured bottleneck.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ Fixed fitted window shape. Named selection configures CNN target alignment and i
 Configuration
 -------------
 
-Select with ``DirectRegression(model='cnn')``.
+Select with ``DirectRegression(architecture='cnn')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.CNN
+.. autoclass:: rulforge.components.networks.CNN
    :members: configure_optimizers, forward, predict_with_representation, align_targets

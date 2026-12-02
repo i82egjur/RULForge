@@ -5,7 +5,7 @@
 EvidentialHead
 ==============
 
-Public import. ``from rulforge.components.representation_learning.generative.evidential_head import EvidentialHead``
+Public import. ``from rulforge.components.regressors import EvidentialHead``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/evidential_head.py>`
 
@@ -16,7 +16,19 @@ Component contract
 
 **Reuse scope** method.
 
+**Output contract** Four (B, 1) tensors.
+
 **Required capabilities** censored adversarial training.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -26,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.generative.evidential_head.EvidentialHead
+.. autoclass:: rulforge.components.regressors.EvidentialHead
    :members: forward

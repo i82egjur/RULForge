@@ -5,11 +5,30 @@
 STFA
 ====
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import STFA``
+Public import. ``from rulforge.components.networks import STFA``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/stfa.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/STFA.rst
+
+Component contract
+------------------
+
+**Reuse scope** method.
+
+**Output contract** Point RUL per window for registered point architectures.
+
+**Required capabilities** graph construction and objective pairing.
+
+Used by
+-------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
 
 Selection requirements
 ----------------------
@@ -19,11 +38,11 @@ The default expects 50 steps and uses a 14-sensor prior. Supply an aligned prior
 Configuration
 -------------
 
-Select with ``DirectRegression(model='stfa')``.
+Select with ``DirectRegression(architecture='stfa')``.
 
 
 API
 ---
 
-.. autoclass:: rulforge.components.direct_regression.architectures.graph.STFA
-   :members: predict_with_representation
+.. autoclass:: rulforge.components.networks.STFA
+   :members: predict_with_representation, forward

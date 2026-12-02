@@ -5,7 +5,7 @@
 LatentProjection
 ================
 
-Public import. ``from rulforge.components.generic.projectors import LatentProjection``
+Public import. ``from rulforge.components.projectors import LatentProjection``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/latent_projection.py>`
 
@@ -16,12 +16,19 @@ Component contract
 
 **Reuse scope** subfamily.
 
+**Output contract** Representation produced by the configured transformation.
+
 **Required capabilities** Koopman observable dynamics.
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`.
+:doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`
+
+Verified compatible consumers
+-----------------------------
+
+See family compatibility tables for configured and conditional use.
 
 Configuration
 -------------
@@ -31,5 +38,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.generic.projectors.LatentProjection
+.. autoclass:: rulforge.components.projectors.LatentProjection
    :members: forward

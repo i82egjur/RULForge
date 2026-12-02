@@ -1,12 +1,14 @@
 Example
 -------
 
+.. example-policy: DEVELOPMENT Internal registry or architecture implementation reference.
+
 .. code-block:: python
 
    from rulforge.components.generic.projectors import MaskedLSTMOutput
 
    import torch
-   from rulforge.components.direct_regression.masked_gaussian import MaskedVariationalLSTM
+   from rulforge.components.encoders import MaskedVariationalLSTM
 
    x = torch.zeros(2, 5, 3)
    x[0, -2:] = -99.

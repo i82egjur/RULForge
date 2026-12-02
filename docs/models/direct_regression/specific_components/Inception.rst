@@ -7,7 +7,7 @@
 DeVolInceptionEncoder
 =====================
 
-Public import. ``from rulforge.components import DeVolInceptionEncoder``
+Public import. ``from rulforge.components.encoders import DeVolInceptionEncoder``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/inception_conv2d/inception_conv2d.py>`
 
@@ -17,6 +17,8 @@ Component contract
 ------------------
 
 **Reuse scope** subfamily.
+
+**Output contract** vector.
 
 **Required capabilities** vector or temporal features.
 
@@ -36,10 +38,15 @@ Component contract
      - ``vector``
      - (B, output_size)
 
-Configured methods
-------------------
+Used by
+-------
 
-:doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`.
+:doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
 
 Configuration
 -------------
@@ -49,4 +56,5 @@ Configuration
 API
 ---
 
-.. autoclass:: rulforge.components.DeVolInceptionEncoder
+.. autoclass:: rulforge.components.encoders.DeVolInceptionEncoder
+   :members: forward

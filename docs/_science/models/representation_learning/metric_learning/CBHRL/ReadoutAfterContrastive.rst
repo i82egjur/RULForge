@@ -3,7 +3,7 @@ Example
 
 .. code-block:: python
 
-   from rulforge.components.representation_learning.fine_tuning import ReadoutAfterContrastive
+   from rulforge.components.training import ReadoutAfterContrastive
 
    from torch import nn
    encoder, head = nn.Linear(3, 2), nn.Linear(2, 1)

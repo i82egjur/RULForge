@@ -21,7 +21,7 @@ Each row describes a configured role. The estimator signature lists which roles 
 
    * - Role
      - Default component
-     - Verified alternatives
+     - Illustrated alternatives
      - Required contract
    * - Architecture
      - ``gan``
@@ -67,6 +67,13 @@ Each row describes a configured role. The estimator signature lists which roles 
      - point RUL
      - —
      - Use the estimator's documented prediction output.
+
+Architecture selection
+----------------------
+
+The recipe coordinates separate adversarial networks and evidence-based regression.
+
+Customization arguments include ``encoder``, ``projector``, ``regressor``, ``decoder``.
 
 **Training objective** Adversarial generation in supervised and censored RUL learning.
 

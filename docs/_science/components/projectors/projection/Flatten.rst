@@ -11,7 +11,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.generic.projectors.flatten import Flatten
+   from rulforge.components.projectors import Flatten
 
    component = Flatten().eval()
    with torch.no_grad():

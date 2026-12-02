@@ -63,21 +63,290 @@ Generative
    * - :doc:`SRGAN </models/representation_learning/generative/SRGAN>`
      - Adversarial RUL regression with censor-aware training.
 
-Refer to each estimator's composition for its configured architecture, objectives and inference. The :doc:`component catalogue </components/index>` describes the functional roles.
+Component compatibility
+-----------------------
+
+This table lists public components with configured use or compatibility evidence for this family. Used by includes components the estimator constructs internally. Verified compatibility reflects an exercised selection or injection. Conditional entries require the indicated contract. Estimator composition pages contain illustrative examples.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component role
-     - Examples from configured methods
-   * - Encoders
-     - :doc:`PooledConv </components/encoders/convolutional/PooledConv>`, :doc:`DenseVariationalEncoder </models/representation_learning/generative/CVAE/DenseVariationalEncoder>`
-   * - Projectors
-     - :doc:`LatentProjection </components/projectors/projection/LatentProjection>`
-   * - Regressors
-     - :doc:`AffineMomentHead </components/regressors/probabilistic/AffineMomentHead>`, :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`
-   * - Decoders
-     - :doc:`AttentionDecoder </components/decoders/attention/AttentionDecoder>`, :doc:`TemporalConvDecoder </components/decoders/convolutional/Decoder>`
+   * - Component
+     - Role
+     - Reuse scope
+     - Required capabilities
+     - Used by
+     - Compatible methods
+   * - :doc:`AffineMomentHead </components/regressors/probabilistic/AffineMomentHead>`
+     - Regressors
+     - subfamily
+     - diagonal Gaussian latent parameters
+     - :doc:`RVAE </models/representation_learning/generative/RVAE>`
+     - :doc:`RVAE </models/representation_learning/generative/RVAE>` (conditional)
+   * - :doc:`Alternating </models/representation_learning/generative/SRGAN/Alternating>`
+     - Training
+     - method
+     - censored adversarial training
+     - :doc:`SRGAN </models/representation_learning/generative/SRGAN>`
+     - —
+   * - :doc:`AttentionDecoder </components/decoders/attention/AttentionDecoder>`
+     - Decoders
+     - subfamily
+     - recurrent sequence and state
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`, :doc:`RVAE </models/representation_learning/generative/RVAE>` (conditional)
+   * - :doc:`AutoencoderPretraining </models/representation_learning/reconstruction/AE/AutoencoderPretraining>`
+     - Networks
+     - subfamily
+     - reconstruction through a configured bottleneck
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`
+     - :doc:`AE </models/representation_learning/reconstruction/AE>` (verified)
+   * - :doc:`BCEWithLogitsLoss </components/losses/reconstruction/BCEWithLogitsLoss>`
+     - Losses
+     - global
+     - classification logits and targets
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`
+     - —
+   * - :doc:`CRPSLoss </components/losses/probabilistic/CRPSLoss>`
+     - Losses
+     - subfamily
+     - Gaussian or empirical predictive distributions
+     - :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`
+     - —
+   * - :doc:`ConditionalGenerator </models/representation_learning/generative/SRGAN/ConditionalGenerator>`
+     - Networks
+     - method
+     - censored adversarial training
+     - :doc:`SRGAN </models/representation_learning/generative/SRGAN>`
+     - :doc:`SRGAN </models/representation_learning/generative/SRGAN>` (conditional)
+   * - :doc:`ConditionedOperator </models/representation_learning/metric_learning/KIDM/ConditionedOperator>`
+     - Operators
+     - subfamily
+     - Koopman observable dynamics
+     - :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`
+     - —
+   * - :doc:`ConvolutionalRBM </models/representation_learning/generative/RBM/ConvolutionalRBM>`
+     - Encoders
+     - method
+     - RBM positive and negative phases
+     - :doc:`RBM </models/representation_learning/generative/RBM>`
+     - —
+   * - :doc:`DenseProjection </components/projectors/projection/DenseProjection>`
+     - Projectors
+     - global
+     - vector or temporal features
+     - —
+     - :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>` (conditional)
+   * - :doc:`DenseVariationalEncoder </models/representation_learning/generative/CVAE/DenseVariationalEncoder>`
+     - Encoders
+     - subfamily
+     - diagonal Gaussian latent parameters
+     - :doc:`CVAE </models/representation_learning/generative/CVAE>`
+     - :doc:`CVAE </models/representation_learning/generative/CVAE>` (conditional)
+   * - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`
+     - Training
+     - global
+     - representation transfer with explicit module ownership
+     - —
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`CVAE </models/representation_learning/generative/CVAE>` (verified)
+   * - :doc:`GRUReadout </components/regressors/deterministic/GRUReadout>`
+     - Regressors
+     - subfamily
+     - recurrent sequence and state
+     - :doc:`CVAE </models/representation_learning/generative/CVAE>`
+     - :doc:`CVAE </models/representation_learning/generative/CVAE>` (conditional)
+   * - :doc:`GaussianKL </components/losses/regularization/GaussianKL>`
+     - Losses
+     - subfamily
+     - diagonal Gaussian latent parameters
+     - :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`
+     - —
+   * - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`
+     - Regressors
+     - subfamily
+     - conditional Gaussian prediction
+     - :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`
+     - :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>` (conditional)
+   * - :doc:`Joint </models/representation_learning/fine_tuning/Joint>`
+     - Training
+     - global
+     - representation transfer with explicit module ownership
+     - —
+     - :doc:`CVAE </models/representation_learning/generative/CVAE>` (verified)
+   * - :doc:`KoopmanDecoder </models/representation_learning/metric_learning/KIDM/KoopmanDecoder>`
+     - Decoders
+     - subfamily
+     - Koopman observable dynamics
+     - :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`
+     - :doc:`KIDM </models/representation_learning/metric_learning/KIDM>` (conditional)
+   * - :doc:`KoopmanOperator </models/representation_learning/metric_learning/KoopmanVAE/KoopmanOperator>`
+     - Operators
+     - subfamily
+     - Koopman observable dynamics
+     - :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`
+     - —
+   * - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
+     - Encoders
+     - global
+     - ordered time-major sensor windows and a compatible readout
+     - :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`
+     - :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>` (conditional)
+   * - :doc:`LatentProjection </components/projectors/projection/LatentProjection>`
+     - Projectors
+     - subfamily
+     - Koopman observable dynamics
+     - :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`
+     - :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>` (conditional)
+   * - :doc:`LeastSquaresReadout </models/representation_learning/metric_learning/KIDM/LeastSquaresReadout>`
+     - Regressors
+     - subfamily
+     - point regression on window representations
+     - :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`
+     - —
+   * - :doc:`Linear </components/projectors/projection/Linear>`
+     - Projectors
+     - global
+     - vector or temporal features
+     - —
+     - :doc:`RVAE </models/representation_learning/generative/RVAE>` (conditional)
+   * - :doc:`MAELoss </components/losses/regression/MAELoss>`
+     - Losses
+     - global
+     - pointwise prediction error
+     - —
+     - :doc:`AE </models/representation_learning/reconstruction/AE>` (verified)
+   * - :doc:`MLPDecoder </components/decoders/dense/MLPDecoder>`
+     - Decoders
+     - subfamily
+     - reconstruction through a configured bottleneck
+     - :doc:`CVAE </models/representation_learning/generative/CVAE>`
+     - :doc:`CVAE </models/representation_learning/generative/CVAE>` (conditional)
+   * - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
+     - Regressors
+     - global
+     - representation width matching the configured dense input
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`, :doc:`Siamese </models/representation_learning/metric_learning/Siamese>`, :doc:`USL </models/representation_learning/metric_learning/USL>`
+     - :doc:`AE </models/representation_learning/reconstruction/AE>` (verified); :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`, :doc:`Siamese </models/representation_learning/metric_learning/Siamese>`, :doc:`USL </models/representation_learning/metric_learning/USL>` (conditional)
+   * - :doc:`PooledConv </components/encoders/convolutional/PooledConv>`
+     - Encoders
+     - global
+     - ordered time-major windows long enough for the convolution
+     - :doc:`Siamese </models/representation_learning/metric_learning/Siamese>`
+     - :doc:`Siamese </models/representation_learning/metric_learning/Siamese>` (conditional)
+   * - :doc:`ProbabilisticLSTM </components/encoders/probabilistic/ProbabilisticLSTM>`
+     - Encoders
+     - subfamily
+     - latent location with declared scale or diffusion
+     - :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`
+     - :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RVAE </models/representation_learning/generative/RVAE>` (conditional)
+   * - :doc:`ProjectionHead </components/projectors/projection/ProjectionHead>`
+     - Projectors
+     - subfamily
+     - contrastive or relational embeddings
+     - :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`
+     - —
+   * - :doc:`RULDiscriminator </models/representation_learning/generative/SRGAN/RULDiscriminator>`
+     - Networks
+     - method
+     - censored adversarial training
+     - :doc:`SRGAN </models/representation_learning/generative/SRGAN>`
+     - —
+   * - :doc:`ReadoutAfterContrastive </models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive>`
+     - Training
+     - method
+     - supervised contrastive gap and staged readout
+     - :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`
+     - —
+   * - :doc:`SAMBiGRU </models/representation_learning/generative/SAMSVAE/SAMBiGRU>`
+     - Encoders
+     - method
+     - independent SAM recurrent streams and sequential latent ELBO
+     - :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`
+     - :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>` (conditional)
+   * - :doc:`SigmoidColumnHead </components/regressors/deterministic/SigmoidColumnHead>`
+     - Regressors
+     - subfamily
+     - point regression on window representations
+     - :doc:`SRGAN </models/representation_learning/generative/SRGAN>`
+     - :doc:`SRGAN </models/representation_learning/generative/SRGAN>` (conditional)
+   * - :doc:`SmoothL1Loss </components/losses/regression/SmoothL1Loss>`
+     - Losses
+     - global
+     - pointwise prediction error
+     - :doc:`USL </models/representation_learning/metric_learning/USL>`
+     - —
+   * - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
+     - Losses
+     - global
+     - pointwise prediction error
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`, :doc:`CVAE </models/representation_learning/generative/CVAE>`, :doc:`KIDM </models/representation_learning/metric_learning/KIDM>`, :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`, :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`RVAE </models/representation_learning/generative/RVAE>`, :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`, :doc:`SRGAN </models/representation_learning/generative/SRGAN>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`, :doc:`USL </models/representation_learning/metric_learning/USL>`
+     - :doc:`AE </models/representation_learning/reconstruction/AE>` (verified)
+   * - :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
+     - Encoders
+     - subfamily
+     - vector or temporal features
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`SRGAN </models/representation_learning/generative/SRGAN>`, :doc:`USL </models/representation_learning/metric_learning/USL>`
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`SRGAN </models/representation_learning/generative/SRGAN>`, :doc:`USL </models/representation_learning/metric_learning/USL>` (conditional)
+   * - :doc:`TemporalConvDecoder </components/decoders/convolutional/Decoder>`
+     - Decoders
+     - subfamily
+     - reconstruction through a configured bottleneck
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`
+     - :doc:`AE </models/representation_learning/reconstruction/AE>` (conditional)
+   * - :doc:`TemporalConvEncoder </components/encoders/convolutional/Encoder>`
+     - Encoders
+     - global
+     - configured temporal geometry with enough samples for pooling
+     - :doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>`
+     - :doc:`AE </models/representation_learning/reconstruction/AE>` (verified); :doc:`RBM </models/representation_learning/generative/RBM>`, :doc:`SSL </models/representation_learning/metric_learning/SSL>` (conditional)
+   * - :doc:`ewc_penalty </models/representation_learning/metric_learning/USL/ewc_penalty>`
+     - Losses
+     - method
+     - anchored EWC refinement
+     - :doc:`USL </models/representation_learning/metric_learning/USL>`
+     - —
+   * - :doc:`gan_censored </models/representation_learning/generative/SRGAN/gan_censored>`
+     - Losses
+     - method
+     - censored adversarial training
+     - :doc:`SRGAN </models/representation_learning/generative/SRGAN>`
+     - —
+   * - :doc:`koopman_consistency </models/representation_learning/metric_learning/KoopmanVAE/koopman_consistency>`
+     - Losses
+     - method
+     - Koopman consistency constraint
+     - :doc:`KoopmanVAE </models/representation_learning/metric_learning/KoopmanVAE>`
+     - —
+   * - :doc:`rbm_contrastive_divergence </models/representation_learning/generative/RBM/rbm_contrastive_divergence>`
+     - Losses
+     - method
+     - RBM positive and negative phases
+     - :doc:`RBM </models/representation_learning/generative/RBM>`
+     - —
+   * - :doc:`sequential_elbo </models/representation_learning/generative/SAMSVAE/sequential_elbo>`
+     - Losses
+     - method
+     - independent SAM recurrent streams and sequential latent ELBO
+     - :doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`
+     - —
+   * - :doc:`siamese_mae </models/representation_learning/metric_learning/Siamese/siamese_mae>`
+     - Losses
+     - method
+     - paired RUL differences
+     - :doc:`Siamese </models/representation_learning/metric_learning/Siamese>`
+     - —
+   * - :doc:`supcr_loss </models/representation_learning/metric_learning/CBHRL/supcr_loss>`
+     - Losses
+     - method
+     - supervised contrastive gap and staged readout
+     - :doc:`CBHRL </models/representation_learning/metric_learning/CBHRL>`
+     - —
+   * - :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
+     - Losses
+     - subfamily
+     - diagonal Gaussian latent parameters
+     - :doc:`CVAE </models/representation_learning/generative/CVAE>`
+     - —
 
 .. toctree::
    :hidden:

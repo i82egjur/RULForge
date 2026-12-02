@@ -1,0 +1,27 @@
+estimator,architecture_selector,accepted_architectures,identifiers,compatibility_aliases,component_customization,reason
+AE,architecture,registered identifier,cnn_autoencoder,lr=learning_rate preset=architecture,encoder projector decoder regressor reconstruction_loss regression_loss fine_tuning,
+CBHRL,,,,lr=learning_rate,encoder projector regressor fine_tuning,The estimator owns the arrangement of modules required by its scientific training objective.
+CVAE,,,,lr=learning_rate,encoder projector regressor decoder fine_tuning,The estimator owns the arrangement of modules required by its scientific training objective.
+CoxPH,,,,lr=learning_rate,encoder projector head,"The estimator owns the likelihood, event target semantics and survival prediction contract."
+DeepEnsembleRegression,,,,backbone=encoder lr=learning_rate,encoder projector regressor member_factory,"The ensemble owns member creation, independence checks and aggregation. Use member_factory for a complete member."
+DeepHit,,,,lr=learning_rate,encoder projector head,"The estimator owns the likelihood, event target semantics and survival prediction contract."
+DirectRegression,architecture,registered identifier; torch.nn.Module,astgcnn attention cnlstm cnn dvgtformer fc_stgnn gru_cm hagcn hier_corr_pool inception_time logo lstm mvcnn rgcnu st_conv stagnn stfa stgnn transformer,backbone=encoder lr=learning_rate model=architecture,encoder projector regressor optimization,
+DiscreteWeibullRUL,,,,lr=learning_rate,encoder projector head,"The estimator owns the likelihood, event target semantics and survival prediction contract."
+FlipoutRegression,,,,backbone=encoder lr=learning_rate,encoder projector regressor,The recipe owns posterior sampling and weight KL. The sampled recurrent encoder selects the recurrent recipe.
+HeteroscedasticRegression,,,,backbone=encoder lr=learning_rate,encoder projector regressor,The estimator owns the conditional Gaussian network and its inference or posterior procedure.
+KIDM,,,,lr=learning_rate,encoder projector decoder,"The recipe couples observable dynamics, least-squares readout and reconstruction."
+KoopmanVAE,,,,lr=learning_rate,encoder projector regressor observable_projector,"The recipe couples a variational state, Koopman dynamics and reconstruction."
+LocalReparameterizationRegression,,,,backbone=encoder lr=learning_rate,encoder projector regressor,The estimator owns the conditional Gaussian network and its inference or posterior procedure.
+MCDropoutRegression,,,,backbone=encoder lr=learning_rate,encoder projector regressor,The estimator owns the conditional Gaussian network and its inference or posterior procedure.
+RBM,,,,lr=learning_rate,encoder projector regressor fine_tuning,The recipe owns contrastive divergence and a subsequent supervised readout.
+RVAE,,,,lr=learning_rate,encoder projector regressor decoder,The estimator owns the arrangement of modules required by its scientific training objective.
+RVE,,,,backbone=encoder lr=learning_rate,encoder projector regressor,The recipe requires recurrent latent sampling and the variational regression objective.
+RadialVariationalRegression,,,,backbone=encoder lr=learning_rate,encoder projector regressor,The estimator owns the conditional Gaussian network and its inference or posterior procedure.
+SAMSVAE,,,,lr=learning_rate,encoder projector regressor decoder,The estimator owns the arrangement of modules required by its scientific training objective.
+SRGAN,,,,lr=learning_rate,encoder projector regressor decoder,The recipe coordinates separate adversarial networks and evidence-based regression.
+SSL,,,,lr=learning_rate,encoder projector regressor fine_tuning,The estimator owns the arrangement of modules required by its scientific training objective.
+Siamese,,,,lr=learning_rate,encoder projector regressor,The estimator owns the arrangement of modules required by its scientific training objective.
+Similarity,architecture,registered identifier; torch.nn.Module; factory,lstm_autoencoder smsae,autoencoder=architecture delta_T=time_step lam=variance_penalty lr=learning_rate omega_1=reconstruction_weight omega_2=supervision_weight,encoder projector regressor decoder,
+StatisticalPseudoLabels,,,,lr=learning_rate,encoder projector regressor teacher_encoder teacher_projector teacher_regressor,"The recipe owns teacher training, pseudo-label generation and student distillation."
+USL,,,,lr=learning_rate,encoder projector regressor,The estimator owns the arrangement of modules required by its scientific training objective.
+WeibullRUL,,,,lr=learning_rate,encoder projector head,"The estimator owns the likelihood, event target semantics and survival prediction contract."

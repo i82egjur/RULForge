@@ -9,7 +9,7 @@ Examples
 .. code-block:: python
 
    import torch
-   from rulforge.components.direct_regression.variational.bayesian_head import BayesianHead
+   from rulforge.components.regressors import BayesianHead
 
    component = BayesianHead(4).eval()
    with torch.no_grad():

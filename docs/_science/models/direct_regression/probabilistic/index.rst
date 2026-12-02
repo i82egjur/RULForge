@@ -43,14 +43,14 @@ Configurable forecasting
 
 ``MCDropoutRegression(draws=...)`` uses explicit dropout at prediction time
 while normalization remains in evaluation mode. The reusable context is
-``rulforge.components.generic.inference.mc_dropout.dropout_inference``.
+``rulforge.components.inference.dropout_inference``.
 The variational recipes use their own weight or latent sampling procedures.
 ``DeepEnsembleRegression(ensemble_size=...)`` collects independent members'
 conditional predictions. These procedures share batch collection in
 ``rulforge.core.inference``.
 
 The distribution helpers in
-``rulforge.components.generic.inference.distributions`` provide Gaussian
+``rulforge.components.inference`` provide Gaussian
 mixture moments and central prediction intervals. Interval construction
 uses the native distribution, including empirical samples or a supplied
 quantile grid. Survival methods use ``SurvivalDistribution`` with the

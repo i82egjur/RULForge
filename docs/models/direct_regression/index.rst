@@ -39,19 +39,290 @@ Probabilistic
    * - :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
      - Fit a radial weight posterior and integrate sampled conditional forecasts.
 
-Refer to each estimator's composition for its configured architecture, objectives and inference. The :doc:`component catalogue </components/index>` describes the functional roles.
+Component compatibility
+-----------------------
+
+This table lists public components with configured use or compatibility evidence for this family. Used by includes components the estimator constructs internally. Verified compatibility reflects an exercised selection or injection. Conditional entries require the indicated contract. Estimator composition pages contain illustrative examples.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component role
-     - Examples from configured methods
-   * - Encoders
-     - :doc:`GatedTransformerEncoder </components/encoders/attention_transformer/GatedTransformerEncoder>`, :doc:`DeVolInceptionEncoder </models/direct_regression/specific_components/Inception>`
-   * - Regressors
-     - :doc:`BayesianHead </models/direct_regression/probabilistic/FlipoutRegression/BayesianHead>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Decoders
-     - :doc:`Seq2SeqDecoder </components/decoders/recurrent/Seq2SeqDecoder>`
+   * - Component
+     - Role
+     - Reuse scope
+     - Required capabilities
+     - Used by
+     - Compatible methods
+   * - :doc:`ASTGCNN </models/direct_regression/available_architectures/graph/ASTGCNN>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`AttentionLSTM </models/direct_regression/available_architectures/recurrent/AttentionLSTM>`
+     - Networks
+     - subfamily
+     - vector or temporal features
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`BayesianHead </models/direct_regression/probabilistic/FlipoutRegression/BayesianHead>`
+     - Regressors
+     - subfamily
+     - variational Bayesian weights and KL
+     - :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`
+     - :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>` (conditional)
+   * - :doc:`CNLSTM </models/direct_regression/available_architectures/recurrent/CNLSTM>`
+     - Networks
+     - subfamily
+     - vector or temporal features
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`CNN </models/direct_regression/available_architectures/convolutional/CNN>`
+     - Networks
+     - subfamily
+     - reconstruction through a configured bottleneck
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`DVGTformer </models/direct_regression/available_architectures/graph/DVGTformer>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`DeVolInceptionEncoder </models/direct_regression/specific_components/Inception>`
+     - Encoders
+     - subfamily
+     - vector or temporal features
+     - :doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+     - :doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>` (verified)
+   * - :doc:`DeepEnsemble </models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble>`
+     - Inference
+     - subfamily
+     - independent Gaussian ensemble members
+     - :doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`
+     - —
+   * - :doc:`FCSTGNN </models/direct_regression/available_architectures/graph/FCSTGNN>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`Flatten </components/projectors/projection/Flatten>`
+     - Projectors
+     - global
+     - tensor with a batch axis and an inferable flattened width
+     - —
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`FlipoutLSTMEncoder </models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder>`
+     - Encoders
+     - subfamily
+     - variational Bayesian weights and KL
+     - :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`
+     - :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>` (verified)
+   * - :doc:`GCUTransformer </models/direct_regression/available_architectures/transformer/GCUTransformer>`
+     - Networks
+     - subfamily
+     - vector or temporal features
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`GRUCM </models/direct_regression/available_architectures/graph/GRUCM>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`GatedTransformerEncoder </components/encoders/attention_transformer/GatedTransformerEncoder>`
+     - Encoders
+     - subfamily
+     - vector or temporal features
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (conditional)
+   * - :doc:`GaussianRUL </models/direct_regression/specific_components/GaussianRUL>`
+     - Networks
+     - subfamily
+     - conditional Gaussian prediction
+     - :doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+     - —
+   * - :doc:`HAGCN </models/direct_regression/available_architectures/graph/HAGCN>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`HierCorrPool </models/direct_regression/available_architectures/graph/HierCorrPool>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`InceptionTime </models/direct_regression/available_architectures/convolutional/InceptionTime>`
+     - Networks
+     - subfamily
+     - vector or temporal features
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`LOGO </models/direct_regression/available_architectures/graph/LOGO>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`LSTM </models/direct_regression/available_architectures/recurrent/LSTM>`
+     - Networks
+     - subfamily
+     - vector or temporal features
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
+     - Encoders
+     - global
+     - ordered time-major sensor windows and a compatible readout
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`Linear </components/projectors/projection/Linear>`
+     - Projectors
+     - global
+     - vector or temporal features
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`RVE </models/direct_regression/probabilistic/RVE>` (conditional)
+   * - :doc:`MAELoss </components/losses/regression/MAELoss>`
+     - Losses
+     - global
+     - pointwise prediction error
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
+     - Regressors
+     - global
+     - representation width matching the configured dense input
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`RVE </models/direct_regression/probabilistic/RVE>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified); :doc:`RVE </models/direct_regression/probabilistic/RVE>` (conditional)
+   * - :doc:`MVCNN </models/direct_regression/available_architectures/convolutional/MVCNN>`
+     - Networks
+     - subfamily
+     - vector or temporal features
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`MaskedVariationalLSTM </models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM>`
+     - Encoders
+     - subfamily
+     - diagonal Gaussian latent parameters
+     - :doc:`RVE </models/direct_regression/probabilistic/RVE>`
+     - :doc:`RVE </models/direct_regression/probabilistic/RVE>` (conditional)
+   * - :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`
+     - Losses
+     - subfamily
+     - Gaussian or empirical predictive distributions
+     - :doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+     - —
+   * - :doc:`PooledConv </components/encoders/convolutional/PooledConv>`
+     - Encoders
+     - global
+     - ordered time-major windows long enough for the convolution
+     - —
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`PositiveGaussianHead </models/direct_regression/specific_components/PositiveGaussianHead>`
+     - Regressors
+     - subfamily
+     - conditional Gaussian prediction
+     - :doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+     - :doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>` (conditional)
+   * - :doc:`RGCNU </models/direct_regression/available_architectures/graph/RGCNU>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`STAGNN </models/direct_regression/available_architectures/graph/STAGNN>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`STConv </models/direct_regression/available_architectures/graph/STConv>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`STFA </models/direct_regression/available_architectures/graph/STFA>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`STGNN </models/direct_regression/available_architectures/graph/STGNN>`
+     - Networks
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`Seq2SeqDecoder </components/decoders/recurrent/Seq2SeqDecoder>`
+     - Decoders
+     - subfamily
+     - recurrent sequence and state
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - —
+   * - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
+     - Losses
+     - global
+     - pointwise prediction error
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
+     - Encoders
+     - subfamily
+     - vector or temporal features
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (conditional)
+   * - :doc:`Standard </components/training/Standard>`
+     - Training
+     - global
+     - standard optimizer and validation lifecycle
+     - :doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`TemporalConvEncoder </components/encoders/convolutional/Encoder>`
+     - Encoders
+     - global
+     - configured temporal geometry with enough samples for pooling
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>` (verified)
+   * - :doc:`WeightPosterior </models/direct_regression/specific_components/WeightPosterior>`
+     - Distributions
+     - subfamily
+     - variational Bayesian weights and KL
+     - :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+     - —
+   * - :doc:`bayesian_gaussian </models/direct_regression/probabilistic/FlipoutRegression/bayesian_gaussian>`
+     - Losses
+     - subfamily
+     - variational Bayesian weights and KL
+     - :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`
+     - —
+   * - :doc:`graph_smoothness </models/direct_regression/available_architectures/graph/LOGO/graph_smoothness>`
+     - Losses
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - —
+   * - :doc:`negative_weight_elbo </models/direct_regression/specific_components/negative_weight_elbo>`
+     - Losses
+     - subfamily
+     - variational Bayesian weights and KL
+     - :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
+     - —
+   * - :doc:`pooling_kl </models/direct_regression/available_architectures/graph/HAGCN/pooling_kl>`
+     - Losses
+     - method
+     - graph construction and objective pairing
+     - :doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`
+     - —
+   * - :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
+     - Losses
+     - subfamily
+     - diagonal Gaussian latent parameters
+     - :doc:`RVE </models/direct_regression/probabilistic/RVE>`
+     - —
 
 .. toctree::
    :hidden:

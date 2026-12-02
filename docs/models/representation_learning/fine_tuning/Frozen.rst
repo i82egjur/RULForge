@@ -5,7 +5,7 @@
 Frozen
 ======
 
-Public import. ``from rulforge.components.representation_learning.fine_tuning import Frozen``
+Public import. ``from rulforge.components.training import Frozen``
 
 :download:`Implementation source </../rulforge/components/representation_learning/fine_tuning/frozen.py>`
 
@@ -14,11 +14,24 @@ Public import. ``from rulforge.components.representation_learning.fine_tuning im
 Component contract
 ------------------
 
-**Reuse scope** subfamily.
+**Reuse scope** global.
+
+**Output contract** Parameter selection or training lifecycle policy.
 
 **Required capabilities** representation transfer with explicit module ownership.
+
+Used by
+-------
+
+No registered default uses this component.
+
+Verified compatible consumers
+-----------------------------
+
+:doc:`AE </models/representation_learning/reconstruction/AE>`, :doc:`CVAE </models/representation_learning/generative/CVAE>`
 
 API
 ---
 
-.. autoclass:: rulforge.components.representation_learning.fine_tuning.Frozen
+.. autoclass:: rulforge.components.training.Frozen
+   :special-members: __call__
