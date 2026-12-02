@@ -3,219 +3,197 @@
 Losses
 ======
 
-Adversarial
------------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component
-     - Description
-     - Type
-     - Registry ID
-   * - :doc:`gan_censored </models/representation_learning/generative/SRGAN/gan_censored>`
-     - Penalize inconsistent failure times and censored feature mismatch.
-     - Function
-     - ``gan_censored``
-
-Classification
+Generic Losses
 --------------
 
-.. list-table::
-   :header-rows: 1
-
-   * - Component
-     - Description
-     - Type
-     - Registry ID
-   * - :doc:`BCEWithLogitsLoss </components/losses/reconstruction/BCEWithLogitsLoss>`
-     - This loss combines a `Sigmoid` layer and the `BCELoss` in one single class.
-     - Class
-     - ``bce_logits``
-
-Contrastive And Relational
---------------------------
+Probabilistic
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`koopman_consistency </models/representation_learning/metric_learning/KoopmanVAE/koopman_consistency>`
-     - Average the squared Euclidean error in the predicted observables.
-     - Function
-     - ``koopman_consistency``
-   * - :doc:`rbm_contrastive_divergence </models/representation_learning/generative/RBM/rbm_contrastive_divergence>`
-     - Subtract the positive phase statistic from the negative phase statistic.
-     - Function
-     - ``rbm_contrastive_divergence``
-   * - :doc:`siamese_mae </models/representation_learning/metric_learning/Siamese/siamese_mae>`
-     - Sum endpoint and signed difference errors for a Siamese pair.
-     - Function
-     - ``siamese_mae``
-   * - :doc:`supcr_loss </models/representation_learning/metric_learning/CBHRL/supcr_loss>`
-     - Rank paired-view embedding distances by differences in RUL.
-     - Function
-     - ``supcr``
-   * - :doc:`TemporalDisplacementCRPSLoss </models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss>`
-     - Projected displacement with a horizon-scaled diffusion variance.
-     - Class
-     - ``temporal_displacement_crps``
-
-Pointwise Regression
---------------------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component
-     - Description
-     - Type
-     - Registry ID
-   * - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-     - Score aligned point tensors or draws with squared error.
-     - Class
-     - ``mse``, ``norm_rmse``, ``rmse``, ``sampled_rmse``
-
-Probabilistic Regression
-------------------------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component
-     - Description
-     - Type
-     - Registry ID
-   * - :doc:`CRPSLoss </components/losses/probabilistic/CRPSLoss>`
+     - Documentation
+   * - ``CRPSLoss``
      - Gaussian, empirical and evaluation-specific CRPS formulations.
-     - Class
-     - ``empirical_crps``, ``gaussian_crps``
-   * - :doc:`evidential_nll </models/representation_learning/generative/SRGAN/evidential_nll>`
-     - Score Normal–Inverse-Gamma predictions using their Student-t marginal.
-     - Function
-     - ``evidential_nll``
-   * - :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`
+     - :doc:`API </components/losses/probabilistic/CRPSLoss>`
+   * - ``NLLLoss``
      - Gaussian negative log density with explicit reduction and parameterization.
-     - Class
-     - ``gaussian_nll``
-
-Reconstruction
---------------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component
-     - Description
-     - Type
-     - Registry ID
-   * - :doc:`similarity_reconstruction </models/similarity/Similarity/similarity_reconstruction>`
-     - Combine masked sensor reconstruction and health-indicator supervision.
-     - Function
-     - ``similarity_reconstruction``
+     - :doc:`API </components/losses/probabilistic/NLLLoss>`
+   * - ``variational_mse``
+     - Combine mean squared error and a diagonal latent KL penalty.
+     - :doc:`API </models/representation_learning/generative/CVAE/variational_mse>`
 
 Regression
-----------
+~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`MAELoss </components/losses/regression/MAELoss>`
+     - Documentation
+   * - ``MAELoss``
      - Mean absolute error with explicit shape validation.
-     - Class
-     - ``mae``
-   * - :doc:`SmoothL1Loss </components/losses/regression/SmoothL1Loss>`
+     - :doc:`API </components/losses/regression/MAELoss>`
+   * - ``SmoothL1Loss``
      - The enhanced trainer's beta-scaled Huber objective.
-     - Class
-     - ``smooth_l1``
+     - :doc:`API </components/losses/regression/SmoothL1Loss>`
+   * - ``SquaredErrorLoss``
+     - Score aligned point tensors or draws with squared error.
+     - :doc:`API </components/losses/regression/SquaredErrorLoss>`
+
+Classification
+~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``BCEWithLogitsLoss``
+     - This loss combines a `Sigmoid` layer and the `BCELoss` in one single class.
+     - :doc:`API </components/losses/reconstruction/BCEWithLogitsLoss>`
 
 Regularization
---------------
+~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`ewc_penalty </models/representation_learning/metric_learning/USL/ewc_penalty>`
-     - Penalize deviations from a Fisher-weighted parameter reference.
-     - Function
-     - ``ewc``
-   * - :doc:`GaussianKL </components/losses/regularization/GaussianKL>`
-     - Evaluate factorized Gaussian KL terms in the supplied parameterization.
-     - Class
-     - ``sampled_kl``, ``standard_kl_scale``
-   * - :doc:`graph_smoothness </models/direct_regression/available_architectures/graph/LOGO/graph_smoothness>`
+     - Documentation
+   * - ``GaussianKL``
+     - KL terms for variational latents, sampled embeddings and weight posteriors.
+     - :doc:`API </components/losses/regularization/GaussianKL>`
+
+Interfaces
+~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``BaseLoss``
+     - Evaluate an objective on the inputs required by its loss group.
+     - :doc:`API </components/losses/BaseLoss>`
+
+Method-specific Losses
+----------------------
+
+Direct Regression
+~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``bayesian_gaussian``
+     - Combine Gaussian NLL and a weighted Bayesian parameter KL.
+     - :doc:`API </models/direct_regression/probabilistic/FlipoutRegression/bayesian_gaussian>`
+   * - ``graph_smoothness``
      - Penalize large feature differences on strongly connected edges.
-     - Function
-     - ``graph_smoothness``
-   * - :doc:`pooling_kl </models/direct_regression/available_architectures/graph/HAGCN/pooling_kl>`
+     - :doc:`API </models/direct_regression/available_architectures/graph/LOGO/graph_smoothness>`
+   * - ``negative_weight_elbo``
+     - Scale minibatch mean NLL and a global weight KL once.
+     - :doc:`API </models/direct_regression/specific_components/negative_weight_elbo>`
+   * - ``pooling_kl``
      - Compute the pooling KL with a log-space prior input.
-     - Function
-     - ``kl_div``
+     - :doc:`API </models/direct_regression/available_architectures/graph/HAGCN/pooling_kl>`
 
 Survival
---------
+~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`CoxLikelihood </models/survival/CoxPH/CoxLikelihood>`
-     - Cox partial likelihoods with shared risk sets and time-dependent variants.
-     - Class
-     - ``cox_cc_nll``, ``cox_ph_nll``, ``cox_time_nll``
-   * - :doc:`DiscreteLikelihood </models/survival/specific_components/DiscreteLikelihood>`
-     - Likelihood and ranking operations for discretized event-time distributions.
-     - Class
-     - ``binary_survival_nll``, ``deephit_ranking``, ``discrete_nll``, ``piecewise_nll``
-   * - :doc:`WeibullLikelihood </models/survival/specific_components/WeibullLikelihood>`
-     - Parameterize Weibull survival and score observed or right-censored follow-up.
-     - Class
-     - ``weibull_nll``
+     - Documentation
+   * - ``CoxLikelihood``
+     - CoxLikelihood component.
+     - :doc:`API </models/survival/CoxPH/CoxLikelihood>`
+   * - ``DiscreteLikelihood``
+     - DiscreteLikelihood component.
+     - :doc:`API </models/survival/specific_components/DiscreteLikelihood>`
+   * - ``WeibullLikelihood``
+     - Right-censored event-time objectives, in native PyTorch.
+     - :doc:`API </models/survival/specific_components/WeibullLikelihood>`
 
-Variational
------------
+Similarity
+~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`bayesian_gaussian </models/direct_regression/probabilistic/FlipoutRegression/bayesian_gaussian>`
-     - Combine Gaussian NLL and a weighted Bayesian parameter KL.
-     - Function
-     - ``bayesian_gaussian``
-   * - :doc:`negative_weight_elbo </models/direct_regression/specific_components/negative_weight_elbo>`
-     - Scale minibatch mean NLL and a global weight KL once.
-     - Function
-     - ``negative_weight_elbo``
-   * - :doc:`sequential_elbo </models/representation_learning/generative/SAMSVAE/sequential_elbo>`
+     - Documentation
+   * - ``similarity_reconstruction``
+     - Combine masked sensor reconstruction and health-indicator supervision.
+     - :doc:`API </models/similarity/Similarity/similarity_reconstruction>`
+
+Representation Learning
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Metric Learning
+^^^^^^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``ewc_penalty``
+     - Penalize deviations from a Fisher-weighted parameter reference.
+     - :doc:`API </models/representation_learning/metric_learning/USL/ewc_penalty>`
+   * - ``koopman_consistency``
+     - Average the squared Euclidean error in the predicted observables.
+     - :doc:`API </models/representation_learning/metric_learning/KoopmanVAE/koopman_consistency>`
+   * - ``siamese_mae``
+     - Sum endpoint and signed difference errors for a Siamese pair.
+     - :doc:`API </models/representation_learning/metric_learning/Siamese/siamese_mae>`
+   * - ``supcr_loss``
+     - Rank paired-view embedding distances by differences in RUL.
+     - :doc:`API </models/representation_learning/metric_learning/CBHRL/supcr_loss>`
+   * - ``TemporalDisplacementCRPSLoss``
+     - Projected displacement with a horizon-scaled diffusion variance.
+     - :doc:`API </models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss>`
+
+Generative
+^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``evidential_nll``
+     - Score Normal–Inverse-Gamma predictions using their Student-t marginal.
+     - :doc:`API </models/representation_learning/generative/SRGAN/evidential_nll>`
+   * - ``gan_censored``
+     - Penalize inconsistent failure times and censored feature mismatch.
+     - :doc:`API </models/representation_learning/generative/SRGAN/gan_censored>`
+   * - ``rbm_contrastive_divergence``
+     - Subtract the positive phase statistic from the negative phase statistic.
+     - :doc:`API </models/representation_learning/generative/RBM/rbm_contrastive_divergence>`
+   * - ``sequential_elbo``
      - Compute the negative sequential ELBO for a Gaussian observation model.
-     - Function
-     - ``sequential_elbo``
-   * - :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
-     - Combine mean squared error and a diagonal latent KL penalty.
-     - Function
-     - ``variational_mse``
+     - :doc:`API </models/representation_learning/generative/SAMSVAE/sequential_elbo>`
 
 .. toctree::
    :hidden:
 
+   /components/losses/BaseLoss
    /components/losses/probabilistic/CRPSLoss
    /components/losses/probabilistic/NLLLoss
    /components/losses/reconstruction/BCEWithLogitsLoss

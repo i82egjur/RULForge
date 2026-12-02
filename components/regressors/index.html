@@ -5,9 +5,7 @@
 <html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Regressors" />
-<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Regressors &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -23,7 +21,7 @@
     <script defer="defer" src="../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="GRUReadout" href="deterministic/GRUReadout.html" />
+    <link rel="next" title="BaseRegressor" href="BaseRegressor.html" />
     <link rel="prev" title="LastStep" href="../projectors/selection/LastStep.html" />
 
     
@@ -240,9 +238,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -257,26 +256,11 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -326,9 +310,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -343,26 +328,11 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -429,11 +399,22 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">Regressors</a><ul>
-<li><a class="reference internal" href="#bayesian-weights">Bayesian Weights</a></li>
+<li><a class="reference internal" href="#generic-regressors">Generic Regressors</a><ul>
+<li><a class="reference internal" href="#probabilistic">Probabilistic</a></li>
 <li><a class="reference internal" href="#deterministic">Deterministic</a></li>
-<li><a class="reference internal" href="#evidential">Evidential</a></li>
-<li><a class="reference internal" href="#gaussian">Gaussian</a></li>
+<li><a class="reference internal" href="#interfaces">Interfaces</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#method-specific-regressors">Method-specific Regressors</a><ul>
+<li><a class="reference internal" href="#direct-regression">Direct Regression</a></li>
 <li><a class="reference internal" href="#survival">Survival</a></li>
+<li><a class="reference internal" href="#representation-learning">Representation Learning</a><ul>
+<li><a class="reference internal" href="#metric-learning">Metric Learning</a></li>
+<li><a class="reference internal" href="#generative">Generative</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -447,142 +428,167 @@
 
     <section id="regressors">
 <h1 id="lumina-search-regressors">Regressors<a class="headerlink" href="#regressors" title="Link to this heading">¶</a></h1>
-<section id="bayesian-weights">
-<h2 id="lumina-search-bayesian-weights">Bayesian Weights<a class="headerlink" href="#bayesian-weights" title="Link to this heading">¶</a></h2>
+<section id="generic-regressors">
+<h2 id="lumina-search-generic-regressors">Generic Regressors<a class="headerlink" href="#generic-regressors" title="Link to this heading">¶</a></h2>
+<section id="probabilistic">
+<h3 id="lumina-search-probabilistic">Probabilistic<a class="headerlink" href="#probabilistic" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../../models/direct_regression/probabilistic/FlipoutRegression/BayesianHead.html"><span class="doc">BayesianHead</span></a></p></td>
-<td><p>Flipout regression head with Gaussian observation outputs.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bayesian_mlp</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AffineMomentHead</span></code></p></td>
+<td><p>Predict RUL or propagate diagonal Gaussian moments through an affine readout.</p></td>
+<td><p><a class="reference internal" href="probabilistic/AffineMomentHead.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GaussianNet</span></code></p></td>
+<td><p>MLP with Gaussian mean and positive scale outputs.</p></td>
+<td><p><a class="reference internal" href="probabilistic/GaussianNet.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="deterministic">
-<h2 id="lumina-search-deterministic">Deterministic<a class="headerlink" href="#deterministic" title="Link to this heading">¶</a></h2>
+<h3 id="lumina-search-deterministic">Deterministic<a class="headerlink" href="#deterministic" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="probabilistic/AffineMomentHead.html"><span class="doc">AffineMomentHead</span></a></p></td>
-<td><p>Predict RUL or propagate diagonal Gaussian moments through an affine readout.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">affine</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="deterministic/GRUReadout.html"><span class="doc">GRUReadout</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GRUReadout</span></code></p></td>
 <td><p>Read a point RUL and representation from the final GRU state.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gru</span></code></p></td>
+<td><p><a class="reference internal" href="deterministic/GRUReadout.html"><span class="doc">API</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../../models/representation_learning/metric_learning/KIDM/LeastSquaresReadout.html"><span class="doc">LeastSquaresReadout</span></a></p></td>
-<td><p>Fit a minimum-norm affine RUL readout from a latent design matrix.</p></td>
-<td><p>Class</p></td>
-<td><p>—</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="deterministic/linear.html"><span class="doc">linear</span></a></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">linear</span></code></p></td>
 <td><p>Construct a scalar affine readout with optional output activation.</p></td>
-<td><p>Function</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">linear</span></code>, <code class="docutils literal notranslate"><span class="pre">masked_linear</span></code></p></td>
+<td><p><a class="reference internal" href="deterministic/linear.html"><span class="doc">API</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="deterministic/MLPHead.html"><span class="doc">MLPHead</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MLPHead</span></code></p></td>
 <td><p>Point prediction from a vector, with an empty hidden layout for linear regression.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">contrastive_mlp</span></code>, <code class="docutils literal notranslate"><span class="pre">convolutional_mlp</span></code>, <code class="docutils literal notranslate"><span class="pre">dense_column</span></code>, <code class="docutils literal notranslate"><span class="pre">mlp</span></code>, <code class="docutils literal notranslate"><span class="pre">mlp_vector</span></code>, <code class="docutils literal notranslate"><span class="pre">recurrent_mlp</span></code>, <code class="docutils literal notranslate"><span class="pre">siamese_mlp</span></code>, <code class="docutils literal notranslate"><span class="pre">tanh_mlp</span></code></p></td>
+<td><p><a class="reference internal" href="deterministic/MLPHead.html"><span class="doc">API</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="deterministic/RULRegressor.html"><span class="doc">RULRegressor</span></a></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RULRegressor</span></code></p></td>
 <td><p>Read a point RUL from the final state of a stacked LSTM.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">lstm_readout</span></code></p></td>
+<td><p><a class="reference internal" href="deterministic/RULRegressor.html"><span class="doc">API</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="deterministic/SigmoidColumnHead.html"><span class="doc">SigmoidColumnHead</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SigmoidColumnHead</span></code></p></td>
 <td><p>Apply a sigmoid to a scalar affine readout.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">sigmoid_linear</span></code></p></td>
+<td><p><a class="reference internal" href="deterministic/SigmoidColumnHead.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="evidential">
-<h2 id="lumina-search-evidential">Evidential<a class="headerlink" href="#evidential" title="Link to this heading">¶</a></h2>
+<section id="interfaces">
+<h3 id="lumina-search-interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../../models/representation_learning/generative/SRGAN/EvidentialHead.html"><span class="doc">EvidentialHead</span></a></p></td>
-<td><p>Parameterize Normal–Inverse-Gamma predictions with an affine readout.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">evidential</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BaseRegressor</span></code></p></td>
+<td><p>Map a declared input representation to the declared prediction.</p></td>
+<td><p><a class="reference internal" href="BaseRegressor.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="gaussian">
-<h2 id="lumina-search-gaussian">Gaussian<a class="headerlink" href="#gaussian" title="Link to this heading">¶</a></h2>
+</section>
+<section id="method-specific-regressors">
+<h2 id="lumina-search-method-specific-regressors">Method-specific Regressors<a class="headerlink" href="#method-specific-regressors" title="Link to this heading">¶</a></h2>
+<section id="direct-regression">
+<h3 id="lumina-search-direct-regression">Direct Regression<a class="headerlink" href="#direct-regression" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="probabilistic/GaussianNet.html"><span class="doc">GaussianNet</span></a></p></td>
-<td><p>MLP with Gaussian mean and positive scale outputs.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gaussian_mlp</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BayesianHead</span></code></p></td>
+<td><p>Flipout regression head with Gaussian observation outputs.</p></td>
+<td><p><a class="reference internal" href="../../models/direct_regression/probabilistic/FlipoutRegression/BayesianHead.html"><span class="doc">API</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../../models/direct_regression/specific_components/PositiveGaussianHead.html"><span class="doc">PositiveGaussianHead</span></a></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PositiveGaussianHead</span></code></p></td>
 <td><p>Predict positive Gaussian location and scale from a single affine readout.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">positive_gaussian</span></code></p></td>
+<td><p><a class="reference internal" href="../../models/direct_regression/specific_components/PositiveGaussianHead.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="survival">
-<h2 id="lumina-search-survival">Survival<a class="headerlink" href="#survival" title="Link to this heading">¶</a></h2>
+<h3 id="lumina-search-survival">Survival<a class="headerlink" href="#survival" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../../models/survival/specific_components/SurvivalHead.html"><span class="doc">SurvivalHead</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SurvivalHead</span></code></p></td>
 <td><p>Affine head with a formulation-specific output width.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">survival_head</span></code></p></td>
+<td><p><a class="reference internal" href="../../models/survival/specific_components/SurvivalHead.html"><span class="doc">API</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../../models/survival/specific_components/WeibullPHHead.html"><span class="doc">WeibullPHHead</span></a></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WeibullPHHead</span></code></p></td>
 <td><p>Return log risk followed by shared baseline log scale and raw shape.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">weibull_ph_head</span></code></p></td>
+<td><p><a class="reference internal" href="../../models/survival/specific_components/WeibullPHHead.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="representation-learning">
+<h3 id="lumina-search-representation-learning">Representation Learning<a class="headerlink" href="#representation-learning" title="Link to this heading">¶</a></h3>
+<section id="metric-learning">
+<h4 id="lumina-search-metric-learning">Metric Learning<a class="headerlink" href="#metric-learning" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GaussianRegressionHead</span></code></p></td>
+<td><p>Map latent location and diffusion to Gaussian RUL moments.</p></td>
+<td><p><a class="reference internal" href="../../models/representation_learning/metric_learning/specific_components/GaussianRegressionHead.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LeastSquaresReadout</span></code></p></td>
+<td><p>Fit the inference-time linear readout used by conditioned dynamics.</p></td>
+<td><p><a class="reference internal" href="../../models/representation_learning/metric_learning/KIDM/LeastSquaresReadout.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="generative">
+<h4 id="lumina-search-generative">Generative<a class="headerlink" href="#generative" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EvidentialHead</span></code></p></td>
+<td><p>Parameterize Normal–Inverse-Gamma predictions with an affine readout.</p></td>
+<td><p><a class="reference internal" href="../../models/representation_learning/generative/SRGAN/EvidentialHead.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 <div class="toctree-wrapper compound">
 </div>
+</section>
+</section>
 </section>
 </section>
 
@@ -607,10 +613,10 @@
                 </a>
             
             
-                <a href="deterministic/GRUReadout.html"
+                <a href="BaseRegressor.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">GRUReadout <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">BaseRegressor <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -639,11 +645,22 @@
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">Regressors</a><ul>
-<li><a class="reference internal" href="#bayesian-weights">Bayesian Weights</a></li>
+<li><a class="reference internal" href="#generic-regressors">Generic Regressors</a><ul>
+<li><a class="reference internal" href="#probabilistic">Probabilistic</a></li>
 <li><a class="reference internal" href="#deterministic">Deterministic</a></li>
-<li><a class="reference internal" href="#evidential">Evidential</a></li>
-<li><a class="reference internal" href="#gaussian">Gaussian</a></li>
+<li><a class="reference internal" href="#interfaces">Interfaces</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#method-specific-regressors">Method-specific Regressors</a><ul>
+<li><a class="reference internal" href="#direct-regression">Direct Regression</a></li>
 <li><a class="reference internal" href="#survival">Survival</a></li>
+<li><a class="reference internal" href="#representation-learning">Representation Learning</a><ul>
+<li><a class="reference internal" href="#metric-learning">Metric Learning</a></li>
+<li><a class="reference internal" href="#generative">Generative</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

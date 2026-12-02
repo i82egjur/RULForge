@@ -5,9 +5,7 @@
 <html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Decoders" />
-<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Decoders &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -23,7 +21,7 @@
     <script defer="defer" src="../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="AttentionDecoder" href="attention/AttentionDecoder.html" />
+    <link rel="next" title="BaseDecoder" href="BaseDecoder.html" />
     <link rel="prev" title="WeibullPHHead" href="../../models/survival/specific_components/WeibullPHHead.html" />
 
     
@@ -240,9 +238,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -257,26 +256,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -326,9 +310,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -343,26 +328,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -429,11 +399,23 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">Decoders</a><ul>
-<li><a class="reference internal" href="#attention">Attention</a></li>
+<li><a class="reference internal" href="#generic-decoders">Generic Decoders</a><ul>
 <li><a class="reference internal" href="#convolutional">Convolutional</a></li>
-<li><a class="reference internal" href="#dense">Dense</a></li>
-<li><a class="reference internal" href="#latent-dynamics">Latent Dynamics</a></li>
 <li><a class="reference internal" href="#recurrent">Recurrent</a></li>
+<li><a class="reference internal" href="#dense">Dense</a></li>
+<li><a class="reference internal" href="#interfaces">Interfaces</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#method-specific-decoders">Method-specific Decoders</a><ul>
+<li><a class="reference internal" href="#direct-regression">Direct Regression</a></li>
+<li><a class="reference internal" href="#similarity">Similarity</a></li>
+<li><a class="reference internal" href="#representation-learning">Representation Learning</a><ul>
+<li><a class="reference internal" href="#metric-learning">Metric Learning</a></li>
+<li><a class="reference internal" href="#generative">Generative</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -447,107 +429,156 @@
 
     <section id="decoders">
 <h1 id="lumina-search-decoders">Decoders<a class="headerlink" href="#decoders" title="Link to this heading">¶</a></h1>
-<section id="attention">
-<h2 id="lumina-search-attention">Attention<a class="headerlink" href="#attention" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
-<th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="attention/AttentionDecoder.html"><span class="doc">AttentionDecoder</span></a></p></td>
-<td><p>Decode a latent vector into a reconstructed sequence with an LSTM.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">recurrent</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../../models/similarity/Similarity/SimilarityDecoder.html"><span class="doc">SimilarityDecoder</span></a></p></td>
-<td><p>Decode a health indicator sequence with masked self-attention layers.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">similarity_attention</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</section>
+<section id="generic-decoders">
+<h2 id="lumina-search-generic-decoders">Generic Decoders<a class="headerlink" href="#generic-decoders" title="Link to this heading">¶</a></h2>
 <section id="convolutional">
-<h2 id="lumina-search-convolutional">Convolutional<a class="headerlink" href="#convolutional" title="Link to this heading">¶</a></h2>
+<h3 id="lumina-search-convolutional">Convolutional<a class="headerlink" href="#convolutional" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="convolutional/Decoder.html"><span class="doc">TemporalConvDecoder</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Decoder</span></code></p></td>
 <td><p>Decode a latent vector with transposed temporal convolutions.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">convolutional</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="dense">
-<h2 id="lumina-search-dense">Dense<a class="headerlink" href="#dense" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
-<th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="dense/MLPDecoder.html"><span class="doc">MLPDecoder</span></a></p></td>
-<td><p>Map each latent time step to an aligned sensor vector.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">one_hidden_sequence_mlp</span></code>, <code class="docutils literal notranslate"><span class="pre">variational_mlp</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="latent-dynamics">
-<h2 id="lumina-search-latent-dynamics">Latent Dynamics<a class="headerlink" href="#latent-dynamics" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
-<th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../../models/representation_learning/metric_learning/KIDM/KoopmanDecoder.html"><span class="doc">KoopmanDecoder</span></a></p></td>
-<td><p>Decode Koopman observables into a sensor sequence.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">koopman_lstm</span></code></p></td>
+<td><p><a class="reference internal" href="convolutional/Decoder.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="recurrent">
-<h2 id="lumina-search-recurrent">Recurrent<a class="headerlink" href="#recurrent" title="Link to this heading">¶</a></h2>
+<h3 id="lumina-search-recurrent">Recurrent<a class="headerlink" href="#recurrent" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="recurrent/Seq2SeqDecoder.html"><span class="doc">Seq2SeqDecoder</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AttentionDecoder</span></code></p></td>
+<td><p>Decode a latent vector into a reconstructed sequence with an LSTM.</p></td>
+<td><p><a class="reference internal" href="attention/AttentionDecoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="dense">
+<h3 id="lumina-search-dense">Dense<a class="headerlink" href="#dense" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GaussianNet</span></code></p></td>
+<td><p>MLP with Gaussian mean and positive scale outputs.</p></td>
+<td><p><a class="reference internal" href="../regressors/probabilistic/GaussianNet.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MLPDecoder</span></code></p></td>
+<td><p>Map each latent time step to an aligned sensor vector.</p></td>
+<td><p><a class="reference internal" href="dense/MLPDecoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="interfaces">
+<h3 id="lumina-search-interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BaseDecoder</span></code></p></td>
+<td><p>Decode a declared representation into the declared output.</p></td>
+<td><p><a class="reference internal" href="BaseDecoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="method-specific-decoders">
+<h2 id="lumina-search-method-specific-decoders">Method-specific Decoders<a class="headerlink" href="#method-specific-decoders" title="Link to this heading">¶</a></h2>
+<section id="direct-regression">
+<h3 id="lumina-search-direct-regression">Direct Regression<a class="headerlink" href="#direct-regression" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Seq2SeqDecoder</span></code></p></td>
 <td><p>Decode recurrent states and attention context to a RUL readout.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">seq2seq_lstm</span></code></p></td>
+<td><p><a class="reference internal" href="recurrent/Seq2SeqDecoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="similarity">
+<h3 id="lumina-search-similarity">Similarity<a class="headerlink" href="#similarity" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SimilarityDecoder</span></code></p></td>
+<td><p>Decode a health indicator sequence with masked self-attention layers.</p></td>
+<td><p><a class="reference internal" href="../../models/similarity/Similarity/SimilarityDecoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="representation-learning">
+<h3 id="lumina-search-representation-learning">Representation Learning<a class="headerlink" href="#representation-learning" title="Link to this heading">¶</a></h3>
+<section id="metric-learning">
+<h4 id="lumina-search-metric-learning">Metric Learning<a class="headerlink" href="#metric-learning" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">KoopmanDecoder</span></code></p></td>
+<td><p>Decode Koopman observables into a sensor sequence.</p></td>
+<td><p><a class="reference internal" href="../../models/representation_learning/metric_learning/KIDM/KoopmanDecoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="generative">
+<h4 id="lumina-search-generative">Generative<a class="headerlink" href="#generative" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ConditionalGenerator</span></code></p></td>
+<td><p>Generate a synthetic sensor feature window from Gaussian noise and a RUL condition.</p></td>
+<td><p><a class="reference internal" href="../../models/representation_learning/generative/SRGAN/ConditionalGenerator.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 <div class="toctree-wrapper compound">
 </div>
+</section>
+</section>
 </section>
 </section>
 
@@ -572,10 +603,10 @@
                 </a>
             
             
-                <a href="attention/AttentionDecoder.html"
+                <a href="BaseDecoder.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">AttentionDecoder <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">BaseDecoder <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -604,11 +635,23 @@
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">Decoders</a><ul>
-<li><a class="reference internal" href="#attention">Attention</a></li>
+<li><a class="reference internal" href="#generic-decoders">Generic Decoders</a><ul>
 <li><a class="reference internal" href="#convolutional">Convolutional</a></li>
-<li><a class="reference internal" href="#dense">Dense</a></li>
-<li><a class="reference internal" href="#latent-dynamics">Latent Dynamics</a></li>
 <li><a class="reference internal" href="#recurrent">Recurrent</a></li>
+<li><a class="reference internal" href="#dense">Dense</a></li>
+<li><a class="reference internal" href="#interfaces">Interfaces</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#method-specific-decoders">Method-specific Decoders</a><ul>
+<li><a class="reference internal" href="#direct-regression">Direct Regression</a></li>
+<li><a class="reference internal" href="#similarity">Similarity</a></li>
+<li><a class="reference internal" href="#representation-learning">Representation Learning</a><ul>
+<li><a class="reference internal" href="#metric-learning">Metric Learning</a></li>
+<li><a class="reference internal" href="#generative">Generative</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

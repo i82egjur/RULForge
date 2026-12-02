@@ -5,11 +5,9 @@
 Standard
 ========
 
-Public import. ``from rulforge.components.generic.training.standard import Standard``
+Public import: ``from rulforge.components.generic.training.standard import Standard``
 
 :download:`Implementation source </../rulforge/components/generic/training/standard.py>`
-
-.. include:: /_science/components/training/Standard.rst
 
 API
 ---

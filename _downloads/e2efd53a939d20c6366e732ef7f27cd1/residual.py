@@ -33,16 +33,6 @@ class SurvivalDistribution:
     Curves use shape (observations, times). A finite support horizon means the
     conditional tail past the horizon is unidentified. The surviving mass at
     that horizon is still available as ``tail_mass``.
-
-    Parameters
-    ----------
-    output : torch.Tensor
-        Network outputs with one row per observation and columns defined by
-        the estimator's hazard or lifetime parameterization.
-    fitted : dict
-        Fitted model metadata containing the likelihood kind, time scale,
-        training horizon, landmark, censoring information, bin edges and
-        baseline hazard as applicable.
     """
 
     def __init__(self, output, fitted):
@@ -116,20 +106,7 @@ class SurvivalDistribution:
             return -np.exp(np.concatenate((zeros, prefix), axis=1)[:, index])
 
     def survival(self, times, *, rows=slice(None)):
-        """Return P(T > t). Times past the identified horizon yield NaN.
-
-        Parameters
-        ----------
-        times : array-like
-            Finite nonnegative query times in the original duration units.
-        rows : slice or array-like
-            Row selection that preserves the observation axis.
-
-        Returns
-        -------
-        numpy.ndarray
-            Conditional survival probabilities for the selected rows. Array with shape (observations, times).
-        """
+        """Return P(T > t). Times past the identified horizon yield NaN."""
         times = SurvivalDistribution._time_vector(times)
         with np.errstate(under="ignore"):
             result = np.exp(self._log_survival(times, rows))
@@ -138,18 +115,7 @@ class SurvivalDistribution:
         return result
 
     def cdf(self, times):
-        """Return P(T <= t) in original units.
-
-        Parameters
-        ----------
-        times : array-like
-            Finite nonnegative query times in the original duration units.
-
-        Returns
-        -------
-        numpy.ndarray
-            Cumulative failure probabilities. Array with shape (observations, times). Times beyond fitted support yield NaN.
-        """
+        """Return P(T <= t) in original units."""
         times = SurvivalDistribution._time_vector(times)
         result = -np.expm1(self._log_survival(times, slice(None)))
         if self.horizon is not None:
@@ -162,18 +128,7 @@ class SurvivalDistribution:
         return None if self._log_mass is None else self._log_mass[:, :-1].exp().numpy()
 
     def density(self, times):
-        """Return the continuous event density when the model has one.
-
-        Parameters
-        ----------
-        times : array-like
-            Finite nonnegative query times in the original duration units.
-
-        Returns
-        -------
-        numpy.ndarray
-            Density in inverse duration units. Array with shape (observations, times). Discrete distributions yield NaN.
-        """
+        """Return the continuous event density when the model has one."""
         times = SurvivalDistribution._time_vector(times)
         if self.kind == "piecewise_hazard":
             return self.hazard(times) * self.survival(times)
@@ -188,18 +143,7 @@ class SurvivalDistribution:
             return np.exp(np.where(np.isneginf(log_survival), -np.inf, log_hazard + log_survival))
 
     def cumulative_hazard(self, times):
-        """Return minus log survival, including jumps for discrete models.
-
-        Parameters
-        ----------
-        times : array-like
-            Finite nonnegative query times in the original duration units.
-
-        Returns
-        -------
-        numpy.ndarray
-            Integrated hazard. Array with shape (observations, times). Times beyond fitted support yield NaN.
-        """
+        """Return minus log survival, including jumps for discrete models."""
         times = SurvivalDistribution._time_vector(times)
         result = -self._log_survival(times, slice(None))
         if self.horizon is not None:
@@ -211,16 +155,6 @@ class SurvivalDistribution:
 
         Discrete probabilities apply at the selected bin edge or Cox jump time.
         At times between jumps the point hazard of a step distribution is zero.
-
-        Parameters
-        ----------
-        times : array-like
-            Finite nonnegative query times in the original duration units.
-
-        Returns
-        -------
-        numpy.ndarray
-            Event rates or discrete jump probabilities. Array with shape (observations, times).
         """
         times = SurvivalDistribution._time_vector(times)
         if self.kind in ("weibull", "weibull_ph"):
@@ -258,18 +192,7 @@ class SurvivalDistribution:
         return hazard
 
     def quantiles(self, probabilities):
-        """Invert the CDF at probabilities strictly between zero and one.
-
-        Parameters
-        ----------
-        probabilities : array-like
-            Quantile levels strictly between zero and one.
-
-        Returns
-        -------
-        numpy.ndarray
-            Array with shape (observations, levels). Unidentified quantiles yield NaN.
-        """
+        """Invert the CDF at probabilities strictly between zero and one."""
         levels = np.atleast_1d(np.asarray(probabilities, dtype=np.float64))
         if levels.ndim != 1 or not ((levels > 0) & (levels < 1)).all() or not len(levels):
             raise ValueError("Quantile levels must lie strictly between zero and one")
@@ -298,41 +221,18 @@ class SurvivalDistribution:
         return result
 
     def median(self):
-        """Return the median wherever identified.
-
-        Returns
-        -------
-        numpy.ndarray
-            Array with shape (observations,). Unidentified medians yield NaN.
-        """
+        """Return the median wherever identified."""
         return self.quantiles([0.5])[:, 0]
 
     def interval(self, confidence=0.9):
-        """Return equal-tailed bounds in a (2, observations) array.
-
-        Parameters
-        ----------
-        confidence : float
-            Central probability strictly between zero and one.
-
-        Returns
-        -------
-        numpy.ndarray
-            Array with shape (2, observations), with lower bounds followed by upper bounds.
-        """
+        """Return equal-tailed bounds in a (2, observations) array."""
         if not 0. < confidence < 1.:
             raise ValueError("Confidence must lie strictly between zero and one")
         lower = (1. - confidence) / 2.
         return self.quantiles([lower, 1. - lower]).T
 
     def mean(self):
-        """Return the unrestricted mean when the full tail is modeled.
-
-        Returns
-        -------
-        numpy.ndarray
-            Array with shape (observations,). Models with unidentified tails yield NaN.
-        """
+        """Return the unrestricted mean when the full tail is modeled."""
         if self.kind == "weibull_discrete":
             return SurvivalDistribution._discrete_weibull_mean(self.alpha, self.shape)
         if self.kind in WEIBULL:
@@ -342,18 +242,7 @@ class SurvivalDistribution:
         return np.full(len(self), np.nan)
 
     def restricted_mean(self, horizon):
-        """Integrate survival from zero through a known horizon.
-
-        Parameters
-        ----------
-        horizon : float
-            Integration limit in original units within fitted support.
-
-        Returns
-        -------
-        numpy.ndarray
-            Array with shape (observations,). Each value represents expected lifetime truncated at the horizon.
-        """
+        """Integrate survival from zero through a known horizon."""
         horizon = float(horizon)
         SurvivalDistribution._time_vector(horizon)
         if self.horizon is not None and horizon > self.horizon:
@@ -372,30 +261,11 @@ class SurvivalDistribution:
         return (survival * widths).sum(axis=1)
 
     def point(self):
-        """Return expected residual life, or fitted-horizon RMST when needed.
-
-        Returns
-        -------
-        numpy.ndarray
-            Array with shape (observations,). Values are expressed in the original duration units.
-        """
+        """Return expected residual life, or fitted-horizon RMST when needed."""
         return self.mean() if self.horizon is None else self.restricted_mean(self.horizon)
 
     def negative_log_likelihood(self, duration, event):
-        """Return row-wise full predictive likelihood scores in observation units.
-
-        Parameters
-        ----------
-        duration : array-like
-            One observed follow-up duration per prediction row.
-        event : array-like
-            One indicator per row. Use one for failure and zero for censoring.
-
-        Returns
-        -------
-        numpy.ndarray
-            Array with shape (observations,). Cox models and unsupported observations yield NaN.
-        """
+        """Return row-wise full predictive likelihood scores in observation units."""
         duration = SurvivalDistribution._time_vector(duration)
         event = np.asarray(event)
         if duration.shape != (len(self),) or event.shape != duration.shape or not np.isin(event, (0, 1)).all():
@@ -433,20 +303,7 @@ class SurvivalDistribution:
         return result
 
     def crps(self, duration, *, rows=slice(None)):
-        """Return ordinary CRPS where the full distribution is specified.
-
-        Parameters
-        ----------
-        duration : array-like
-            One observed failure duration per selected row.
-        rows : slice or array-like
-            Row selection that preserves the observation axis.
-
-        Returns
-        -------
-        numpy.ndarray
-            Array with shape (observations,). Incomplete lifetime distributions yield NaN.
-        """
+        """Return ordinary CRPS where the full distribution is specified."""
         duration = SurvivalDistribution._time_vector(duration)
         size = len(self._output[rows])
         if duration.shape != (size,):

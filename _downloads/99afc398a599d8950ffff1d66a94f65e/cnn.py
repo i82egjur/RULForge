@@ -11,7 +11,7 @@ from rulforge.components.generic.encoders.base import BaseEncoder
 from rulforge.components.generic.layers.feature_sequential import FeatureSequential
 
 
-class TemporalConvEncoder(BaseEncoder):
+class Encoder(BaseEncoder):
     """Encode channel-first sensor windows with a 1D convolution stack.
 
     Parameters
@@ -109,18 +109,7 @@ class TemporalConvEncoder(BaseEncoder):
         return layer
 
     def encode_features(self, inputs):
-        """Return the channel-first convolutional map before flattening.
-
-        Parameters
-        ----------
-        inputs : torch.Tensor
-            Sensor windows arranged as (batch, channels, time).
-
-        Returns
-        -------
-        torch.Tensor
-            Convolutional output of shape (batch, filters, encoded_time).
-        """
+        """Return the channel-first convolutional map before flattening."""
         return self.layers.encode_features(inputs)
 
     def forward(self, inputs):
@@ -142,7 +131,3 @@ class TemporalConvEncoder(BaseEncoder):
             outputs = outputs / torch.norm(outputs, dim=1, keepdim=True)
 
         return outputs
-
-
-# Preserve the historical import and serialized class reference.
-Encoder = TemporalConvEncoder

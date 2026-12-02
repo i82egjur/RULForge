@@ -4,17 +4,7 @@ from rulforge.components.generic.layers.convolution_geometry import pad_if_neede
 
 
 class SameConv2d(nn.Conv2d):
-    """Apply stride-one SAME convolution.
-
-    Parameters
-    ----------
-    in_channels : int
-        Number of input channels.
-    out_channels : int
-        Number of output channels.
-    kernel_size : tuple of int
-        Pair of positive spatial kernel widths (height, width).
-    """
+    """Apply stride-one SAME convolution to (batch, channels, height, width)."""
 
     def __init__(self, in_channels, out_channels, kernel_size):
         super().__init__(in_channels, out_channels, kernel_size)
@@ -22,16 +12,4 @@ class SameConv2d(nn.Conv2d):
         LayerInitialization.glorot(self)
 
     def forward(self, x):
-        """Convolve the input with zero padding to preserve its extent.
-
-        Parameters
-        ----------
-        x : torch.Tensor
-            Input of shape (batch, channels, height, width).
-
-        Returns
-        -------
-        torch.Tensor
-            Output with the same time or spatial extent and out_channels channels.
-        """
         return super().forward(pad_if_needed(x, self.same_padding))

@@ -5,9 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Linear — Public import. from rulforge.components.generic.projectors import Linear" />
-<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Linear &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -19,6 +17,7 @@
     <script defer="defer" src="../../../_static/documentation_options.js?v=01f34227"></script>
     <script defer="defer" src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script defer="defer" src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script defer="defer" src="../../../_static/sidebar-defaults.js?v=106418a0"></script>
     <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -240,9 +239,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -257,26 +257,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -326,9 +311,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -343,26 +329,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -436,10 +407,11 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">Linear</a><ul>
-<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear"><code class="docutils literal notranslate"><span class="pre">Linear</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear.weight"><code class="docutils literal notranslate"><span class="pre">Linear.<wbr>weight</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear.bias"><code class="docutils literal notranslate"><span class="pre">Linear.<wbr>bias</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear.extra_repr"><code class="docutils literal notranslate"><span class="pre">Linear.<wbr>extra_repr()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear.forward"><code class="docutils literal notranslate"><span class="pre">Linear.<wbr>forward()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear.reset_parameters"><code class="docutils literal notranslate"><span class="pre">Linear.<wbr>reset_parameters()</span></code></a></li>
@@ -460,17 +432,7 @@
 
     <section id="linear">
 <span id="api-projector-linear"></span><h1 id="lumina-search-linear">Linear<a class="headerlink" href="#linear" title="Link to this heading">¶</a></h1>
-<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.projectors</span> <span class="pre">import</span> <span class="pre">Linear</span></code></p>
-<section id="example">
-<h2 id="lumina-search-example">Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.projectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Linear</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="n">projector</span> <span class="o">=</span> <span class="n">Linear</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="k">assert</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">projector</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.projectors</span> <span class="pre">import</span> <span class="pre">Linear</span></code></p>
 <section id="configuration">
 <h2 id="lumina-search-configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -482,61 +444,75 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="rulforge.components.generic.projectors.Linear">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.generic.projectors.</span></span><span class="sig-name descname"><span class="pre">Linear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_features</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_features</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.projectors.Linear" title="Link to this definition">¶</a></dt>
-<dd><p>Apply an affine map to the final axis of a feature tensor.</p>
+<dd><p>Applies an affine linear transformation to the incoming data: <span class="math notranslate nohighlight">\(y = xA^T + b\)</span>.</p>
+<p>This module supports <a class="reference external" href="https://docs.pytorch.org/docs/stable/notes/cuda.html">TensorFloat32</a>.</p>
+<p>On certain ROCm devices, when using float16 inputs this module will use <a class="reference external" href="https://docs.pytorch.org/docs/stable/notes/hip.html">different precision</a> for backward.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>in_features</strong> (<em>int</em>) – Width of the input feature axis.</p></li>
-<li><p><strong>out_features</strong> (<em>int</em>) – Width of the output feature axis.</p></li>
-<li><p><strong>bias</strong> (<em>bool</em>) – Include an additive bias.</p></li>
-<li><p><strong>device</strong> (<em>torch.device</em><em> or </em><em>None</em>) – Device for the initialized parameters.</p></li>
-<li><p><strong>dtype</strong> (<em>torch.dtype</em><em> or </em><em>None</em>) – Data type for the initialized parameters.</p></li>
+<li><p><strong>in_features</strong> – size of each input sample</p></li>
+<li><p><strong>out_features</strong> – size of each output sample</p></li>
+<li><p><strong>bias</strong> – If set to <code class="docutils literal notranslate"><span class="pre">False</span></code>, the layer will not learn an additive bias.
+Default: <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
 </ul>
 </dd>
 </dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="rulforge.components.generic.projectors.Linear.extra_repr">
-<span class="sig-name descname"><span class="pre">extra_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#rulforge.components.generic.projectors.Linear.extra_repr" title="Link to this definition">¶</a></dt>
-<dd><p>Describe the affine layer’s dimensions and bias setting.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Text included in the module representation.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
+<dl class="simple">
+<dt>Shape:</dt><dd><ul class="simple">
+<li><p>Input: <span class="math notranslate nohighlight">\((*, H_\text{in})\)</span> where <span class="math notranslate nohighlight">\(*\)</span> means any number of
+dimensions including none and <span class="math notranslate nohighlight">\(H_\text{in} = \text{in\_features}\)</span>.</p></li>
+<li><p>Output: <span class="math notranslate nohighlight">\((*, H_\text{out})\)</span> where all but the last dimension
+are the same shape as the input and <span class="math notranslate nohighlight">\(H_\text{out} = \text{out\_features}\)</span>.</p></li>
+</ul>
 </dd>
 </dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="rulforge.components.generic.projectors.Linear.forward">
-<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tensor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tensor</span></span></span><a class="headerlink" href="#rulforge.components.generic.projectors.Linear.forward" title="Link to this definition">¶</a></dt>
-<dd><p>Project features while keeping all leading axes.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="rulforge.components.generic.projectors.Linear.weight">
+<span class="sig-name descname"><span class="pre">weight</span></span><a class="headerlink" href="#rulforge.components.generic.projectors.Linear.weight" title="Link to this definition">¶</a></dt>
+<dd><p>the learnable weights of the module of shape
+<span class="math notranslate nohighlight">\((\text{out\_features}, \text{in\_features})\)</span>. The values are
+initialized from <span class="math notranslate nohighlight">\(\mathcal{U}(-\sqrt{k}, \sqrt{k})\)</span>, where
+<span class="math notranslate nohighlight">\(k = \frac{1}{\text{in\_features}}\)</span></p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>input</strong> (<em>torch.Tensor</em>) – Input with in_features values on its final axis.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Projected tensor with out_features values on its final axis.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>torch.Tensor</p>
 </dd>
 </dl>
 </dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="rulforge.components.generic.projectors.Linear.bias">
+<span class="sig-name descname"><span class="pre">bias</span></span><a class="headerlink" href="#rulforge.components.generic.projectors.Linear.bias" title="Link to this definition">¶</a></dt>
+<dd><p>the learnable bias of the module of shape <span class="math notranslate nohighlight">\((\text{out\_features})\)</span>.
+If <a class="reference internal" href="#rulforge.components.generic.projectors.Linear.bias" title="rulforge.components.generic.projectors.Linear.bias"><code class="xref py py-attr docutils literal notranslate"><span class="pre">bias</span></code></a> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, the values are initialized from
+<span class="math notranslate nohighlight">\(\mathcal{U}(-\sqrt{k}, \sqrt{k})\)</span> where
+<span class="math notranslate nohighlight">\(k = \frac{1}{\text{in\_features}}\)</span></p>
+</dd></dl>
+
+<p>Examples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">input</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">output</span> <span class="o">=</span> <span class="n">m</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+<span class="go">torch.Size([128, 30])</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="rulforge.components.generic.projectors.Linear.extra_repr">
+<span class="sig-name descname"><span class="pre">extra_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#rulforge.components.generic.projectors.Linear.extra_repr" title="Link to this definition">¶</a></dt>
+<dd><p>Return the extra representation of the module.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="rulforge.components.generic.projectors.Linear.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tensor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tensor</span></span></span><a class="headerlink" href="#rulforge.components.generic.projectors.Linear.forward" title="Link to this definition">¶</a></dt>
+<dd><p>Runs the forward pass.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.generic.projectors.Linear.reset_parameters">
 <span class="sig-name descname"><span class="pre">reset_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#rulforge.components.generic.projectors.Linear.reset_parameters" title="Link to this definition">¶</a></dt>
-<dd><p>Reinitialize the affine weight and optional bias.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The layer’s parameters are updated in place.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
+<dd><p>Resets parameters based on their initialization used in <code class="docutils literal notranslate"><span class="pre">__init__</span></code>.</p>
 </dd></dl>
 
 </dd></dl>
@@ -597,10 +573,11 @@
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">Linear</a><ul>
-<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear"><code class="docutils literal notranslate"><span class="pre">Linear</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear.weight"><code class="docutils literal notranslate"><span class="pre">Linear.<wbr>weight</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear.bias"><code class="docutils literal notranslate"><span class="pre">Linear.<wbr>bias</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear.extra_repr"><code class="docutils literal notranslate"><span class="pre">Linear.<wbr>extra_repr()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear.forward"><code class="docutils literal notranslate"><span class="pre">Linear.<wbr>forward()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.components.generic.projectors.Linear.reset_parameters"><code class="docutils literal notranslate"><span class="pre">Linear.<wbr>reset_parameters()</span></code></a></li>

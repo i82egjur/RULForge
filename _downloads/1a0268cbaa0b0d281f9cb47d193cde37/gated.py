@@ -97,13 +97,7 @@ class GatedTransformerEncoder(BaseEncoder):
         #torch.nn.init.normal_(self.mask_token, std=.02)
 
         # initialize nn.Linear and nn.LayerNorm
-        """Initialize the network weights.
-
-        Returns
-        -------
-        None
-            Encoder parameters are initialized in place.
-        """
+        """Initialize the network weights."""
         self.apply(self._init_weights)
 
     def _init_weights(self, m):
@@ -140,18 +134,7 @@ class GatedTransformerEncoder(BaseEncoder):
         return self.gating(seq)
 
     def encode_features(self, seq):
-        """Return the full Transformer sequence before the output projections.
-
-        Parameters
-        ----------
-        seq : torch.Tensor
-            Floating input of shape (batch, time, channels).
-
-        Returns
-        -------
-        torch.Tensor
-            Transformer sequence before vector projection.
-        """
+        """Return the full Transformer sequence before the output projections."""
         x = self.RULPositionalEncoder(self._gate_inputs(seq).transpose(1, 2))
         return self.encoder_block.encode_features(x)
 

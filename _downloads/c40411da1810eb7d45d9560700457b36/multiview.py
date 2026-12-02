@@ -47,11 +47,6 @@ class _MultiviewConvolutions(nn.Module):
             Square kernel sizes, each applied twice in its own branch.
         projection : sequence of torch.nn.Module, optional
             Initialized dense feature layers to append after flattening.
-
-        Returns
-        -------
-        torch.nn.Module
-            Multiview feature network returning a vector for each observation.
         """
         shape = WindowShape(input_shape)
         if any(type(size) is not int or size < 1 for size in view_kernels):

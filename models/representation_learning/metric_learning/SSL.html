@@ -5,9 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="SSL — Public import. from rulforge.methods import SSL" />
-<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>SSL &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -24,8 +22,8 @@
     <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="USL" href="USL.html" />
-    <link rel="prev" title="Temporal and structural" href="temporal_and_structural.html" />
+    <link rel="next" title="Siamese" href="Siamese.html" />
+    <link rel="prev" title="KoopmanVAE" href="KoopmanVAE.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -33,7 +31,7 @@
     
     
         <meta data-pagefind-meta="breadcrumb[content]"
-              content="Models › Representation Learning › Relational › Temporal and structural">
+              content="Models › Representation Learning › Metric Learning">
     
     
         
@@ -241,9 +239,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Models</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -258,26 +257,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -327,9 +311,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">Models</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -344,26 +329,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -406,14 +376,7 @@
             
             
             <a href="index.html"
-               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Relational</a>
-        
-            
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-            
-            
-            <a href="temporal_and_structural.html"
-               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Temporal and structural</a>
+               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Metric Learning</a>
         
     
     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
@@ -464,12 +427,14 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
-<li><a class="reference internal" href="#component-contracts-and-configuration">Component contracts and configuration</a></li>
+<li><a class="reference internal" href="#available-components">Available Components</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#composition">Composition</a></li>
+<li><a class="reference internal" href="#component-references">Component References</a><ul>
+<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.SSL"><code class="docutils literal notranslate"><span class="pre">SSL</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.methods.SSL.evaluate"><code class="docutils literal notranslate"><span class="pre">SSL.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.SSL.fit"><code class="docutils literal notranslate"><span class="pre">SSL.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.SSL.history"><code class="docutils literal notranslate"><span class="pre">SSL.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.SSL.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">SSL.<wbr>load_checkpoint()</span></code></a></li>
@@ -493,7 +458,7 @@
 
     <section id="ssl">
 <span id="api-ssl"></span><h1 id="lumina-search-ssl">SSL<a class="headerlink" href="#ssl" title="Link to this heading">¶</a></h1>
-<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.methods</span> <span class="pre">import</span> <span class="pre">SSL</span></code></p>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.methods</span> <span class="pre">import</span> <span class="pre">SSL</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/00249aef139e4bc64e1e371369dc0a81/ssl.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="overview">
 <h2 id="lumina-search-overview">Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
@@ -580,8 +545,8 @@
 <h2 id="lumina-search-notes-and-limitations">Notes and limitations<a class="headerlink" href="#notes-and-limitations" title="Link to this heading">¶</a></h2>
 <p>Use the same sensor order, target units and preprocessing at fit and prediction.</p>
 </section>
-<section id="component-contracts-and-configuration">
-<h2 id="lumina-search-component-contracts-and-configuration">Component contracts and configuration<a class="headerlink" href="#component-contracts-and-configuration" title="Link to this heading">¶</a></h2>
+<section id="available-components">
+<h2 id="lumina-search-available-components">Available Components<a class="headerlink" href="#available-components" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Default.</strong> The shared convolutional <a class="reference internal" href="../../../components/encoders/convolutional/Encoder.html#api-encoder"><span class="std std-ref">Encoder</span></a> (<code class="docutils literal notranslate"><span class="pre">convolutional</span></code>)
 and <a class="reference internal" href="../../../components/regressors/deterministic/MLPHead.html#api-mlphead"><span class="std std-ref">MLPHead</span></a> (<code class="docutils literal notranslate"><span class="pre">convolutional_mlp</span></code>) learn from paired windows and then
@@ -598,65 +563,36 @@ downstream parameters after pretraining. See <a class="reference internal" href=
 <h2 id="lumina-search-references">References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
 <p>A model-specific publication has not been established.</p>
 </section>
-<section id="composition">
-<h2 id="lumina-search-composition">Composition<a class="headerlink" href="#composition" title="Link to this heading">¶</a></h2>
-<p>Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.</p>
+<section id="component-references">
+<h2 id="lumina-search-component-references">Component References<a class="headerlink" href="#component-references" title="Link to this heading">¶</a></h2>
+<p>These links cover configured components and the alternatives described above. Use the method’s component notes for shape and training requirements.</p>
+<section id="generic-components">
+<h3 id="lumina-search-generic-components">Generic Components<a class="headerlink" href="#generic-components" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Role</p></th>
-<th class="head"><p>Default component</p></th>
-<th class="head"><p>Verified alternatives</p></th>
-<th class="head"><p>Required contract</p></th>
+<tr class="row-odd"><th class="head"><p>Component type</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Architecture</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">cnn_baseline</span></code></p></td>
-<td><p>—</p></td>
-<td><p>See the configuration and scientific notes.</p></td>
+<tr class="row-even"><td><p>Encoders</p></td>
+<td><p><a class="reference internal" href="../../../components/encoders/convolutional/Encoder.html"><span class="doc">Encoder</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Encoder</p></td>
-<td><p><a class="reference internal" href="../../../components/encoders/convolutional/Encoder.html"><span class="doc">convolutional</span></a></p></td>
-<td><p>—</p></td>
-<td><p>Sensor windows (B, C, T). (B, output_size)</p></td>
+<tr class="row-odd"><td><p>Projectors</p></td>
+<td><p><a class="reference internal" href="../../../components/projectors/ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Regressor</p></td>
-<td><p><a class="reference internal" href="../../../components/regressors/deterministic/MLPHead.html"><span class="doc">convolutional_mlp</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MLPHead</span></code> (Example B)</p></td>
-<td><p>vector. (B,)</p></td>
+<tr class="row-even"><td><p>Regressors</p></td>
+<td><p><a class="reference internal" href="../../../components/regressors/deterministic/MLPHead.html"><span class="doc">MLPHead</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Projector</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">original</span></code></p></td>
-<td><p>—</p></td>
-<td><p>Preserve the estimator’s built-in encoder readout.</p></td>
+<tr class="row-odd"><td><p>Losses</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">SquaredErrorLoss</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Objective (supervised)</p></td>
-<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">mse</span></a></p></td>
-<td><p>—</p></td>
-<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
-</tr>
-<tr class="row-odd"><td><p>Objective (validation)</p></td>
-<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">rmse</span></a></p></td>
-<td><p>—</p></td>
-<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
-</tr>
-<tr class="row-even"><td><p>Objective (pretraining)</p></td>
-<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">mse</span></a></p></td>
-<td><p>—</p></td>
-<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
-</tr>
-<tr class="row-odd"><td><p>Training strategy</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">pair_distance_pretraining</span></code></p></td>
-<td><p>—</p></td>
-<td><p>Paired and labelled windows</p></td>
-</tr>
-<tr class="row-even"><td><p>Inference strategy</p></td>
-<td><p>point RUL</p></td>
-<td><p>—</p></td>
-<td><p>Use the estimator’s documented prediction output.</p></td>
+<tr class="row-even"><td><p>Training Strategies</p></td>
+<td><p><a class="reference internal" href="../fine_tuning/ParameterSelection.html"><span class="doc">ParameterSelection</span></a></p></td>
 </tr>
 </tbody>
 </table>
+</section>
 </section>
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
@@ -664,73 +600,9 @@ downstream parameters after pretraining. See <a class="reference internal" href=
 <dt class="sig sig-object py" id="rulforge.methods.SSL">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">SSL</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluation_batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_filters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">latent_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">early_stopping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrain_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrain_lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pretrain_weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_grad_norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_patience</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheduler_min_lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regressor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fine_tuning</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.SSL" title="Link to this definition">¶</a></dt>
 <dd><p>Learn CNN features from within-run time gaps, then regress on observed RUL.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>evaluation_batch_size</strong> (<em>int</em><em> or </em><em>None</em>) – Batch size for scoring or prediction.</p></li>
-<li><p><strong>num_layers</strong> (<em>int</em><em> or </em><em>None</em>) – Number of layers in the default feature network.</p></li>
-<li><p><strong>base_filters</strong> (<em>int</em><em> or </em><em>None</em>) – Initial convolutional channel count.</p></li>
-<li><p><strong>latent_dim</strong> (<em>int</em><em> or </em><em>None</em>) – Dimension of the learned latent representation.</p></li>
-<li><p><strong>dropout</strong> (<em>float</em><em> or </em><em>None</em>) – Dropout probability in the default network.</p></li>
-<li><p><strong>kernel_size</strong> (<em>int</em><em> or </em><em>None</em>) – Temporal convolution kernel width in samples.</p></li>
-<li><p><strong>weight_decay</strong> (<em>float</em><em> or </em><em>None</em>) – Optimizer weight decay coefficient.</p></li>
-<li><p><strong>early_stopping</strong> (<em>int</em><em> or </em><em>None</em>) – Patience for validation-driven early stopping, measured in epochs.</p></li>
-<li><p><strong>pretrain_epochs</strong> (<em>int</em><em> or </em><em>None</em>) – Maximum number of epochs in the representation or initialization
-stage.</p></li>
-<li><p><strong>pretrain_lr</strong> (<em>float</em><em> or </em><em>None</em>) – Learning rate for the representation learning stage.</p></li>
-<li><p><strong>pretrain_weight_decay</strong> (<em>float</em><em> or </em><em>None</em>) – Optimizer weight decay used during pretraining.</p></li>
-<li><p><strong>max_grad_norm</strong> (<em>float</em><em> or </em><em>None</em>) – Maximum gradient norm used for gradient clipping.</p></li>
-<li><p><strong>scheduler_factor</strong> (<em>float</em><em> or </em><em>None</em>) – Multiplicative reduction applied to the learning rate on a
-validation plateau.</p></li>
-<li><p><strong>scheduler_patience</strong> (<em>int</em><em> or </em><em>None</em>) – Number of epochs of stalled validation progress before reducing the
-learning rate.</p></li>
-<li><p><strong>scheduler_min_lr</strong> (<em>float</em><em> or </em><em>None</em>) – Lower bound on the scheduled learning rate.</p></li>
-<li><p><strong>epochs</strong> (<em>int</em><em> or </em><em>None</em>) – Maximum number of supervised training epochs.</p></li>
-<li><p><strong>batch_size</strong> (<em>int</em><em> or </em><em>None</em>) – Maximum number of observations in a training mini-batch.</p></li>
-<li><p><strong>lr</strong> (<em>float</em><em> or </em><em>None</em>) – Learning rate for the primary training stage.</p></li>
-<li><p><strong>seed</strong> (<em>int</em>) – Random seed for initialization and fitting.</p></li>
-<li><p><strong>device</strong> (<em>str</em><em> or </em><em>torch.device</em><em> or </em><em>None</em>) – PyTorch device used for training and prediction. None uses the
-library’s device selection.</p></li>
-<li><p><strong>window_size</strong> (<em>int</em><em> or </em><em>None</em>) – Number of time steps in each window created from raw trajectories.</p></li>
-<li><p><strong>feature_extractor</strong> (<a class="reference internal" href="../../index.html#rulforge.data.FeatureExtractor" title="rulforge.data.FeatureExtractor"><em>FeatureExtractor</em></a><em> or </em><em>None</em>) – Sensor feature transformation applied to each window before learned
-encoding.</p></li>
-<li><p><strong>encoder</strong> (<em>str</em><em> or </em><em>torch.nn.Module</em><em> or </em><em>None</em>) – Built-in selection or initialized encoder with the output contract
-specified for this estimator.</p></li>
-<li><p><strong>projector</strong> (<em>str</em><em>, </em><em>torch.nn.Module</em><em>, or </em><em>sequence</em>) – Built-in selection, initialized transformation or ordered stages
-that convert encoder output to the representation used by this
-method.</p></li>
-<li><p><strong>regressor</strong> (<em>str</em><em> or </em><em>torch.nn.Module</em><em> or </em><em>None</em>) – Built-in selection or initialized prediction head that consumes the
-method’s representation.</p></li>
-<li><p><strong>fine_tuning</strong> (<em>callable</em><em> or </em><em>None</em>) – Selects the neural parameters to optimize during supervised fine-
-tuning.</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="rulforge.methods.SSL.evaluate">
-<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.SSL.evaluate" title="Link to this definition">¶</a></dt>
-<dd><p>Score observed RUL against predictions on supplied windows.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Evaluation inputs with fitted window geometry.</p></li>
-<li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Observed RUL in original dataset units.</p></li>
-<li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Score each trajectory’s final window.</p></li>
-<li><p><strong>metrics</strong> (<em>sequence</em><em> of </em><em>str</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Metric identifiers. None uses the evaluator defaults.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Evaluation report with values and applicability status.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.SSL.fit">
-<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlabelled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.SSL.fit" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlabelled</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.SSL.fit" title="Link to this definition">¶</a></dt>
 <dd><p>Fit using aligned windows and remaining-life observations.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -742,9 +614,12 @@ boundaries and chronological order. With SensorPartitions, supply
 all split information through that object.</p></li>
 <li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed RUL at window endpoints or at raw sensor rows.
 See the model’s input contract for step-wise targets and censoring.</p></li>
-<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pair. Without it, validation scoring, early
-stopping, best-weight selection and validation-driven scheduling
-are disabled.</p></li>
+<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
+observations for the validation score. Supplying test data enables
+prediction without passing X again.</p></li>
+<li><p><strong>test_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs. If validation is omitted, fit uses training
+observations for the validation score. Supplying test data enables
+prediction without passing X again.</p></li>
 <li><p><strong>unlabelled</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Additional ordered sensor histories for models with an input-only
 training stream.</p></li>
 <li><p><strong>censored</strong> (<em>sequence</em><em> of </em><em>array-like</em><em>, </em><em>optional</em>) – Boolean masks, one per training trajectory, aligned to prepared
@@ -793,12 +668,13 @@ for restoring before fit. Older checkpoints need an initialized trainer.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.SSL.predict">
-<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.SSL.predict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.SSL.predict" title="Link to this definition">¶</a></dt>
 <dd><p>Return forecasts in the original RUL units.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Model inputs with the same window and channel geometry as fit.</p></li>
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Model inputs with the same window and channel geometry as fit.
+Omit X to predict on an explicitly stored test split.</p></li>
 <li><p><strong>y</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Aligned observed targets used for evaluation, not prediction.</p></li>
 <li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Select the final window of each trajectory. A trajectory matching
 estimator can still use the earlier windows to form its prediction.</p></li>
@@ -848,17 +724,17 @@ includes aligned observations as y_true.</p>
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="temporal_and_structural.html"
+                <a href="KoopmanVAE.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> Temporal and structural</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> KoopmanVAE</span>
                 </a>
             
             
-                <a href="USL.html"
+                <a href="Siamese.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">USL <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Siamese <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -900,12 +776,14 @@ includes aligned observations as y_true.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
-<li><a class="reference internal" href="#component-contracts-and-configuration">Component contracts and configuration</a></li>
+<li><a class="reference internal" href="#available-components">Available Components</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#composition">Composition</a></li>
+<li><a class="reference internal" href="#component-references">Component References</a><ul>
+<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.SSL"><code class="docutils literal notranslate"><span class="pre">SSL</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.methods.SSL.evaluate"><code class="docutils literal notranslate"><span class="pre">SSL.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.SSL.fit"><code class="docutils literal notranslate"><span class="pre">SSL.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.SSL.history"><code class="docutils literal notranslate"><span class="pre">SSL.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.SSL.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">SSL.<wbr>load_checkpoint()</span></code></a></li>

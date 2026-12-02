@@ -5,16 +5,9 @@
 inception_time
 ==============
 
-Public import. ``from rulforge.components.generic.encoders.convolutional.inception_time.inception_module import inception_time``
+Public import: ``from rulforge.components.generic.encoders.convolutional.inception_time.inception_module import inception_time``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/convolutional/inception_time/inception_module.py>`
-
-.. include:: /_science/components/encoders/convolutional/inception_time.rst
-
-Configured methods
-------------------
-
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
 
 Configuration
 -------------

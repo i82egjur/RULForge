@@ -40,36 +40,6 @@ class RecurrentProjection:
         (time, channels) sequence. The configured convolution stages use SAME
         padding, double the filter count per stage and pool with VALID geometry.
         This path also applies dropout and flattening after the recurrent stack.
-
-        Parameters
-        ----------
-        input_shape : tuple of int
-            Expected sensor window shape (time, channels).
-        recurrent_widths : sequence of int
-            Output width of each recurrent stage.
-        dense_widths : sequence of int
-            Output width of each dense stage.
-        dense_activation : str or None
-            Activation applied after each dense affine operation.
-        recurrent_dropout : float
-            Probability for dropout on Keras-style recurrent gates.
-        projection_shape : tuple of int or None
-            Optional (time, channels) reshape of the learned sequence projection.
-        convolution_layers : int
-            Number of convolution and pooling stages before sequence projection.
-        convolution_width : int or None
-            Initial filter count, required when using convolution stages.
-        kernel_size : int or None
-            Temporal convolution kernel width.
-        pool_size : int or None
-            Max pooling kernel width and stride.
-        dropout : float or None
-            Drop probability in the projected or dense feature stages.
-
-        Returns
-        -------
-        torch.nn.Module
-            Configured window encoder returning a vector for each observation.
         """
         shape = WindowShape(input_shape)
         length, channels = shape.input_shape

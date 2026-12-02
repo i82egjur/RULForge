@@ -5,11 +5,42 @@
 AttentionLSTM
 =============
 
-Public import. ``from rulforge.components.direct_regression.architectures.recurrent import AttentionLSTM``
+Public import: ``from rulforge.components.direct_regression.architectures.recurrent import AttentionLSTM``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/recurrent/attention_lstm.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/recurrent/AttentionLSTM.rst
+
+Component References
+--------------------
+
+These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
+
+Generic Components
+~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component type
+     - Documentation
+   * - Encoders
+     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
+   * - Regressors
+     - :doc:`linear </components/regressors/deterministic/linear>`
+   * - Losses
+     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
+
+Method-specific Components
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component type
+     - Documentation
+   * - Decoders
+     - :doc:`Seq2SeqDecoder </components/decoders/recurrent/Seq2SeqDecoder>`
 
 Selection requirements
 ----------------------

@@ -45,8 +45,6 @@ class CNN(nn.Module):
     normalize_embeddings : bool
         Mean-center and standardize the convolutional embedding through layer
         normalization. Default is ``False``.
-    projector : str, mapping, torch.nn.Module, sequence or None
-        Transform convolutional features before the scalar head.
     """
     def __init__(
         self,

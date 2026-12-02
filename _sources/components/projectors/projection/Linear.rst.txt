@@ -5,9 +5,7 @@
 Linear
 ======
 
-Public import. ``from rulforge.components.generic.projectors import Linear``
-
-.. include:: /_science/components/projectors/projection/Linear.rst
+Public import: ``from rulforge.components.generic.projectors import Linear``
 
 Configuration
 -------------

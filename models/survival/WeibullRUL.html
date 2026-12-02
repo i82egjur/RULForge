@@ -5,9 +5,7 @@
 <html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="WeibullRUL — Public import. from rulforge.methods import WeibullRUL" />
-<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>WeibullRUL &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -24,8 +22,8 @@
     <script defer="defer" src="../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Discrete time" href="discrete_time.html" />
-    <link rel="prev" title="CoxPH" href="CoxPH.html" />
+    <link rel="next" title="Similarity" href="../similarity/index.html" />
+    <link rel="prev" title="DiscreteWeibullRUL" href="DiscreteWeibullRUL.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -33,7 +31,7 @@
     
     
         <meta data-pagefind-meta="breadcrumb[content]"
-              content="Models › Survival › Continuous time">
+              content="Models › Survival">
     
     
         
@@ -241,9 +239,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -258,26 +257,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../components/operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -327,9 +311,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">Models</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -344,26 +329,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../components/operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -400,13 +370,6 @@
             
             <a href="index.html"
                class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Survival</a>
-        
-            
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-            
-            
-            <a href="continuous_time.html"
-               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Continuous time</a>
         
     
     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
@@ -450,14 +413,16 @@
 <li><a class="reference internal" href="#training-strategy">Training strategy</a></li>
 <li><a class="reference internal" href="#input-and-output">Input and output</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
-<li><a class="reference internal" href="#custom-composition">Custom composition</a></li>
 <li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
-<li><a class="reference internal" href="#component-contracts-and-configuration">Component contracts and configuration</a></li>
+<li><a class="reference internal" href="#available-components">Available Components</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#composition">Composition</a></li>
+<li><a class="reference internal" href="#component-references">Component References</a><ul>
+<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
+<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.WeibullRUL"><code class="docutils literal notranslate"><span class="pre">WeibullRUL</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.methods.WeibullRUL.evaluate"><code class="docutils literal notranslate"><span class="pre">WeibullRUL.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.WeibullRUL.fit"><code class="docutils literal notranslate"><span class="pre">WeibullRUL.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.WeibullRUL.history"><code class="docutils literal notranslate"><span class="pre">WeibullRUL.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.WeibullRUL.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">WeibullRUL.<wbr>load_checkpoint()</span></code></a></li>
@@ -481,7 +446,7 @@
 
     <section id="weibullrul">
 <span id="api-weibullrul"></span><h1 id="lumina-search-weibullrul">WeibullRUL<a class="headerlink" href="#weibullrul" title="Link to this heading">¶</a></h1>
-<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.methods</span> <span class="pre">import</span> <span class="pre">WeibullRUL</span></code></p>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.methods</span> <span class="pre">import</span> <span class="pre">WeibullRUL</span></code></p>
 <p><a class="reference download internal" download="" href="../../_downloads/2e29ace6c8adb747f7c2c1618a0bfd05/weibull.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="overview">
 <h2 id="lumina-search-overview">Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
@@ -525,25 +490,12 @@
 </pre></div>
 </div>
 </section>
-<section id="custom-composition">
-<h2 id="lumina-search-custom-composition">Custom composition<a class="headerlink" href="#custom-composition" title="Link to this heading">¶</a></h2>
-<p>Use a convolutional encoder whose pooled output supplies the survival head.
-Keep the same landmark and censoring contract as in the example above.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">adapted</span> <span class="o">=</span> <span class="n">WeibullRUL</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.003</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
-    <span class="n">encoder</span><span class="o">=</span><span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"pooled_conv"</span><span class="p">,</span> <span class="s2">"hyperparameters"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"embed_dim"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"kernel_size"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}},</span>
-<span class="p">)</span>
-<span class="n">adapted</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">landmark</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-<span class="n">distribution</span> <span class="o">=</span> <span class="n">adapted</span><span class="o">.</span><span class="n">predict</span><span class="p">([</span><span class="n">X_test</span><span class="p">])[</span><span class="s2">"distribution"</span><span class="p">]</span>
-<span class="k">assert</span> <span class="n">distribution</span><span class="o">.</span><span class="n">survival</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
 <section id="notes-and-limitations">
 <h2 id="lumina-search-notes-and-limitations">Notes and limitations<a class="headerlink" href="#notes-and-limitations" title="Link to this heading">¶</a></h2>
 <p>Fit and evaluate on disjoint assets. Calibration depends on the Weibull hazard shape.</p>
 </section>
-<section id="component-contracts-and-configuration">
-<h2 id="lumina-search-component-contracts-and-configuration">Component contracts and configuration<a class="headerlink" href="#component-contracts-and-configuration" title="Link to this heading">¶</a></h2>
+<section id="available-components">
+<h2 id="lumina-search-available-components">Available Components<a class="headerlink" href="#available-components" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Default and registered encoders.</strong> <a class="reference internal" href="../../components/encoders/recurrent/LSTMEncoder.html#api-lstmencoder"><span class="std std-ref">LSTMEncoder</span></a> (<code class="docutils literal notranslate"><span class="pre">lstm</span></code>) with its
 original readout. <a class="reference internal" href="../../components/encoders/convolutional/PooledConv.html#api-pooledconv"><span class="std std-ref">PooledConv</span></a> (<code class="docutils literal notranslate"><span class="pre">pooled_conv</span></code>) is another vector
@@ -562,50 +514,48 @@ accepts <code class="docutils literal notranslate"><span class="pre">optimizer=&
 <h2 id="lumina-search-references">References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
 <p>Martinsson (2017), WTTE-RNN. <a class="reference external" href="https://hdl.handle.net/20.500.12380/253611">Publication</a>. This is a continuous-time adaptation using observed residual duration and window-conditioned shape and scale. <a class="reference external" href="https://github.com/ragulpr/wtte-rnn">Upstream implementation</a>.</p>
 </section>
-<section id="composition">
-<h2 id="lumina-search-composition">Composition<a class="headerlink" href="#composition" title="Link to this heading">¶</a></h2>
-<p>Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.</p>
+<section id="component-references">
+<h2 id="lumina-search-component-references">Component References<a class="headerlink" href="#component-references" title="Link to this heading">¶</a></h2>
+<p>These links cover configured components and the alternatives described above. Use the method’s component notes for shape and training requirements.</p>
+<section id="generic-components">
+<h3 id="lumina-search-generic-components">Generic Components<a class="headerlink" href="#generic-components" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Role</p></th>
-<th class="head"><p>Default component</p></th>
-<th class="head"><p>Verified alternatives</p></th>
-<th class="head"><p>Required contract</p></th>
+<tr class="row-odd"><th class="head"><p>Component type</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Encoder</p></td>
-<td><p><a class="reference internal" href="../../components/encoders/recurrent/LSTMEncoder.html"><span class="doc">lstm</span></a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">pooled_conv</span></code> (Custom composition)</p></td>
-<td><p>Sensor windows (B, T, C). (B, output_size)</p></td>
+<tr class="row-even"><td><p>Encoders</p></td>
+<td><p><a class="reference internal" href="../../components/encoders/recurrent/LSTMEncoder.html"><span class="doc">LSTMEncoder</span></a>, <a class="reference internal" href="../../components/encoders/convolutional/PooledConv.html"><span class="doc">PooledConv</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Regressor</p></td>
-<td><p><a class="reference internal" href="specific_components/SurvivalHead.html"><span class="doc">survival_head</span></a></p></td>
-<td><p>—</p></td>
-<td><p>vector. (B, formulation width)</p></td>
-</tr>
-<tr class="row-even"><td><p>Projector</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">original</span></code></p></td>
-<td><p>—</p></td>
-<td><p>Preserve the estimator’s built-in encoder readout.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Objective (weibull nll)</p></td>
-<td><p><a class="reference internal" href="specific_components/WeibullLikelihood.html"><span class="doc">weibull_nll</span></a></p></td>
-<td><p>—</p></td>
-<td><p>Event-time distribution parameters or relative log risks. Observed durations and event indicators. Formulation-specific risk sets, exposure or time intervals</p></td>
-</tr>
-<tr class="row-even"><td><p>Training strategy</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">survival_likelihood</span></code></p></td>
-<td><p>—</p></td>
-<td><p>Sensor trajectories and observed duration, event and landmark metadata</p></td>
-</tr>
-<tr class="row-odd"><td><p>Inference strategy</p></td>
-<td><p>residual survival distribution and point RUL</p></td>
-<td><p>—</p></td>
-<td><p>Use the estimator’s documented prediction output.</p></td>
+<tr class="row-odd"><td><p>Projectors</p></td>
+<td><p><a class="reference internal" href="../../components/projectors/ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a></p></td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="method-specific-components">
+<h3 id="lumina-search-method-specific-components">Method-specific Components<a class="headerlink" href="#method-specific-components" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component type</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Regressors</p></td>
+<td><p><a class="reference internal" href="specific_components/SurvivalHead.html"><span class="doc">SurvivalHead</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Losses</p></td>
+<td><p><a class="reference internal" href="specific_components/WeibullLikelihood.html"><span class="doc">WeibullLikelihood</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Inference Strategies</p></td>
+<td><p><a class="reference internal" href="specific_components/SurvivalDistribution.html"><span class="doc">SurvivalDistribution</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
@@ -613,58 +563,9 @@ accepts <code class="docutils literal notranslate"><span class="pre">optimizer=&
 <dt class="sig sig-object py" id="rulforge.methods.WeibullRUL">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.methods.</span></span><span class="sig-name descname"><span class="pre">WeibullRUL</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">epochs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encoder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lstm'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projector</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'original'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">head</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">representation_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feature_extractor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimizer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.WeibullRUL" title="Link to this definition">¶</a></dt>
 <dd><p>Continuous Weibull time-to-event likelihood for residual life.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>epochs</strong> (<em>int</em>) – Maximum number of supervised training epochs.</p></li>
-<li><p><strong>batch_size</strong> (<em>int</em>) – Maximum number of observations in a training mini-batch.</p></li>
-<li><p><strong>lr</strong> (<em>float</em>) – Learning rate for the primary training stage.</p></li>
-<li><p><strong>encoder</strong> (<em>str</em><em> or </em><em>torch.nn.Module</em>) – Built-in selection or initialized encoder with the output contract
-specified for this estimator.</p></li>
-<li><p><strong>projector</strong> (<em>str</em><em>, </em><em>torch.nn.Module</em><em>, or </em><em>sequence</em>) – Built-in selection, initialized transformation or ordered stages
-that convert encoder output to the representation used by this
-method.</p></li>
-<li><p><strong>head</strong> (<em>str</em><em> or </em><em>torch.nn.Module</em><em> or </em><em>None</em>) – Survival prediction head with the output width required by the
-likelihood. None builds a linear head.</p></li>
-<li><p><strong>representation_size</strong> (<em>int</em><em> or </em><em>None</em>) – Width of the default survival representation supplied to the
-prediction head.</p></li>
-<li><p><strong>feature_extractor</strong> (<a class="reference internal" href="../index.html#rulforge.data.FeatureExtractor" title="rulforge.data.FeatureExtractor"><em>FeatureExtractor</em></a><em> or </em><em>None</em>) – Sensor feature transformation applied to each window before learned
-encoding.</p></li>
-<li><p><strong>window_size</strong> (<em>int</em><em> or </em><em>None</em>) – Number of time steps in each window created from raw trajectories.</p></li>
-<li><p><strong>bins</strong> (<em>None</em>) – This continuous-time formulation requires None.</p></li>
-<li><p><strong>optimizer</strong> (<em>str</em><em> or </em><em>None</em>) – Use Adam or SGD. None selects Adam.</p></li>
-<li><p><strong>seed</strong> (<em>int</em>) – Random seed for initialization and fitting.</p></li>
-<li><p><strong>device</strong> (<em>str</em><em> or </em><em>torch.device</em><em> or </em><em>None</em>) – PyTorch device used for training and prediction. None uses the
-library’s device selection.</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="rulforge.methods.WeibullRUL.evaluate">
-<span class="sig-name descname"><span class="pre">evaluate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.WeibullRUL.evaluate" title="Link to this definition">¶</a></dt>
-<dd><p>Score residual survival predictions against observed outcomes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Evaluation trajectories with fitted window geometry.</p></li>
-<li><p><strong>y</strong> (<a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a>) – Observed endpoint, event indicator and landmark times per asset.</p></li>
-<li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Score each trajectory’s final window.</p></li>
-<li><p><strong>landmark</strong> (<em>float</em><em>, </em><em>optional</em>) – Select this common cohort landmark.</p></li>
-<li><p><strong>metrics</strong> (<em>sequence</em><em> of </em><em>str</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Metric identifiers. None uses the evaluator defaults.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Evaluation report with values and applicability status.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.WeibullRUL.fit">
-<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.WeibullRUL.fit" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">validation_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test_data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.WeibullRUL.fit" title="Link to this definition">¶</a></dt>
 <dd><p>Fit survival parameters from observed durations and event status.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -675,8 +576,10 @@ arrays grouped by asset.</p></li>
 endpoint, including whether the endpoint is a failure.</p></li>
 <li><p><strong>landmark</strong> (<em>float</em><em>, </em><em>optional</em>) – Select each asset’s window ending at this common time. Required
 by cohort objectives when there are multiple landmarks.</p></li>
-<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pair with matching geometry. Asset identifiers
-must be disjoint from the training cohort.</p></li>
+<li><p><strong>validation_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs with matching geometry. Asset identifiers
+must be disjoint across all supplied splits.</p></li>
+<li><p><strong>test_data</strong> (<em>tuple</em><em>, </em><em>optional</em>) – Held-out (X, y) pairs with matching geometry. Asset identifiers
+must be disjoint across all supplied splits.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -721,13 +624,13 @@ prediction input after restoration.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.methods.WeibullRUL.predict">
-<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.WeibullRUL.predict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">landmark</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.methods.WeibullRUL.predict" title="Link to this definition">¶</a></dt>
 <dd><p>Return point RUL and a survival distribution in original units.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em>) – Windows with the fitted geometry, or raw histories if a window
-size was supplied.</p></li>
+<li><p><strong>X</strong> (<em>array-like</em><em> or </em><em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>) – Windows with the fitted geometry, or raw histories if a window
+size was supplied. Omitting X uses the stored test split.</p></li>
 <li><p><strong>y</strong> (<a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference internal" href="index.html#rulforge.data.SurvivalTarget" title="rulforge.data.SurvivalTarget"><em>SurvivalTarget</em></a><em>, </em><em>optional</em>) – Aligned observed durations and censoring metadata for evaluation.</p></li>
 <li><p><strong>terminal</strong> (<em>bool</em><em>, </em><em>optional</em>) – Score the final prepared window for each trajectory.</p></li>
 <li><p><strong>landmark</strong> (<em>float</em><em>, </em><em>optional</em>) – Select the supplied landmark. Requires aligned targets.</p></li>
@@ -751,12 +654,6 @@ returns observed durations, censoring indicators, IDs and times.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>path</strong> (<em>str</em><em> or </em><em>path-like</em>) – Destination checkpoint for a fitted estimator.</p>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Write weights and fitted survival state to the supplied path.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -779,17 +676,17 @@ returns observed durations, censoring indicators, IDs and times.</p>
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="CoxPH.html"
+                <a href="DiscreteWeibullRUL.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> CoxPH</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> DiscreteWeibullRUL</span>
                 </a>
             
             
-                <a href="discrete_time.html"
+                <a href="../similarity/index.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Discrete time <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Similarity <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -824,14 +721,16 @@ returns observed durations, censoring indicators, IDs and times.</p>
 <li><a class="reference internal" href="#training-strategy">Training strategy</a></li>
 <li><a class="reference internal" href="#input-and-output">Input and output</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
-<li><a class="reference internal" href="#custom-composition">Custom composition</a></li>
 <li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
-<li><a class="reference internal" href="#component-contracts-and-configuration">Component contracts and configuration</a></li>
+<li><a class="reference internal" href="#available-components">Available Components</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#composition">Composition</a></li>
+<li><a class="reference internal" href="#component-references">Component References</a><ul>
+<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
+<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.WeibullRUL"><code class="docutils literal notranslate"><span class="pre">WeibullRUL</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.methods.WeibullRUL.evaluate"><code class="docutils literal notranslate"><span class="pre">WeibullRUL.<wbr>evaluate()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.WeibullRUL.fit"><code class="docutils literal notranslate"><span class="pre">WeibullRUL.<wbr>fit()</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.WeibullRUL.history"><code class="docutils literal notranslate"><span class="pre">WeibullRUL.<wbr>history</span></code></a></li>
 <li><a class="reference internal" href="#rulforge.methods.WeibullRUL.load_checkpoint"><code class="docutils literal notranslate"><span class="pre">WeibullRUL.<wbr>load_checkpoint()</span></code></a></li>

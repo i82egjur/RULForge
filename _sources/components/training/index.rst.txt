@@ -5,96 +5,91 @@ Training
 
 .. _generic-training-strategies:
 
+Generic Training Strategies
+---------------------------
+
 Optimization
-------------
+~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`Standard </components/training/Standard>`
+     - Documentation
+   * - ``Standard``
      - Apply one gradient update per batch.
-     - Class
-     - —
+     - :doc:`API </components/training/Standard>`
 
 Parameter Selection
--------------------
+~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`
+     - Documentation
+   * - ``Frozen``
      - Freeze the encoder and optimize the downstream regressor.
-     - Class
-     - —
-   * - :doc:`Joint </models/representation_learning/fine_tuning/Joint>`
+     - :doc:`API </models/representation_learning/fine_tuning/Frozen>`
+   * - ``Joint``
      - Select all parameters for joint optimization.
-     - Class
-     - —
-   * - :doc:`ParameterSelection </models/representation_learning/fine_tuning/ParameterSelection>`
+     - :doc:`API </models/representation_learning/fine_tuning/Joint>`
+   * - ``ParameterSelection``
      - Enable selected modules and freeze designated modules.
-     - Class
-     - —
-   * - :doc:`Progressive </models/representation_learning/fine_tuning/Progressive>`
+     - :doc:`API </models/representation_learning/fine_tuning/ParameterSelection>`
+   * - ``Progressive``
      - Release encoder blocks at their scheduled epochs.
-     - Class
-     - —
-
-Scheduling
-----------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component
-     - Description
-     - Type
-     - Registry ID
-   * - :doc:`ScheduledReadout </models/representation_learning/metric_learning/CBHRL/ScheduledReadout>`
-     - Manage the configured staged readout schedule.
-     - Class
-     - —
-
-Stage Transitions
------------------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component
-     - Description
-     - Type
-     - Registry ID
-   * - :doc:`Alternating </models/representation_learning/generative/SRGAN/Alternating>`
-     - Configure a discriminator optimizer and an optional generator optimizer.
-     - Class
-     - —
-   * - :doc:`ReadoutAfterContrastive </models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive>`
-     - Preserve the original head-only optimizer after encoder gradients are enabled.
-     - Class
-     - —
+     - :doc:`API </models/representation_learning/fine_tuning/Progressive>`
 
 Stopping
---------
+~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`RollingValidationStop </components/training/RollingValidationStop>`
+     - Documentation
+   * - ``RollingValidationStop``
      - Stop after sustained degradation relative to a rolling score window.
-     - Class
-     - —
+     - :doc:`API </components/training/RollingValidationStop>`
+
+Method-specific Training Strategies
+-----------------------------------
+
+Representation Learning
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Metric Learning
+^^^^^^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``ReadoutAfterContrastive``
+     - Preserve the original head-only optimizer after encoder gradients are enabled.
+     - :doc:`API </models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive>`
+   * - ``ScheduledReadout``
+     - Manage the configured staged readout schedule.
+     - :doc:`API </models/representation_learning/metric_learning/CBHRL/ScheduledReadout>`
+
+Generative
+^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``Alternating``
+     - Configure a discriminator optimizer and an optional generator optimizer.
+     - :doc:`API </models/representation_learning/generative/SRGAN/Alternating>`
 
 .. include:: /_science/components/training/index.rst
 

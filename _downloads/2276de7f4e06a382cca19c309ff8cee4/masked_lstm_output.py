@@ -9,19 +9,6 @@ class MaskedLSTMOutput(NamedTuple):
     When packed, sequence entries are in compacted time and sorted batch
     order. `sorted_indices` maps from packed rows to original batch rows.
     The Boolean mask and lengths describe the original batch and time axes.
-
-    Parameters
-    ----------
-    sequence : torch.Tensor or torch.nn.utils.rnn.PackedSequence
-        Dense sequence or packed recurrent outputs.
-    states : tuple
-        Hidden and cell state tensors in original batch order.
-    mask : torch.Tensor
-        Valid time positions for each observation.
-    lengths : torch.Tensor
-        Valid sequence lengths in original batch order.
-    sorted_indices : torch.Tensor or None
-        Mapping from packed order to original order when packing is used.
     """
 
     sequence: Union[torch.Tensor, PackedSequence]
@@ -32,13 +19,7 @@ class MaskedLSTMOutput(NamedTuple):
 
 
     def aligned_sequence(self):
-        """Restore (batch, time, features), filling invalid positions with zero.
-
-        Returns
-        -------
-        torch.Tensor
-            Dense batch-first sequence aligned to the original mask.
-        """
+        """Restore (batch, time, features), filling invalid positions with zero."""
         if self.sorted_indices is None:
             return self.sequence
         compact, _ = pad_packed_sequence(self.sequence, batch_first=True, total_length=self.mask.size(1))

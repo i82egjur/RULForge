@@ -30,24 +30,6 @@ class MLPHead(nn.Sequential, BaseRegressor):
         Remove a singleton last output axis. Default is ``False``.
     glorot_init : bool, optional
         Use Glorot uniform weights and zero biases for all affine layers.
-    named : bool
-        Use named submodules in the checkpoint state dictionary.
-    inplace : bool
-        Request in-place variants of activations that support them.
-    names : sequence of str or None
-        Names of affine layers when building a named stack.
-    dropout_last : bool
-        Apply hidden dropout after the last hidden layer as well.
-    after_dropout : str or None
-        Optional activation applied after hidden dropout.
-    input_dropout : float or None
-        Drop probability for the input feature vector.
-    input_batch_norm : bool
-        Normalize input features across each training batch.
-    output_activation : str or None
-        Activation applied after the output affine layer and optional squeeze.
-    container_name : str or None
-        Optional submodule prefix for checkpoint keys.
     """
 
     input_kind = 'vector'

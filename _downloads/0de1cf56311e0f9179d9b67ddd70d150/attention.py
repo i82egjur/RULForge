@@ -116,11 +116,6 @@ class SMSAE(nn.Module):
         reduction_factor : float
             Factor greater than one dividing the width at each step. Default is
             ``2.0``.
-
-        Returns
-        -------
-        list of int
-            Hidden widths in descending order.
         """
         dims = []
         curr = input_dim
@@ -143,11 +138,6 @@ class SMSAE(nn.Module):
             Width of the embedding.
         max_heads : int
             Maximum number of heads to consider. Default is ``4``.
-
-        Returns
-        -------
-        int
-            Largest valid divisor of the embedding width within the configured maximum.
         """
         for h in range(max_heads, 0, -1):
             if embed_dim % h == 0:

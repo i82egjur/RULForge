@@ -27,26 +27,9 @@ def time_density_nll(score, event, scale):
 
 
 class WeibullLikelihood:
-    """Parameterize Weibull survival and score observed or right-censored follow-up."""
-
     @staticmethod
     def weibull_parameters(output, kind):
-        """Return scale and shape in the normalized time coordinate.
-
-        Parameters
-        ----------
-        output : torch.Tensor
-            Raw output of shape (observations, 2), or (observations, 3) for the
-            proportional-hazards head.
-        kind : str
-            Weibull formulation. The weibull_ph setting uses the risk, baseline
-            log scale and raw shape columns.
-
-        Returns
-        -------
-        tuple of torch.Tensor
-            Positive scale and shape tensors, each of shape (observations,).
-        """
+        """Return scale and shape in the normalized time coordinate."""
         if kind == "weibull_ph":
             shape = F.softplus(output[:, 2]) + 1e-8
             scale = torch.exp(output[:, 1] - output[:, 0] / shape)
@@ -57,29 +40,7 @@ class WeibullLikelihood:
 
     @staticmethod
     def weibull_nll(scale, shape, duration, event, step=None):
-        """Continuous density or discrete upper-bound interval likelihood per row.
-
-        Parameters
-        ----------
-        scale : torch.Tensor
-            Positive scale vector in normalized time units.
-        shape : torch.Tensor
-            Positive shape vector, one value per observation.
-        duration : torch.Tensor
-            Observed residual duration vector in normalized time units.
-        event : torch.Tensor
-            Indicator vector containing one for failure and zero for censoring.
-        step : float or None
-            Width of an event interval in normalized time units. None uses the
-            continuous density.
-
-        Returns
-        -------
-        torch.Tensor
-            Unreduced negative log likelihood of shape (observations,). Events
-            contribute a density or interval probability and censored rows
-            contribute survival.
-        """
+        """Continuous density or discrete upper-bound interval likelihood per row."""
         if step is None:
             positive = duration > 0
             if ((event != 0) & (duration == 0)).any().item():

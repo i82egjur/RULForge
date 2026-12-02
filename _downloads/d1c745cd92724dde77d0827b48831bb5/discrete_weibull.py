@@ -4,44 +4,7 @@ from rulforge.methods.survival.weibull import _weibull_objective
 
 
 class DiscreteWeibullRUL(SurvivalRUL):
-    """Unit-interval Weibull time-to-event likelihood for integer durations.
-
-    Parameters
-    ----------
-    epochs : int
-        Maximum number of supervised training epochs.
-    batch_size : int
-        Maximum number of observations in a training mini-batch.
-    lr : float
-        Learning rate for the primary training stage.
-    encoder : str or torch.nn.Module
-        Built-in selection or initialized encoder with the output contract
-        specified for this estimator.
-    projector : str, torch.nn.Module, or sequence
-        Built-in selection, initialized transformation or ordered stages
-        that convert encoder output to the representation used by this
-        method.
-    head : str or torch.nn.Module or None
-        Survival prediction head with the output width required by the
-        likelihood. None builds a linear head.
-    representation_size : int or None
-        Width of the default survival representation supplied to the
-        prediction head.
-    feature_extractor : FeatureExtractor or None
-        Sensor feature transformation applied to each window before learned
-        encoding.
-    window_size : int or None
-        Number of time steps in each window created from raw trajectories.
-    bins : None
-        This formulation has unit-width intervals and requires None.
-    optimizer : str or None
-        Use Adam or SGD. None selects Adam.
-    seed : int
-        Random seed for initialization and fitting.
-    device : str or torch.device or None
-        PyTorch device used for training and prediction. None uses the
-        library's device selection.
-    """
+    """Unit-interval Weibull time-to-event likelihood for integer durations."""
 
     _kind = 'weibull_discrete'
     _losses = ('weibull_nll',)

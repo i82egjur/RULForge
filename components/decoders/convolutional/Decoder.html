@@ -5,11 +5,9 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="TemporalConvDecoder — Public import. from rulforge.components.generic.decoders.convolutional import TemporalConvDecoder" />
-<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>TemporalConvDecoder &#8212; RULForge 0.1.0 documentation</title>
+    <title>Decoder &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/lumina.css?v=57f05a8c" />
     <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../../../_static/pygments_dark.css?v=0fc419ee" />
@@ -240,9 +238,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -257,26 +256,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -326,9 +310,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -343,26 +328,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -403,7 +373,7 @@
     
     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
     <span class="shrink-0 whitespace-nowrap text-lumina-text"
-          aria-current="page">TemporalConvDecoder</span>
+          aria-current="page">Decoder</span>
 </nav>
 
                     </div>
@@ -435,16 +405,15 @@
                     <summary>On this page <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
                     <nav aria-label="Page outline">
                         <ul>
-<li><a class="reference internal" href="#">TemporalConvDecoder</a><ul>
+<li><a class="reference internal" href="#">Decoder</a><ul>
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
-<li><a class="reference internal" href="#configured-methods">Configured methods</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder"><code class="docutils literal notranslate"><span class="pre">TemporalConvDecoder</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder.forward"><code class="docutils literal notranslate"><span class="pre">TemporalConvDecoder.<wbr>forward()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder.padding"><code class="docutils literal notranslate"><span class="pre">TemporalConvDecoder.<wbr>padding</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.Decoder"><code class="docutils literal notranslate"><span class="pre">Decoder</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.Decoder.forward"><code class="docutils literal notranslate"><span class="pre">Decoder.<wbr>forward()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.Decoder.padding"><code class="docutils literal notranslate"><span class="pre">Decoder.<wbr>padding</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -460,9 +429,9 @@
 
                 
 
-    <section id="temporalconvdecoder">
-<span id="api-decoder"></span><span id="api-temporalconvdecoder"></span><h1 id="lumina-search-temporalconvdecoder">TemporalConvDecoder<a class="headerlink" href="#temporalconvdecoder" title="Link to this heading">¶</a></h1>
-<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.decoders.convolutional</span> <span class="pre">import</span> <span class="pre">TemporalConvDecoder</span></code></p>
+    <section id="decoder">
+<span id="api-decoder"></span><h1 id="lumina-search-decoder">Decoder<a class="headerlink" href="#decoder" title="Link to this heading">¶</a></h1>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.decoders.convolutional</span> <span class="pre">import</span> <span class="pre">Decoder</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/ed4230f60085746ca797044f88a2037a/cnn.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="computation-and-interfaces">
 <h2 id="lumina-search-computation-and-interfaces">Computation and interfaces<a class="headerlink" href="#computation-and-interfaces" title="Link to this heading">¶</a></h2>
@@ -471,9 +440,9 @@
 <section id="examples">
 <h2 id="lumina-search-examples">Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.decoders.convolutional.cnn</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporalConvDecoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.decoders.convolutional.cnn</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decoder</span>
 
-<span class="n">component</span> <span class="o">=</span> <span class="n">TemporalConvDecoder</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="n">component</span> <span class="o">=</span> <span class="n">Decoder</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">component</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
@@ -484,10 +453,6 @@
 <p>See <a class="reference internal" href="../../../models/direct_regression/deterministic/DirectRegression.html"><span class="doc">Component injection</span></a> for input and consumer compatibility.</p>
 <p>Used by <a class="reference internal" href="../../../models/representation_learning/reconstruction/AE.html"><span class="doc">Paired CNN reconstruction</span></a>.</p>
 </section>
-<section id="configured-methods">
-<h2 id="lumina-search-configured-methods">Configured methods<a class="headerlink" href="#configured-methods" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="../../../models/representation_learning/reconstruction/AE.html"><span class="doc">AE</span></a>.</p>
-</section>
 <section id="configuration">
 <h2 id="lumina-search-configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -497,8 +462,8 @@
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
-<dt class="sig sig-object py" id="rulforge.components.generic.decoders.convolutional.TemporalConvDecoder">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.generic.decoders.convolutional.</span></span><span class="sig-name descname"><span class="pre">TemporalConvDecoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_channels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_filters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_layers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">latent_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq_len</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.generic.decoders.convolutional.Decoder">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">rulforge.components.generic.decoders.convolutional.</span></span><span class="sig-name descname"><span class="pre">Decoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_channels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_filters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_layers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">latent_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seq_len</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.decoders.convolutional.Decoder" title="Link to this definition">¶</a></dt>
 <dd><p>Decode a latent vector with transposed temporal convolutions.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -514,8 +479,8 @@
 </dd>
 </dl>
 <dl class="py method">
-<dt class="sig sig-object py" id="rulforge.components.generic.decoders.convolutional.TemporalConvDecoder.forward">
-<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder.forward" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.generic.decoders.convolutional.Decoder.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.decoders.convolutional.Decoder.forward" title="Link to this definition">¶</a></dt>
 <dd><p>Apply the layer to the supplied inputs.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -531,8 +496,8 @@
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="rulforge.components.generic.decoders.convolutional.TemporalConvDecoder.padding">
-<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">padding</span></span><a class="headerlink" href="#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder.padding" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="rulforge.components.generic.decoders.convolutional.Decoder.padding">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">padding</span></span><a class="headerlink" href="#rulforge.components.generic.decoders.convolutional.Decoder.padding" title="Link to this definition">¶</a></dt>
 <dd><p>Return the convolution padding for the configured kernel.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -601,16 +566,15 @@
                  aria-label="Table of contents"
                  x-data="scrollspy()">
                 <ul>
-<li><a class="reference internal" href="#">TemporalConvDecoder</a><ul>
+<li><a class="reference internal" href="#">Decoder</a><ul>
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
-<li><a class="reference internal" href="#configured-methods">Configured methods</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder"><code class="docutils literal notranslate"><span class="pre">TemporalConvDecoder</span></code></a><ul>
-<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder.forward"><code class="docutils literal notranslate"><span class="pre">TemporalConvDecoder.<wbr>forward()</span></code></a></li>
-<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder.padding"><code class="docutils literal notranslate"><span class="pre">TemporalConvDecoder.<wbr>padding</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.Decoder"><code class="docutils literal notranslate"><span class="pre">Decoder</span></code></a><ul>
+<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.Decoder.forward"><code class="docutils literal notranslate"><span class="pre">Decoder.<wbr>forward()</span></code></a></li>
+<li><a class="reference internal" href="#rulforge.components.generic.decoders.convolutional.Decoder.padding"><code class="docutils literal notranslate"><span class="pre">Decoder.<wbr>padding</span></code></a></li>
 </ul>
 </li>
 </ul>

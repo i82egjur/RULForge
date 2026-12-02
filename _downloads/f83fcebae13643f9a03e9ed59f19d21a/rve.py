@@ -18,62 +18,7 @@ from rulforge.components.representation_learning.generative.recurrent.recurrent_
 
 
 class RVE(_FittableModel):
-    """Recurrent variational encoder with empirical predictive RUL draws.
-
-    Parameters
-    ----------
-    evaluation_batch_size : int or None
-        Batch size for scoring or prediction.
-    early_stopping : int or None
-        Patience for validation-driven early stopping, measured in epochs.
-    kl_weight : float or None
-        Weight on the latent Gaussian Kullback–Leibler penalty.
-    max_grad_norm : float or None
-        Maximum gradient norm used for gradient clipping.
-    hidden_dim : int or None
-        Hidden width of the default network.
-    latent_dim : int or None
-        Dimension of the learned latent representation.
-    readout_hidden_dim : int or None
-        Hidden width of the recurrent estimator's default RUL readout.
-    exponential_smoothing : bool or None
-        Apply exponential smoothing separately within each input window.
-    smoothing_span : int or None
-        Span of exponential smoothing in time steps within each sensor
-        window.
-    draws : int or None
-        Number of stochastic forward draws used for each prediction.
-    optimizer_betas : sequence of float or None
-        First- and second-moment decay coefficients for Adam.
-    optimizer_eps : float or None
-        Small denominator stabilizer in Adam.
-    epochs : int or None
-        Maximum number of supervised training epochs.
-    batch_size : int or None
-        Maximum number of observations in a training mini-batch.
-    lr : float or None
-        Learning rate for the primary training stage.
-    seed : int
-        Random seed for initialization and fitting.
-    device : str or torch.device or None
-        PyTorch device used for training and prediction. None uses the
-        library's device selection.
-    window_size : int or None
-        Number of time steps in each window created from raw trajectories.
-    feature_extractor : FeatureExtractor or None
-        Sensor feature transformation applied to each window before learned
-        encoding.
-    backbone : str or torch.nn.Module or None
-        Built-in encoder selection or initialized network providing features
-        to the prediction readout.
-    projector : str, torch.nn.Module, or sequence
-        Built-in selection, initialized transformation or ordered stages
-        that convert encoder output to the representation used by this
-        method.
-    regressor : str or torch.nn.Module
-        Built-in selection or initialized prediction head that consumes the
-        method's representation.
-    """
+    """Recurrent variational encoder with empirical predictive RUL draws."""
 
     _preset = "rve"
 

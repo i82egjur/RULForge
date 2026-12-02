@@ -3,73 +3,82 @@
 Inference
 =========
 
-Distribution Summaries
-----------------------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component
-     - Description
-     - Type
-     - Registry ID
-   * - :doc:`gaussian_moments </components/inference/gaussian_moments>`
-     - Compute moments of equally weighted conditional Gaussian predictions.
-     - Function
-     - —
-   * - :doc:`prediction_interval </components/inference/prediction_interval>`
-     - Calculate central prediction interval bounds.
-     - Function
-     - —
-
-Ensemble Aggregation
---------------------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component
-     - Description
-     - Type
-     - Registry ID
-   * - :doc:`DeepEnsemble </models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble>`
-     - Predict with independent Gaussian regressors stored on the CPU.
-     - Class
-     - —
+Generic Inference Strategies
+----------------------------
 
 Prediction Modes
-----------------
+~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`dropout_inference </components/inference/dropout_inference>`
+     - Documentation
+   * - ``dropout_inference``
      - Enable explicit dropout layers for prediction and restore model modes.
-     - Function
-     - —
+     - :doc:`API </components/inference/dropout_inference>`
 
-Trajectory Matching
--------------------
+Distribution Summaries
+~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`predict_health_indicator </models/similarity/Similarity/predict_health_indicator>`
+     - Documentation
+   * - ``gaussian_moments``
+     - Compute moments of equally weighted conditional Gaussian predictions.
+     - :doc:`API </components/inference/gaussian_moments>`
+   * - ``prediction_interval``
+     - Calculate central prediction interval bounds.
+     - :doc:`API </components/inference/prediction_interval>`
+
+Method-specific Inference Strategies
+------------------------------------
+
+Direct Regression
+~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``DeepEnsemble``
+     - Predict with independent Gaussian regressors stored on the CPU.
+     - :doc:`API </models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble>`
+
+Survival
+~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``SurvivalDistribution``
+     - Batch of fitted conditional residual-lifetime distributions.
+     - :doc:`API </models/survival/specific_components/SurvivalDistribution>`
+
+Similarity
+~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``predict_health_indicator``
      - Predict health indicator.
-     - Function
-     - —
-   * - :doc:`TrajectorySimilarity </models/similarity/Similarity/TrajectorySimilarity>`
-     - Match observed health-indicator prefixes against complete reference trajectories.
-     - Class
-     - —
+     - :doc:`API </models/similarity/Similarity/predict_health_indicator>`
+   * - ``TrajectorySimilarity``
+     - Health-indicator extraction and similarity-based RUL estimation.
+     - :doc:`API </models/similarity/Similarity/TrajectorySimilarity>`
 
 .. include:: /_science/components/inference/index.rst
 
@@ -82,3 +91,4 @@ Trajectory Matching
    /models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble
    /models/similarity/Similarity/TrajectorySimilarity
    /models/similarity/Similarity/predict_health_indicator
+   /models/survival/specific_components/SurvivalDistribution

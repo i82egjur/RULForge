@@ -5,11 +5,9 @@
 BaseRegressor
 =============
 
-Public import. ``from rulforge.components.generic.regressors import BaseRegressor``
+Public import: ``from rulforge.components.generic.regressors import BaseRegressor``
 
 :download:`Implementation source </../rulforge/components/generic/regressors/base.py>`
-
-.. include:: /_science/components/regressors/BaseRegressor.rst
 
 API
 ---

@@ -9,13 +9,6 @@ class TemporalAverage(BaseProjector):
     The default layout is (batch, channels, time). For time-major recurrent
     outputs set `time_dim=1`. With `bins` use adaptive average pooling over
     time, preserving the time dimension. No validity mask is applied.
-
-    Parameters
-    ----------
-    time_dim : int
-        Time axis, either -1 for channel-first maps or 1 for batch-first sequences.
-    bins : int or None
-        Number of pooled steps, or None to remove the time axis by averaging.
     """
 
     _preserves_width = True
@@ -32,18 +25,6 @@ class TemporalAverage(BaseProjector):
             self.output_kind = "channel_first_sequence" if time_dim == -1 else "sequence"
 
     def forward(self, encoded):
-        """Transform the encoded representation.
-
-        Parameters
-        ----------
-        encoded : torch.Tensor or tuple
-            Temporal features in the layout declared by time_dim.
-
-        Returns
-        -------
-        torch.Tensor
-            Pooled features. Without bins the output has shape (batch, features).
-        """
         x = self.temporal_sequence(encoded)
         # Historical TemporalAverage objects have no instance attributes.
         dim = getattr(self, "time_dim", -1)

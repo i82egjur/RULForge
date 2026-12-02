@@ -5,11 +5,9 @@
 EncodedRegressor
 ================
 
-Public import. ``from rulforge.components.generic.encoded_regressor import EncodedRegressor``
+Public import: ``from rulforge.components.generic.encoded_regressor import EncodedRegressor``
 
 :download:`Implementation source </../rulforge/components/generic/encoded_regressor.py>`
-
-.. include:: /_science/components/layers/network_contracts/EncodedRegressor.rst
 
 API
 ---

@@ -29,11 +29,6 @@ class ReadoutAfterContrastive(Frozen):
         ----------
         epoch : int
             One-based epoch index in the current stage.
-
-        Returns
-        -------
-        None
-            Encoder training mode and gradient flags are updated in place.
         """
         enabled = epoch > self.unfreeze_epoch
         self.encoder.train(enabled)
@@ -47,10 +42,5 @@ class ReadoutAfterContrastive(Frozen):
         ----------
         model : torch.nn.Module
             Model supplying the forward and representation methods used here.
-
-        Returns
-        -------
-        None
-            The regressor switches to evaluation mode.
         """
         self.regressor.eval()

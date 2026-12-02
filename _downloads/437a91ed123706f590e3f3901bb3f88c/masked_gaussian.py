@@ -20,21 +20,15 @@ class MaskedVariationalLSTM(BaseEncoder):
         Width of the hidden representation. Default is ``300``.
     latent_dim : int
         Number of latent coordinates. Default is ``2``.
-    mask_value : float, optional
-        A time step is ignored when every channel equals this value.
-        The default ``-99.0`` preserves the historical RVE input convention.
     """
 
     output_kind = 'logvar_vector'
     feature_kind = 'masked_lstm_state'
     bidirectional = True
-    mask_value = -99.0
-
-    def __init__(self, input_dim, hidden_dim=300, latent_dim=2, *, mask_value=-99.0):
+    def __init__(self, input_dim, hidden_dim=300, latent_dim=2):
         """See the class documentation for initialization parameters."""
         super().__init__()
         self.hidden_dim = hidden_dim
-        self.mask_value = mask_value
         self.output_size = latent_dim
         self.feature_size = 2 * hidden_dim
         self.lstm = native_lstm(input_dim, hidden_dim, bidirectional=True)
@@ -53,13 +47,7 @@ class MaskedVariationalLSTM(BaseEncoder):
 
 
     def initialize_weights(self):
-        """Initialize the network weights.
-
-        Returns
-        -------
-        None
-            Recurrent and projection parameters are initialized in place.
-        """
+        """Initialize the network weights."""
         hidden_dim = self.hidden_dim
         for suffix in ("", "_reverse"):
             kernel = getattr(self.lstm, "weight_ih_l0" + suffix)
@@ -79,19 +67,8 @@ class MaskedVariationalLSTM(BaseEncoder):
             nn.init.zeros_(layer.bias)
 
     def encode_features(self, sequence):
-        """Return recurrent outputs, states and the original validity metadata.
-
-        Parameters
-        ----------
-        sequence : torch.Tensor
-            Input of shape (batch, time, channels), using ``mask_value`` in every channel at masked times.
-
-        Returns
-        -------
-        tuple
-            Recurrent sequence, states, validity mask, lengths and optional sort order.
-        """
-        valid = (sequence != self.mask_value).any(dim=2)
+        """Return recurrent outputs, states and the original validity metadata."""
+        valid = (sequence != -99.).any(dim=2)
         lengths = valid.long().sum(dim=1)
         if valid.all().item():
             output, states = self.lstm(sequence)
@@ -122,7 +99,7 @@ class MaskedVariationalLSTM(BaseEncoder):
         ----------
         sequence : torch.Tensor
             Floating windows of shape (batch, time, input_dim). Time steps whose
-            channels all equal ``mask_value`` are treated as padding.
+            channels all equal -99 are treated as padding.
 
         Returns
         -------

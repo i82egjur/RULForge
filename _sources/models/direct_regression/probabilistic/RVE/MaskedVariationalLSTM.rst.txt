@@ -5,16 +5,11 @@
 MaskedVariationalLSTM
 =====================
 
-Public import. ``from rulforge.components.direct_regression.masked_gaussian import MaskedVariationalLSTM``
+Public import: ``from rulforge.components.direct_regression.masked_gaussian import MaskedVariationalLSTM``
 
 :download:`Implementation source </../rulforge/components/direct_regression/masked_gaussian.py>`
 
 .. include:: /_science/models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM.rst
-
-Configured methods
-------------------
-
-:doc:`RVE </models/direct_regression/probabilistic/RVE>`.
 
 Configuration
 -------------

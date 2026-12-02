@@ -18,11 +18,6 @@ class LinearReadout:
             Activation applied to the scalar output column.
         glorot_init : bool, optional
             Use Glorot uniform weights and a zero bias.
-
-        Returns
-        -------
-        torch.nn.Module
-            Scalar affine readout, optionally followed by the configured activation.
         """
         layer = nn.Linear(input_dim, 1)
         if glorot_init:

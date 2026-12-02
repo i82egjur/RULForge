@@ -5,64 +5,44 @@
 StatisticalPseudoLabels
 =======================
 
-Public import. ``from rulforge.methods import StatisticalPseudoLabels``
+Public import: ``from rulforge.methods import StatisticalPseudoLabels``
 
 :download:`Implementation source </../rulforge/methods/pseudo_label/pseudo_labels.py>`
 
 .. include:: /_science/models/pseudo_label/StatisticalPseudoLabels.rst
 
-Composition
------------
+Component References
+--------------------
 
-Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
+These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
+
+Generic Components
+~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Role
-     - Default component
-     - Verified alternatives
-     - Required contract
-   * - Teacher Encoder
-     - :doc:`lstm </components/encoders/recurrent/LSTMEncoder>`
-     - —
-     - Sensor windows (B, T, C). (B, output_size)
-   * - Teacher Regressor
-     - :doc:`dense_column </components/regressors/deterministic/MLPHead>`
-     - —
-     - vector. (B, 1)
-   * - Encoder
-     - :doc:`lstm </components/encoders/recurrent/LSTMEncoder>`
-     - —
-     - Sensor windows (B, T, C). (B, output_size)
-   * - Regressor
-     - :doc:`linear </components/regressors/deterministic/linear>`
-     - ``torch.nn.Linear`` (Example B)
-     - vector. (B, 1)
-   * - Projector
-     - ``original``
-     - —
-     - Preserve the estimator's built-in encoder readout.
-   * - Objective (teacher)
-     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
-     - —
-     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
-   * - Objective (supervised)
-     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
-     - —
-     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
-   * - Objective (distillation)
-     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
-     - —
-     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
-   * - Training strategy
-     - ``supervised_distillation``
-     - —
-     - Labelled windows
-   * - Inference strategy
-     - point RUL
-     - —
-     - Use the estimator's documented prediction output.
+   * - Component type
+     - Documentation
+   * - Encoders
+     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
+   * - Projectors
+     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
+   * - Regressors
+     - :doc:`linear </components/regressors/deterministic/linear>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
+   * - Losses
+     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
+
+Method-specific Components
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component type
+     - Documentation
+   * - Layers
+     - :doc:`DistillationRegressor </models/pseudo_label/StatisticalPseudoLabels/DistillationRegressor>`
 
 API
 ---

@@ -3,147 +3,166 @@
 Encoders
 ========
 
-Attention and Transformer
--------------------------
+Generic Encoders
+----------------
+
+Convolutional-based
+~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`GatedTransformerEncoder </components/encoders/attention_transformer/GatedTransformerEncoder>`
-     - Encode sensor sequences using convolutional gating and temporal self-attention.
-     - Class
-     - ``gated_transformer``
-
-Convolutional
--------------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component
-     - Description
-     - Type
-     - Registry ID
-   * - :doc:`Inception </models/direct_regression/specific_components/Inception>`
-     - Embed windows using the DeVol-style Inception encoder.
-     - Class
-     - ``inception_conv1d``, ``inception_conv2d``
-   * - :doc:`inception_time </components/encoders/convolutional/inception_time>`
-     - Encode a time-major window with temporal inception and global averaging.
-     - Function
-     - ``inception_time``
-   * - :doc:`multiview_cnn </components/encoders/convolutional/multiview_cnn>`
-     - Encode a window with parallel 2D views and an optional dense projection.
-     - Function
-     - ``multiview_cnn``
-   * - :doc:`PooledConv </components/encoders/convolutional/PooledConv>`
-     - Encode each window by temporal convolution and average pooling.
-     - Class
-     - ``pooled_conv``
-   * - :doc:`TemporalConvEncoder </components/encoders/convolutional/Encoder>`
+     - Documentation
+   * - ``Encoder``
      - Encode channel-first sensor windows with a 1D convolution stack.
-     - Class
-     - ``convolutional``
+     - :doc:`API </components/encoders/convolutional/Encoder>`
+   * - ``inception_time``
+     - Encode a time-major window with temporal inception and global averaging.
+     - :doc:`API </components/encoders/convolutional/inception_time>`
+   * - ``multiview_cnn``
+     - Encode a window with parallel 2D views and an optional dense projection.
+     - :doc:`API </components/encoders/convolutional/multiview_cnn>`
+   * - ``PooledConv``
+     - Encode each window by temporal convolution and average pooling.
+     - :doc:`API </components/encoders/convolutional/PooledConv>`
 
-Dense
------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component
-     - Description
-     - Type
-     - Registry ID
-   * - :doc:`DenseVariationalEncoder </models/representation_learning/generative/CVAE/DenseVariationalEncoder>`
-     - Parameterize per-step diagonal Gaussian latents with dense layers.
-     - Class
-     - ``feature_sequence_mlp``, ``variational_dense``
-
-Energy-based
-------------
+Recurrent-based
+~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`ConvolutionalRBM </models/representation_learning/generative/RBM/ConvolutionalRBM>`
-     - Convolutional restricted Boltzmann machine with one-step contrastive divergence.
-     - Class
-     - ``convolutional_rbm``
+     - Documentation
+   * - ``GRUEncoder``
+     - Batch-first GRU with optional bidirectionality and terminal-state readout.
+     - :doc:`API </components/encoders/recurrent/GRUEncoder>`
+   * - ``LSTMEncoder``
+     - Native LSTM with configurable readout of the sequence or final state.
+     - :doc:`API </components/encoders/recurrent/LSTMEncoder>`
+   * - ``recurrent_projection``
+     - Construct Keras-compatible LSTM stages and a Glorot dense projection.
+     - :doc:`API </components/encoders/recurrent/recurrent_projection>`
+   * - ``StackedLSTM``
+     - Separate LSTM layers with optional dropout between their outputs.
+     - :doc:`API </components/encoders/recurrent/StackedLSTM>`
+
+Attention and Transformer-based
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``GatedTransformerEncoder``
+     - Encode sensor sequences using convolutional gating and temporal self-attention.
+     - :doc:`API </components/encoders/attention_transformer/GatedTransformerEncoder>`
+
+Probabilistic
+~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``ProbabilisticLSTM``
+     - Predict Gaussian location and either diagonal scale or diffusion.
+     - :doc:`API </components/encoders/probabilistic/ProbabilisticLSTM>`
 
 Hybrid
-------
+~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`CompactTemporalEncoder </components/encoders/hybrid/CompactTemporalEncoder>`
+     - Documentation
+   * - ``CompactTemporalEncoder``
      - Shared temporal front end with interchangeable vector bottlenecks.
-     - Class
-     - ``qdr_temporal``
-   * - :doc:`SimilarityEncoder </models/similarity/Similarity/SimilarityEncoder>`
-     - Encode a sensor sequence with masked self-attention layers.
-     - Class
-     - ``similarity_attention``
+     - :doc:`API </components/encoders/hybrid/CompactTemporalEncoder>`
 
-Recurrent
----------
+Interfaces
+~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Component
+   * - Name
      - Description
-     - Type
-     - Registry ID
-   * - :doc:`FlipoutLSTMEncoder </models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder>`
+     - Documentation
+   * - ``BaseEncoder``
+     - Encode model inputs into the declared representation.
+     - :doc:`API </components/encoders/BaseEncoder>`
+
+Method-specific Encoders
+------------------------
+
+Direct Regression
+~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``FlipoutLSTMEncoder``
      - Run a Flipout LSTM across all time steps.
-     - Class
-     - ``bayesian_lstm``
-   * - :doc:`GRUEncoder </components/encoders/recurrent/GRUEncoder>`
-     - Batch-first GRU with optional bidirectionality and terminal-state readout.
-     - Class
-     - ``gru``
-   * - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
-     - Native LSTM with configurable readout of the sequence or final state.
-     - Class
-     - ``bidirectional_lstm``, ``lstm``, ``lstm_state``, ``projected_state_lstm``
-   * - :doc:`MaskedVariationalLSTM </models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM>`
+     - :doc:`API </models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder>`
+   * - ``Inception``
+     - Embed windows using the DeVol-style Inception encoder.
+     - :doc:`API </models/direct_regression/specific_components/Inception>`
+   * - ``MaskedVariationalLSTM``
      - Encode the last valid recurrent state as Gaussian latent moments.
-     - Class
-     - ``masked_variational_lstm``
-   * - :doc:`ProbabilisticLSTM </components/encoders/probabilistic/ProbabilisticLSTM>`
-     - Predict Gaussian location and either diagonal scale or diffusion.
-     - Class
-     - ``diffusion_lstm``, ``probabilistic_lstm``
-   * - :doc:`recurrent_projection </components/encoders/recurrent/recurrent_projection>`
-     - Construct Keras-compatible LSTM stages and a Glorot dense projection.
-     - Function
-     - ``recurrent_projection``
-   * - :doc:`SAMBiGRU </models/representation_learning/generative/SAMSVAE/SAMBiGRU>`
+     - :doc:`API </models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM>`
+
+Similarity
+~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``SimilarityEncoder``
+     - Encode a sensor sequence with masked self-attention layers.
+     - :doc:`API </models/similarity/Similarity/SimilarityEncoder>`
+
+Representation Learning
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Generative
+^^^^^^^^^^
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Description
+     - Documentation
+   * - ``ConvolutionalRBM``
+     - Convolutional restricted Boltzmann machine with one-step contrastive divergence.
+     - :doc:`API </models/representation_learning/generative/RBM/ConvolutionalRBM>`
+   * - ``DenseVariationalEncoder``
+     - Parameterize per-step diagonal Gaussian latents with dense layers.
+     - :doc:`API </models/representation_learning/generative/CVAE/DenseVariationalEncoder>`
+   * - ``SAMBiGRU``
      - Produce forward and backward GRU contexts for sequential latent inference.
-     - Class
-     - ``sam_bigru``
-   * - :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
-     - Separate LSTM layers with optional dropout between their outputs.
-     - Class
-     - ``stacked_lstm``
+     - :doc:`API </models/representation_learning/generative/SAMSVAE/SAMBiGRU>`
 
 .. toctree::
    :hidden:
 
+   /components/encoders/BaseEncoder
    /components/encoders/attention_transformer/GatedTransformerEncoder
    /components/encoders/convolutional/Encoder
    /components/encoders/convolutional/PooledConv

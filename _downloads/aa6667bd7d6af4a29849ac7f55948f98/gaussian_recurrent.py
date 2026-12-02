@@ -121,33 +121,11 @@ class ProbabilisticLSTM(BaseEncoder):
         return self.norm(x) if self.fd or self.precomputed_features else x
 
     def encode_features(self, x):
-        """Return the full recurrent sequence and layer states.
-
-        Parameters
-        ----------
-        x : torch.Tensor
-            Floating sensor windows of shape (batch, time, channels).
-
-        Returns
-        -------
-        tuple
-            Batch-first sequence and hidden/cell states of the first recurrent stage.
-        """
+        """Return the full recurrent sequence and layer states."""
         return self.encode_prepared(self.format_input(x))
 
     def encode_prepared(self, x):
-        """Run recurrence on a window already prepared by format_input.
-
-        Parameters
-        ----------
-        x : torch.Tensor
-            Prepared input shaped (batch, time, input_size).
-
-        Returns
-        -------
-        tuple
-            Batch-first sequence and hidden/cell states of the first recurrent stage.
-        """
+        """Run recurrence on a window already prepared by format_input."""
         if x.size(-1) != self.input_size:
             raise ValueError("Expected {} input channels, received {}".format(self.input_size, x.size(-1)))
         return self.lstm1(x)

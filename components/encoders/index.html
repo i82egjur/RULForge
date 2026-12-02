@@ -5,9 +5,7 @@
 <html lang="en" data-content_root="../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Encoders" />
-<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Encoders &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -23,7 +21,7 @@
     <script defer="defer" src="../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="GatedTransformerEncoder" href="attention_transformer/GatedTransformerEncoder.html" />
+    <link rel="next" title="BaseEncoder" href="BaseEncoder.html" />
     <link rel="prev" title="Components" href="../index.html" />
 
     
@@ -240,9 +238,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -257,26 +256,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -326,9 +310,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -343,26 +328,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -429,12 +399,24 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">Encoders</a><ul>
-<li><a class="reference internal" href="#attention-and-transformer">Attention and Transformer</a></li>
-<li><a class="reference internal" href="#convolutional">Convolutional</a></li>
-<li><a class="reference internal" href="#dense">Dense</a></li>
-<li><a class="reference internal" href="#energy-based">Energy-based</a></li>
+<li><a class="reference internal" href="#generic-encoders">Generic Encoders</a><ul>
+<li><a class="reference internal" href="#convolutional-based">Convolutional-based</a></li>
+<li><a class="reference internal" href="#recurrent-based">Recurrent-based</a></li>
+<li><a class="reference internal" href="#attention-and-transformer-based">Attention and Transformer-based</a></li>
+<li><a class="reference internal" href="#probabilistic">Probabilistic</a></li>
 <li><a class="reference internal" href="#hybrid">Hybrid</a></li>
-<li><a class="reference internal" href="#recurrent">Recurrent</a></li>
+<li><a class="reference internal" href="#interfaces">Interfaces</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#method-specific-encoders">Method-specific Encoders</a><ul>
+<li><a class="reference internal" href="#direct-regression">Direct Regression</a></li>
+<li><a class="reference internal" href="#similarity">Similarity</a></li>
+<li><a class="reference internal" href="#representation-learning">Representation Learning</a><ul>
+<li><a class="reference internal" href="#generative">Generative</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -448,181 +430,209 @@
 
     <section id="encoders">
 <h1 id="lumina-search-encoders">Encoders<a class="headerlink" href="#encoders" title="Link to this heading">¶</a></h1>
-<section id="attention-and-transformer">
-<h2 id="lumina-search-attention-and-transformer">Attention and Transformer<a class="headerlink" href="#attention-and-transformer" title="Link to this heading">¶</a></h2>
+<section id="generic-encoders">
+<h2 id="lumina-search-generic-encoders">Generic Encoders<a class="headerlink" href="#generic-encoders" title="Link to this heading">¶</a></h2>
+<section id="convolutional-based">
+<h3 id="lumina-search-convolutional-based">Convolutional-based<a class="headerlink" href="#convolutional-based" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="attention_transformer/GatedTransformerEncoder.html"><span class="doc">GatedTransformerEncoder</span></a></p></td>
-<td><p>Encode sensor sequences using convolutional gating and temporal self-attention.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gated_transformer</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="convolutional">
-<h2 id="lumina-search-convolutional">Convolutional<a class="headerlink" href="#convolutional" title="Link to this heading">¶</a></h2>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
-<th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../../models/direct_regression/specific_components/Inception.html"><span class="doc">Inception</span></a></p></td>
-<td><p>Embed windows using the DeVol-style Inception encoder.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">inception_conv1d</span></code>, <code class="docutils literal notranslate"><span class="pre">inception_conv2d</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="convolutional/inception_time.html"><span class="doc">inception_time</span></a></p></td>
-<td><p>Encode a time-major window with temporal inception and global averaging.</p></td>
-<td><p>Function</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">inception_time</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="convolutional/multiview_cnn.html"><span class="doc">multiview_cnn</span></a></p></td>
-<td><p>Encode a window with parallel 2D views and an optional dense projection.</p></td>
-<td><p>Function</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">multiview_cnn</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="convolutional/PooledConv.html"><span class="doc">PooledConv</span></a></p></td>
-<td><p>Encode each window by temporal convolution and average pooling.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">pooled_conv</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="convolutional/Encoder.html"><span class="doc">TemporalConvEncoder</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Encoder</span></code></p></td>
 <td><p>Encode channel-first sensor windows with a 1D convolution stack.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">convolutional</span></code></p></td>
+<td><p><a class="reference internal" href="convolutional/Encoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inception_time</span></code></p></td>
+<td><p>Encode a time-major window with temporal inception and global averaging.</p></td>
+<td><p><a class="reference internal" href="convolutional/inception_time.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">multiview_cnn</span></code></p></td>
+<td><p>Encode a window with parallel 2D views and an optional dense projection.</p></td>
+<td><p><a class="reference internal" href="convolutional/multiview_cnn.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PooledConv</span></code></p></td>
+<td><p>Encode each window by temporal convolution and average pooling.</p></td>
+<td><p><a class="reference internal" href="convolutional/PooledConv.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="dense">
-<h2 id="lumina-search-dense">Dense<a class="headerlink" href="#dense" title="Link to this heading">¶</a></h2>
+<section id="recurrent-based">
+<h3 id="lumina-search-recurrent-based">Recurrent-based<a class="headerlink" href="#recurrent-based" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../../models/representation_learning/generative/CVAE/DenseVariationalEncoder.html"><span class="doc">DenseVariationalEncoder</span></a></p></td>
-<td><p>Parameterize per-step diagonal Gaussian latents with dense layers.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">feature_sequence_mlp</span></code>, <code class="docutils literal notranslate"><span class="pre">variational_dense</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GRUEncoder</span></code></p></td>
+<td><p>Batch-first GRU with optional bidirectionality and terminal-state readout.</p></td>
+<td><p><a class="reference internal" href="recurrent/GRUEncoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LSTMEncoder</span></code></p></td>
+<td><p>Native LSTM with configurable readout of the sequence or final state.</p></td>
+<td><p><a class="reference internal" href="recurrent/LSTMEncoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recurrent_projection</span></code></p></td>
+<td><p>Construct Keras-compatible LSTM stages and a Glorot dense projection.</p></td>
+<td><p><a class="reference internal" href="recurrent/recurrent_projection.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">StackedLSTM</span></code></p></td>
+<td><p>Separate LSTM layers with optional dropout between their outputs.</p></td>
+<td><p><a class="reference internal" href="recurrent/StackedLSTM.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="energy-based">
-<h2 id="lumina-search-energy-based">Energy-based<a class="headerlink" href="#energy-based" title="Link to this heading">¶</a></h2>
+<section id="attention-and-transformer-based">
+<h3 id="lumina-search-attention-and-transformer-based">Attention and Transformer-based<a class="headerlink" href="#attention-and-transformer-based" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../../models/representation_learning/generative/RBM/ConvolutionalRBM.html"><span class="doc">ConvolutionalRBM</span></a></p></td>
-<td><p>Convolutional restricted Boltzmann machine with one-step contrastive divergence.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">convolutional_rbm</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GatedTransformerEncoder</span></code></p></td>
+<td><p>Encode sensor sequences using convolutional gating and temporal self-attention.</p></td>
+<td><p><a class="reference internal" href="attention_transformer/GatedTransformerEncoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="probabilistic">
+<h3 id="lumina-search-probabilistic">Probabilistic<a class="headerlink" href="#probabilistic" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProbabilisticLSTM</span></code></p></td>
+<td><p>Predict Gaussian location and either diagonal scale or diffusion.</p></td>
+<td><p><a class="reference internal" href="probabilistic/ProbabilisticLSTM.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="hybrid">
-<h2 id="lumina-search-hybrid">Hybrid<a class="headerlink" href="#hybrid" title="Link to this heading">¶</a></h2>
+<h3 id="lumina-search-hybrid">Hybrid<a class="headerlink" href="#hybrid" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="hybrid/CompactTemporalEncoder.html"><span class="doc">CompactTemporalEncoder</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CompactTemporalEncoder</span></code></p></td>
 <td><p>Shared temporal front end with interchangeable vector bottlenecks.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">qdr_temporal</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../../models/similarity/Similarity/SimilarityEncoder.html"><span class="doc">SimilarityEncoder</span></a></p></td>
-<td><p>Encode a sensor sequence with masked self-attention layers.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">similarity_attention</span></code></p></td>
+<td><p><a class="reference internal" href="hybrid/CompactTemporalEncoder.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="recurrent">
-<h2 id="lumina-search-recurrent">Recurrent<a class="headerlink" href="#recurrent" title="Link to this heading">¶</a></h2>
+<section id="interfaces">
+<h3 id="lumina-search-interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Registry ID</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../../models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder.html"><span class="doc">FlipoutLSTMEncoder</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BaseEncoder</span></code></p></td>
+<td><p>Encode model inputs into the declared representation.</p></td>
+<td><p><a class="reference internal" href="BaseEncoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="method-specific-encoders">
+<h2 id="lumina-search-method-specific-encoders">Method-specific Encoders<a class="headerlink" href="#method-specific-encoders" title="Link to this heading">¶</a></h2>
+<section id="direct-regression">
+<h3 id="lumina-search-direct-regression">Direct Regression<a class="headerlink" href="#direct-regression" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FlipoutLSTMEncoder</span></code></p></td>
 <td><p>Run a Flipout LSTM across all time steps.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bayesian_lstm</span></code></p></td>
+<td><p><a class="reference internal" href="../../models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder.html"><span class="doc">API</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="recurrent/GRUEncoder.html"><span class="doc">GRUEncoder</span></a></p></td>
-<td><p>Batch-first GRU with optional bidirectionality and terminal-state readout.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">gru</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Inception</span></code></p></td>
+<td><p>Embed windows using the DeVol-style Inception encoder.</p></td>
+<td><p><a class="reference internal" href="../../models/direct_regression/specific_components/Inception.html"><span class="doc">API</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="recurrent/LSTMEncoder.html"><span class="doc">LSTMEncoder</span></a></p></td>
-<td><p>Native LSTM with configurable readout of the sequence or final state.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">bidirectional_lstm</span></code>, <code class="docutils literal notranslate"><span class="pre">lstm</span></code>, <code class="docutils literal notranslate"><span class="pre">lstm_state</span></code>, <code class="docutils literal notranslate"><span class="pre">projected_state_lstm</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../../models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM.html"><span class="doc">MaskedVariationalLSTM</span></a></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MaskedVariationalLSTM</span></code></p></td>
 <td><p>Encode the last valid recurrent state as Gaussian latent moments.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">masked_variational_lstm</span></code></p></td>
+<td><p><a class="reference internal" href="../../models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM.html"><span class="doc">API</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="probabilistic/ProbabilisticLSTM.html"><span class="doc">ProbabilisticLSTM</span></a></p></td>
-<td><p>Predict Gaussian location and either diagonal scale or diffusion.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">diffusion_lstm</span></code>, <code class="docutils literal notranslate"><span class="pre">probabilistic_lstm</span></code></p></td>
+</tbody>
+</table>
+</section>
+<section id="similarity">
+<h3 id="lumina-search-similarity">Similarity<a class="headerlink" href="#similarity" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="recurrent/recurrent_projection.html"><span class="doc">recurrent_projection</span></a></p></td>
-<td><p>Construct Keras-compatible LSTM stages and a Glorot dense projection.</p></td>
-<td><p>Function</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">recurrent_projection</span></code></p></td>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SimilarityEncoder</span></code></p></td>
+<td><p>Encode a sensor sequence with masked self-attention layers.</p></td>
+<td><p><a class="reference internal" href="../../models/similarity/Similarity/SimilarityEncoder.html"><span class="doc">API</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../../models/representation_learning/generative/SAMSVAE/SAMBiGRU.html"><span class="doc">SAMBiGRU</span></a></p></td>
+</tbody>
+</table>
+</section>
+<section id="representation-learning">
+<h3 id="lumina-search-representation-learning">Representation Learning<a class="headerlink" href="#representation-learning" title="Link to this heading">¶</a></h3>
+<section id="generative">
+<h4 id="lumina-search-generative">Generative<a class="headerlink" href="#generative" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Documentation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ConvolutionalRBM</span></code></p></td>
+<td><p>Convolutional restricted Boltzmann machine with one-step contrastive divergence.</p></td>
+<td><p><a class="reference internal" href="../../models/representation_learning/generative/RBM/ConvolutionalRBM.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DenseVariationalEncoder</span></code></p></td>
+<td><p>Parameterize per-step diagonal Gaussian latents with dense layers.</p></td>
+<td><p><a class="reference internal" href="../../models/representation_learning/generative/CVAE/DenseVariationalEncoder.html"><span class="doc">API</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SAMBiGRU</span></code></p></td>
 <td><p>Produce forward and backward GRU contexts for sequential latent inference.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">sam_bigru</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="recurrent/StackedLSTM.html"><span class="doc">StackedLSTM</span></a></p></td>
-<td><p>Separate LSTM layers with optional dropout between their outputs.</p></td>
-<td><p>Class</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">stacked_lstm</span></code></p></td>
+<td><p><a class="reference internal" href="../../models/representation_learning/generative/SAMSVAE/SAMBiGRU.html"><span class="doc">API</span></a></p></td>
 </tr>
 </tbody>
 </table>
 <div class="toctree-wrapper compound">
 </div>
+</section>
+</section>
 </section>
 </section>
 
@@ -647,10 +657,10 @@
                 </a>
             
             
-                <a href="attention_transformer/GatedTransformerEncoder.html"
+                <a href="BaseEncoder.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">GatedTransformerEncoder <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">BaseEncoder <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -679,12 +689,24 @@
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">Encoders</a><ul>
-<li><a class="reference internal" href="#attention-and-transformer">Attention and Transformer</a></li>
-<li><a class="reference internal" href="#convolutional">Convolutional</a></li>
-<li><a class="reference internal" href="#dense">Dense</a></li>
-<li><a class="reference internal" href="#energy-based">Energy-based</a></li>
+<li><a class="reference internal" href="#generic-encoders">Generic Encoders</a><ul>
+<li><a class="reference internal" href="#convolutional-based">Convolutional-based</a></li>
+<li><a class="reference internal" href="#recurrent-based">Recurrent-based</a></li>
+<li><a class="reference internal" href="#attention-and-transformer-based">Attention and Transformer-based</a></li>
+<li><a class="reference internal" href="#probabilistic">Probabilistic</a></li>
 <li><a class="reference internal" href="#hybrid">Hybrid</a></li>
-<li><a class="reference internal" href="#recurrent">Recurrent</a></li>
+<li><a class="reference internal" href="#interfaces">Interfaces</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#method-specific-encoders">Method-specific Encoders</a><ul>
+<li><a class="reference internal" href="#direct-regression">Direct Regression</a></li>
+<li><a class="reference internal" href="#similarity">Similarity</a></li>
+<li><a class="reference internal" href="#representation-learning">Representation Learning</a><ul>
+<li><a class="reference internal" href="#generative">Generative</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

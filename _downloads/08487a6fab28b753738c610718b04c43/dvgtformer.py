@@ -109,11 +109,6 @@ class DVGTformer(nn.Module):
             Number of positions encoded.
         d_model : int
             Width of the embedding.
-
-        Returns
-        -------
-        torch.Tensor
-            Position features of shape (1, N, d_model).
         """
         pos_encoding = torch.zeros(N, d_model)
         for pos in range(N):

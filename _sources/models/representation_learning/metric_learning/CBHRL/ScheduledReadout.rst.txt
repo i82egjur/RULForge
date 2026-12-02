@@ -5,11 +5,9 @@
 ScheduledReadout
 ================
 
-Public import. ``from rulforge.components.representation_learning.fine_tuning import ScheduledReadout``
+Public import: ``from rulforge.components.representation_learning.fine_tuning import ScheduledReadout``
 
 :download:`Implementation source </../rulforge/components/representation_learning/fine_tuning/scheduled_readout.py>`
-
-.. include:: /_science/models/representation_learning/metric_learning/CBHRL/ScheduledReadout.rst
 
 API
 ---

@@ -5,11 +5,9 @@
 BaseDecoder
 ===========
 
-Public import. ``from rulforge.components.generic.decoders import BaseDecoder``
+Public import: ``from rulforge.components.generic.decoders import BaseDecoder``
 
 :download:`Implementation source </../rulforge/components/generic/decoders/base.py>`
-
-.. include:: /_science/components/decoders/BaseDecoder.rst
 
 API
 ---

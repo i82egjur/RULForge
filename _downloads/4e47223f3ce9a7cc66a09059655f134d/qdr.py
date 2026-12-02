@@ -11,29 +11,7 @@ from rulforge.components.generic.encoders.hybrid.qdr.reuploading_circuit import 
 
 
 class CompactTemporalEncoder(BaseEncoder):
-    """Shared temporal front end with interchangeable vector bottlenecks.
-
-    Parameters
-    ----------
-    input_shape : tuple of int
-        Input window shape (time, channels).
-    width : int
-        Number of temporal convolution filters.
-    qubits : int
-        Number of simulated qubits and width of the final vector.
-    blocks : int
-        Number of circuit blocks in the quantum bottleneck.
-    bottleneck : str
-        Quantum, Fourier or MLP mapping applied after the shared temporal features.
-    hidden : int
-        Hidden width of the MLP bottleneck.
-    dropout : float
-        Drop probability on the pooled temporal features.
-    entangle : bool
-        Enable entangling operations in the quantum circuit.
-    reupload : bool
-        Reapply the input rotations between quantum blocks.
-    """
+    """Shared temporal front end with interchangeable vector bottlenecks."""
 
     output_kind = "vector"
     feature_kind = "channel_first_sequence"
@@ -59,33 +37,10 @@ class CompactTemporalEncoder(BaseEncoder):
             raise ValueError("Unknown bottleneck: " + bottleneck)
 
     def encode_features(self, windows):
-        """Return the temporal map before adaptive pooling and the bottleneck.
-
-        Parameters
-        ----------
-        windows : torch.Tensor
-            Sensor windows arranged as (batch, time, channels).
-
-        Returns
-        -------
-        torch.Tensor
-            Temporal feature map of shape (batch, width, time).
-        """
+        """Return the temporal map before adaptive pooling and the bottleneck."""
         return self.temporal.encode_features(windows.transpose(1, 2))
 
     def forward(self, windows):
-        """Transform the encoded representation.
-
-        Parameters
-        ----------
-        windows : torch.Tensor
-            Sensor windows arranged as (batch, time, channels).
-
-        Returns
-        -------
-        torch.Tensor
-            One bottleneck vector per window, with shape (batch, qubits).
-        """
         angles = math.pi * self.project(self.temporal(windows.transpose(1, 2)).reshape(len(windows), -1)).tanh()
         if self.bottleneck == "fourier":
             angles = torch.cat((angles.sin(), angles.cos()), dim=-1)

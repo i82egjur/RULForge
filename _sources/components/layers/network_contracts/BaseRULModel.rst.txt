@@ -5,11 +5,9 @@
 BaseRULModel
 ============
 
-Public import. ``from rulforge.components.generic.rul_model import BaseRULModel``
+Public import: ``from rulforge.components.generic.rul_model import BaseRULModel``
 
 :download:`Implementation source </../rulforge/components/generic/rul_model.py>`
-
-.. include:: /_science/components/layers/network_contracts/BaseRULModel.rst
 
 API
 ---

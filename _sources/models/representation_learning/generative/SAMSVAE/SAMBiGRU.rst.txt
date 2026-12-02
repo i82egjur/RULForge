@@ -5,16 +5,11 @@
 SAMBiGRU
 ========
 
-Public import. ``from rulforge.components.representation_learning.generative.attention_gru import SAMBiGRU``
+Public import: ``from rulforge.components.representation_learning.generative.attention_gru import SAMBiGRU``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/attention_gru.py>`
 
 .. include:: /_science/models/representation_learning/generative/SAMSVAE/SAMBiGRU.rst
-
-Configured methods
-------------------
-
-:doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`.
 
 Configuration
 -------------

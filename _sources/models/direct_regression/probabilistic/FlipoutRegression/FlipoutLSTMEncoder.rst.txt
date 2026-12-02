@@ -5,16 +5,11 @@
 FlipoutLSTMEncoder
 ==================
 
-Public import. ``from rulforge.components.direct_regression import FlipoutLSTMEncoder``
+Public import: ``from rulforge.components.direct_regression import FlipoutLSTMEncoder``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/recurrent/bayesian_lstm.py>`
 
 .. include:: /_science/models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder.rst
-
-Configured methods
-------------------
-
-:doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`.
 
 Configuration
 -------------

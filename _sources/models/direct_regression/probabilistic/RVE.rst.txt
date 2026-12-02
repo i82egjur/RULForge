@@ -5,56 +5,46 @@
 RVE
 ===
 
-Public import. ``from rulforge.methods import RVE``
+Public import: ``from rulforge.methods import RVE``
 
 :download:`Implementation source </../rulforge/methods/direct_regression/probabilistic/rve.py>`
 
 .. include:: /_science/models/direct_regression/probabilistic/RVE.rst
 
-Composition
------------
+Component References
+--------------------
 
-Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
+These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
+
+Generic Components
+~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
 
-   * - Role
-     - Default component
-     - Verified alternatives
-     - Required contract
-   * - Architecture
-     - ``rve``
-     - —
-     - See the configuration and scientific notes.
-   * - Encoder
-     - :doc:`masked_variational_lstm </models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM>`
-     - —
-     - Sensor windows (B, T, C). Two (B, latent_dim) tensors
-   * - Regressor
-     - :doc:`dense_column </components/regressors/deterministic/MLPHead>`
-     - ``torch.nn.Linear`` (Example B)
-     - vector. (B, 1)
-   * - Projector
-     - ``original``
-     - —
-     - Preserve the estimator's built-in encoder readout.
-   * - Objective (supervised)
+   * - Component type
+     - Documentation
+   * - Encoders
+     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
+   * - Projectors
+     - :doc:`GaussianProjection </components/projectors/projection/GaussianProjection>`
+   * - Regressors
+     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
+   * - Losses
      - :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
-     - —
-     - Point reconstruction or RUL with Gaussian latent parameters. Sensor signal or observed RUL. Latent mean and log variance
-   * - Objective (validation)
-     - :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
-     - —
-     - Point reconstruction or RUL with Gaussian latent parameters. Sensor signal or observed RUL. Latent mean and log variance
-   * - Training strategy
-     - ``variational_readout``
-     - —
-     - Labelled windows
-   * - Inference strategy
-     - empirical RUL draws
-     - —
-     - Use the estimator's documented prediction output.
+
+Method-specific Components
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component type
+     - Documentation
+   * - Encoders
+     - :doc:`MaskedVariationalLSTM </models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM>`
+   * - Layers
+     - :doc:`MaskedLSTMOutput </models/direct_regression/probabilistic/RVE/MaskedLSTMOutput>`
 
 API
 ---

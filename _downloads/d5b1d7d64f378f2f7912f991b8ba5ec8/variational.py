@@ -70,18 +70,7 @@ class VariationalAffine(nn.Module):
         self.bias = posterior(layer.bias)
 
     def activation_moments(self, x):
-        """Return exact activation mean and marginal variance for batched inputs.
-
-        Parameters
-        ----------
-        x : torch.Tensor
-            Input with the wrapped affine operation's expected layout and channels.
-
-        Returns
-        -------
-        tuple of torch.Tensor
-            Affine predictive mean and variance with identical output shape.
-        """
+        """Return exact activation mean and marginal variance for batched inputs."""
         mean = self._affine(x, self.weight.location, self.bias.location if self.bias else None)
         variance = self._affine(x.pow(2), self.weight.variance,
                                 self.bias.variance if self.bias else None)
@@ -99,18 +88,7 @@ class VariationalAffine(nn.Module):
         return x.new_empty(self._noise_shape(x, channels)).bernoulli_(0.5).mul_(2).sub_(1)
 
     def forward(self, x):
-        """Transform a batch using the configured variational estimator.
-
-        Parameters
-        ----------
-        x : torch.Tensor
-            Input with the wrapped affine operation's expected layout and channels.
-
-        Returns
-        -------
-        torch.Tensor
-            Sampled or mean activation with the wrapped affine operation's output shape.
-        """
+        """Transform a batch using the configured variational estimator."""
         sampling = self.sampling or (self.method if self.training else "mean")
         bias = self.bias
         if sampling == "lrt":
@@ -133,18 +111,7 @@ class VariationalAffine(nn.Module):
         return self._affine(x, self.weight.rsample(), bias.rsample() if bias else None)
 
     def kl(self, radial_estimator="analytic"):
-        """Sum Gaussian-prior KLs for independent weight and bias events.
-
-        Parameters
-        ----------
-        radial_estimator : str
-            Use ``analytic`` or ``monte_carlo`` for the KL of a radial posterior.
-
-        Returns
-        -------
-        torch.Tensor
-            Scalar sum of weight and bias KL terms.
-        """
+        """Sum Gaussian-prior KLs for independent weight and bias events."""
         kl = self.weight.kl(self.prior_loc, self.prior_scale, radial_estimator)
         if self.bias is not None:
             kl = kl + self.bias.kl(self.prior_loc, self.prior_scale, radial_estimator)
@@ -152,20 +119,7 @@ class VariationalAffine(nn.Module):
 
     @staticmethod
     def bayesianize(module, **options):
-        """Convert supported affine layers after validating the entire component.
-
-        Parameters
-        ----------
-        module : torch.nn.Module
-            Root of the module tree containing supported affine operations.
-        options : dict
-            Keyword arguments for each variational affine replacement.
-
-        Returns
-        -------
-        torch.nn.Module
-            Converted root, with any compatible children replaced in place.
-        """
+        """Convert supported affine layers after validating the entire component."""
         replacements = []
 
         def inspect(candidate):

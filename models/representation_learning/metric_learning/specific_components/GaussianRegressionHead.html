@@ -5,9 +5,7 @@
 <html lang="en" data-content_root="../../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="GaussianRegressionHead — Public import. from rulforge.components.direct_regression.gaussian_head import GaussianRegressionHead" />
-<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>GaussianRegressionHead &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
@@ -23,8 +21,8 @@
     <script defer="defer" src="../../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="Distributions" href="../../../../components/distributions/index.html" />
-    <link rel="prev" title="KoopmanOperator" href="../KoopmanVAE/KoopmanOperator.html" />
+    <link rel="next" title="SurvivalHead" href="../../../survival/specific_components/SurvivalHead.html" />
+    <link rel="prev" title="LeastSquaresReadout" href="../KIDM/LeastSquaresReadout.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -32,7 +30,7 @@
     
     
         <meta data-pagefind-meta="breadcrumb[content]"
-              content="Components › Operators">
+              content="Components › Regressors">
     
     
         
@@ -240,9 +238,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -254,29 +253,14 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../../../../components/index.html">Components</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/encoders/index.html">Encoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/projectors/index.html">Projectors</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../components/regressors/index.html">Regressors</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/layers/index.html">Layers</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../../../components/operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../components/distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../components/networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -326,9 +310,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -340,29 +325,14 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../../../../components/index.html">Components</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/encoders/index.html">Encoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/projectors/index.html">Projectors</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../components/regressors/index.html">Regressors</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/layers/index.html">Layers</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../../../components/operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../components/distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../components/networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -397,8 +367,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
             
             
-            <a href="../../../../components/operators/index.html"
-               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Operators</a>
+            <a href="../../../../components/regressors/index.html"
+               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Regressors</a>
         
     
     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
@@ -462,7 +432,7 @@
 
     <section id="gaussianregressionhead">
 <span id="api-gaussianregressionhead"></span><h1 id="lumina-search-gaussianregressionhead">GaussianRegressionHead<a class="headerlink" href="#gaussianregressionhead" title="Link to this heading">¶</a></h1>
-<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.direct_regression.gaussian_head</span> <span class="pre">import</span> <span class="pre">GaussianRegressionHead</span></code></p>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.direct_regression.gaussian_head</span> <span class="pre">import</span> <span class="pre">GaussianRegressionHead</span></code></p>
 <p><a class="reference download internal" download="" href="../../../../_downloads/cee22df171dd8b8a20b0062325b0cedb/gaussian_head.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="computation-and-interfaces">
 <h2 id="lumina-search-computation-and-interfaces">Computation and interfaces<a class="headerlink" href="#computation-and-interfaces" title="Link to this heading">¶</a></h2>
@@ -574,17 +544,17 @@ original units.</p>
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="../KoopmanVAE/KoopmanOperator.html"
+                <a href="../KIDM/LeastSquaresReadout.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> KoopmanOperator</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> LeastSquaresReadout</span>
                 </a>
             
             
-                <a href="../../../../components/distributions/index.html"
+                <a href="../../../survival/specific_components/SurvivalHead.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Distributions <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">SurvivalHead <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>

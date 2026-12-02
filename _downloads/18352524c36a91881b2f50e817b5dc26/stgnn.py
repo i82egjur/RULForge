@@ -132,11 +132,6 @@ class STGNN(BaseRULModel):
             Floating patch features of shape (batch, patches, nodes, features).
         top_k : int
             Maximum number of neighbors retained during graph construction.
-
-        Returns
-        -------
-        torch.Tensor
-            Gaussian-kernel weights of shape (batch, patches, nodes, nodes).
         """
         bs, L, N, f = input.size()
 

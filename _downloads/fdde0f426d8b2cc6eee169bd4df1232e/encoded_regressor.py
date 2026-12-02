@@ -56,30 +56,12 @@ class EncodedRegressor(nn.Sequential, BaseRULModel):
         x : torch.Tensor
             Floating windows of shape (batch, time, channels), or already extracted
             features with the same axis order.
-
-        Returns
-        -------
-        torch.Tensor
-            Prepared input windows with batch first and channels last.
         """
         extractor = self._modules.get("feature_extractor")
         return extractor(x) if extractor is not None else x
 
     def encode_features(self, x, *, extracted=False):
-        """Return features before any output aggregation or projection.
-
-        Parameters
-        ----------
-        x : torch.Tensor
-            Floating sensor windows or extracted features of shape (batch, time, channels).
-        extracted : bool
-            Skip the feature extractor when the input is already prepared.
-
-        Returns
-        -------
-        object
-            Raw feature representation returned by the underlying encoder.
-        """
+        """Return features before any output aggregation or projection."""
         if not extracted:
             x = self.prepare_input(x)
         encoder = self._modules[self._encoder_name]
@@ -136,20 +118,7 @@ class EncodedRegressor(nn.Sequential, BaseRULModel):
         return getattr(self, self._regressor_name)(latent), latent
 
     def encode(self, x, *, extracted=False):
-        """Apply the encoder's predictive readout to a sensor window.
-
-        Parameters
-        ----------
-        x : torch.Tensor
-            Floating sensor windows or extracted features of shape (batch, time, channels).
-        extracted : bool
-            Skip the feature extractor when the input is already prepared.
-
-        Returns
-        -------
-        object
-            Encoder readout passed to the configured prediction head.
-        """
+        """Apply the encoder's predictive readout to a sensor window."""
         if not extracted:
             x = self.prepare_input(x)
         encoder = self._modules[self._encoder_name]

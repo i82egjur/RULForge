@@ -4,29 +4,7 @@ from rulforge.components._registry import build_encoder, build_regressor, requir
 
 
 class DistillationRegressor(EncodedRegressor):
-    """Compose a configurable recurrent encoder and point readout.
-
-    Parameters
-    ----------
-    input_dim : int
-        Number of raw input channels.
-    hidden_dim : int
-        Hidden width of the default LSTM.
-    num_layers : int
-        Depth of the default LSTM stack.
-    feature_extractor : torch.nn.Module or None
-        Optional transformation applied before encoding.
-    encoder : str, mapping, torch.nn.Module or None
-        Encoder override. None selects the LSTM.
-    regressor : str, mapping, torch.nn.Module or None
-        Point-column head override.
-    dense_dim : int or None
-        Width of the optional hidden layer in the default head.
-    encoder_name : str
-        Submodule prefix for encoder keys in the state dictionary.
-    projector : str, mapping, torch.nn.Module, sequence or None
-        Convert encoder output into a vector for the regression head.
-    """
+    """Compose a configurable recurrent encoder and point readout."""
 
     def __init__(self, input_dim, hidden_dim=32, num_layers=2, feature_extractor=None,
                  encoder=None, regressor=None, dense_dim=None, encoder_name="lstm_inc", *,

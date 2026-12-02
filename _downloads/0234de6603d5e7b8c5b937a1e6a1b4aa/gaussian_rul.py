@@ -38,8 +38,6 @@ class GaussianRUL(EncodedRegressor):
         For a variational method, settings for the prior and posterior.
     feature_extractor : torch.nn.Module or None, optional
         Shared transform applied before the encoder.
-    projector : str, mapping, torch.nn.Module, sequence or None
-        Transform encoder features into the vector required by the conditional Gaussian head.
     """
     def __init__(self, input_shape, encoder="inception_conv2d", regressor="positive_gaussian",
                  activation="relu", dropout=0., bias=True, method="hnn", posterior=None,
@@ -110,11 +108,6 @@ class GaussianRUL(EncodedRegressor):
             means in evaluation mode. Explicit choices override that behavior.
         extracted : bool, optional
             Inputs already contain effective features.
-
-        Returns
-        -------
-        tuple of torch.Tensor
-            Location and scale columns of shape (batch, 1).
         """
         if sampling not in (None, "mean", "weights"):
             raise ValueError("sampling must be None, 'mean' or 'weights'")
@@ -144,11 +137,6 @@ class GaussianRUL(EncodedRegressor):
         ------
         ValueError
             A deterministic tensor is absent or has different geometry.
-
-        Returns
-        -------
-        None
-            Posterior locations are copied in place.
         """
         if not self._variational:
             raise ValueError("Posterior initialization requires a variational model")
@@ -169,18 +157,7 @@ class GaussianRUL(EncodedRegressor):
                 location.copy_(value)
 
     def kl_loss(self, radial_estimator="analytic"):
-        """Return global KL divergence summed across Bayesian weight and bias tensors.
-
-        Parameters
-        ----------
-        radial_estimator : str
-            Use ``analytic`` or ``monte_carlo`` for the KL of a radial posterior.
-
-        Returns
-        -------
-        torch.Tensor or int
-            Scalar KL over the stochastic parameters, or zero with no posterior tensors.
-        """
+        """Return global KL divergence summed across Bayesian weight and bias tensors."""
         return sum(layer.kl(radial_estimator) for layer in self._variational)
 
     def predict_conditionals(self, x, draws=1, stochastic=True):
@@ -195,11 +172,6 @@ class GaussianRUL(EncodedRegressor):
             HNN and deterministic inference return a single component.
         stochastic : bool, optional
             Enable dropout or posterior draws as specified by the strategy.
-
-        Returns
-        -------
-        tuple of torch.Tensor
-            Location and scale of shape (components, batch, 1).
         """
         if type(draws) is not int or draws < 1:
             raise ValueError("draws must be a positive integer")

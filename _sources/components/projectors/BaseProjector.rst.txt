@@ -5,11 +5,9 @@
 BaseProjector
 =============
 
-Public import. ``from rulforge.components.generic.projectors import BaseProjector``
+Public import: ``from rulforge.components.generic.projectors import BaseProjector``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/base.py>`
-
-.. include:: /_science/components/projectors/BaseProjector.rst
 
 API
 ---

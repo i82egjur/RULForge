@@ -5,16 +5,11 @@
 gan_censored
 ============
 
-Public import. ``from rulforge.components.representation_learning.generative.losses.censored_adversarial import gan_censored``
+Public import: ``from rulforge.components.representation_learning.generative.losses.censored_adversarial import gan_censored``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/losses/censored_adversarial.py>`
 
 .. include:: /_science/models/representation_learning/generative/SRGAN/gan_censored.rst
-
-Configured methods
-------------------
-
-:doc:`SRGAN </models/representation_learning/generative/SRGAN>`.
 
 Configuration
 -------------

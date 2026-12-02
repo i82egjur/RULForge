@@ -5,16 +5,11 @@
 SimilarityDecoder
 =================
 
-Public import. ``from rulforge.components.similarity.autoencoders.decoder import SimilarityDecoder``
+Public import: ``from rulforge.components.similarity.autoencoders.decoder import SimilarityDecoder``
 
 :download:`Implementation source </../rulforge/components/similarity/autoencoders/decoder.py>`
 
 .. include:: /_science/models/similarity/Similarity/SimilarityDecoder.rst
-
-Configured methods
-------------------
-
-:doc:`Similarity </models/similarity/Similarity>`.
 
 Configuration
 -------------

@@ -19,19 +19,6 @@ class Standard:
     `scheduler`, when supplied, builds a native scheduler for that optimizer.
     Set `clip` for gradient clipping by norm or by value (`clip_kind="value"`).
     `skip_singletons` skips batches with one observation.
-
-    Parameters
-    ----------
-    factory : callable
-        Build an optimizer from the trainable parameters.
-    scheduler : callable or None
-        Build a scheduler from the optimizer.
-    clip : float or None
-        Maximum gradient magnitude under the selected clipping mode.
-    skip_singletons : bool
-        Skip updates from batches with one observation.
-    clip_kind : str
-        Choose norm clipping with ``norm`` or elementwise clipping with ``value``.
     """
     def __init__(self, factory, scheduler=None, clip=None, skip_singletons=False, clip_kind="norm"):
         self.factory = factory

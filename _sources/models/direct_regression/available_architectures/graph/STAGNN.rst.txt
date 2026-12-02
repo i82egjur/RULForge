@@ -5,11 +5,29 @@
 STAGNN
 ======
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import STAGNN``
+Public import: ``from rulforge.components.direct_regression.architectures.graph import STAGNN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/stagnn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/STAGNN.rst
+
+Component References
+--------------------
+
+These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
+
+Generic Components
+~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component type
+     - Documentation
+   * - Regressors
+     - :doc:`linear </components/regressors/deterministic/linear>`
+   * - Losses
+     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
 
 Selection requirements
 ----------------------
@@ -19,7 +37,7 @@ The temporal and sensor dimensions must agree with the fixed graph input shape.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='stagnn')``.
+Select with ``DirectRegression(model='STAGNN')``.
 
 
 API

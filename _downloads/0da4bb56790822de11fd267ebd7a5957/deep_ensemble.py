@@ -20,45 +20,6 @@ class DeepEnsembleRegression(_GaussianRegression):
     Register components by name or provide a zero-argument member_factory
     that returns a fresh PyTorch model producing location and scale columns.
     The recipe sets the member seed before invoking the factory.
-
-    Parameters
-    ----------
-    backbone : str or torch.nn.Module or None
-        Built-in encoder selection or initialized network providing features
-        to the prediction readout.
-    projector : str, torch.nn.Module, or sequence or None
-        Built-in selection, initialized transformation or ordered stages
-        that convert encoder output to the representation used by this
-        method.
-    regressor : str or torch.nn.Module or None
-        Built-in selection or initialized prediction head that consumes the
-        method's representation.
-    member_factory : callable or None
-        Factory for initializing each separately trained ensemble member.
-    ensemble_size : int or None
-        Number of independently initialized ensemble members.
-    epochs : int or None
-        Maximum number of supervised training epochs.
-    batch_size : int or None
-        Maximum number of observations in a training mini-batch.
-    lr : float or None
-        Learning rate for the primary training stage.
-    seed : int
-        Random seed for initialization and fitting.
-    device : str or torch.device or None
-        PyTorch device used for training and prediction. None uses the
-        library's device selection.
-    window_size : int or None
-        Number of time steps in each window created from raw trajectories.
-    feature_extractor : FeatureExtractor or None
-        Sensor feature transformation applied to each window before learned
-        encoding.
-    predictive_samples : int or None
-        Number of Gaussian predictive mixture samples to return per
-        observation. Zero omits the sample array.
-    configuration : mapping or str or None
-        Configuration overrides or a supported saved configuration used to
-        assemble the method.
     """
 
     _preset = "bayesrul_de"

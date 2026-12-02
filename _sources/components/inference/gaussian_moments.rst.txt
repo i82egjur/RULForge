@@ -5,11 +5,9 @@
 gaussian_moments
 ================
 
-Public import. ``from rulforge.components.generic.inference.distributions import gaussian_moments``
+Public import: ``from rulforge.components.generic.inference.distributions import gaussian_moments``
 
 :download:`Implementation source </../rulforge/components/generic/inference/distributions.py>`
-
-.. include:: /_science/components/inference/gaussian_moments.rst
 
 API
 ---

@@ -10,19 +10,6 @@ class GRUEncoder(nn.GRU, BaseEncoder):
 
     Forward returns the full sequence and stacked layer states, as PyTorch
     GRU does. Use terminal(states) to concatenate the final layer directions.
-
-    Parameters
-    ----------
-    input_dim : int
-        Number of channels per time step.
-    hidden_dim : int
-        Hidden width per direction.
-    num_layers : int
-        Number of stacked recurrent layers.
-    dropout : float
-        Drop probability between recurrent layers when at least two are present.
-    bidirectional : bool
-        Train recurrent transitions in both directions when true.
     """
 
     output_kind = "gru_state"
@@ -33,16 +20,5 @@ class GRUEncoder(nn.GRU, BaseEncoder):
         self.output_size = hidden_dim * (2 if bidirectional else 1)
 
     def terminal(self, states):
-        """Return the final layer states as one vector per observation.
-
-        Parameters
-        ----------
-        states : torch.Tensor
-            Stacked states of shape (layers * directions, batch, hidden_dim).
-
-        Returns
-        -------
-        torch.Tensor
-            Terminal vectors of shape (batch, directions * hidden_dim).
-        """
+        """Return the final layer states as one vector per observation."""
         return LastState.select(states, self.bidirectional)

@@ -33,8 +33,6 @@ class RULDiscriminator(nn.Module):
     regressor : str or mapping or None
         Registered scalar regressor selection. A mapping may include name and
         hyperparameters. None uses the model default. Default is ``None``.
-    projector : str, mapping, torch.nn.Module, sequence or None
-        Transform encoder features into the vector required by the discriminator head.
     """
     def __init__(self, input_dim, hidden_sizes=(30, 10), evidential=False,
                  dropout=0.0, channels_first=True, feature_extractor=None, encoder=None, regressor=None,
@@ -68,11 +66,6 @@ class RULDiscriminator(nn.Module):
         x : torch.Tensor
             Floating sensor sequences in (batch, channels, time) layout when
             channels_first is true, otherwise (batch, time, channels).
-
-        Returns
-        -------
-        torch.Tensor
-            Prepared time-major tensor of shape (batch, time, channels).
         """
         return x.transpose(1, 2).contiguous() if self.channels_first else x
 

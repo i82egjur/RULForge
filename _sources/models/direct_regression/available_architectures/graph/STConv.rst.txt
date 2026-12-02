@@ -5,11 +5,29 @@
 STConv
 ======
 
-Public import. ``from rulforge.components.direct_regression.architectures.graph import STConv``
+Public import: ``from rulforge.components.direct_regression.architectures.graph import STConv``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/st_conv.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/STConv.rst
+
+Component References
+--------------------
+
+These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
+
+Generic Components
+~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component type
+     - Documentation
+   * - Regressors
+     - :doc:`linear </components/regressors/deterministic/linear>`
+   * - Losses
+     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
 
 Selection requirements
 ----------------------
@@ -19,7 +37,7 @@ Convolution and readout geometry must match the effective window length.
 Configuration
 -------------
 
-Select with ``DirectRegression(model='st_conv')``.
+Select with ``DirectRegression(model='ST_Conv')``.
 
 
 API

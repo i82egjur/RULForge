@@ -5,16 +5,11 @@
 variational_mse
 ===============
 
-Public import. ``from rulforge.components.generic.losses import variational_mse``
+Public import: ``from rulforge.components.generic.losses import variational_mse``
 
 :download:`Implementation source </../rulforge/components/generic/losses/variational.py>`
 
 .. include:: /_science/models/representation_learning/generative/CVAE/variational_mse.rst
-
-Configured methods
-------------------
-
-:doc:`CVAE </models/representation_learning/generative/CVAE>`, :doc:`RVE </models/direct_regression/probabilistic/RVE>`.
 
 Configuration
 -------------

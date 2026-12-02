@@ -32,15 +32,9 @@ _ARCHITECTURES = {
     "lstm": LSTM, "vae": CNN, "attention": AttentionLSTM, "transformer": GCUTransformer,
     "CNLSTM": CNLSTM, "InceptionTime": InceptionTime, "MVCNN": MVCNN, **_GRAPH_NETWORKS,
 }
-_ARCHITECTURE_IDS = dict(
-    {preset: preset.lower() for preset in _ARCHITECTURES},
-    vae="cnn", InceptionTime="inception_time", HierCorrPool="hier_corr_pool",
-)
 _SELECTIONS = {name.casefold(): name for name in _ARCHITECTURES}
 _SELECTIONS.update({network.__name__.casefold(): name for name, network in _ARCHITECTURES.items()})
-_SELECTIONS.update({identifier: preset for preset, identifier in _ARCHITECTURE_IDS.items()})
-_SELECTIONS.update(cnnrul="vae", recurrentrul="lstm", encoderdecoder="attention",
-                   gcu_transformer="transformer")
+_SELECTIONS.update(cnnrul="vae", recurrentrul="lstm", encoderdecoder="attention", gcu_transformer="transformer")
 
 
 class DirectRegression(_FittableModel):
@@ -51,44 +45,6 @@ class DirectRegression(_FittableModel):
     per window. A registered graph module supplied by object retains its graph
     input layout and regularization. With separate components, the default
     backbone is a stacked LSTM and the default regressor is an MLP.
-
-    Parameters
-    ----------
-    model : str or torch.nn.Module, optional
-        Complete point architecture, supplied by preset name or as an
-        initialized network. Use this independently of the component options.
-    backbone : str, mapping or torch.nn.Module, optional
-        Representation network for the composed point predictor.
-    projector : str, sequence or torch.nn.Module, optional
-        Representation selection or transformation before the regressor.
-        None preserves the backbone's original readout.
-    regressor : str, mapping or torch.nn.Module, optional
-        Compatible head producing one point estimate per eligible window.
-    epochs : int, optional
-        Maximum epochs for the supervised stage.
-    batch_size : int, optional
-        Number of observations per training batch.
-    lr : float, optional
-        Optimizer learning rate when using the preset's optimization policy.
-    seed : int or None, optional
-        Random seed for initialization and sampling.
-    device : str or torch.device, optional
-        Device on which to fit and predict.
-    window_size : int, optional
-        Number of rows per window when supplying raw sensor histories.
-    feature_extractor : torch.nn.Module, optional
-        Transform applied to incoming windows before a compatible backbone.
-    configuration : mapping, optional
-        Overrides for the selected preset's settings.
-    optimization : object, optional
-        Optimization policy providing configure and update methods.
-
-    Notes
-    -----
-    This is a supervised estimator with architecture-specific objectives.
-    The input consists of float windows shaped (batch, time, channels) or
-    ordered per-asset arrays. Prediction returns one estimate per eligible
-    window in the original RUL units under the y_pred key.
     """
 
     def __init__(self, model=None, *, backbone=None, projector=None, regressor=None,
@@ -108,7 +64,7 @@ class DirectRegression(_FittableModel):
             self._preset = _SELECTIONS.get(model.casefold())
             if self._preset is None:
                 raise ValueError("Unknown complete point architecture {!r}. Choose from {}".format(
-                    model, ", ".join(sorted(_ARCHITECTURE_IDS.values()))))
+                    model, ", ".join(sorted(_ARCHITECTURES))))
         elif self._complete_model is not None:
             self._preset = next((name for name, network in _GRAPH_NETWORKS.items()
                                  if isinstance(model, network)), "modular")

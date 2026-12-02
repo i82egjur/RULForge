@@ -36,62 +36,7 @@ from .._sequential_plan import sequential_forecast, sequential_plan
 
 
 class SAMSVAE(_FittableModel):
-    """Sequential variational model with Gaussian RUL and unlabelled reconstruction.
-
-    Parameters
-    ----------
-    evaluation_batch_size : int or None
-        Batch size for scoring or prediction.
-    weight_decay : float or None
-        Optimizer weight decay coefficient.
-    early_stopping : int or None
-        Patience for validation-driven early stopping, measured in epochs.
-    lambda_u : float or None
-        Weight on auxiliary unlabelled reconstruction.
-    max_grad_norm : float or None
-        Maximum gradient norm used for gradient clipping.
-    hidden_dim : int or None
-        Hidden width of the default network.
-    latent_dim : int or None
-        Dimension of the learned latent representation.
-    scheduler_factor : float or None
-        Multiplicative reduction applied to the learning rate on a
-        validation plateau.
-    scheduler_patience : int or None
-        Number of epochs of stalled validation progress before reducing the
-        learning rate.
-    scheduler_min_lr : float or None
-        Lower bound on the scheduled learning rate.
-    epochs : int or None
-        Maximum number of supervised training epochs.
-    batch_size : int or None
-        Maximum number of observations in a training mini-batch.
-    lr : float or None
-        Learning rate for the primary training stage.
-    seed : int
-        Random seed for initialization and fitting.
-    device : str or torch.device or None
-        PyTorch device used for training and prediction. None uses the
-        library's device selection.
-    window_size : int or None
-        Number of time steps in each window created from raw trajectories.
-    feature_extractor : FeatureExtractor or None
-        Sensor feature transformation applied to each window before learned
-        encoding.
-    encoder : str or torch.nn.Module
-        Built-in selection or initialized encoder with the output contract
-        specified for this estimator.
-    projector : str, torch.nn.Module, or sequence
-        Built-in selection, initialized transformation or ordered stages
-        that convert encoder output to the representation used by this
-        method.
-    regressor : str or torch.nn.Module
-        Built-in selection or initialized prediction head that consumes the
-        method's representation.
-    decoder : str or torch.nn.Module
-        Built-in selection or initialized decoder satisfying the method's
-        reconstruction or generation contract.
-    """
+    """Sequential variational model with Gaussian RUL and unlabelled reconstruction."""
 
     _stages = staticmethod(sequential_plan)
     _forecast = staticmethod(sequential_forecast)

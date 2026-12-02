@@ -5,9 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="MLPDecoder — Public import. from rulforge.components.generic.decoders.dense.sequence_mlp import MLPDecoder" />
-<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>MLPDecoder &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -24,7 +22,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="Seq2SeqDecoder" href="../recurrent/Seq2SeqDecoder.html" />
-    <link rel="prev" title="TemporalConvDecoder" href="../convolutional/Decoder.html" />
+    <link rel="prev" title="Decoder" href="../convolutional/Decoder.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -240,9 +238,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -257,26 +256,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -326,9 +310,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -343,26 +328,11 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -439,7 +409,6 @@
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
-<li><a class="reference internal" href="#configured-methods">Configured methods</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.decoders.dense.sequence_mlp.MLPDecoder"><code class="docutils literal notranslate"><span class="pre">MLPDecoder</span></code></a></li>
@@ -458,7 +427,7 @@
 
     <section id="mlpdecoder">
 <span id="api-mlpdecoder"></span><h1 id="lumina-search-mlpdecoder">MLPDecoder<a class="headerlink" href="#mlpdecoder" title="Link to this heading">¶</a></h1>
-<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.decoders.dense.sequence_mlp</span> <span class="pre">import</span> <span class="pre">MLPDecoder</span></code></p>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.decoders.dense.sequence_mlp</span> <span class="pre">import</span> <span class="pre">MLPDecoder</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/5417272554bf6f71168a1d927fca4ce5/sequence_mlp.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="computation-and-interfaces">
 <h2 id="lumina-search-computation-and-interfaces">Computation and interfaces<a class="headerlink" href="#computation-and-interfaces" title="Link to this heading">¶</a></h2>
@@ -485,10 +454,6 @@
 <p>See <a class="reference internal" href="../../../models/direct_regression/deterministic/DirectRegression.html"><span class="doc">Component injection</span></a> for input and consumer compatibility.</p>
 <p>Used by <a class="reference internal" href="../../../models/representation_learning/generative/CVAE.html"><span class="doc">CVAE</span></a>.</p>
 </section>
-<section id="configured-methods">
-<h2 id="lumina-search-configured-methods">Configured methods<a class="headerlink" href="#configured-methods" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="../../../models/representation_learning/generative/CVAE.html"><span class="doc">CVAE</span></a>.</p>
-</section>
 <section id="configuration">
 <h2 id="lumina-search-configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -505,19 +470,6 @@
 widths, activation and dropout configure the shared time-distributed
 network. The output affine layer preserves the reconstruction scale.
 An optional container name preserves a checkpoint’s parameter prefix.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>latent_dim</strong> (<em>int</em>) – Feature width per time step in the latent sequence.</p></li>
-<li><p><strong>output_dim</strong> (<em>int</em>) – Number of reconstructed channels at each time step.</p></li>
-<li><p><strong>hidden_dims</strong> (<em>sequence</em><em> of </em><em>int</em>) – Widths of the dense layers shared across time.</p></li>
-<li><p><strong>activation</strong> (<em>str</em>) – Activation applied to hidden affine outputs.</p></li>
-<li><p><strong>dropout</strong> (<em>float</em><em> or </em><em>None</em>) – Drop probability between hidden layers.</p></li>
-<li><p><strong>dropout_last</strong> (<em>bool</em>) – Apply dropout after the last hidden layer as well.</p></li>
-<li><p><strong>container_name</strong> (<em>str</em><em> or </em><em>None</em>) – Optional prefix for checkpoint parameter names.</p></li>
-</ul>
-</dd>
-</dl>
 </dd></dl>
 
 </section>
@@ -540,7 +492,7 @@ An optional container name preserves a checkpoint’s parameter prefix.</p>
                 <a href="../convolutional/Decoder.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> TemporalConvDecoder</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> Decoder</span>
                 </a>
             
             
@@ -579,7 +531,6 @@ An optional container name preserves a checkpoint’s parameter prefix.</p>
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
-<li><a class="reference internal" href="#configured-methods">Configured methods</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.decoders.dense.sequence_mlp.MLPDecoder"><code class="docutils literal notranslate"><span class="pre">MLPDecoder</span></code></a></li>

@@ -86,11 +86,6 @@ class STAGNN(BaseRULModel):
         ----------
         x : torch.Tensor
             Floating-point input to this layer.
-
-        Returns
-        -------
-        torch.Tensor
-            Binary adjacency matrix of shape (batch, nodes, nodes).
         """
         _, _, L = x.size()
         x = x.permute(0, 2, 1)  # (bs, L, N)

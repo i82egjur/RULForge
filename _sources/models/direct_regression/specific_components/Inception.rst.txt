@@ -5,21 +5,16 @@
 Inception
 =========
 
-Public import. ``from rulforge.components.direct_regression.variational.inception_conv2d import Inception``
+Public import: ``from rulforge.components.direct_regression.variational.inception_conv2d import Inception``
 
 :download:`Implementation source </../rulforge/components/direct_regression/variational/inception_conv2d/inception_conv2d.py>`
 
 .. include:: /_science/models/direct_regression/specific_components/Inception.rst
 
-Configured methods
-------------------
-
-:doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`.
-
 Configuration
 -------------
 
-* Encoders: ``inception_conv1d``, ``inception_conv2d``.
+* Encoders: ``inception_conv2d``.
 
 API
 ---

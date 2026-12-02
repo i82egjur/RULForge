@@ -44,18 +44,7 @@ class WeightPosterior(nn.Module):
         return self.scale.pow(2) / (self.location.numel() if self.radial else 1)
 
     def rsample(self, samples=None):
-        """Draw a differentiable event or independently draw a leading sample axis.
-
-        Parameters
-        ----------
-        samples : int or None
-            Number of draws in the leading axis. None returns one event without that axis.
-
-        Returns
-        -------
-        torch.Tensor
-            Differentiable weight draws with trailing dimensions matching the location.
-        """
+        """Draw a differentiable event or independently draw a leading sample axis."""
         if samples is not None and (type(samples) is not int or samples < 1):
             raise ValueError("Posterior sample count must be a positive integer")
         shape = self.location.shape if samples is None else (samples,) + tuple(self.location.shape)
@@ -67,22 +56,7 @@ class WeightPosterior(nn.Module):
         return self.location + self.scale * noise
 
     def kl(self, prior_loc, prior_scale, radial_estimator="analytic"):
-        """Calculate the event KL to an independent Gaussian prior.
-
-        Parameters
-        ----------
-        prior_loc : float or torch.Tensor
-            Mean of the independent Gaussian prior.
-        prior_scale : float or torch.Tensor
-            Positive standard deviation of the independent Gaussian prior.
-        radial_estimator : str
-            Use ``analytic`` or ``monte_carlo`` for the KL of a radial posterior.
-
-        Returns
-        -------
-        torch.Tensor
-            Scalar divergence summed over the weight event.
-        """
+        """Calculate the event KL to an independent Gaussian prior."""
         if not self.radial:
             return gaussian_kl(self.location, self.scale, prior_loc, prior_scale).sum()
         if radial_estimator not in ("analytic", "monte_carlo"):

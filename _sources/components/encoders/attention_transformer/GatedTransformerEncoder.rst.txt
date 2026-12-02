@@ -5,16 +5,11 @@
 GatedTransformerEncoder
 =======================
 
-Public import. ``from rulforge.components.generic.encoders.attention.transformer.gated import GatedTransformerEncoder``
+Public import: ``from rulforge.components.generic.encoders.attention.transformer.gated import GatedTransformerEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/attention/transformer/gated.py>`
 
 .. include:: /_science/components/encoders/attention_transformer/GatedTransformerEncoder.rst
-
-Configured methods
-------------------
-
-:doc:`DirectRegression </models/direct_regression/deterministic/DirectRegression>`.
 
 Configuration
 -------------

@@ -156,18 +156,6 @@ class ProjectorPipeline(BaseProjector):
                 f"with feature width {width}. {receiver}")
 
     def forward(self, encoded):
-        """Transform the encoded representation.
-
-        Parameters
-        ----------
-        encoded : object
-            Tensor or state accepted by the first stage.
-
-        Returns
-        -------
-        object
-            Final representation validated against the declared output kind.
-        """
         for index, (stage, contract) in enumerate(zip(self.stages, self._contracts), 1):
             producer, kind, width, receiver, accepted, expected = contract
             actual_kind = kind or ProjectorPipeline._tensor_kind(encoded)

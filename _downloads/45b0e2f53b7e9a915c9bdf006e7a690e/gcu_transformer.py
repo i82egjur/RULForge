@@ -43,8 +43,6 @@ class GCUTransformer(BaseRULModel):
     selections : mapping or None
         Architecture specifications keyed by component role. Default is
         ``None``.
-    projector : str, mapping, torch.nn.Module, sequence or None
-        Transform transformer output into a vector for the RUL head.
     """
     def __init__(self, seq_size=50, in_chans=14,
                  embed_dim=128, depth=2, num_heads=4,

@@ -5,16 +5,11 @@
 sequential_elbo
 ===============
 
-Public import. ``from rulforge.components.representation_learning.generative.losses.sequential import sequential_elbo``
+Public import: ``from rulforge.components.representation_learning.generative.losses.sequential import sequential_elbo``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/losses/sequential.py>`
 
 .. include:: /_science/models/representation_learning/generative/SAMSVAE/sequential_elbo.rst
-
-Configured methods
-------------------
-
-:doc:`SAMSVAE </models/representation_learning/generative/SAMSVAE>`.
 
 Configuration
 -------------

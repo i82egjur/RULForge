@@ -5,9 +5,7 @@
 <html lang="en" data-content_root="../../../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="EncodedRegressor — Public import. from rulforge.components.generic.encoded_regressor import EncodedRegressor" />
-<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>EncodedRegressor &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -23,8 +21,8 @@
     <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="GaussianRUL" href="../../../models/direct_regression/specific_components/GaussianRUL.html" />
-    <link rel="prev" title="Networks" href="../../networks/index.html" />
+    <link rel="next" title="BayesianLSTMCell" href="../../../models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell.html" />
+    <link rel="prev" title="BaseRULModel" href="BaseRULModel.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -32,7 +30,7 @@
     
     
         <meta data-pagefind-meta="breadcrumb[content]"
-              content="Components › Networks">
+              content="Components › Layers">
     
     
         
@@ -240,9 +238,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -256,27 +255,12 @@
 <li class="toctree-l2"><a class="reference internal" href="../../projectors/index.html">Projectors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Layers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
             </nav>
@@ -326,9 +310,10 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../getting-started/quickstart.html">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../user-guide.html">User Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../models/index.html">Models</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/direct_regression/index.html">Direct Regression</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../models/pseudo_label/index.html">Pseudo-Labelling</a></li>
@@ -342,27 +327,12 @@
 <li class="toctree-l2"><a class="reference internal" href="../../projectors/index.html">Projectors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../index.html">Layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Layers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../../data-and-evaluation.html">Data and Evaluation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../tutorials.html">Tutorials</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/notebooks.html">Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/fd001.html">C-MAPSS FD001 end to end</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../../getting-started/usage-examples.html">Usage Examples</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../../scientific-benchmarks.html">Scientific Benchmarks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../developer-guide.html">Developer Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../getting-started/api.html">Public API reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release-notes.html">Release Notes</a></li>
 </ul>
 
                     </nav>
@@ -397,8 +367,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
             
             
-            <a href="../../networks/index.html"
-               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Networks</a>
+            <a href="../index.html"
+               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Layers</a>
         
     
     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
@@ -436,7 +406,6 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">EncodedRegressor</a><ul>
-<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.encoded_regressor.EncodedRegressor"><code class="docutils literal notranslate"><span class="pre">EncodedRegressor</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.encoded_regressor.EncodedRegressor.encode"><code class="docutils literal notranslate"><span class="pre">EncodedRegressor.<wbr>encode()</span></code></a></li>
@@ -461,22 +430,8 @@
 
     <section id="encodedregressor">
 <span id="api-encodedregressor"></span><h1 id="lumina-search-encodedregressor">EncodedRegressor<a class="headerlink" href="#encodedregressor" title="Link to this heading">¶</a></h1>
-<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.encoded_regressor</span> <span class="pre">import</span> <span class="pre">EncodedRegressor</span></code></p>
+<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.encoded_regressor</span> <span class="pre">import</span> <span class="pre">EncodedRegressor</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/fdde0f426d8b2cc6eee169bd4df1232e/encoded_regressor.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
-<section id="example">
-<h2 id="lumina-search-example">Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.encoded_regressor</span><span class="w"> </span><span class="kn">import</span> <span class="n">EncodedRegressor</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">LSTMEncoder</span><span class="p">,</span> <span class="n">MLPHead</span>
-
-<span class="n">model</span> <span class="o">=</span> <span class="n">EncodedRegressor</span><span class="p">(</span><span class="n">LSTMEncoder</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">hidden_dim</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">num_layers</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">MLPHead</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
-<span class="n">prediction</span><span class="p">,</span> <span class="n">latent</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_with_representation</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
-<span class="k">assert</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">prediction</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="k">assert</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">latent</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-</pre></div>
-</div>
-</section>
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
@@ -507,40 +462,12 @@ sequence bypass the readout.</p></li>
 <dt class="sig sig-object py" id="rulforge.components.generic.encoded_regressor.EncodedRegressor.encode">
 <span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">extracted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoded_regressor.EncodedRegressor.encode" title="Link to this definition">¶</a></dt>
 <dd><p>Apply the encoder’s predictive readout to a sensor window.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>x</strong> (<em>torch.Tensor</em>) – Floating sensor windows or extracted features of shape (batch, time, channels).</p></li>
-<li><p><strong>extracted</strong> (<em>bool</em>) – Skip the feature extractor when the input is already prepared.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Encoder readout passed to the configured prediction head.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>object</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rulforge.components.generic.encoded_regressor.EncodedRegressor.encode_features">
 <span class="sig-name descname"><span class="pre">encode_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">extracted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#rulforge.components.generic.encoded_regressor.EncodedRegressor.encode_features" title="Link to this definition">¶</a></dt>
 <dd><p>Return features before any output aggregation or projection.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>x</strong> (<em>torch.Tensor</em>) – Floating sensor windows or extracted features of shape (batch, time, channels).</p></li>
-<li><p><strong>extracted</strong> (<em>bool</em>) – Skip the feature extractor when the input is already prepared.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Raw feature representation returned by the underlying encoder.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>object</p>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -601,12 +528,6 @@ axis first.</p>
 <dd class="field-odd"><p><strong>x</strong> (<em>torch.Tensor</em>) – Floating windows of shape (batch, time, channels), or already extracted
 features with the same axis order.</p>
 </dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Prepared input windows with batch first and channels last.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>torch.Tensor</p>
-</dd>
 </dl>
 </dd></dl>
 
@@ -629,17 +550,17 @@ features with the same axis order.</p>
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="../../networks/index.html"
+                <a href="BaseRULModel.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> Networks</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> BaseRULModel</span>
                 </a>
             
             
-                <a href="../../../models/direct_regression/specific_components/GaussianRUL.html"
+                <a href="../../../models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">GaussianRUL <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">BayesianLSTMCell <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -668,7 +589,6 @@ features with the same axis order.</p>
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">EncodedRegressor</a><ul>
-<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.encoded_regressor.EncodedRegressor"><code class="docutils literal notranslate"><span class="pre">EncodedRegressor</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.encoded_regressor.EncodedRegressor.encode"><code class="docutils literal notranslate"><span class="pre">EncodedRegressor.<wbr>encode()</span></code></a></li>

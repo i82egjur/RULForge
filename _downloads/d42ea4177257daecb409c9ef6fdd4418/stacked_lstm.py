@@ -64,18 +64,7 @@ class StackedLSTM(BaseEncoder):
         return self.aggregator(self.encode_features(x))
 
     def encode_features(self, x):
-        """Return the complete sequence after the recurrent stack.
-
-        Parameters
-        ----------
-        x : torch.Tensor
-            Floating sensor windows of shape (batch, time, channels).
-
-        Returns
-        -------
-        torch.Tensor
-            Complete output of shape (batch, encoded_time, output_size).
-        """
+        """Return the complete sequence after the recurrent stack."""
         if self.feature_extractor is not None:
             x = self.feature_extractor(x)
         return self._encode_prepared(x)
