@@ -5,7 +5,7 @@
 GRUEncoder
 ==========
 
-Public import: ``from rulforge.components import GRUEncoder``
+Public import. ``from rulforge.components import GRUEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/recurrent/gru_layer.py>`
 

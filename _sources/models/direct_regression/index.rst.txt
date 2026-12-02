@@ -39,52 +39,19 @@ Probabilistic
    * - :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`
      - Fit a radial weight posterior and integrate sampled conditional forecasts.
 
-Associated Components
----------------------
-
-See each method for the supported roles and input and output contracts.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Refer to each estimator's composition for its configured architecture, objectives and inference. The :doc:`component catalogue </components/index>` describes the functional roles.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
+   * - Component role
+     - Examples from configured methods
    * - Encoders
-     - :doc:`Encoder </components/encoders/convolutional/Encoder>`, :doc:`GatedTransformerEncoder </components/encoders/attention_transformer/GatedTransformerEncoder>`, :doc:`inception_time </components/encoders/convolutional/inception_time>`, :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`multiview_cnn </components/encoders/convolutional/multiview_cnn>`, :doc:`PooledConv </components/encoders/convolutional/PooledConv>`, :doc:`recurrent_projection </components/encoders/recurrent/recurrent_projection>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
-   * - Projectors
-     - :doc:`Flatten </components/projectors/projection/Flatten>`, :doc:`GaussianProjection </components/projectors/projection/GaussianProjection>`, :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
+     - :doc:`GatedTransformerEncoder </components/encoders/attention_transformer/GatedTransformerEncoder>`, :doc:`Inception </models/direct_regression/specific_components/Inception>`
    * - Regressors
-     - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`, :doc:`linear </components/regressors/deterministic/linear>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`MAELoss </components/losses/regression/MAELoss>`, :doc:`NLLLoss </components/losses/probabilistic/NLLLoss>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`, :doc:`variational_mse </models/representation_learning/generative/CVAE/variational_mse>`
-   * - Training Strategies
-     - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`, :doc:`Joint </models/representation_learning/fine_tuning/Joint>`, :doc:`Standard </components/training/Standard>`
-   * - Inference Strategies
-     - :doc:`dropout_inference </components/inference/dropout_inference>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`FlipoutLSTMEncoder </models/direct_regression/probabilistic/FlipoutRegression/FlipoutLSTMEncoder>`, :doc:`Inception </models/direct_regression/specific_components/Inception>`, :doc:`MaskedVariationalLSTM </models/direct_regression/probabilistic/RVE/MaskedVariationalLSTM>`
-   * - Regressors
-     - :doc:`BayesianHead </models/direct_regression/probabilistic/FlipoutRegression/BayesianHead>`, :doc:`PositiveGaussianHead </models/direct_regression/specific_components/PositiveGaussianHead>`
+     - :doc:`BayesianHead </models/direct_regression/probabilistic/FlipoutRegression/BayesianHead>`, :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
    * - Decoders
      - :doc:`Seq2SeqDecoder </components/decoders/recurrent/Seq2SeqDecoder>`
-   * - Layers
-     - :doc:`BayesianLSTMCell </models/direct_regression/probabilistic/FlipoutRegression/BayesianLSTMCell>`, :doc:`GaussianRUL </models/direct_regression/specific_components/GaussianRUL>`, :doc:`LinearFlipout </models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout>`, :doc:`MaskedLSTMOutput </models/direct_regression/probabilistic/RVE/MaskedLSTMOutput>`, :doc:`VariationalAffine </models/direct_regression/specific_components/VariationalAffine>`, :doc:`WeightPosterior </models/direct_regression/specific_components/WeightPosterior>`
-   * - Losses
-     - :doc:`bayesian_gaussian </models/direct_regression/probabilistic/FlipoutRegression/bayesian_gaussian>`, :doc:`graph_smoothness </models/direct_regression/available_architectures/graph/LOGO/graph_smoothness>`, :doc:`negative_weight_elbo </models/direct_regression/specific_components/negative_weight_elbo>`, :doc:`pooling_kl </models/direct_regression/available_architectures/graph/HAGCN/pooling_kl>`
-   * - Inference Strategies
-     - :doc:`DeepEnsemble </models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble>`
 
 .. toctree::
    :hidden:

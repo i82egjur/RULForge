@@ -20,15 +20,21 @@ class MaskedVariationalLSTM(BaseEncoder):
         Width of the hidden representation. Default is ``300``.
     latent_dim : int
         Number of latent coordinates. Default is ``2``.
+    mask_value : float, optional
+        A time step is ignored when every channel equals this value.
+        The default ``-99.0`` preserves the historical RVE input convention.
     """
 
     output_kind = 'logvar_vector'
     feature_kind = 'masked_lstm_state'
     bidirectional = True
-    def __init__(self, input_dim, hidden_dim=300, latent_dim=2):
+    mask_value = -99.0
+
+    def __init__(self, input_dim, hidden_dim=300, latent_dim=2, *, mask_value=-99.0):
         """See the class documentation for initialization parameters."""
         super().__init__()
         self.hidden_dim = hidden_dim
+        self.mask_value = mask_value
         self.output_size = latent_dim
         self.feature_size = 2 * hidden_dim
         self.lstm = native_lstm(input_dim, hidden_dim, bidirectional=True)
@@ -78,14 +84,14 @@ class MaskedVariationalLSTM(BaseEncoder):
         Parameters
         ----------
         sequence : torch.Tensor
-            Input of shape (batch, time, channels), using -99 in every channel at masked times.
+            Input of shape (batch, time, channels), using ``mask_value`` in every channel at masked times.
 
         Returns
         -------
         tuple
             Recurrent sequence, states, validity mask, lengths and optional sort order.
         """
-        valid = (sequence != -99.).any(dim=2)
+        valid = (sequence != self.mask_value).any(dim=2)
         lengths = valid.long().sum(dim=1)
         if valid.all().item():
             output, states = self.lstm(sequence)
@@ -116,7 +122,7 @@ class MaskedVariationalLSTM(BaseEncoder):
         ----------
         sequence : torch.Tensor
             Floating windows of shape (batch, time, input_dim). Time steps whose
-            channels all equal -99 are treated as padding.
+            channels all equal ``mask_value`` are treated as padding.
 
         Returns
         -------

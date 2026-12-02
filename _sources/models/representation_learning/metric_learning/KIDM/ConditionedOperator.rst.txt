@@ -5,9 +5,11 @@
 ConditionedOperator
 ===================
 
-Public import: ``from rulforge.components.representation_learning.metric_learning.kidm.conditioned_operator import ConditionedOperator``
+Public import. ``from rulforge.components.representation_learning.metric_learning.kidm.conditioned_operator import ConditionedOperator``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/kidm/conditioned_operator.py>`
+
+.. include:: /_science/models/representation_learning/metric_learning/KIDM/ConditionedOperator.rst
 
 API
 ---

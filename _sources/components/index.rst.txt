@@ -17,7 +17,15 @@ Components
    * - :doc:`Decoders </components/decoders/index>`
      - Reconstruct signals or produce sequences.
    * - :doc:`Layers </components/layers/index>`
-     - Shared neural layers and network contracts.
+     - Atomic neural operations.
+   * - :doc:`Operators </components/operators/index>`
+     - Moment transformations and latent dynamics.
+   * - :doc:`Distributions </components/distributions/index>`
+     - Predictive and weight distributions.
+   * - :doc:`Networks </components/networks/index>`
+     - Composite neural networks.
+   * - :doc:`Contracts </components/contracts/index>`
+     - Interfaces for custom components.
    * - :doc:`Losses </components/losses/index>`
      - Differentiable training objectives.
    * - :doc:`Training </components/training/index>`
@@ -33,6 +41,10 @@ Components
    /components/regressors/index
    /components/decoders/index
    /components/layers/index
+   /components/operators/index
+   /components/distributions/index
+   /components/networks/index
+   /components/contracts/index
    /components/losses/index
    /components/training/index
    /components/inference/index

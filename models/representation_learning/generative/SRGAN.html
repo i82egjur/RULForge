@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="SRGAN — Public import: from rulforge.methods import SRGAN" />
+<meta name="description" content="SRGAN — Public import. from rulforge.methods import SRGAN" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>SRGAN &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -24,7 +25,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="Components" href="../../../components/index.html" />
-    <link rel="prev" title="SAMSVAE" href="SAMSVAE.html" />
+    <link rel="prev" title="Adversarial" href="adversarial.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -32,7 +33,7 @@
     
     
         <meta data-pagefind-meta="breadcrumb[content]"
-              content="Models › Representation Learning › Generative">
+              content="Models › Representation Learning › Generative › Adversarial">
     
     
         
@@ -257,6 +258,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -339,6 +344,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -399,6 +408,13 @@
             <a href="index.html"
                class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Generative</a>
         
+            
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            
+            
+            <a href="adversarial.html"
+               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Adversarial</a>
+        
     
     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
     <span class="shrink-0 whitespace-nowrap text-lumina-text"
@@ -447,13 +463,9 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
-<li><a class="reference internal" href="#available-components">Available Components</a></li>
+<li><a class="reference internal" href="#component-contracts-and-configuration">Component contracts and configuration</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#component-references">Component References</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#composition">Composition</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.SRGAN"><code class="docutils literal notranslate"><span class="pre">SRGAN</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.methods.SRGAN.evaluate"><code class="docutils literal notranslate"><span class="pre">SRGAN.<wbr>evaluate()</span></code></a></li>
@@ -480,7 +492,7 @@
 
     <section id="srgan">
 <span id="api-srgan"></span><h1 id="lumina-search-srgan">SRGAN<a class="headerlink" href="#srgan" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.methods</span> <span class="pre">import</span> <span class="pre">SRGAN</span></code></p>
+<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.methods</span> <span class="pre">import</span> <span class="pre">SRGAN</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/11c9d70ab39f1a39efb84bab5a3b858b/gan.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="overview">
 <h2 id="lumina-search-overview">Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
@@ -553,8 +565,8 @@
 <h2 id="lumina-search-notes-and-limitations">Notes and limitations<a class="headerlink" href="#notes-and-limitations" title="Link to this heading">¶</a></h2>
 <p>Use the same sensor order, target units and preprocessing at fit and prediction.</p>
 </section>
-<section id="available-components">
-<h2 id="lumina-search-available-components">Available Components<a class="headerlink" href="#available-components" title="Link to this heading">¶</a></h2>
+<section id="component-contracts-and-configuration">
+<h2 id="lumina-search-component-contracts-and-configuration">Component contracts and configuration<a class="headerlink" href="#component-contracts-and-configuration" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Default.</strong> <a class="reference internal" href="../../../components/encoders/recurrent/StackedLSTM.html#api-stackedlstm"><span class="std std-ref">StackedLSTM</span></a> (<code class="docutils literal notranslate"><span class="pre">stacked_lstm</span></code>) and
 <a class="reference internal" href="../../../components/regressors/deterministic/SigmoidColumnHead.html#api-sigmoidcolumnhead"><span class="std std-ref">SigmoidColumnHead</span></a> (<code class="docutils literal notranslate"><span class="pre">sigmoid_linear</span></code>) form the point predictor,
@@ -577,60 +589,75 @@ are active. Inference uses the fitted RUL predictor.</p></li>
 <h2 id="lumina-search-references">References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
 <p>A semi-supervised GAN method for RUL prediction using failure and suspension histories. <a class="reference external" href="https://doi.org/10.1016/j.ymssp.2021.108657">Catalogue source</a>.</p>
 </section>
-<section id="component-references">
-<h2 id="lumina-search-component-references">Component References<a class="headerlink" href="#component-references" title="Link to this heading">¶</a></h2>
-<p>These links cover configured components and the alternatives described above. Use the method’s component notes for shape and training requirements.</p>
-<section id="generic-components">
-<h3 id="lumina-search-generic-components">Generic Components<a class="headerlink" href="#generic-components" title="Link to this heading">¶</a></h3>
+<section id="composition">
+<h2 id="lumina-search-composition">Composition<a class="headerlink" href="#composition" title="Link to this heading">¶</a></h2>
+<p>Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.</p>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Default component</p></th>
+<th class="head"><p>Verified alternatives</p></th>
+<th class="head"><p>Required contract</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="../../../components/encoders/recurrent/LSTMEncoder.html"><span class="doc">LSTMEncoder</span></a>, <a class="reference internal" href="../../../components/encoders/recurrent/StackedLSTM.html"><span class="doc">StackedLSTM</span></a></p></td>
+<tr class="row-even"><td><p>Architecture</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gan</span></code></p></td>
+<td><p>—</p></td>
+<td><p>See the configuration and scientific notes.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Projectors</p></td>
-<td><p><a class="reference internal" href="../../../components/projectors/ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a></p></td>
+<tr class="row-odd"><td><p>Decoder</p></td>
+<td><p><a class="reference internal" href="SRGAN/ConditionalGenerator.html"><span class="doc">conditional_generator</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ConditionalGenerator</span> <span class="pre">with</span> <span class="pre">use_generator=True</span></code> (Example B)</p></td>
+<td><p>conditional_noise. Synthetic sensor windows (B, T, C) or (B, C, T) according to output layout</p></td>
 </tr>
-<tr class="row-even"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="../../../components/regressors/deterministic/SigmoidColumnHead.html"><span class="doc">SigmoidColumnHead</span></a></p></td>
+<tr class="row-even"><td><p>Encoder</p></td>
+<td><p><a class="reference internal" href="../../../components/encoders/recurrent/StackedLSTM.html"><span class="doc">stacked_lstm</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Sensor windows (B, T, C). (B, output_size)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Losses</p></td>
-<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">SquaredErrorLoss</span></a></p></td>
+<tr class="row-odd"><td><p>Regressor</p></td>
+<td><p><a class="reference internal" href="../../../components/regressors/deterministic/SigmoidColumnHead.html"><span class="doc">sigmoid_linear</span></a></p></td>
+<td><p>—</p></td>
+<td><p>vector. (B, 1)</p></td>
+</tr>
+<tr class="row-even"><td><p>Projector</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">original</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Preserve the estimator’s built-in encoder readout.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Objective (supervised)</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">mse</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
+</tr>
+<tr class="row-even"><td><p>Objective (validation)</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">rmse</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
+</tr>
+<tr class="row-odd"><td><p>Objective (censored)</p></td>
+<td><p><a class="reference internal" href="SRGAN/gan_censored.html"><span class="doc">gan_censored</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Point discriminator outputs. Observed neighbour RUL and censoring time. Scale, feature pairs, flags and optional generated features</p></td>
+</tr>
+<tr class="row-even"><td><p>Objective (generator)</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">mse</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
+</tr>
+<tr class="row-odd"><td><p>Training strategy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">adversarial_censoring</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Observed and optionally censored histories</p></td>
+</tr>
+<tr class="row-even"><td><p>Inference strategy</p></td>
+<td><p>point RUL</p></td>
+<td><p>—</p></td>
+<td><p>Use the estimator’s documented prediction output.</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="method-specific-components">
-<h3 id="lumina-search-method-specific-components">Method-specific Components<a class="headerlink" href="#method-specific-components" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="SRGAN/EvidentialHead.html"><span class="doc">EvidentialHead</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Decoders</p></td>
-<td><p><a class="reference internal" href="SRGAN/ConditionalGenerator.html"><span class="doc">ConditionalGenerator</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Layers</p></td>
-<td><p><a class="reference internal" href="SRGAN/RULDiscriminator.html"><span class="doc">RULDiscriminator</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Losses</p></td>
-<td><p><a class="reference internal" href="SRGAN/evidential_nll.html"><span class="doc">evidential_nll</span></a>, <a class="reference internal" href="SRGAN/gan_censored.html"><span class="doc">gan_censored</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Training Strategies</p></td>
-<td><p><a class="reference internal" href="SRGAN/Alternating.html"><span class="doc">Alternating</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</section>
 </section>
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
@@ -832,10 +859,10 @@ includes aligned observations as y_true.</p>
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="SAMSVAE.html"
+                <a href="adversarial.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> SAMSVAE</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> Adversarial</span>
                 </a>
             
             
@@ -883,13 +910,9 @@ includes aligned observations as y_true.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
-<li><a class="reference internal" href="#available-components">Available Components</a></li>
+<li><a class="reference internal" href="#component-contracts-and-configuration">Component contracts and configuration</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#component-references">Component References</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#composition">Composition</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.SRGAN"><code class="docutils literal notranslate"><span class="pre">SRGAN</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.methods.SRGAN.evaluate"><code class="docutils literal notranslate"><span class="pre">SRGAN.<wbr>evaluate()</span></code></a></li>

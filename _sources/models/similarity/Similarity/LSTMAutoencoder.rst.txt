@@ -5,9 +5,11 @@
 LSTMAutoencoder
 ===============
 
-Public import: ``from rulforge.components import LSTMAutoencoder``
+Public import. ``from rulforge.components import LSTMAutoencoder``
 
 :download:`Implementation source </../rulforge/components/similarity/autoencoders/lstm.py>`
+
+.. include:: /_science/models/similarity/Similarity/LSTMAutoencoder.rst
 
 API
 ---

@@ -5,7 +5,7 @@
 EvidentialHead
 ==============
 
-Public import: ``from rulforge.components.representation_learning.generative.evidential_head import EvidentialHead``
+Public import. ``from rulforge.components.representation_learning.generative.evidential_head import EvidentialHead``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/evidential_head.py>`
 

@@ -13,7 +13,7 @@ class Inception(_WindowEncoder):
     Parameters
     ----------
     input_shape : tuple of int
-        Positive time length and exactly 18 sensors in the benchmark.
+        Positive time length and sensor count.
     activation : str, optional
         Activation on each convolution and the dense projection.
     dropout : float, optional
@@ -22,13 +22,14 @@ class Inception(_WindowEncoder):
     bias : bool, optional
         Include biases in the convolutions. The dense projection uses bias.
     require_18_sensors : bool, optional
-        Enforce benchmark sensor geometry. False explicitly adapts the first
-        block's input channels to the supplied dataset.
+        Enforce the historical benchmark's sensor count. By default the first
+        block uses the sensor count from ``input_shape``.
 
     Notes
     -----
     Each branch applies one-dimensional convolutions across time. The
-    registry name ``inception_conv2d`` is retained for compatibility.
+    ``inception_conv1d`` selection accepts arbitrary positive sensor counts.
+    The legacy ``inception_conv2d`` selection keeps the benchmark guard enabled.
 
     References
     ----------
@@ -37,7 +38,7 @@ class Inception(_WindowEncoder):
     """
     _convolution_layout = "channel_first"
 
-    def __init__(self, input_shape, activation="relu", dropout=0., bias=True, require_18_sensors=True):
+    def __init__(self, input_shape, activation="relu", dropout=0., bias=True, require_18_sensors=False):
         super().__init__(input_shape, activation, dropout, bias)
         time, sensors = self.input_shape
         if require_18_sensors and sensors != 18:

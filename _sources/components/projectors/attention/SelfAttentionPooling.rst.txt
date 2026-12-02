@@ -5,7 +5,7 @@
 SelfAttentionPooling
 ====================
 
-Public import: ``from rulforge.components.generic.layers import SelfAttentionPooling``
+Public import. ``from rulforge.components.generic.layers import SelfAttentionPooling``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/attention.py>`
 

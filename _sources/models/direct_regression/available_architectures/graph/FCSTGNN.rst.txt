@@ -5,29 +5,11 @@
 FCSTGNN
 =======
 
-Public import: ``from rulforge.components.direct_regression.architectures.graph import FCSTGNN``
+Public import. ``from rulforge.components.direct_regression.architectures.graph import FCSTGNN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/fcstgnn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/FCSTGNN.rst
-
-Component References
---------------------
-
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
 
 Selection requirements
 ----------------------

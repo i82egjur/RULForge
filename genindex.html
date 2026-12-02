@@ -5,7 +5,8 @@
 <html lang="en" data-content_root="./">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
+
     <title>Index &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="_static/lumina.css?v=57f05a8c" />
@@ -246,6 +247,10 @@
 <li class="toctree-l2"><a class="reference internal" href="components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/inference/index.html">Inference</a></li>
@@ -328,6 +333,10 @@
 <li class="toctree-l2"><a class="reference internal" href="components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="components/inference/index.html">Inference</a></li>
@@ -574,8 +583,6 @@
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.generic.decoders.convolutional.Decoder">Decoder (class in rulforge.components.generic.decoders.convolutional)</a>
-</li>
       <li><a href="models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble.html#rulforge.components.direct_regression.ensemble.ensemble.DeepEnsemble">DeepEnsemble (class in rulforge.components.direct_regression.ensemble.ensemble)</a>
 </li>
       <li><a href="models/direct_regression/probabilistic/DeepEnsembleRegression.html#rulforge.methods.DeepEnsembleRegression">DeepEnsembleRegression (class in rulforge.methods)</a>
@@ -631,9 +638,9 @@
 </li>
         <li><a href="components/encoders/attention_transformer/GatedTransformerEncoder.html#rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder.encode_features">(rulforge.components.generic.encoders.attention.transformer.gated.GatedTransformerEncoder method)</a>
 </li>
-        <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.Encoder.encode_features">(rulforge.components.generic.encoders.convolutional.Encoder method)</a>
-</li>
         <li><a href="components/encoders/convolutional/PooledConv.html#rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv.encode_features">(rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv method)</a>
+</li>
+        <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.TemporalConvEncoder.encode_features">(rulforge.components.generic.encoders.convolutional.TemporalConvEncoder method)</a>
 </li>
         <li><a href="components/encoders/hybrid/CompactTemporalEncoder.html#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.encode_features">(rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder method)</a>
 </li>
@@ -651,8 +658,6 @@
       <li><a href="components/encoders/recurrent/LSTMEncoder.html#rulforge.components.LSTMEncoder.encode_recurrent">encode_recurrent() (rulforge.components.LSTMEncoder method)</a>
 </li>
       <li><a href="components/layers/network_contracts/EncodedRegressor.html#rulforge.components.generic.encoded_regressor.EncodedRegressor">EncodedRegressor (class in rulforge.components.generic.encoded_regressor)</a>
-</li>
-      <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.Encoder">Encoder (class in rulforge.components.generic.encoders.convolutional)</a>
 </li>
       <li><a href="models/similarity/Similarity/TrajectorySimilarity.html#rulforge.components.similarity.matching.trajectory.TrajectorySimilarity.eval_method_similarity">eval_method_similarity() (rulforge.components.similarity.matching.trajectory.TrajectorySimilarity static method)</a>
 </li>
@@ -855,7 +860,7 @@
 </li>
         <li><a href="components/decoders/BaseDecoder.html#rulforge.components.generic.decoders.BaseDecoder.forward">(rulforge.components.generic.decoders.BaseDecoder method)</a>
 </li>
-        <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.generic.decoders.convolutional.Decoder.forward">(rulforge.components.generic.decoders.convolutional.Decoder method)</a>
+        <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder.forward">(rulforge.components.generic.decoders.convolutional.TemporalConvDecoder method)</a>
 </li>
         <li><a href="components/decoders/recurrent/Seq2SeqDecoder.html#rulforge.components.generic.decoders.recurrent.seq2seq.Seq2SeqDecoder.forward">(rulforge.components.generic.decoders.recurrent.seq2seq.Seq2SeqDecoder method)</a>
 </li>
@@ -865,9 +870,9 @@
 </li>
         <li><a href="components/encoders/BaseEncoder.html#rulforge.components.generic.encoders.BaseEncoder.forward">(rulforge.components.generic.encoders.BaseEncoder method)</a>
 </li>
-        <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.Encoder.forward">(rulforge.components.generic.encoders.convolutional.Encoder method)</a>
-</li>
         <li><a href="components/encoders/convolutional/PooledConv.html#rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv.forward">(rulforge.components.generic.encoders.convolutional.pooled_conv.PooledConv method)</a>
+</li>
+        <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.TemporalConvEncoder.forward">(rulforge.components.generic.encoders.convolutional.TemporalConvEncoder method)</a>
 </li>
         <li><a href="components/encoders/hybrid/CompactTemporalEncoder.html#rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder.forward">(rulforge.components.generic.encoders.hybrid.qdr.CompactTemporalEncoder method)</a>
 </li>
@@ -1390,10 +1395,10 @@
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.generic.decoders.convolutional.Decoder.padding">padding (rulforge.components.generic.decoders.convolutional.Decoder property)</a>
+      <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder.padding">padding (rulforge.components.generic.decoders.convolutional.TemporalConvDecoder property)</a>
 
       <ul>
-        <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.Encoder.padding">(rulforge.components.generic.encoders.convolutional.Encoder property)</a>
+        <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.TemporalConvEncoder.padding">(rulforge.components.generic.encoders.convolutional.TemporalConvEncoder property)</a>
 </li>
       </ul></li>
       <li><a href="models/representation_learning/fine_tuning/ParameterSelection.html#rulforge.components.representation_learning.fine_tuning.ParameterSelection">ParameterSelection (class in rulforge.components.representation_learning.fine_tuning)</a>
@@ -1756,8 +1761,12 @@
 </li>
       <li><a href="components/projectors/pooling/TemporalAverage.html#rulforge.components.TemporalAverage">TemporalAverage (class in rulforge.components)</a>
 </li>
+      <li><a href="components/decoders/convolutional/Decoder.html#rulforge.components.generic.decoders.convolutional.TemporalConvDecoder">TemporalConvDecoder (class in rulforge.components.generic.decoders.convolutional)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="components/encoders/convolutional/Encoder.html#rulforge.components.generic.encoders.convolutional.TemporalConvEncoder">TemporalConvEncoder (class in rulforge.components.generic.encoders.convolutional)</a>
+</li>
       <li><a href="models/representation_learning/metric_learning/specific_components/TemporalDisplacementCRPSLoss.html#rulforge.components.representation_learning.metric_learning.losses.temporal.TemporalDisplacementCRPSLoss">TemporalDisplacementCRPSLoss (class in rulforge.components.representation_learning.metric_learning.losses.temporal)</a>
 </li>
       <li><a href="components/encoders/recurrent/GRUEncoder.html#rulforge.components.GRUEncoder.terminal">terminal() (rulforge.components.GRUEncoder method)</a>

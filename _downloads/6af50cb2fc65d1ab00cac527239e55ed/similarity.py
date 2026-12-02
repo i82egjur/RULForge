@@ -45,11 +45,14 @@ class Similarity(_FittableModel):
     ----------
     evaluation_batch_size : int or None
         Batch size for scoring or prediction.
-    omega_1 : float or None
+    reconstruction_weight : float or None
         Weight on health-indicator signal reconstruction.
+    supervision_weight : float or None
+        Weight on supervised RUL prediction during health-indicator training.
+    omega_1 : float or None
+        Compatibility alias for ``reconstruction_weight``.
     omega_2 : float or None
-        Weight on supervised RUL prediction during health-indicator
-        training.
+        Compatibility alias for ``supervision_weight``.
     min_dim : int or None
         Lower bound on the health-indicator attention width.
     reduction_factor : int or None
@@ -136,7 +139,9 @@ class Similarity(_FittableModel):
                  gamma=None, top_k=None, epochs=None, batch_size=None, lr=None, seed=0, device=None,
                  window_size=None, feature_extractor=None, autoencoder=None,
                  encoder="original", projector="original", regressor="original", decoder="original",
-                 time_step=None, variance_penalty=None):
+                 time_step=None, variance_penalty=None, reconstruction_weight=None, supervision_weight=None):
+        reconstruction_weight = resolve_option(reconstruction_weight, omega_1, "reconstruction_weight", "omega_1")
+        supervision_weight = resolve_option(supervision_weight, omega_2, "supervision_weight", "omega_2")
         time_step = resolve_option(time_step, delta_T, "time_step", "delta_T")
         variance_penalty = resolve_option(variance_penalty, lam, "variance_penalty", "lam")
         if decoder is None:
@@ -158,8 +163,8 @@ class Similarity(_FittableModel):
             regressor=regressor, decoder=decoder,
             overrides=dict(
                 evaluation_batch_size=evaluation_batch_size,
-                omega_1=omega_1,
-                omega_2=omega_2,
+                omega_1=reconstruction_weight,
+                omega_2=supervision_weight,
                 architecture=dict(
                     min_dim=min_dim,
                     reduction_factor=reduction_factor,

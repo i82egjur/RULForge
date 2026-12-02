@@ -5,7 +5,7 @@
 ConvolutionalRBM
 ================
 
-Public import: ``from rulforge.components.representation_learning.generative.energy_based.rbm import ConvolutionalRBM``
+Public import. ``from rulforge.components.representation_learning.generative.energy_based.rbm import ConvolutionalRBM``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/energy_based/rbm.py>`
 

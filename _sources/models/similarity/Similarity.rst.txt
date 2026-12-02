@@ -5,46 +5,60 @@
 Similarity
 ==========
 
-Public import: ``from rulforge.methods import Similarity``
+Public import. ``from rulforge.methods import Similarity``
 
 :download:`Implementation source </../rulforge/methods/similarity/similarity.py>`
 
 .. include:: /_science/models/similarity/Similarity.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Regressors
-     - :doc:`linear </components/regressors/deterministic/linear>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`SimilarityEncoder </models/similarity/Similarity/SimilarityEncoder>`
-   * - Decoders
-     - :doc:`SimilarityDecoder </models/similarity/Similarity/SimilarityDecoder>`
-   * - Layers
-     - :doc:`LSTMAutoencoder </models/similarity/Similarity/LSTMAutoencoder>`, :doc:`SMSAE </models/similarity/Similarity/SMSAE>`
-   * - Losses
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture
+     - ``similarity_autoencoder``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder
+     - :doc:`similarity_attention </models/similarity/Similarity/SimilarityEncoder>`
+     - —
+     - Sensor windows (B, T, C). (B, T, hidden_dims[-1])
+   * - Regressor
+     - :doc:`masked_linear </components/regressors/deterministic/linear>`
+     - —
+     - masked_sequence. (B, T, 1)
+   * - Decoder
+     - :doc:`similarity_attention </models/similarity/Similarity/SimilarityDecoder>`
+     - —
+     - masked_sequence. Sensor sequence (B, T, output_dim)
+   * - Projector
+     - ``original``
+     - ``dense`` (Example B)
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
      - :doc:`similarity_reconstruction </models/similarity/Similarity/similarity_reconstruction>`
-   * - Inference Strategies
-     - :doc:`predict_health_indicator </models/similarity/Similarity/predict_health_indicator>`, :doc:`TrajectorySimilarity </models/similarity/Similarity/TrajectorySimilarity>`
+     - —
+     - Sensor reconstruction and health sequence. Sensor signal and health indicator targets. Optional validity mask
+   * - Objective (validation)
+     - :doc:`similarity_reconstruction </models/similarity/Similarity/similarity_reconstruction>`
+     - —
+     - Sensor reconstruction and health sequence. Sensor signal and health indicator targets. Optional validity mask
+   * - Training strategy
+     - ``health_indicator_reconstruction``
+     - —
+     - Padded histories and degradation references
+   * - Inference strategy
+     - point RUL from health-trajectory matching
+     - —
+     - Use the estimator's documented prediction output.
 
 API
 ---

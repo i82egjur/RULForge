@@ -11,7 +11,7 @@ from rulforge.components.generic.encoders.base import BaseEncoder
 from rulforge.components.generic.layers.feature_sequential import FeatureSequential
 
 
-class Encoder(BaseEncoder):
+class TemporalConvEncoder(BaseEncoder):
     """Encode channel-first sensor windows with a 1D convolution stack.
 
     Parameters
@@ -142,3 +142,7 @@ class Encoder(BaseEncoder):
             outputs = outputs / torch.norm(outputs, dim=1, keepdim=True)
 
         return outputs
+
+
+# Preserve the historical import and serialized class reference.
+Encoder = TemporalConvEncoder

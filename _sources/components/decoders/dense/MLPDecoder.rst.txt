@@ -5,11 +5,16 @@
 MLPDecoder
 ==========
 
-Public import: ``from rulforge.components.generic.decoders.dense.sequence_mlp import MLPDecoder``
+Public import. ``from rulforge.components.generic.decoders.dense.sequence_mlp import MLPDecoder``
 
 :download:`Implementation source </../rulforge/components/generic/decoders/dense/sequence_mlp.py>`
 
 .. include:: /_science/components/decoders/dense/MLPDecoder.rst
+
+Configured methods
+------------------
+
+:doc:`CVAE </models/representation_learning/generative/CVAE>`.
 
 Configuration
 -------------

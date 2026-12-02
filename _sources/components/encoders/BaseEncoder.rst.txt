@@ -5,9 +5,11 @@
 BaseEncoder
 ===========
 
-Public import: ``from rulforge.components.generic.encoders import BaseEncoder``
+Public import. ``from rulforge.components.generic.encoders import BaseEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/base.py>`
+
+.. include:: /_science/components/encoders/BaseEncoder.rst
 
 API
 ---

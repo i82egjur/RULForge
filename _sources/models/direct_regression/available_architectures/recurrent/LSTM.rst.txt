@@ -5,31 +5,11 @@
 LSTM
 ====
 
-Public import: ``from rulforge.components.direct_regression import LSTM``
+Public import. ``from rulforge.components.direct_regression import LSTM``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/recurrent/lstm.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/recurrent/LSTM.rst
-
-Component References
---------------------
-
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
 
 Selection requirements
 ----------------------

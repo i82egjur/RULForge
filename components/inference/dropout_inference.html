@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="dropout_inference — Public import: from rulforge.components.generic.inference.mc_dropout import dropout_inference" />
+<meta name="description" content="dropout_inference — Public import. from rulforge.components.generic.inference.mc_dropout import dropout_inference" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>dropout_inference &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -256,6 +257,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Inference</a></li>
@@ -338,6 +343,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Inference</a></li>
@@ -427,6 +436,7 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">dropout_inference</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.inference.mc_dropout.dropout_inference"><code class="docutils literal notranslate"><span class="pre">dropout_inference()</span></code></a></li>
 </ul>
@@ -444,8 +454,22 @@
 
     <section id="dropout-inference">
 <span id="api-dropout-inference"></span><h1 id="lumina-search-dropout-inference">dropout_inference<a class="headerlink" href="#dropout-inference" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.inference.mc_dropout</span> <span class="pre">import</span> <span class="pre">dropout_inference</span></code></p>
+<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.inference.mc_dropout</span> <span class="pre">import</span> <span class="pre">dropout_inference</span></code></p>
 <p><a class="reference download internal" download="" href="../../_downloads/787822d570509d63e67573430dfe6ece/mc_dropout.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
+<section id="example">
+<h2 id="lumina-search-example">Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.inference.mc_dropout</span><span class="w"> </span><span class="kn">import</span> <span class="n">dropout_inference</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="mf">0.3</span><span class="p">))</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">dropout_inference</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">model</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">training</span>
+    <span class="n">draws</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">model</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)])</span>
+<span class="k">assert</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">draws</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">model</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">training</span>
+</pre></div>
+</div>
+</section>
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py function">
@@ -521,6 +545,7 @@
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">dropout_inference</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.inference.mc_dropout.dropout_inference"><code class="docutils literal notranslate"><span class="pre">dropout_inference()</span></code></a></li>
 </ul>

@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Representation Learning — See each method for the supported roles and input and output contracts." />
+<meta name="description" content="Representation Learning — Refer to each estimator’s composition for its configured architecture, objectives and inference. The component catalogue describes…" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>Representation Learning &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -22,7 +23,7 @@
     <script defer="defer" src="../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Metric Learning" href="metric_learning/index.html" />
+    <link rel="next" title="Relational" href="metric_learning/index.html" />
     <link rel="prev" title="Similarity" href="../similarity/Similarity.html" />
 
     
@@ -256,6 +257,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -338,6 +343,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -420,14 +429,9 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">Representation Learning</a><ul>
-<li><a class="reference internal" href="#metric-learning">Metric Learning</a></li>
+<li><a class="reference internal" href="#relational">Relational</a></li>
 <li><a class="reference internal" href="#reconstruction">Reconstruction</a></li>
 <li><a class="reference internal" href="#generative">Generative</a></li>
-<li><a class="reference internal" href="#associated-components">Associated Components</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -441,8 +445,8 @@
 
     <section id="representation-learning">
 <h1 id="lumina-search-representation-learning">Representation Learning<a class="headerlink" href="#representation-learning" title="Link to this heading">¶</a></h1>
-<section id="metric-learning">
-<h2 id="lumina-search-metric-learning">Metric Learning<a class="headerlink" href="#metric-learning" title="Link to this heading">¶</a></h2>
+<section id="relational">
+<h2 id="lumina-search-relational">Relational<a class="headerlink" href="#relational" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Name</p></th>
@@ -512,78 +516,30 @@
 </tr>
 </tbody>
 </table>
-</section>
-<section id="associated-components">
-<h2 id="lumina-search-associated-components">Associated Components<a class="headerlink" href="#associated-components" title="Link to this heading">¶</a></h2>
-<p>See each method for the supported roles and input and output contracts.</p>
-<section id="generic-components">
-<h3 id="lumina-search-generic-components">Generic Components<a class="headerlink" href="#generic-components" title="Link to this heading">¶</a></h3>
+<p>Refer to each estimator’s composition for its configured architecture, objectives and inference. The <a class="reference internal" href="../../components/index.html"><span class="doc">component catalogue</span></a> describes the functional roles.</p>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
+<tr class="row-odd"><th class="head"><p>Component role</p></th>
+<th class="head"><p>Examples from configured methods</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="../../components/encoders/convolutional/Encoder.html"><span class="doc">Encoder</span></a>, <a class="reference internal" href="../../components/encoders/recurrent/LSTMEncoder.html"><span class="doc">LSTMEncoder</span></a>, <a class="reference internal" href="../../components/encoders/convolutional/PooledConv.html"><span class="doc">PooledConv</span></a>, <a class="reference internal" href="../../components/encoders/probabilistic/ProbabilisticLSTM.html"><span class="doc">ProbabilisticLSTM</span></a>, <a class="reference internal" href="../../components/encoders/recurrent/StackedLSTM.html"><span class="doc">StackedLSTM</span></a></p></td>
+<td><p><a class="reference internal" href="../../components/encoders/convolutional/PooledConv.html"><span class="doc">PooledConv</span></a>, <a class="reference internal" href="generative/CVAE/DenseVariationalEncoder.html"><span class="doc">DenseVariationalEncoder</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Projectors</p></td>
-<td><p><a class="reference internal" href="../../components/projectors/projection/GaussianProjection.html"><span class="doc">GaussianProjection</span></a>, <a class="reference internal" href="../../components/projectors/ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a></p></td>
+<td><p><a class="reference internal" href="../../components/projectors/projection/LatentProjection.html"><span class="doc">LatentProjection</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="../../components/regressors/probabilistic/AffineMomentHead.html"><span class="doc">AffineMomentHead</span></a>, <a class="reference internal" href="../../components/regressors/probabilistic/GaussianNet.html"><span class="doc">GaussianNet</span></a>, <a class="reference internal" href="../../components/regressors/deterministic/GRUReadout.html"><span class="doc">GRUReadout</span></a>, <a class="reference internal" href="../../components/regressors/deterministic/linear.html"><span class="doc">linear</span></a>, <a class="reference internal" href="../../components/regressors/deterministic/MLPHead.html"><span class="doc">MLPHead</span></a>, <a class="reference internal" href="../../components/regressors/deterministic/SigmoidColumnHead.html"><span class="doc">SigmoidColumnHead</span></a></p></td>
+<td><p><a class="reference internal" href="../../components/regressors/probabilistic/AffineMomentHead.html"><span class="doc">AffineMomentHead</span></a>, <a class="reference internal" href="../../components/regressors/probabilistic/GaussianNet.html"><span class="doc">GaussianNet</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Decoders</p></td>
-<td><p><a class="reference internal" href="../../components/decoders/attention/AttentionDecoder.html"><span class="doc">AttentionDecoder</span></a>, <a class="reference internal" href="../../components/decoders/convolutional/Decoder.html"><span class="doc">Decoder</span></a>, <a class="reference internal" href="../../components/regressors/probabilistic/GaussianNet.html"><span class="doc">GaussianNet</span></a>, <a class="reference internal" href="../../components/decoders/dense/MLPDecoder.html"><span class="doc">MLPDecoder</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Layers</p></td>
-<td><p><a class="reference internal" href="../../components/layers/network_contracts/EncodedRegressor.html"><span class="doc">EncodedRegressor</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Losses</p></td>
-<td><p><a class="reference internal" href="../../components/losses/reconstruction/BCEWithLogitsLoss.html"><span class="doc">BCEWithLogitsLoss</span></a>, <a class="reference internal" href="../../components/losses/probabilistic/CRPSLoss.html"><span class="doc">CRPSLoss</span></a>, <a class="reference internal" href="../../components/losses/regularization/GaussianKL.html"><span class="doc">GaussianKL</span></a>, <a class="reference internal" href="../../components/losses/probabilistic/NLLLoss.html"><span class="doc">NLLLoss</span></a>, <a class="reference internal" href="../../components/losses/regression/SmoothL1Loss.html"><span class="doc">SmoothL1Loss</span></a>, <a class="reference internal" href="../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">SquaredErrorLoss</span></a>, <a class="reference internal" href="generative/CVAE/variational_mse.html"><span class="doc">variational_mse</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Training Strategies</p></td>
-<td><p><a class="reference internal" href="fine_tuning/Frozen.html"><span class="doc">Frozen</span></a>, <a class="reference internal" href="fine_tuning/Joint.html"><span class="doc">Joint</span></a>, <a class="reference internal" href="fine_tuning/ParameterSelection.html"><span class="doc">ParameterSelection</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="method-specific-components">
-<h3 id="lumina-search-method-specific-components">Method-specific Components<a class="headerlink" href="#method-specific-components" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="generative/RBM/ConvolutionalRBM.html"><span class="doc">ConvolutionalRBM</span></a>, <a class="reference internal" href="generative/CVAE/DenseVariationalEncoder.html"><span class="doc">DenseVariationalEncoder</span></a>, <a class="reference internal" href="generative/SAMSVAE/SAMBiGRU.html"><span class="doc">SAMBiGRU</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Projectors</p></td>
-<td><p><a class="reference internal" href="../../components/projectors/projection/LatentProjection.html"><span class="doc">LatentProjection</span></a>, <a class="reference internal" href="../../components/projectors/projection/ProjectionHead.html"><span class="doc">ProjectionHead</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="generative/SRGAN/EvidentialHead.html"><span class="doc">EvidentialHead</span></a>, <a class="reference internal" href="metric_learning/specific_components/GaussianRegressionHead.html"><span class="doc">GaussianRegressionHead</span></a>, <a class="reference internal" href="metric_learning/KIDM/LeastSquaresReadout.html"><span class="doc">LeastSquaresReadout</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Decoders</p></td>
-<td><p><a class="reference internal" href="generative/SRGAN/ConditionalGenerator.html"><span class="doc">ConditionalGenerator</span></a>, <a class="reference internal" href="metric_learning/KIDM/KoopmanDecoder.html"><span class="doc">KoopmanDecoder</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Layers</p></td>
-<td><p><a class="reference internal" href="reconstruction/AE/AutoencoderPretraining.html"><span class="doc">AutoencoderPretraining</span></a>, <a class="reference internal" href="metric_learning/KIDM/ConditionedOperator.html"><span class="doc">ConditionedOperator</span></a>, <a class="reference internal" href="metric_learning/KoopmanVAE/KoopmanOperator.html"><span class="doc">KoopmanOperator</span></a>, <a class="reference internal" href="generative/SRGAN/RULDiscriminator.html"><span class="doc">RULDiscriminator</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Losses</p></td>
-<td><p><a class="reference internal" href="generative/SRGAN/evidential_nll.html"><span class="doc">evidential_nll</span></a>, <a class="reference internal" href="metric_learning/USL/ewc_penalty.html"><span class="doc">ewc_penalty</span></a>, <a class="reference internal" href="generative/SRGAN/gan_censored.html"><span class="doc">gan_censored</span></a>, <a class="reference internal" href="metric_learning/KoopmanVAE/koopman_consistency.html"><span class="doc">koopman_consistency</span></a>, <a class="reference internal" href="generative/RBM/rbm_contrastive_divergence.html"><span class="doc">rbm_contrastive_divergence</span></a>, <a class="reference internal" href="generative/SAMSVAE/sequential_elbo.html"><span class="doc">sequential_elbo</span></a>, <a class="reference internal" href="metric_learning/Siamese/siamese_mae.html"><span class="doc">siamese_mae</span></a>, <a class="reference internal" href="metric_learning/CBHRL/supcr_loss.html"><span class="doc">supcr_loss</span></a>, <a class="reference internal" href="metric_learning/specific_components/TemporalDisplacementCRPSLoss.html"><span class="doc">TemporalDisplacementCRPSLoss</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Training Strategies</p></td>
-<td><p><a class="reference internal" href="generative/SRGAN/Alternating.html"><span class="doc">Alternating</span></a>, <a class="reference internal" href="metric_learning/CBHRL/ReadoutAfterContrastive.html"><span class="doc">ReadoutAfterContrastive</span></a>, <a class="reference internal" href="metric_learning/CBHRL/ScheduledReadout.html"><span class="doc">ScheduledReadout</span></a></p></td>
+<td><p><a class="reference internal" href="../../components/decoders/attention/AttentionDecoder.html"><span class="doc">AttentionDecoder</span></a>, <a class="reference internal" href="../../components/decoders/convolutional/Decoder.html"><span class="doc">TemporalConvDecoder</span></a></p></td>
 </tr>
 </tbody>
 </table>
 <div class="toctree-wrapper compound">
 </div>
-</section>
 </section>
 </section>
 
@@ -611,7 +567,7 @@
                 <a href="metric_learning/index.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Metric Learning <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Relational <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -640,14 +596,9 @@
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">Representation Learning</a><ul>
-<li><a class="reference internal" href="#metric-learning">Metric Learning</a></li>
+<li><a class="reference internal" href="#relational">Relational</a></li>
 <li><a class="reference internal" href="#reconstruction">Reconstruction</a></li>
 <li><a class="reference internal" href="#generative">Generative</a></li>
-<li><a class="reference internal" href="#associated-components">Associated Components</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>

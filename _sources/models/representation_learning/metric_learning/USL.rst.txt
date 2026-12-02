@@ -5,44 +5,76 @@
 USL
 ===
 
-Public import: ``from rulforge.methods import USL``
+Public import. ``from rulforge.methods import USL``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/metric_learning/usl.py>`
 
 .. include:: /_science/models/representation_learning/metric_learning/USL.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`, :doc:`StackedLSTM </components/encoders/recurrent/StackedLSTM>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`SmoothL1Loss </components/losses/regression/SmoothL1Loss>`, :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Losses
-     - :doc:`ewc_penalty </models/representation_learning/metric_learning/USL/ewc_penalty>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture
+     - ``recurrent_rul``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder
+     - :doc:`stacked_lstm </components/encoders/recurrent/StackedLSTM>`
+     - —
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Regressor
+     - :doc:`recurrent_mlp </components/regressors/deterministic/MLPHead>`
+     - ``MLPHead`` (Example B)
+     - vector. (B,)
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (pretraining)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (pretraining validation)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (fisher)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (pair)
+     - :doc:`smooth_l1 </components/losses/regression/SmoothL1Loss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (regularization)
+     - :doc:`ewc </models/representation_learning/metric_learning/USL/ewc_penalty>`
+     - —
+     - Named model parameters. Labels used to estimate Fisher in the plan. Fisher diagonal, reference parameters and runtime weight
+   * - Training strategy
+     - ``anchor_pair_refinement``
+     - —
+     - Labelled anchors and paired windows
+   * - Inference strategy
+     - point RUL
+     - —
+     - Use the estimator's documented prediction output.
 
 API
 ---

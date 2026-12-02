@@ -5,40 +5,11 @@
 HAGCN
 =====
 
-Public import: ``from rulforge.components.direct_regression.architectures.graph import HAGCN``
+Public import. ``from rulforge.components.direct_regression.architectures.graph import HAGCN``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/hagcn.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/HAGCN.rst
-
-Component References
---------------------
-
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Losses
-     - :doc:`pooling_kl </models/direct_regression/available_architectures/graph/HAGCN/pooling_kl>`
 
 Selection requirements
 ----------------------

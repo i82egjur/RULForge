@@ -5,29 +5,11 @@
 HierCorrPool
 ============
 
-Public import: ``from rulforge.components.direct_regression.architectures.graph import HierCorrPool``
+Public import. ``from rulforge.components.direct_regression.architectures.graph import HierCorrPool``
 
 :download:`Implementation source </../rulforge/components/direct_regression/architectures/graph/hier_corr_pool.py>`
 
 .. include:: /_science/models/direct_regression/available_architectures/graph/HierCorrPool.rst
-
-Component References
---------------------
-
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Regressors
-     - :doc:`linear </components/regressors/deterministic/linear>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
 
 Selection requirements
 ----------------------

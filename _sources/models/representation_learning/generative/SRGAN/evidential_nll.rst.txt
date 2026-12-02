@@ -5,7 +5,7 @@
 evidential_nll
 ==============
 
-Public import: ``from rulforge.components.representation_learning.generative.losses.evidential import evidential_nll``
+Public import. ``from rulforge.components.representation_learning.generative.losses.evidential import evidential_nll``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/losses/evidential.py>`
 

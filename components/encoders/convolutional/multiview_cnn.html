@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="multiview_cnn — Public import: from rulforge.components.generic.encoders.convolutional.multiview import multiview_cnn" />
+<meta name="description" content="multiview_cnn — Public import. from rulforge.components.generic.encoders.convolutional.multiview import multiview_cnn" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>multiview_cnn &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -256,6 +257,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -338,6 +343,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -427,6 +436,8 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">multiview_cnn</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
+<li><a class="reference internal" href="#configured-methods">Configured methods</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.encoders.convolutional.multiview.multiview_cnn"><code class="docutils literal notranslate"><span class="pre">multiview_cnn()</span></code></a></li>
@@ -445,8 +456,22 @@
 
     <section id="multiview-cnn">
 <span id="api-multiview-cnn"></span><h1 id="lumina-search-multiview-cnn">multiview_cnn<a class="headerlink" href="#multiview-cnn" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.encoders.convolutional.multiview</span> <span class="pre">import</span> <span class="pre">multiview_cnn</span></code></p>
+<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.encoders.convolutional.multiview</span> <span class="pre">import</span> <span class="pre">multiview_cnn</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/c40411da1810eb7d45d9560700457b36/multiview.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
+<section id="example">
+<h2 id="lumina-search-example">Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.encoders.convolutional.multiview</span><span class="w"> </span><span class="kn">import</span> <span class="n">multiview_cnn</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">multiview_cnn</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">view_kernels</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">assert</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">encoder</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">encoder</span><span class="o">.</span><span class="n">output_size</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="configured-methods">
+<h2 id="lumina-search-configured-methods">Configured methods<a class="headerlink" href="#configured-methods" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../../../models/direct_regression/deterministic/DirectRegression.html"><span class="doc">DirectRegression</span></a>.</p>
+</section>
 <section id="configuration">
 <h2 id="lumina-search-configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -532,6 +557,8 @@
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">multiview_cnn</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
+<li><a class="reference internal" href="#configured-methods">Configured methods</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.encoders.convolutional.multiview.multiview_cnn"><code class="docutils literal notranslate"><span class="pre">multiview_cnn()</span></code></a></li>

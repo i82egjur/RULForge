@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="SurvivalHead — Public import: from rulforge.components.survival.heads import SurvivalHead" />
+<meta name="description" content="SurvivalHead — Public import. from rulforge.components.survival.heads import SurvivalHead" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>SurvivalHead &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -23,7 +24,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="WeibullPHHead" href="WeibullPHHead.html" />
-    <link rel="prev" title="GaussianRegressionHead" href="../../representation_learning/metric_learning/specific_components/GaussianRegressionHead.html" />
+    <link rel="prev" title="LeastSquaresReadout" href="../../representation_learning/metric_learning/KIDM/LeastSquaresReadout.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -256,6 +257,10 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -338,6 +343,10 @@
 <li class="toctree-l2 current"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -430,6 +439,7 @@
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
+<li><a class="reference internal" href="#configured-methods">Configured methods</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.survival.heads.SurvivalHead"><code class="docutils literal notranslate"><span class="pre">SurvivalHead</span></code></a><ul>
@@ -451,7 +461,7 @@
 
     <section id="survivalhead">
 <span id="api-survivalhead"></span><h1 id="lumina-search-survivalhead">SurvivalHead<a class="headerlink" href="#survivalhead" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.survival.heads</span> <span class="pre">import</span> <span class="pre">SurvivalHead</span></code></p>
+<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.survival.heads</span> <span class="pre">import</span> <span class="pre">SurvivalHead</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/6ffbc67bbdf94158e01c3cbe8d9ddfcc/survival_head.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="computation-and-interfaces">
 <h2 id="lumina-search-computation-and-interfaces">Computation and interfaces<a class="headerlink" href="#computation-and-interfaces" title="Link to this heading">¶</a></h2>
@@ -473,6 +483,10 @@
 <h2 id="lumina-search-see-also">See also<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
 <p>See <a class="reference internal" href="../../direct_regression/deterministic/DirectRegression.html"><span class="doc">Component injection</span></a> for input and consumer compatibility.</p>
 <p>Used by <a class="reference internal" href="../CoxPH.html"><span class="doc">CoxPH</span></a>, <a class="reference internal" href="../DeepHit.html"><span class="doc">DeepHit</span></a>, <a class="reference internal" href="../WeibullRUL.html"><span class="doc">WeibullRUL</span></a>, <a class="reference internal" href="../DiscreteWeibullRUL.html"><span class="doc">DiscreteWeibullRUL</span></a>.</p>
+</section>
+<section id="configured-methods">
+<h2 id="lumina-search-configured-methods">Configured methods<a class="headerlink" href="#configured-methods" title="Link to this heading">¶</a></h2>
+<p><a class="reference internal" href="../CoxPH.html"><span class="doc">CoxPH</span></a>, <a class="reference internal" href="../DeepHit.html"><span class="doc">DeepHit</span></a>, <a class="reference internal" href="../DiscreteWeibullRUL.html"><span class="doc">DiscreteWeibullRUL</span></a>, <a class="reference internal" href="../WeibullRUL.html"><span class="doc">WeibullRUL</span></a>.</p>
 </section>
 <section id="configuration">
 <h2 id="lumina-search-configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
@@ -532,10 +546,10 @@ transformations to map them to event-time parameters.</p>
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="../../representation_learning/metric_learning/specific_components/GaussianRegressionHead.html"
+                <a href="../../representation_learning/metric_learning/KIDM/LeastSquaresReadout.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> GaussianRegressionHead</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> LeastSquaresReadout</span>
                 </a>
             
             
@@ -574,6 +588,7 @@ transformations to map them to event-time parameters.</p>
 <li><a class="reference internal" href="#computation-and-interfaces">Computation and interfaces</a></li>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#see-also">See also</a></li>
+<li><a class="reference internal" href="#configured-methods">Configured methods</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.survival.heads.SurvivalHead"><code class="docutils literal notranslate"><span class="pre">SurvivalHead</span></code></a><ul>

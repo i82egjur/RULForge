@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="RollingValidationStop — Public import: from rulforge.components.generic.training.rolling_validation_stop import RollingValidationStop" />
+<meta name="description" content="RollingValidationStop — Public import. from rulforge.components.generic.training.rolling_validation_stop import RollingValidationStop" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>RollingValidationStop &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -256,6 +257,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
@@ -338,6 +343,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
@@ -427,6 +436,7 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">RollingValidationStop</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.training.rolling_validation_stop.RollingValidationStop"><code class="docutils literal notranslate"><span class="pre">RollingValidationStop</span></code></a></li>
 </ul>
@@ -444,8 +454,18 @@
 
     <section id="rollingvalidationstop">
 <span id="api-rollingvalidationstop"></span><h1 id="lumina-search-rollingvalidationstop">RollingValidationStop<a class="headerlink" href="#rollingvalidationstop" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.training.rolling_validation_stop</span> <span class="pre">import</span> <span class="pre">RollingValidationStop</span></code></p>
+<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.training.rolling_validation_stop</span> <span class="pre">import</span> <span class="pre">RollingValidationStop</span></code></p>
 <p><a class="reference download internal" download="" href="../../_downloads/b5107ad175aa60fb6971b86d21e12169/rolling_validation_stop.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
+<section id="example">
+<h2 id="lumina-search-example">Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.training.rolling_validation_stop</span><span class="w"> </span><span class="kn">import</span> <span class="n">RollingValidationStop</span>
+
+<span class="n">stop</span> <span class="o">=</span> <span class="n">RollingValidationStop</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">decisions</span> <span class="o">=</span> <span class="p">[</span><span class="n">stop</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">)]</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">decisions</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
@@ -515,6 +535,7 @@
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">RollingValidationStop</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.training.rolling_validation_stop.RollingValidationStop"><code class="docutils literal notranslate"><span class="pre">RollingValidationStop</span></code></a></li>
 </ul>

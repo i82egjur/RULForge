@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="CNN — Public import: from rulforge.components.direct_regression import CNN" />
+<meta name="description" content="CNN — Public import. from rulforge.components.direct_regression import CNN" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>CNN &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
@@ -257,6 +258,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/inference/index.html">Inference</a></li>
@@ -339,6 +344,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/inference/index.html">Inference</a></li>
@@ -449,10 +458,6 @@
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#component-references">Component References</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#selection-requirements">Selection requirements</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
@@ -478,7 +483,7 @@
 
     <section id="cnn">
 <span id="api-cnn"></span><h1 id="lumina-search-cnn">CNN<a class="headerlink" href="#cnn" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.direct_regression</span> <span class="pre">import</span> <span class="pre">CNN</span></code></p>
+<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.direct_regression</span> <span class="pre">import</span> <span class="pre">CNN</span></code></p>
 <p><a class="reference download internal" download="" href="../../../../_downloads/72c5022af8f5dfb4d4907b9c206833b3/cnn.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="overview">
 <h2 id="lumina-search-overview">Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
@@ -527,31 +532,6 @@
 <section id="references">
 <h2 id="lumina-search-references">References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
 <p>A model-specific publication has not been established.</p>
-</section>
-<section id="component-references">
-<h2 id="lumina-search-component-references">Component References<a class="headerlink" href="#component-references" title="Link to this heading">¶</a></h2>
-<p>These links cover configured components and the alternatives described above. Use the method’s component notes for shape and training requirements.</p>
-<section id="generic-components">
-<h3 id="lumina-search-generic-components">Generic Components<a class="headerlink" href="#generic-components" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="../../../../components/encoders/convolutional/Encoder.html"><span class="doc">Encoder</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="../../../../components/regressors/deterministic/MLPHead.html"><span class="doc">MLPHead</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Losses</p></td>
-<td><p><a class="reference internal" href="../../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">SquaredErrorLoss</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</section>
 </section>
 <section id="selection-requirements">
 <h2 id="lumina-search-selection-requirements">Selection requirements<a class="headerlink" href="#selection-requirements" title="Link to this heading">¶</a></h2>
@@ -732,10 +712,6 @@ accepted.</p>
 <li><a class="reference internal" href="#examples">Examples</a></li>
 <li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#component-references">Component References</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#selection-requirements">Selection requirements</a></li>
 <li><a class="reference internal" href="#configuration">Configuration</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>

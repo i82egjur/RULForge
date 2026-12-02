@@ -5,11 +5,16 @@
 AffineMomentHead
 ================
 
-Public import: ``from rulforge.components.generic.regressors.probabilistic.affine_moments import AffineMomentHead``
+Public import. ``from rulforge.components.generic.regressors.probabilistic.affine_moments import AffineMomentHead``
 
 :download:`Implementation source </../rulforge/components/generic/regressors/probabilistic/affine_moments.py>`
 
 .. include:: /_science/components/regressors/probabilistic/AffineMomentHead.rst
+
+Configured methods
+------------------
+
+:doc:`RVAE </models/representation_learning/generative/RVAE>`.
 
 Configuration
 -------------

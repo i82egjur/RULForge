@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="RadialVariationalRegression — Public import: from rulforge.methods import RadialVariationalRegression" />
+<meta name="description" content="RadialVariationalRegression — Public import. from rulforge.methods import RadialVariationalRegression" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>RadialVariationalRegression &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -23,8 +24,8 @@
     <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Pseudo-Labelling" href="../../pseudo_label/index.html" />
-    <link rel="prev" title="RVE" href="RVE.html" />
+    <link rel="next" title="Latent variables" href="latent_variables.html" />
+    <link rel="prev" title="LocalReparameterizationRegression" href="LocalReparameterizationRegression.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -32,7 +33,7 @@
     
     
         <meta data-pagefind-meta="breadcrumb[content]"
-              content="Models › Direct Regression › Probabilistic">
+              content="Models › Direct Regression › Probabilistic › Bayesian weights">
     
     
         
@@ -257,6 +258,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -339,6 +344,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -399,6 +408,13 @@
             <a href="index.html"
                class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Probabilistic</a>
         
+            
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            
+            
+            <a href="bayesian_weights.html"
+               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Bayesian weights</a>
+        
     
     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
     <span class="shrink-0 whitespace-nowrap text-lumina-text"
@@ -440,13 +456,10 @@
 <li><a class="reference internal" href="#training-strategy">Training strategy</a></li>
 <li><a class="reference internal" href="#input-and-output">Input and output</a></li>
 <li><a class="reference internal" href="#usage">Usage</a></li>
-<li><a class="reference internal" href="#available-components">Available Components</a></li>
+<li><a class="reference internal" href="#custom-composition">Custom composition</a></li>
+<li><a class="reference internal" href="#component-contracts-and-configuration">Component contracts and configuration</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#component-references">Component References</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#composition">Composition</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.RadialVariationalRegression"><code class="docutils literal notranslate"><span class="pre">RadialVariationalRegression</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.methods.RadialVariationalRegression.evaluate"><code class="docutils literal notranslate"><span class="pre">RadialVariationalRegression.<wbr>evaluate()</span></code></a></li>
@@ -473,7 +486,7 @@
 
     <section id="radialvariationalregression">
 <span id="api-radialvariationalregression"></span><h1 id="lumina-search-radialvariationalregression">RadialVariationalRegression<a class="headerlink" href="#radialvariationalregression" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.methods</span> <span class="pre">import</span> <span class="pre">RadialVariationalRegression</span></code></p>
+<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.methods</span> <span class="pre">import</span> <span class="pre">RadialVariationalRegression</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/78e020cef95a45fe93f68eb106f14bd9/radial.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="overview">
 <h2 id="lumina-search-overview">Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
@@ -521,8 +534,19 @@ See <a class="reference internal" href="index.html#prediction-distributions"><sp
 </pre></div>
 </div>
 </section>
-<section id="available-components">
-<h2 id="lumina-search-available-components">Available Components<a class="headerlink" href="#available-components" title="Link to this heading">¶</a></h2>
+<section id="custom-composition">
+<h2 id="lumina-search-custom-composition">Custom composition<a class="headerlink" href="#custom-composition" title="Link to this heading">¶</a></h2>
+<p>Use the temporal Inception selection with three effective sensor channels.
+This example reuses the first three channels of the synthetic windows above.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">adapted</span> <span class="o">=</span> <span class="n">RadialVariationalRegression</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">draws</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">backbone</span><span class="o">=</span><span class="s2">"inception_conv1d"</span><span class="p">)</span>
+<span class="n">adapted</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="n">y_train</span><span class="p">)</span>
+<span class="n">forecast</span> <span class="o">=</span> <span class="n">adapted</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">forecast</span><span class="p">[</span><span class="s2">"y_pred"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="mi">4</span><span class="p">,)</span>
+</pre></div>
+</div>
+</section>
+<section id="component-contracts-and-configuration">
+<h2 id="lumina-search-component-contracts-and-configuration">Component contracts and configuration<a class="headerlink" href="#component-contracts-and-configuration" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Default.</strong> The <a class="reference internal" href="../specific_components/Inception.html#api-inception"><span class="std std-ref">Inception</span></a> encoder (<code class="docutils literal notranslate"><span class="pre">inception_conv2d</span></code>) expects
 18 effective sensor features by default. Change its <code class="docutils literal notranslate"><span class="pre">require_18_sensors</span></code>
@@ -541,54 +565,65 @@ Gaussian head alternative. The weight-posterior path converts trainable <code cl
 <h2 id="lumina-search-references">References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
 <p>Basora, Viens, Chao and Olive (2024), A Benchmark on Uncertainty Quantification for Deep Learning Prognostics. <a class="reference external" href="https://doi.org/10.1016/j.ress.2024.110513">Publication</a>. RULForge ports the uncertainty variants into its shared fitting and inference interfaces. <a class="reference external" href="https://github.com/lbasora/bayesrul">Upstream implementation</a>.</p>
 </section>
-<section id="component-references">
-<h2 id="lumina-search-component-references">Component References<a class="headerlink" href="#component-references" title="Link to this heading">¶</a></h2>
-<p>These links cover configured components and the alternatives described above. Use the method’s component notes for shape and training requirements.</p>
-<section id="generic-components">
-<h3 id="lumina-search-generic-components">Generic Components<a class="headerlink" href="#generic-components" title="Link to this heading">¶</a></h3>
+<section id="composition">
+<h2 id="lumina-search-composition">Composition<a class="headerlink" href="#composition" title="Link to this heading">¶</a></h2>
+<p>Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.</p>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Default component</p></th>
+<th class="head"><p>Verified alternatives</p></th>
+<th class="head"><p>Required contract</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Projectors</p></td>
-<td><p><a class="reference internal" href="../../../components/projectors/ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a></p></td>
+<tr class="row-even"><td><p>Architecture</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gaussian_rul</span></code></p></td>
+<td><p>—</p></td>
+<td><p>See the configuration and scientific notes.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="../../../components/regressors/probabilistic/GaussianNet.html"><span class="doc">GaussianNet</span></a></p></td>
+<tr class="row-odd"><td><p>Encoder</p></td>
+<td><p><a class="reference internal" href="../specific_components/Inception.html"><span class="doc">inception_conv2d</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">inception_conv1d</span></code> (Custom composition)</p></td>
+<td><p>Sensor windows (B, T, C). (B, output_size)</p></td>
 </tr>
-<tr class="row-even"><td><p>Losses</p></td>
-<td><p><a class="reference internal" href="../../../components/losses/probabilistic/NLLLoss.html"><span class="doc">NLLLoss</span></a>, <a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">SquaredErrorLoss</span></a></p></td>
+<tr class="row-even"><td><p>Regressor</p></td>
+<td><p><a class="reference internal" href="../specific_components/PositiveGaussianHead.html"><span class="doc">positive_gaussian</span></a></p></td>
+<td><p>—</p></td>
+<td><p>vector. Two (B, 1) tensors</p></td>
 </tr>
-</tbody>
-</table>
-</section>
-<section id="method-specific-components">
-<h3 id="lumina-search-method-specific-components">Method-specific Components<a class="headerlink" href="#method-specific-components" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
+<tr class="row-odd"><td><p>Projector</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">original</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Preserve the estimator’s built-in encoder readout.</p></td>
 </tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="../specific_components/Inception.html"><span class="doc">Inception</span></a></p></td>
+<tr class="row-even"><td><p>Objective (supervised)</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/probabilistic/NLLLoss.html"><span class="doc">gaussian_nll</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Gaussian location and positive standard deviation. Observed RUL</p></td>
 </tr>
-<tr class="row-odd"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="../specific_components/PositiveGaussianHead.html"><span class="doc">PositiveGaussianHead</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Layers</p></td>
-<td><p><a class="reference internal" href="../specific_components/GaussianRUL.html"><span class="doc">GaussianRUL</span></a>, <a class="reference internal" href="../specific_components/VariationalAffine.html"><span class="doc">VariationalAffine</span></a>, <a class="reference internal" href="../specific_components/WeightPosterior.html"><span class="doc">WeightPosterior</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Losses</p></td>
+<tr class="row-odd"><td><p>Objective (elbo)</p></td>
 <td><p><a class="reference internal" href="../specific_components/negative_weight_elbo.html"><span class="doc">negative_weight_elbo</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Mean conditional NLL and weight KL. Observed RUL for conditional NLL. Training-set size, weight KL and optional input-element normalization</p></td>
+</tr>
+<tr class="row-even"><td><p>Objective (mean pretraining)</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">mse</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
+</tr>
+<tr class="row-odd"><td><p>Training strategy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conditional_gaussian_regression</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Labelled windows</p></td>
+</tr>
+<tr class="row-even"><td><p>Inference strategy</p></td>
+<td><p>Gaussian mixture RUL with uncertainty decomposition</p></td>
+<td><p>—</p></td>
+<td><p>Use the estimator’s documented prediction output.</p></td>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
@@ -768,17 +803,17 @@ includes aligned observations as y_true.</p>
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="RVE.html"
+                <a href="LocalReparameterizationRegression.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> RVE</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> LocalReparameterizationRegression</span>
                 </a>
             
             
-                <a href="../../pseudo_label/index.html"
+                <a href="latent_variables.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Pseudo-Labelling <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Latent variables <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -812,13 +847,10 @@ includes aligned observations as y_true.</p>
 <li><a class="reference internal" href="#training-strategy">Training strategy</a></li>
 <li><a class="reference internal" href="#input-and-output">Input and output</a></li>
 <li><a class="reference internal" href="#usage">Usage</a></li>
-<li><a class="reference internal" href="#available-components">Available Components</a></li>
+<li><a class="reference internal" href="#custom-composition">Custom composition</a></li>
+<li><a class="reference internal" href="#component-contracts-and-configuration">Component contracts and configuration</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#component-references">Component References</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#composition">Composition</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.RadialVariationalRegression"><code class="docutils literal notranslate"><span class="pre">RadialVariationalRegression</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.methods.RadialVariationalRegression.evaluate"><code class="docutils literal notranslate"><span class="pre">RadialVariationalRegression.<wbr>evaluate()</span></code></a></li>

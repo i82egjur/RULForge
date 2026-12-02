@@ -5,7 +5,7 @@
 GaussianProjection
 ==================
 
-Public import: ``from rulforge.components.generic.layers import GaussianProjection``
+Public import. ``from rulforge.components.generic.layers import GaussianProjection``
 
 :download:`Implementation source </../rulforge/components/generic/projectors/gaussian.py>`
 

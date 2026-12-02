@@ -5,48 +5,60 @@
 RBM
 ===
 
-Public import: ``from rulforge.methods import RBM``
+Public import. ``from rulforge.methods import RBM``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/generative/energy_based/rbm.py>`
 
 .. include:: /_science/models/representation_learning/generative/RBM.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`Encoder </components/encoders/convolutional/Encoder>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-   * - Training Strategies
-     - :doc:`ParameterSelection </models/representation_learning/fine_tuning/ParameterSelection>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`ConvolutionalRBM </models/representation_learning/generative/RBM/ConvolutionalRBM>`
-   * - Losses
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture
+     - ``cnn_baseline``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder
+     - :doc:`convolutional </components/encoders/convolutional/Encoder>`
+     - —
+     - Sensor windows (B, C, T). (B, output_size)
+   * - Regressor
+     - :doc:`convolutional_mlp </components/regressors/deterministic/MLPHead>`
+     - ``MLPHead`` (Example B)
+     - vector. (B,)
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (pretraining)
      - :doc:`rbm_contrastive_divergence </models/representation_learning/generative/RBM/rbm_contrastive_divergence>`
+     - —
+     - Positive and negative scalar phase statistics. No labels. RBM phases and sampled hidden/visible states
+   * - Training strategy
+     - ``contrastive_divergence``
+     - —
+     - Paired and labelled windows
+   * - Inference strategy
+     - point RUL
+     - —
+     - Use the estimator's documented prediction output.
 
 API
 ---

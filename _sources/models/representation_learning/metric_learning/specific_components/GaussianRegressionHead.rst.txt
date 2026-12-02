@@ -5,7 +5,7 @@
 GaussianRegressionHead
 ======================
 
-Public import: ``from rulforge.components.direct_regression.gaussian_head import GaussianRegressionHead``
+Public import. ``from rulforge.components.direct_regression.gaussian_head import GaussianRegressionHead``
 
 :download:`Implementation source </../rulforge/components/direct_regression/gaussian_head.py>`
 

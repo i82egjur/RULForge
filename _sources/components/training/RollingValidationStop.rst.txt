@@ -5,9 +5,11 @@
 RollingValidationStop
 =====================
 
-Public import: ``from rulforge.components.generic.training.rolling_validation_stop import RollingValidationStop``
+Public import. ``from rulforge.components.generic.training.rolling_validation_stop import RollingValidationStop``
 
 :download:`Implementation source </../rulforge/components/generic/training/rolling_validation_stop.py>`
+
+.. include:: /_science/components/training/RollingValidationStop.rst
 
 API
 ---

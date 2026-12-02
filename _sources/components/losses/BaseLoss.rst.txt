@@ -5,9 +5,11 @@
 BaseLoss
 ========
 
-Public import: ``from rulforge.components.generic.losses.base import BaseLoss``
+Public import. ``from rulforge.components.generic.losses.base import BaseLoss``
 
 :download:`Implementation source </../rulforge/components/generic/losses/base.py>`
+
+.. include:: /_science/components/losses/BaseLoss.rst
 
 API
 ---

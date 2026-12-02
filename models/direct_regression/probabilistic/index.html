@@ -7,6 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Probabilistic — Predict RUL distributions and quantify uncertainty." />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>Probabilistic &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -23,7 +24,7 @@
     <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="DeepEnsembleRegression" href="DeepEnsembleRegression.html" />
+    <link rel="next" title="Conditional Gaussian regression" href="conditional_gaussian.html" />
     <link rel="prev" title="GCUTransformer" href="../available_architectures/transformer/GCUTransformer.html" />
 
     
@@ -257,6 +258,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -339,6 +344,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -446,36 +455,6 @@
     <section id="probabilistic">
 <h1 id="lumina-search-probabilistic">Probabilistic<a class="headerlink" href="#probabilistic" title="Link to this heading">¶</a></h1>
 <p>Predict RUL distributions and quantify uncertainty.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="DeepEnsembleRegression.html"><span class="doc">DeepEnsembleRegression</span></a></p></td>
-<td><p>Fit separately seeded Gaussian predictors.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="FlipoutRegression.html"><span class="doc">FlipoutRegression</span></a></p></td>
-<td><p>Fit a Flipout weight posterior and predict Gaussian mixtures.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="HeteroscedasticRegression.html"><span class="doc">HeteroscedasticRegression</span></a></p></td>
-<td><p>Learn conditional Gaussian location and scale.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="LocalReparameterizationRegression.html"><span class="doc">LocalReparameterizationRegression</span></a></p></td>
-<td><p>Fit a Gaussian weight posterior using local reparameterization.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="MCDropoutRegression.html"><span class="doc">MCDropoutRegression</span></a></p></td>
-<td><p>Integrate multiple conditional Gaussians sampled with dropout.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="RVE.html"><span class="doc">RVE</span></a></p></td>
-<td><p>Recurrent variational encoder with empirical predictive RUL draws.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="RadialVariationalRegression.html"><span class="doc">RadialVariationalRegression</span></a></p></td>
-<td><p>Fit a radial weight posterior and integrate sampled conditional forecasts.</p></td>
-</tr>
-</tbody>
-</table>
 <section id="prediction-distributions">
 <span id="id1"></span><h2 id="lumina-search-prediction-distributions">Prediction distributions<a class="headerlink" href="#prediction-distributions" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">predict(X)</span></code> returns a mapping in the units of the training targets.
@@ -530,6 +509,30 @@ Pass the whole prediction mapping to <code class="docutils literal notranslate">
 its reduction differs from a mean of per-component training NLLs. See
 <a class="reference internal" href="../../../components/losses/probabilistic/CRPSLoss.html"><span class="doc">CRPSLoss</span></a> and
 <a class="reference internal" href="../../../components/losses/probabilistic/NLLLoss.html"><span class="doc">NLLLoss</span></a> for score definitions.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="conditional_gaussian.html"><span class="doc">Conditional Gaussian regression</span></a></p></td>
+<td><p>A network predicts the location and scale of a Gaussian for each input.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="stochastic_inference.html"><span class="doc">Stochastic inference</span></a></p></td>
+<td><p>Prediction repeats a dropout-enabled network to form a distribution over forecasts.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ensembles.html"><span class="doc">Ensembles</span></a></p></td>
+<td><p>Independently fitted members contribute equally weighted conditional forecasts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="bayesian_weights.html"><span class="doc">Bayesian weights</span></a></p></td>
+<td><p>A variational weight posterior drives repeated forecasts. The methods differ in posterior sampling and gradient estimators.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="latent_variables.html"><span class="doc">Latent variables</span></a></p></td>
+<td><p>An inferred distribution over latent window features drives empirical RUL draws.</p></td>
+</tr>
+</tbody>
+</table>
 <div class="toctree-wrapper compound">
 </div>
 </section>
@@ -556,10 +559,10 @@ its reduction differs from a mean of per-component training NLLs. See
                 </a>
             
             
-                <a href="DeepEnsembleRegression.html"
+                <a href="conditional_gaussian.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">DeepEnsembleRegression <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Conditional Gaussian regression <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>

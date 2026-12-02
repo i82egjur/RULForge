@@ -5,46 +5,68 @@
 SAMSVAE
 =======
 
-Public import: ``from rulforge.methods import SAMSVAE``
+Public import. ``from rulforge.methods import SAMSVAE``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/generative/sam_svae/sam_svae.py>`
 
 .. include:: /_science/models/representation_learning/generative/SAMSVAE.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`
-   * - Decoders
-     - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`SAMBiGRU </models/representation_learning/generative/SAMSVAE/SAMBiGRU>`
-   * - Losses
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Architecture
+     - ``sequential_vae``
+     - —
+     - See the configuration and scientific notes.
+   * - Encoder
+     - :doc:`sam_bigru </models/representation_learning/generative/SAMSVAE/SAMBiGRU>`
+     - —
+     - Prepared sensor windows (B, T, C) or label sequences (B, T, 1) in the SAM label branch. Two (B, T, hidden_dim) directional streams
+   * - Regressor
+     - :doc:`gaussian_mlp </components/regressors/probabilistic/GaussianNet>`
+     - ``GaussianNet`` (Example B)
+     - vector. Two (B, output_dim) tensors with output_dim=1 for scalar RUL
+   * - Decoder
+     - :doc:`gaussian_mlp </components/regressors/probabilistic/GaussianNet>`
+     - —
+     - vector. Gaussian mean and positive scale, each (..., output_dim)
+   * - Label Encoder
+     - :doc:`sam_bigru </models/representation_learning/generative/SAMSVAE/SAMBiGRU>`
+     - —
+     - Prepared sensor windows (B, T, C) or label sequences (B, T, 1) in the SAM label branch. Two (B, T, hidden_dim) directional streams
+   * - Projector
+     - ``original``
+     - —
+     - Preserve the estimator's built-in encoder readout.
+   * - Objective (supervised)
      - :doc:`sequential_elbo </models/representation_learning/generative/SAMSVAE/sequential_elbo>`
+     - —
+     - Sequential Gaussian model output mapping. Observed RUL or reconstruction input according to branch. Sequential prior and posterior moments
+   * - Objective (auxiliary)
+     - :doc:`sequential_elbo </models/representation_learning/generative/SAMSVAE/sequential_elbo>`
+     - —
+     - Sequential Gaussian model output mapping. Observed RUL or reconstruction input according to branch. Sequential prior and posterior moments
+   * - Objective (validation)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Training strategy
+     - ``sequential_variational``
+     - —
+     - Labelled and optional unlabelled sequences
+   * - Inference strategy
+     - Gaussian RUL at the terminal sequence step
+     - —
+     - Use the estimator's documented prediction output.
 
 API
 ---

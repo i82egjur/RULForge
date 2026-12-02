@@ -7,6 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Survival — A survival forecast estimates the time from a landmark to terminal failure, conditional on the asset having survived to that landmark. Fit on…" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>Survival &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -23,7 +24,7 @@
     <script defer="defer" src="../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="CoxPH" href="CoxPH.html" />
+    <link rel="next" title="Continuous time" href="continuous_time.html" />
     <link rel="prev" title="StatisticalPseudoLabels" href="../pseudo_label/StatisticalPseudoLabels.html" />
 
     
@@ -257,6 +258,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -339,6 +344,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../components/inference/index.html">Inference</a></li>
@@ -431,11 +440,6 @@
 <li><a class="reference internal" href="#rulforge.data.SurvivalTarget.from_endpoint"><code class="docutils literal notranslate"><span class="pre">SurvivalTarget.<wbr>from_endpoint()</span></code></a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li><a class="reference internal" href="#associated-components">Associated Components</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
 </ul>
 </li>
 </ul>
@@ -655,65 +659,32 @@ pair must sum to the same observed endpoint for this trajectory.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="CoxPH.html"><span class="doc">CoxPH</span></a></p></td>
-<td><p>Cox proportional hazards at one common landmark with a Breslow baseline.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="continuous_time.html"><span class="doc">Continuous time</span></a></p></td>
+<td><p>WeibullRUL specifies a parametric survival distribution. CoxPH uses a semi-parametric proportional hazards model with an estimated baseline.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="DeepHit.html"><span class="doc">DeepHit</span></a></p></td>
-<td><p>Single-event PMF and ranking loss with caller-supplied mixing and temperature.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="DiscreteWeibullRUL.html"><span class="doc">DiscreteWeibullRUL</span></a></p></td>
-<td><p>Unit-interval Weibull time-to-event likelihood for integer durations.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="WeibullRUL.html"><span class="doc">WeibullRUL</span></a></p></td>
-<td><p>Continuous Weibull time-to-event likelihood for residual life.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="associated-components">
-<h2 id="lumina-search-associated-components">Associated Components<a class="headerlink" href="#associated-components" title="Link to this heading">¶</a></h2>
-<p>See each method for the supported roles and input and output contracts.</p>
-<section id="generic-components">
-<h3 id="lumina-search-generic-components">Generic Components<a class="headerlink" href="#generic-components" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="../../components/encoders/recurrent/LSTMEncoder.html"><span class="doc">LSTMEncoder</span></a>, <a class="reference internal" href="../../components/encoders/convolutional/PooledConv.html"><span class="doc">PooledConv</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Projectors</p></td>
-<td><p><a class="reference internal" href="../../components/projectors/ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="method-specific-components">
-<h3 id="lumina-search-method-specific-components">Method-specific Components<a class="headerlink" href="#method-specific-components" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="specific_components/SurvivalHead.html"><span class="doc">SurvivalHead</span></a>, <a class="reference internal" href="specific_components/WeibullPHHead.html"><span class="doc">WeibullPHHead</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>Losses</p></td>
-<td><p><a class="reference internal" href="CoxPH/CoxLikelihood.html"><span class="doc">CoxLikelihood</span></a>, <a class="reference internal" href="specific_components/DiscreteLikelihood.html"><span class="doc">DiscreteLikelihood</span></a>, <a class="reference internal" href="specific_components/WeibullLikelihood.html"><span class="doc">WeibullLikelihood</span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>Inference Strategies</p></td>
-<td><p><a class="reference internal" href="specific_components/SurvivalDistribution.html"><span class="doc">SurvivalDistribution</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="discrete_time.html"><span class="doc">Discrete time</span></a></p></td>
+<td><p>DiscreteWeibullRUL uses a parametric time distribution. DeepHit estimates the interval probability masses directly.</p></td>
 </tr>
 </tbody>
 </table>
 <div class="toctree-wrapper compound">
 </div>
-</section>
+<p>Refer to each estimator’s composition for its configured architecture, objectives and inference. The <a class="reference internal" href="../../components/index.html"><span class="doc">component catalogue</span></a> describes the functional roles.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component role</p></th>
+<th class="head"><p>Examples from configured methods</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Encoders</p></td>
+<td><p><a class="reference internal" href="../../components/encoders/recurrent/LSTMEncoder.html"><span class="doc">LSTMEncoder</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Regressors</p></td>
+<td><p><a class="reference internal" href="specific_components/SurvivalHead.html"><span class="doc">SurvivalHead</span></a></p></td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 
@@ -738,10 +709,10 @@ pair must sum to the same observed endpoint for this trajectory.</p>
                 </a>
             
             
-                <a href="CoxPH.html"
+                <a href="continuous_time.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">CoxPH <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Continuous time <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -780,11 +751,6 @@ pair must sum to the same observed endpoint for this trajectory.</p>
 <li><a class="reference internal" href="#rulforge.data.SurvivalTarget.from_endpoint"><code class="docutils literal notranslate"><span class="pre">SurvivalTarget.<wbr>from_endpoint()</span></code></a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li><a class="reference internal" href="#associated-components">Associated Components</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
 </ul>
 </li>
 </ul>

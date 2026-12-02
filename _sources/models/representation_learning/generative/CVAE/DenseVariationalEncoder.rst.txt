@@ -5,11 +5,16 @@
 DenseVariationalEncoder
 =======================
 
-Public import: ``from rulforge.components.representation_learning.generative.dense_gaussian import DenseVariationalEncoder``
+Public import. ``from rulforge.components.representation_learning.generative.dense_gaussian import DenseVariationalEncoder``
 
 :download:`Implementation source </../rulforge/components/representation_learning/generative/dense_gaussian.py>`
 
 .. include:: /_science/models/representation_learning/generative/CVAE/DenseVariationalEncoder.rst
+
+Configured methods
+------------------
+
+:doc:`CVAE </models/representation_learning/generative/CVAE>`.
 
 Configuration
 -------------

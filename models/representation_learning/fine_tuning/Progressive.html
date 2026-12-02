@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Progressive — Public import: from rulforge.components.representation_learning.fine_tuning import Progressive" />
+<meta name="description" content="Progressive — Public import. from rulforge.components.representation_learning.fine_tuning import Progressive" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>Progressive &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -256,6 +257,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -338,6 +343,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -427,6 +436,7 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">Progressive</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.representation_learning.fine_tuning.Progressive"><code class="docutils literal notranslate"><span class="pre">Progressive</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.components.representation_learning.fine_tuning.Progressive.start_epoch"><code class="docutils literal notranslate"><span class="pre">Progressive.<wbr>start_epoch()</span></code></a></li>
@@ -447,8 +457,22 @@
 
     <section id="progressive">
 <span id="api-progressive"></span><h1 id="lumina-search-progressive">Progressive<a class="headerlink" href="#progressive" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.representation_learning.fine_tuning</span> <span class="pre">import</span> <span class="pre">Progressive</span></code></p>
+<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.representation_learning.fine_tuning</span> <span class="pre">import</span> <span class="pre">Progressive</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/2777be6464f228caebfc62100a759011/progressive.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
+<section id="example">
+<h2 id="lumina-search-example">Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.representation_learning.fine_tuning</span><span class="w"> </span><span class="kn">import</span> <span class="n">Progressive</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+<span class="n">block</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">strategy</span> <span class="o">=</span> <span class="n">Progressive</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="p">[(</span><span class="n">block</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
+<span class="n">strategy</span><span class="o">.</span><span class="n">start_epoch</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">block</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">requires_grad</span>
+<span class="n">strategy</span><span class="o">.</span><span class="n">start_epoch</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">block</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">requires_grad</span>
+</pre></div>
+</div>
+</section>
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
@@ -539,6 +563,7 @@ component.</p></li>
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">Progressive</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.representation_learning.fine_tuning.Progressive"><code class="docutils literal notranslate"><span class="pre">Progressive</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.components.representation_learning.fine_tuning.Progressive.start_epoch"><code class="docutils literal notranslate"><span class="pre">Progressive.<wbr>start_epoch()</span></code></a></li>

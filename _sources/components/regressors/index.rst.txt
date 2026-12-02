@@ -3,134 +3,116 @@
 Regressors
 ==========
 
-Generic Regressors
-------------------
-
-Probabilistic
-~~~~~~~~~~~~~
+Bayesian Weights
+----------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``AffineMomentHead``
-     - Predict RUL or propagate diagonal Gaussian moments through an affine readout.
-     - :doc:`API </components/regressors/probabilistic/AffineMomentHead>`
-   * - ``GaussianNet``
-     - MLP with Gaussian mean and positive scale outputs.
-     - :doc:`API </components/regressors/probabilistic/GaussianNet>`
+     - Type
+     - Registry ID
+   * - :doc:`BayesianHead </models/direct_regression/probabilistic/FlipoutRegression/BayesianHead>`
+     - Flipout regression head with Gaussian observation outputs.
+     - Class
+     - ``bayesian_mlp``
 
 Deterministic
-~~~~~~~~~~~~~
+-------------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``GRUReadout``
+     - Type
+     - Registry ID
+   * - :doc:`AffineMomentHead </components/regressors/probabilistic/AffineMomentHead>`
+     - Predict RUL or propagate diagonal Gaussian moments through an affine readout.
+     - Class
+     - ``affine``
+   * - :doc:`GRUReadout </components/regressors/deterministic/GRUReadout>`
      - Read a point RUL and representation from the final GRU state.
-     - :doc:`API </components/regressors/deterministic/GRUReadout>`
-   * - ``linear``
+     - Class
+     - ``gru``
+   * - :doc:`LeastSquaresReadout </models/representation_learning/metric_learning/KIDM/LeastSquaresReadout>`
+     - Fit a minimum-norm affine RUL readout from a latent design matrix.
+     - Class
+     - —
+   * - :doc:`linear </components/regressors/deterministic/linear>`
      - Construct a scalar affine readout with optional output activation.
-     - :doc:`API </components/regressors/deterministic/linear>`
-   * - ``MLPHead``
+     - Function
+     - ``linear``, ``masked_linear``
+   * - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
      - Point prediction from a vector, with an empty hidden layout for linear regression.
-     - :doc:`API </components/regressors/deterministic/MLPHead>`
-   * - ``RULRegressor``
+     - Class
+     - ``contrastive_mlp``, ``convolutional_mlp``, ``dense_column``, ``mlp``, ``mlp_vector``, ``recurrent_mlp``, ``siamese_mlp``, ``tanh_mlp``
+   * - :doc:`RULRegressor </components/regressors/deterministic/RULRegressor>`
      - Read a point RUL from the final state of a stacked LSTM.
-     - :doc:`API </components/regressors/deterministic/RULRegressor>`
-   * - ``SigmoidColumnHead``
+     - Class
+     - ``lstm_readout``
+   * - :doc:`SigmoidColumnHead </components/regressors/deterministic/SigmoidColumnHead>`
      - Apply a sigmoid to a scalar affine readout.
-     - :doc:`API </components/regressors/deterministic/SigmoidColumnHead>`
+     - Class
+     - ``sigmoid_linear``
 
-Interfaces
-~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``BaseRegressor``
-     - Map a declared input representation to the declared prediction.
-     - :doc:`API </components/regressors/BaseRegressor>`
-
-Method-specific Regressors
---------------------------
-
-Direct Regression
-~~~~~~~~~~~~~~~~~
+Evidential
+----------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``BayesianHead``
-     - Flipout regression head with Gaussian observation outputs.
-     - :doc:`API </models/direct_regression/probabilistic/FlipoutRegression/BayesianHead>`
-   * - ``PositiveGaussianHead``
+     - Type
+     - Registry ID
+   * - :doc:`EvidentialHead </models/representation_learning/generative/SRGAN/EvidentialHead>`
+     - Parameterize Normal–Inverse-Gamma predictions with an affine readout.
+     - Class
+     - ``evidential``
+
+Gaussian
+--------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Component
+     - Description
+     - Type
+     - Registry ID
+   * - :doc:`GaussianNet </components/regressors/probabilistic/GaussianNet>`
+     - MLP with Gaussian mean and positive scale outputs.
+     - Class
+     - ``gaussian_mlp``
+   * - :doc:`PositiveGaussianHead </models/direct_regression/specific_components/PositiveGaussianHead>`
      - Predict positive Gaussian location and scale from a single affine readout.
-     - :doc:`API </models/direct_regression/specific_components/PositiveGaussianHead>`
+     - Class
+     - ``positive_gaussian``
 
 Survival
-~~~~~~~~
+--------
 
 .. list-table::
    :header-rows: 1
 
-   * - Name
+   * - Component
      - Description
-     - Documentation
-   * - ``SurvivalHead``
+     - Type
+     - Registry ID
+   * - :doc:`SurvivalHead </models/survival/specific_components/SurvivalHead>`
      - Affine head with a formulation-specific output width.
-     - :doc:`API </models/survival/specific_components/SurvivalHead>`
-   * - ``WeibullPHHead``
+     - Class
+     - ``survival_head``
+   * - :doc:`WeibullPHHead </models/survival/specific_components/WeibullPHHead>`
      - Return log risk followed by shared baseline log scale and raw shape.
-     - :doc:`API </models/survival/specific_components/WeibullPHHead>`
-
-Representation Learning
-~~~~~~~~~~~~~~~~~~~~~~~
-
-Metric Learning
-^^^^^^^^^^^^^^^
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``GaussianRegressionHead``
-     - Map latent location and diffusion to Gaussian RUL moments.
-     - :doc:`API </models/representation_learning/metric_learning/specific_components/GaussianRegressionHead>`
-   * - ``LeastSquaresReadout``
-     - Fit a minimum-norm affine RUL readout from a latent design matrix.
-     - :doc:`API </models/representation_learning/metric_learning/KIDM/LeastSquaresReadout>`
-
-Generative
-^^^^^^^^^^
-
-.. list-table::
-   :header-rows: 1
-
-   * - Name
-     - Description
-     - Documentation
-   * - ``EvidentialHead``
-     - Parameterize Normal–Inverse-Gamma predictions with an affine readout.
-     - :doc:`API </models/representation_learning/generative/SRGAN/EvidentialHead>`
+     - Class
+     - ``weibull_ph_head``
 
 .. toctree::
    :hidden:
 
-   /components/regressors/BaseRegressor
    /components/regressors/deterministic/GRUReadout
    /components/regressors/deterministic/MLPHead
    /components/regressors/deterministic/RULRegressor
@@ -142,6 +124,5 @@ Generative
    /models/direct_regression/specific_components/PositiveGaussianHead
    /models/representation_learning/generative/SRGAN/EvidentialHead
    /models/representation_learning/metric_learning/KIDM/LeastSquaresReadout
-   /models/representation_learning/metric_learning/specific_components/GaussianRegressionHead
    /models/survival/specific_components/SurvivalHead
    /models/survival/specific_components/WeibullPHHead

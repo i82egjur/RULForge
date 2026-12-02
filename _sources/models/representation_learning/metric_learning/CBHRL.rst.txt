@@ -5,52 +5,60 @@
 CBHRL
 =====
 
-Public import: ``from rulforge.methods import CBHRL``
+Public import. ``from rulforge.methods import CBHRL``
 
 :download:`Implementation source </../rulforge/methods/representation_learning/metric_learning/cbhrl.py>`
 
 .. include:: /_science/models/representation_learning/metric_learning/CBHRL.rst
 
-Component References
---------------------
+Composition
+-----------
 
-These links cover configured components and the alternatives described above. Use the method's component notes for shape and training requirements.
-
-Generic Components
-~~~~~~~~~~~~~~~~~~
+Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.
 
 .. list-table::
    :header-rows: 1
 
-   * - Component type
-     - Documentation
-   * - Encoders
-     - :doc:`LSTMEncoder </components/encoders/recurrent/LSTMEncoder>`
-   * - Projectors
-     - :doc:`ProjectorPipeline </components/projectors/ProjectorPipeline>`
-   * - Regressors
-     - :doc:`MLPHead </components/regressors/deterministic/MLPHead>`
-   * - Layers
-     - :doc:`EncodedRegressor </components/layers/network_contracts/EncodedRegressor>`
-   * - Losses
-     - :doc:`SquaredErrorLoss </components/losses/regression/SquaredErrorLoss>`
-   * - Training Strategies
-     - :doc:`Frozen </models/representation_learning/fine_tuning/Frozen>`, :doc:`Joint </models/representation_learning/fine_tuning/Joint>`
-
-Method-specific Components
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-
-   * - Component type
-     - Documentation
-   * - Projectors
-     - :doc:`ProjectionHead </components/projectors/projection/ProjectionHead>`
-   * - Losses
-     - :doc:`supcr_loss </models/representation_learning/metric_learning/CBHRL/supcr_loss>`
-   * - Training Strategies
-     - :doc:`ReadoutAfterContrastive </models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive>`, :doc:`ScheduledReadout </models/representation_learning/metric_learning/CBHRL/ScheduledReadout>`
+   * - Role
+     - Default component
+     - Verified alternatives
+     - Required contract
+   * - Encoder
+     - :doc:`bidirectional_lstm </components/encoders/recurrent/LSTMEncoder>`
+     - —
+     - Sensor windows (B, T, C). (B, output_size)
+   * - Projector
+     - :doc:`contrastive_projection </components/projectors/projection/ProjectionHead>`
+     - ``dense`` (Example B)
+     - See the configuration and scientific notes.
+   * - Regressor
+     - :doc:`contrastive_mlp </components/regressors/deterministic/MLPHead>`
+     - —
+     - vector. (B,)
+   * - Objective (supervised)
+     - :doc:`mse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (validation)
+     - :doc:`rmse </components/losses/regression/SquaredErrorLoss>`
+     - —
+     - Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it
+   * - Objective (pretraining)
+     - :doc:`supcr </models/representation_learning/metric_learning/CBHRL/supcr_loss>`
+     - —
+     - Two embedding batches. Continuous targets determine relative distances. Correspondence between views
+   * - Objective (pretraining validation)
+     - :doc:`supcr </models/representation_learning/metric_learning/CBHRL/supcr_loss>`
+     - —
+     - Two embedding batches. Continuous targets determine relative distances. Correspondence between views
+   * - Training strategy
+     - ``target_distance_contrastive``
+     - —
+     - Paired views and labelled windows
+   * - Inference strategy
+     - point RUL
+     - —
+     - Use the estimator's documented prediction output.
 
 API
 ---

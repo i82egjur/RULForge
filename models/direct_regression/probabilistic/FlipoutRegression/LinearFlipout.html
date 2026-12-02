@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="LinearFlipout — Public import: from rulforge.components.direct_regression.variational.linear_flipout import LinearFlipout" />
+<meta name="description" content="LinearFlipout — Public import. from rulforge.components.direct_regression.variational.linear_flipout import LinearFlipout" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>LinearFlipout &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
@@ -22,8 +23,8 @@
     <script defer="defer" src="../../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
-    <link rel="next" title="MaskedLSTMOutput" href="../RVE/MaskedLSTMOutput.html" />
-    <link rel="prev" title="BayesianLSTMCell" href="BayesianLSTMCell.html" />
+    <link rel="next" title="VariationalAffine" href="../../specific_components/VariationalAffine.html" />
+    <link rel="prev" title="SameConv2d" href="../../../../components/layers/convolution_attention/SameConv2d.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -256,6 +257,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/inference/index.html">Inference</a></li>
@@ -338,6 +343,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../../components/inference/index.html">Inference</a></li>
@@ -427,6 +436,7 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">LinearFlipout</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout"><code class="docutils literal notranslate"><span class="pre">LinearFlipout</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout.forward"><code class="docutils literal notranslate"><span class="pre">LinearFlipout.<wbr>forward()</span></code></a></li>
@@ -449,8 +459,20 @@
 
     <section id="linearflipout">
 <span id="api-linearflipout"></span><h1 id="lumina-search-linearflipout">LinearFlipout<a class="headerlink" href="#linearflipout" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.direct_regression.variational.linear_flipout</span> <span class="pre">import</span> <span class="pre">LinearFlipout</span></code></p>
+<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.direct_regression.variational.linear_flipout</span> <span class="pre">import</span> <span class="pre">LinearFlipout</span></code></p>
 <p><a class="reference download internal" download="" href="../../../../_downloads/d22451bed502fc94158b1e43bf8103b6/linear_flipout.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
+<section id="example">
+<h2 id="lumina-search-example">Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.direct_regression.variational.linear_flipout</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearFlipout</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="n">layer</span> <span class="o">=</span> <span class="n">LinearFlipout</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">conditional</span> <span class="o">=</span> <span class="n">layer</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">sample</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">conditional</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">layer</span><span class="o">.</span><span class="n">kl_loss</span><span class="p">()</span><span class="o">.</span><span class="n">dim</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</section>
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
@@ -538,17 +560,17 @@ out_features.</p>
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="BayesianLSTMCell.html"
+                <a href="../../../../components/layers/convolution_attention/SameConv2d.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> BayesianLSTMCell</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> SameConv2d</span>
                 </a>
             
             
-                <a href="../RVE/MaskedLSTMOutput.html"
+                <a href="../../specific_components/VariationalAffine.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">MaskedLSTMOutput <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">VariationalAffine <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -577,6 +599,7 @@ out_features.</p>
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">LinearFlipout</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout"><code class="docutils literal notranslate"><span class="pre">LinearFlipout</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.components.direct_regression.variational.linear_flipout.LinearFlipout.forward"><code class="docutils literal notranslate"><span class="pre">LinearFlipout.<wbr>forward()</span></code></a></li>

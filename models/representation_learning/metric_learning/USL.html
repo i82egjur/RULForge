@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="USL — Public import: from rulforge.methods import USL" />
+<meta name="description" content="USL — Public import. from rulforge.methods import USL" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>USL &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -23,8 +24,8 @@
     <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Reconstruction" href="../reconstruction/index.html" />
-    <link rel="prev" title="Siamese" href="Siamese.html" />
+    <link rel="next" title="Latent dynamics" href="latent_dynamics.html" />
+    <link rel="prev" title="SSL" href="SSL.html" />
 
     
         <meta data-pagefind-filter="section[content]"
@@ -32,7 +33,7 @@
     
     
         <meta data-pagefind-meta="breadcrumb[content]"
-              content="Models › Representation Learning › Metric Learning">
+              content="Models › Representation Learning › Relational › Temporal and structural">
     
     
         
@@ -257,6 +258,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -339,6 +344,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../../components/regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../components/contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../../components/inference/index.html">Inference</a></li>
@@ -397,7 +406,14 @@
             
             
             <a href="index.html"
-               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Metric Learning</a>
+               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Relational</a>
+        
+            
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            
+            
+            <a href="temporal_and_structural.html"
+               class="min-w-0 truncate hover:text-lumina-accent no-underline transition-colors">Temporal and structural</a>
         
     
     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0 rtl:-scale-x-100" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
@@ -447,13 +463,9 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
-<li><a class="reference internal" href="#available-components">Available Components</a></li>
+<li><a class="reference internal" href="#component-contracts-and-configuration">Component contracts and configuration</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#component-references">Component References</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#composition">Composition</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.USL"><code class="docutils literal notranslate"><span class="pre">USL</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.methods.USL.evaluate"><code class="docutils literal notranslate"><span class="pre">USL.<wbr>evaluate()</span></code></a></li>
@@ -480,7 +492,7 @@
 
     <section id="usl">
 <span id="api-usl"></span><h1 id="lumina-search-usl">USL<a class="headerlink" href="#usl" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.methods</span> <span class="pre">import</span> <span class="pre">USL</span></code></p>
+<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.methods</span> <span class="pre">import</span> <span class="pre">USL</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/848ae51b1d901a84d13b330317641287/usl.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
 <section id="overview">
 <h2 id="lumina-search-overview">Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
@@ -553,8 +565,8 @@
 <h2 id="lumina-search-notes-and-limitations">Notes and limitations<a class="headerlink" href="#notes-and-limitations" title="Link to this heading">¶</a></h2>
 <p>Use the same sensor order, target units and preprocessing at fit and prediction.</p>
 </section>
-<section id="available-components">
-<h2 id="lumina-search-available-components">Available Components<a class="headerlink" href="#available-components" title="Link to this heading">¶</a></h2>
+<section id="component-contracts-and-configuration">
+<h2 id="lumina-search-component-contracts-and-configuration">Component contracts and configuration<a class="headerlink" href="#component-contracts-and-configuration" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Default.</strong> <a class="reference internal" href="../../../components/encoders/recurrent/StackedLSTM.html#api-stackedlstm"><span class="std std-ref">StackedLSTM</span></a> (<code class="docutils literal notranslate"><span class="pre">stacked_lstm</span></code>) and a sigmoid-configured
 <a class="reference internal" href="../../../components/regressors/deterministic/MLPHead.html#api-mlphead"><span class="std std-ref">MLPHead</span></a> (<code class="docutils literal notranslate"><span class="pre">recurrent_mlp</span></code>). An alternative is the registered <code class="docutils literal notranslate"><span class="pre">lstm</span></code>
@@ -570,48 +582,85 @@ error. Refinement combines <a class="reference internal" href="../../../componen
 <h2 id="lumina-search-references">References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
 <p>A contrastive learning framework enhanced by unlabeled samples for remaining useful life prediction. <a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S0951832023000789">Catalogue source</a>.</p>
 </section>
-<section id="component-references">
-<h2 id="lumina-search-component-references">Component References<a class="headerlink" href="#component-references" title="Link to this heading">¶</a></h2>
-<p>These links cover configured components and the alternatives described above. Use the method’s component notes for shape and training requirements.</p>
-<section id="generic-components">
-<h3 id="lumina-search-generic-components">Generic Components<a class="headerlink" href="#generic-components" title="Link to this heading">¶</a></h3>
+<section id="composition">
+<h2 id="lumina-search-composition">Composition<a class="headerlink" href="#composition" title="Link to this heading">¶</a></h2>
+<p>Each row describes a configured role. The estimator signature lists which roles can be replaced. Composition examples specify the modules and geometry used in each exercise.</p>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>Default component</p></th>
+<th class="head"><p>Verified alternatives</p></th>
+<th class="head"><p>Required contract</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Encoders</p></td>
-<td><p><a class="reference internal" href="../../../components/encoders/recurrent/LSTMEncoder.html"><span class="doc">LSTMEncoder</span></a>, <a class="reference internal" href="../../../components/encoders/recurrent/StackedLSTM.html"><span class="doc">StackedLSTM</span></a></p></td>
+<tr class="row-even"><td><p>Architecture</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">recurrent_rul</span></code></p></td>
+<td><p>—</p></td>
+<td><p>See the configuration and scientific notes.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Projectors</p></td>
-<td><p><a class="reference internal" href="../../../components/projectors/ProjectorPipeline.html"><span class="doc">ProjectorPipeline</span></a></p></td>
+<tr class="row-odd"><td><p>Encoder</p></td>
+<td><p><a class="reference internal" href="../../../components/encoders/recurrent/StackedLSTM.html"><span class="doc">stacked_lstm</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Sensor windows (B, T, C). (B, output_size)</p></td>
 </tr>
-<tr class="row-even"><td><p>Regressors</p></td>
-<td><p><a class="reference internal" href="../../../components/regressors/deterministic/MLPHead.html"><span class="doc">MLPHead</span></a></p></td>
+<tr class="row-even"><td><p>Regressor</p></td>
+<td><p><a class="reference internal" href="../../../components/regressors/deterministic/MLPHead.html"><span class="doc">recurrent_mlp</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MLPHead</span></code> (Example B)</p></td>
+<td><p>vector. (B,)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Losses</p></td>
-<td><p><a class="reference internal" href="../../../components/losses/regression/SmoothL1Loss.html"><span class="doc">SmoothL1Loss</span></a>, <a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">SquaredErrorLoss</span></a></p></td>
+<tr class="row-odd"><td><p>Projector</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">original</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Preserve the estimator’s built-in encoder readout.</p></td>
+</tr>
+<tr class="row-even"><td><p>Objective (supervised)</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">mse</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
+</tr>
+<tr class="row-odd"><td><p>Objective (validation)</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">rmse</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
+</tr>
+<tr class="row-even"><td><p>Objective (pretraining)</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">mse</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
+</tr>
+<tr class="row-odd"><td><p>Objective (pretraining validation)</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">rmse</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
+</tr>
+<tr class="row-even"><td><p>Objective (fisher)</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/regression/SquaredErrorLoss.html"><span class="doc">mse</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
+</tr>
+<tr class="row-odd"><td><p>Objective (pair)</p></td>
+<td><p><a class="reference internal" href="../../../components/losses/regression/SmoothL1Loss.html"><span class="doc">smooth_l1</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Matching scalar or structured point tensors. Point target or observed sensor signal. Target can be a paired gap or a teacher output when the plan supplies it</p></td>
+</tr>
+<tr class="row-even"><td><p>Objective (regularization)</p></td>
+<td><p><a class="reference internal" href="USL/ewc_penalty.html"><span class="doc">ewc</span></a></p></td>
+<td><p>—</p></td>
+<td><p>Named model parameters. Labels used to estimate Fisher in the plan. Fisher diagonal, reference parameters and runtime weight</p></td>
+</tr>
+<tr class="row-odd"><td><p>Training strategy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">anchor_pair_refinement</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Labelled anchors and paired windows</p></td>
+</tr>
+<tr class="row-even"><td><p>Inference strategy</p></td>
+<td><p>point RUL</p></td>
+<td><p>—</p></td>
+<td><p>Use the estimator’s documented prediction output.</p></td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="method-specific-components">
-<h3 id="lumina-search-method-specific-components">Method-specific Components<a class="headerlink" href="#method-specific-components" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component type</p></th>
-<th class="head"><p>Documentation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Losses</p></td>
-<td><p><a class="reference internal" href="USL/ewc_penalty.html"><span class="doc">ewc_penalty</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</section>
 </section>
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
@@ -810,17 +859,17 @@ includes aligned observations as y_true.</p>
         <nav class="flex justify-between gap-4 mb-8"
              aria-label="Page navigation">
             
-                <a href="Siamese.html"
+                <a href="SSL.html"
                    class="group flex flex-col items-start gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Previous</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> Siamese</span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors"><span class="inline-block rtl:-scale-x-100">&larr;</span> SSL</span>
                 </a>
             
             
-                <a href="../reconstruction/index.html"
+                <a href="latent_dynamics.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Reconstruction <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">Latent dynamics <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -861,13 +910,9 @@ includes aligned observations as y_true.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#notes-and-limitations">Notes and limitations</a></li>
-<li><a class="reference internal" href="#available-components">Available Components</a></li>
+<li><a class="reference internal" href="#component-contracts-and-configuration">Component contracts and configuration</a></li>
 <li><a class="reference internal" href="#references">References</a></li>
-<li><a class="reference internal" href="#component-references">Component References</a><ul>
-<li><a class="reference internal" href="#generic-components">Generic Components</a></li>
-<li><a class="reference internal" href="#method-specific-components">Method-specific Components</a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#composition">Composition</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.methods.USL"><code class="docutils literal notranslate"><span class="pre">USL</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.methods.USL.evaluate"><code class="docutils literal notranslate"><span class="pre">USL.<wbr>evaluate()</span></code></a></li>

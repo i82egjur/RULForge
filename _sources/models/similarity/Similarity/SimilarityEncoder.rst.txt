@@ -5,11 +5,16 @@
 SimilarityEncoder
 =================
 
-Public import: ``from rulforge.components.similarity.autoencoders.encoder import SimilarityEncoder``
+Public import. ``from rulforge.components.similarity.autoencoders.encoder import SimilarityEncoder``
 
 :download:`Implementation source </../rulforge/components/similarity/autoencoders/encoder.py>`
 
 .. include:: /_science/models/similarity/Similarity/SimilarityEncoder.rst
+
+Configured methods
+------------------
+
+:doc:`Similarity </models/similarity/Similarity>`.
 
 Configuration
 -------------

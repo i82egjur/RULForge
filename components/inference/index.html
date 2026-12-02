@@ -7,6 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Inference — dropout_inference controls the model’s execution mode during stochastic predictions. Distribution summaries operate on the forecast output.…" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>Inference &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -256,6 +257,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Inference</a></li>
@@ -338,6 +343,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../training/index.html">Training</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Inference</a></li>
@@ -420,17 +429,10 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">Inference</a><ul>
-<li><a class="reference internal" href="#generic-inference-strategies">Generic Inference Strategies</a><ul>
-<li><a class="reference internal" href="#prediction-modes">Prediction Modes</a></li>
 <li><a class="reference internal" href="#distribution-summaries">Distribution Summaries</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#method-specific-inference-strategies">Method-specific Inference Strategies</a><ul>
-<li><a class="reference internal" href="#direct-regression">Direct Regression</a></li>
-<li><a class="reference internal" href="#survival">Survival</a></li>
-<li><a class="reference internal" href="#similarity">Similarity</a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#ensemble-aggregation">Ensemble Aggregation</a></li>
+<li><a class="reference internal" href="#prediction-modes">Prediction Modes</a></li>
+<li><a class="reference internal" href="#trajectory-matching">Trajectory Matching</a></li>
 </ul>
 </li>
 </ul>
@@ -444,100 +446,88 @@
 
     <section id="inference">
 <h1 id="lumina-search-inference">Inference<a class="headerlink" href="#inference" title="Link to this heading">¶</a></h1>
-<section id="generic-inference-strategies">
-<h2 id="lumina-search-generic-inference-strategies">Generic Inference Strategies<a class="headerlink" href="#generic-inference-strategies" title="Link to this heading">¶</a></h2>
-<section id="prediction-modes">
-<h3 id="lumina-search-prediction-modes">Prediction Modes<a class="headerlink" href="#prediction-modes" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Description</p></th>
-<th class="head"><p>Documentation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dropout_inference</span></code></p></td>
-<td><p>Enable explicit dropout layers for prediction and restore model modes.</p></td>
-<td><p><a class="reference internal" href="dropout_inference.html"><span class="doc">API</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="distribution-summaries">
-<h3 id="lumina-search-distribution-summaries">Distribution Summaries<a class="headerlink" href="#distribution-summaries" title="Link to this heading">¶</a></h3>
+<h2 id="lumina-search-distribution-summaries">Distribution Summaries<a class="headerlink" href="#distribution-summaries" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Documentation</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Registry ID</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gaussian_moments</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="gaussian_moments.html"><span class="doc">gaussian_moments</span></a></p></td>
 <td><p>Compute moments of equally weighted conditional Gaussian predictions.</p></td>
-<td><p><a class="reference internal" href="gaussian_moments.html"><span class="doc">API</span></a></p></td>
+<td><p>Function</p></td>
+<td><p>—</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prediction_interval</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="prediction_interval.html"><span class="doc">prediction_interval</span></a></p></td>
 <td><p>Calculate central prediction interval bounds.</p></td>
-<td><p><a class="reference internal" href="prediction_interval.html"><span class="doc">API</span></a></p></td>
+<td><p>Function</p></td>
+<td><p>—</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-</section>
-<section id="method-specific-inference-strategies">
-<h2 id="lumina-search-method-specific-inference-strategies">Method-specific Inference Strategies<a class="headerlink" href="#method-specific-inference-strategies" title="Link to this heading">¶</a></h2>
-<section id="direct-regression">
-<h3 id="lumina-search-direct-regression">Direct Regression<a class="headerlink" href="#direct-regression" title="Link to this heading">¶</a></h3>
+<section id="ensemble-aggregation">
+<h2 id="lumina-search-ensemble-aggregation">Ensemble Aggregation<a class="headerlink" href="#ensemble-aggregation" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Documentation</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Registry ID</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DeepEnsemble</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble.html"><span class="doc">DeepEnsemble</span></a></p></td>
 <td><p>Predict with independent Gaussian regressors stored on the CPU.</p></td>
-<td><p><a class="reference internal" href="../../models/direct_regression/probabilistic/DeepEnsembleRegression/DeepEnsemble.html"><span class="doc">API</span></a></p></td>
+<td><p>Class</p></td>
+<td><p>—</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="survival">
-<h3 id="lumina-search-survival">Survival<a class="headerlink" href="#survival" title="Link to this heading">¶</a></h3>
+<section id="prediction-modes">
+<h2 id="lumina-search-prediction-modes">Prediction Modes<a class="headerlink" href="#prediction-modes" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Documentation</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Registry ID</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SurvivalDistribution</span></code></p></td>
-<td><p>Batch of fitted conditional residual-lifetime distributions.</p></td>
-<td><p><a class="reference internal" href="../../models/survival/specific_components/SurvivalDistribution.html"><span class="doc">API</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="dropout_inference.html"><span class="doc">dropout_inference</span></a></p></td>
+<td><p>Enable explicit dropout layers for prediction and restore model modes.</p></td>
+<td><p>Function</p></td>
+<td><p>—</p></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="similarity">
-<h3 id="lumina-search-similarity">Similarity<a class="headerlink" href="#similarity" title="Link to this heading">¶</a></h3>
+<section id="trajectory-matching">
+<h2 id="lumina-search-trajectory-matching">Trajectory Matching<a class="headerlink" href="#trajectory-matching" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Documentation</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Registry ID</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">predict_health_indicator</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../models/similarity/Similarity/predict_health_indicator.html"><span class="doc">predict_health_indicator</span></a></p></td>
 <td><p>Predict health indicator.</p></td>
-<td><p><a class="reference internal" href="../../models/similarity/Similarity/predict_health_indicator.html"><span class="doc">API</span></a></p></td>
+<td><p>Function</p></td>
+<td><p>—</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TrajectorySimilarity</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../models/similarity/Similarity/TrajectorySimilarity.html"><span class="doc">TrajectorySimilarity</span></a></p></td>
 <td><p>Match observed health-indicator prefixes against complete reference trajectories.</p></td>
-<td><p><a class="reference internal" href="../../models/similarity/Similarity/TrajectorySimilarity.html"><span class="doc">API</span></a></p></td>
+<td><p>Class</p></td>
+<td><p>—</p></td>
 </tr>
 </tbody>
 </table>
@@ -549,7 +539,6 @@ Gaussian forecasts and mixtures, and
 from the predictive distribution.</p>
 <div class="toctree-wrapper compound">
 </div>
-</section>
 </section>
 </section>
 
@@ -606,17 +595,10 @@ from the predictive distribution.</p>
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">Inference</a><ul>
-<li><a class="reference internal" href="#generic-inference-strategies">Generic Inference Strategies</a><ul>
-<li><a class="reference internal" href="#prediction-modes">Prediction Modes</a></li>
 <li><a class="reference internal" href="#distribution-summaries">Distribution Summaries</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#method-specific-inference-strategies">Method-specific Inference Strategies</a><ul>
-<li><a class="reference internal" href="#direct-regression">Direct Regression</a></li>
-<li><a class="reference internal" href="#survival">Survival</a></li>
-<li><a class="reference internal" href="#similarity">Similarity</a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#ensemble-aggregation">Ensemble Aggregation</a></li>
+<li><a class="reference internal" href="#prediction-modes">Prediction Modes</a></li>
+<li><a class="reference internal" href="#trajectory-matching">Trajectory Matching</a></li>
 </ul>
 </li>
 </ul>

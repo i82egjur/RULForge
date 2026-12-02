@@ -9,7 +9,7 @@ from rulforge.components.generic.decoders.base import BaseDecoder
 from rulforge.components.generic.decoders.convolutional.unflatten import DeFlatten
 
 
-class Decoder(BaseDecoder):
+class TemporalConvDecoder(BaseDecoder):
     """Decode a latent vector with transposed temporal convolutions.
 
     Parameters
@@ -133,3 +133,7 @@ class Decoder(BaseDecoder):
             outputs = m(outputs)
 
         return outputs
+
+
+# Preserve the historical import and serialized class reference.
+Decoder = TemporalConvDecoder

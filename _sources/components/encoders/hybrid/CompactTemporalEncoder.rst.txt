@@ -5,7 +5,7 @@
 CompactTemporalEncoder
 ======================
 
-Public import: ``from rulforge.components.generic.encoders.hybrid.qdr import CompactTemporalEncoder``
+Public import. ``from rulforge.components.generic.encoders.hybrid.qdr import CompactTemporalEncoder``
 
 :download:`Implementation source </../rulforge/components/generic/encoders/hybrid/qdr/qdr.py>`
 

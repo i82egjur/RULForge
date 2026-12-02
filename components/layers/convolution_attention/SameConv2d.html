@@ -6,7 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="SameConv2d — Public import: from rulforge.components.generic.layers.same_conv_2d import SameConv2d" />
+<meta name="description" content="SameConv2d — Public import. from rulforge.components.generic.layers.same_conv_2d import SameConv2d" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>SameConv2d &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
@@ -22,7 +23,7 @@
     <script defer="defer" src="../../../_static/lumina.js?v=6596cdac"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="BaseRULModel" href="../network_contracts/BaseRULModel.html" />
+    <link rel="next" title="LinearFlipout" href="../../../models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout.html" />
     <link rel="prev" title="SameConv1d" href="SameConv1d.html" />
 
     
@@ -256,6 +257,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -338,6 +343,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="../index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../losses/index.html">Losses</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../training/index.html">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../inference/index.html">Inference</a></li>
@@ -427,6 +436,7 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">SameConv2d</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.layers.same_conv_2d.SameConv2d"><code class="docutils literal notranslate"><span class="pre">SameConv2d</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.layers.same_conv_2d.SameConv2d.forward"><code class="docutils literal notranslate"><span class="pre">SameConv2d.<wbr>forward()</span></code></a></li>
@@ -447,8 +457,18 @@
 
     <section id="sameconv2d">
 <span id="api-sameconv2d"></span><h1 id="lumina-search-sameconv2d">SameConv2d<a class="headerlink" href="#sameconv2d" title="Link to this heading">¶</a></h1>
-<p>Public import: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.layers.same_conv_2d</span> <span class="pre">import</span> <span class="pre">SameConv2d</span></code></p>
+<p>Public import. <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rulforge.components.generic.layers.same_conv_2d</span> <span class="pre">import</span> <span class="pre">SameConv2d</span></code></p>
 <p><a class="reference download internal" download="" href="../../../_downloads/46d8085f6f29de0e6e9707e772849fb1/same_conv_2d.py"><code class="xref download docutils literal notranslate"><span class="pre">Implementation</span> <span class="pre">source</span></code></a></p>
+<section id="example">
+<h2 id="lumina-search-example">Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rulforge.components.generic.layers.same_conv_2d</span><span class="w"> </span><span class="kn">import</span> <span class="n">SameConv2d</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="n">layer</span> <span class="o">=</span> <span class="n">SameConv2d</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">assert</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">layer</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
 <section id="api">
 <h2 id="lumina-search-api">API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
 <dl class="py class">
@@ -507,10 +527,10 @@
                 </a>
             
             
-                <a href="../network_contracts/BaseRULModel.html"
+                <a href="../../../models/direct_regression/probabilistic/FlipoutRegression/LinearFlipout.html"
                    class="group flex flex-col items-end gap-1 rounded-lg border border-lumina-border p-4 no-underline hover:border-lumina-accent hover:bg-lumina-bg-secondary active:bg-lumina-accent-light transition-colors duration-150 flex-1">
                     <span class="text-xs text-lumina-text-muted">Next</span>
-                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">BaseRULModel <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
+                    <span class="text-sm font-medium text-lumina-text group-hover:text-lumina-accent transition-colors">LinearFlipout <span class="inline-block rtl:-scale-x-100">&rarr;</span></span>
                 </a>
             
         </nav>
@@ -539,6 +559,7 @@
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">SameConv2d</a><ul>
+<li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#api">API</a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.layers.same_conv_2d.SameConv2d"><code class="docutils literal notranslate"><span class="pre">SameConv2d</span></code></a><ul>
 <li><a class="reference internal" href="#rulforge.components.generic.layers.same_conv_2d.SameConv2d.forward"><code class="docutils literal notranslate"><span class="pre">SameConv2d.<wbr>forward()</span></code></a></li>

@@ -5,7 +5,7 @@
 TemporalDisplacementCRPSLoss
 ============================
 
-Public import: ``from rulforge.components.representation_learning.metric_learning.losses.temporal import TemporalDisplacementCRPSLoss``
+Public import. ``from rulforge.components.representation_learning.metric_learning.losses.temporal import TemporalDisplacementCRPSLoss``
 
 :download:`Implementation source </../rulforge/components/representation_learning/metric_learning/losses/temporal.py>`
 

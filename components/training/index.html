@@ -7,6 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Training — Use Standard for optimizer construction, scheduling and per-batch gradient updates. RollingValidationStop uses validation history to decide when…" />
+<meta name="rulforge-source-revision" content="102ef98a1b94e0e4ee9960d179c78be631dcdba1" />
 
     <title>Training &#8212; RULForge 0.1.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
@@ -256,6 +257,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
@@ -338,6 +343,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../regressors/index.html">Regressors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../decoders/index.html">Decoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../layers/index.html">Layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../operators/index.html">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../distributions/index.html">Distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../networks/index.html">Networks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contracts/index.html">Contracts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../losses/index.html">Losses</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Training</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../inference/index.html">Inference</a></li>
@@ -420,20 +429,11 @@
                     <nav aria-label="Page outline">
                         <ul>
 <li><a class="reference internal" href="#">Training</a><ul>
-<li><a class="reference internal" href="#generic-training-strategies">Generic Training Strategies</a><ul>
 <li><a class="reference internal" href="#optimization">Optimization</a></li>
 <li><a class="reference internal" href="#parameter-selection">Parameter Selection</a></li>
+<li><a class="reference internal" href="#scheduling">Scheduling</a></li>
+<li><a class="reference internal" href="#stage-transitions">Stage Transitions</a></li>
 <li><a class="reference internal" href="#stopping">Stopping</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#method-specific-training-strategies">Method-specific Training Strategies</a><ul>
-<li><a class="reference internal" href="#representation-learning">Representation Learning</a><ul>
-<li><a class="reference internal" href="#metric-learning">Metric Learning</a></li>
-<li><a class="reference internal" href="#generative">Generative</a></li>
-</ul>
-</li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -447,110 +447,117 @@
 
     <section id="training">
 <h1 id="lumina-search-training">Training<a class="headerlink" href="#training" title="Link to this heading">¶</a></h1>
-<section id="generic-training-strategies">
-<span id="id1"></span><h2 id="lumina-search-generic-training-strategies">Generic Training Strategies<a class="headerlink" href="#generic-training-strategies" title="Link to this heading">¶</a></h2>
 <section id="optimization">
-<h3 id="lumina-search-optimization">Optimization<a class="headerlink" href="#optimization" title="Link to this heading">¶</a></h3>
+<span id="generic-training-strategies"></span><h2 id="lumina-search-optimization">Optimization<a class="headerlink" href="#optimization" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Documentation</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Registry ID</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Standard</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="Standard.html"><span class="doc">Standard</span></a></p></td>
 <td><p>Apply one gradient update per batch.</p></td>
-<td><p><a class="reference internal" href="Standard.html"><span class="doc">API</span></a></p></td>
+<td><p>Class</p></td>
+<td><p>—</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="parameter-selection">
-<h3 id="lumina-search-parameter-selection">Parameter Selection<a class="headerlink" href="#parameter-selection" title="Link to this heading">¶</a></h3>
+<h2 id="lumina-search-parameter-selection">Parameter Selection<a class="headerlink" href="#parameter-selection" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Documentation</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Registry ID</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Frozen</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../models/representation_learning/fine_tuning/Frozen.html"><span class="doc">Frozen</span></a></p></td>
 <td><p>Freeze the encoder and optimize the downstream regressor.</p></td>
-<td><p><a class="reference internal" href="../../models/representation_learning/fine_tuning/Frozen.html"><span class="doc">API</span></a></p></td>
+<td><p>Class</p></td>
+<td><p>—</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Joint</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../models/representation_learning/fine_tuning/Joint.html"><span class="doc">Joint</span></a></p></td>
 <td><p>Select all parameters for joint optimization.</p></td>
-<td><p><a class="reference internal" href="../../models/representation_learning/fine_tuning/Joint.html"><span class="doc">API</span></a></p></td>
+<td><p>Class</p></td>
+<td><p>—</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ParameterSelection</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../../models/representation_learning/fine_tuning/ParameterSelection.html"><span class="doc">ParameterSelection</span></a></p></td>
 <td><p>Enable selected modules and freeze designated modules.</p></td>
-<td><p><a class="reference internal" href="../../models/representation_learning/fine_tuning/ParameterSelection.html"><span class="doc">API</span></a></p></td>
+<td><p>Class</p></td>
+<td><p>—</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Progressive</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../models/representation_learning/fine_tuning/Progressive.html"><span class="doc">Progressive</span></a></p></td>
 <td><p>Release encoder blocks at their scheduled epochs.</p></td>
-<td><p><a class="reference internal" href="../../models/representation_learning/fine_tuning/Progressive.html"><span class="doc">API</span></a></p></td>
+<td><p>Class</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="scheduling">
+<h2 id="lumina-search-scheduling">Scheduling<a class="headerlink" href="#scheduling" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Registry ID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../../models/representation_learning/metric_learning/CBHRL/ScheduledReadout.html"><span class="doc">ScheduledReadout</span></a></p></td>
+<td><p>Manage the configured staged readout schedule.</p></td>
+<td><p>Class</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="stage-transitions">
+<h2 id="lumina-search-stage-transitions">Stage Transitions<a class="headerlink" href="#stage-transitions" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Registry ID</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../../models/representation_learning/generative/SRGAN/Alternating.html"><span class="doc">Alternating</span></a></p></td>
+<td><p>Configure a discriminator optimizer and an optional generator optimizer.</p></td>
+<td><p>Class</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../../models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive.html"><span class="doc">ReadoutAfterContrastive</span></a></p></td>
+<td><p>Preserve the original head-only optimizer after encoder gradients are enabled.</p></td>
+<td><p>Class</p></td>
+<td><p>—</p></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="stopping">
-<h3 id="lumina-search-stopping">Stopping<a class="headerlink" href="#stopping" title="Link to this heading">¶</a></h3>
+<h2 id="lumina-search-stopping">Stopping<a class="headerlink" href="#stopping" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
 <th class="head"><p>Description</p></th>
-<th class="head"><p>Documentation</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Registry ID</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RollingValidationStop</span></code></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="RollingValidationStop.html"><span class="doc">RollingValidationStop</span></a></p></td>
 <td><p>Stop after sustained degradation relative to a rolling score window.</p></td>
-<td><p><a class="reference internal" href="RollingValidationStop.html"><span class="doc">API</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="method-specific-training-strategies">
-<h2 id="lumina-search-method-specific-training-strategies">Method-specific Training Strategies<a class="headerlink" href="#method-specific-training-strategies" title="Link to this heading">¶</a></h2>
-<section id="representation-learning">
-<h3 id="lumina-search-representation-learning">Representation Learning<a class="headerlink" href="#representation-learning" title="Link to this heading">¶</a></h3>
-<section id="metric-learning">
-<h4 id="lumina-search-metric-learning">Metric Learning<a class="headerlink" href="#metric-learning" title="Link to this heading">¶</a></h4>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Description</p></th>
-<th class="head"><p>Documentation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ReadoutAfterContrastive</span></code></p></td>
-<td><p>Preserve the original head-only optimizer after encoder gradients are enabled.</p></td>
-<td><p><a class="reference internal" href="../../models/representation_learning/metric_learning/CBHRL/ReadoutAfterContrastive.html"><span class="doc">API</span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ScheduledReadout</span></code></p></td>
-<td><p>Manage the configured staged readout schedule.</p></td>
-<td><p><a class="reference internal" href="../../models/representation_learning/metric_learning/CBHRL/ScheduledReadout.html"><span class="doc">API</span></a></p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="generative">
-<h4 id="lumina-search-generative">Generative<a class="headerlink" href="#generative" title="Link to this heading">¶</a></h4>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Name</p></th>
-<th class="head"><p>Description</p></th>
-<th class="head"><p>Documentation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Alternating</span></code></p></td>
-<td><p>Configure a discriminator optimizer and an optional generator optimizer.</p></td>
-<td><p><a class="reference internal" href="../../models/representation_learning/generative/SRGAN/Alternating.html"><span class="doc">API</span></a></p></td>
+<td><p>Class</p></td>
+<td><p>—</p></td>
 </tr>
 </tbody>
 </table>
@@ -560,8 +567,6 @@ uses validation history to decide when to stop. Method pages describe when a
 policy can be passed explicitly and which policies a preset supplies.</p>
 <div class="toctree-wrapper compound">
 </div>
-</section>
-</section>
 </section>
 </section>
 
@@ -618,20 +623,11 @@ policy can be passed explicitly and which policies a preset supplies.</p>
                  x-data="scrollspy()">
                 <ul>
 <li><a class="reference internal" href="#">Training</a><ul>
-<li><a class="reference internal" href="#generic-training-strategies">Generic Training Strategies</a><ul>
 <li><a class="reference internal" href="#optimization">Optimization</a></li>
 <li><a class="reference internal" href="#parameter-selection">Parameter Selection</a></li>
+<li><a class="reference internal" href="#scheduling">Scheduling</a></li>
+<li><a class="reference internal" href="#stage-transitions">Stage Transitions</a></li>
 <li><a class="reference internal" href="#stopping">Stopping</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#method-specific-training-strategies">Method-specific Training Strategies</a><ul>
-<li><a class="reference internal" href="#representation-learning">Representation Learning</a><ul>
-<li><a class="reference internal" href="#metric-learning">Metric Learning</a></li>
-<li><a class="reference internal" href="#generative">Generative</a></li>
-</ul>
-</li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>

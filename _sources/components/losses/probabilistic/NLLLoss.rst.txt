@@ -5,11 +5,16 @@
 NLLLoss
 =======
 
-Public import: ``from rulforge.components.generic.losses import NLLLoss``
+Public import. ``from rulforge.components.generic.losses import NLLLoss``
 
 :download:`Implementation source </../rulforge/components/generic/losses/nll.py>`
 
 .. include:: /_science/components/losses/probabilistic/NLLLoss.rst
+
+Configured methods
+------------------
+
+:doc:`DeepEnsembleRegression </models/direct_regression/probabilistic/DeepEnsembleRegression>`, :doc:`FlipoutRegression </models/direct_regression/probabilistic/FlipoutRegression>`, :doc:`HeteroscedasticRegression </models/direct_regression/probabilistic/HeteroscedasticRegression>`, :doc:`LocalReparameterizationRegression </models/direct_regression/probabilistic/LocalReparameterizationRegression>`, :doc:`MCDropoutRegression </models/direct_regression/probabilistic/MCDropoutRegression>`, :doc:`RadialVariationalRegression </models/direct_regression/probabilistic/RadialVariationalRegression>`.
 
 Configuration
 -------------
