@@ -11,10 +11,10 @@ from scipy.spatial.distance import pdist
 from sklearn.manifold import trustworthiness
 import torch
 
-from rulforge.configs import load_config
+from benchmarks.datasets.configuration import load_config
 from rulforge.evaluation import Evaluator
 from rulforge.evaluation.evaluator import REGISTRY
-from rulforge.models._catalog import ACTIVE_MODELS
+from rulforge.configs import PRESET_NAMES as ACTIVE_MODELS
 
 
 class ConfigTest(unittest.TestCase):
@@ -35,7 +35,7 @@ class ConfigTest(unittest.TestCase):
     def test_contrastive_preset_uses_the_shared_sigmoid_readout(self):
         config = load_config("contrastive-enhanced")
         self.assertEqual(config["architectures"]["model"], "recurrent_rul")
-        self.assertTrue(config["architectures"]["regressor"]["hyperparameters"]["sigmoid"])
+        self.assertEqual(config["architectures"]["regressor"]["hyperparameters"]["output_activation"], "sigmoid")
 
     def test_precedence_and_nested_merge(self):
         self.assertEqual(load_config("lstm")["batch_size"], 32)
@@ -72,7 +72,7 @@ class EvaluatorTest(unittest.TestCase):
 
     def test_deterministic_and_protocols_match_original(self):
         y, p = np.array([20., 20.]), np.array([7., 30.])
-        metrics = self.evaluate(y, p, dataset="FD001")["metrics"]
+        metrics = self.evaluate(y, p, dataset={"name": "FD001", "protocol": "nasa"})["metrics"]
         self.assertEqual(set().union(*map(set, metrics.values())), set(Evaluator.available_metrics()))
         d = metrics["deterministic"]
         for name, val in (("rmse", math.sqrt(134.5)), ("mse", 134.5), ("mae", 11.5),
@@ -81,7 +81,7 @@ class EvaluatorTest(unittest.TestCase):
         self.assertEqual(d["phm2012_score"]["status"], "not_applicable")
         self.assertEqual(metrics["representation"]["kruskal_stress"]["status"], "missing_input")
         self.assertEqual(metrics["probabilistic"]["crps"]["status"], "missing_input")
-        femto = self.evaluate(y, p, dataset="FEMTO1", metrics=["phm2012_score", "nasa_score"])
+        femto = self.evaluate(y, p, dataset={"name": "FEMTO1", "protocol": "phm2012"}, metrics=["phm2012_score", "nasa_score"])
         scores = femto["metrics"]["deterministic"]
         expected = (2 ** (-65 / 20.) + 2 ** (-50 / 5.)) / 2
         self.assertAlmostEqual(scores["phm2012_score"]["value"], expected)
@@ -103,7 +103,11 @@ class EvaluatorTest(unittest.TestCase):
         mixture = {"kind": "gaussian_mixture", "loc": [[1, 3]], "scale": [[2, 2]]}
         other = self.evaluate([1., 3.], distribution=mixture)["metrics"]["probabilistic"]
         for name in prob:
-            self.assertAlmostEqual(other[name]["value"], prob[name]["value"], places=9)
+            self.assertEqual(other[name]["status"], prob[name]["status"])
+            if math.isnan(prob[name]["value"]):
+                self.assertTrue(math.isnan(other[name]["value"]))
+            else:
+                self.assertAlmostEqual(other[name]["value"], prob[name]["value"], places=9)
 
     def test_empirical_crps_matches_pairwise_original(self):
         samples = np.array([[1., 2.], [4., 2.], [5., 2.]])
@@ -169,7 +173,7 @@ class EvaluatorTest(unittest.TestCase):
     def test_strict_serialization_and_overflow(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "evaluation.json"
-            kwargs = dict(metrics=["rmse", "nasa_score", "log_nasa_score", "crps"], dataset="FD001",
+            kwargs = dict(metrics=["rmse", "nasa_score", "log_nasa_score", "crps"], dataset={"name": "FD001", "protocol": "nasa"},
                           random_seed=np.int64(7), config={"tensor": torch.tensor([1., 2.])},
                           output_path=path)
             report = self.evaluate([0.], [10000.], **kwargs)

@@ -8,8 +8,7 @@ from torch.nn import functional as F
 
 from tools._legacy_metrics import distribution_metrics
 from rulforge.data.features import FeatureExtractor, hilbert_envelope
-from rulforge.architectures.encoders.rbm import ConvolutionalRBM
-from rulforge.losses.transport import sinkhorn_divergence, tuplet_gap
+from rulforge.components.representation_learning.generative.energy_based.rbm import ConvolutionalRBM
 
 
 class SpectralTest(unittest.TestCase):
@@ -39,38 +38,6 @@ class SpectralTest(unittest.TestCase):
         actual.sum().backward()
         self.assertTrue(torch.isfinite(x.grad).all().item())
 
-
-class SinkhornTest(unittest.TestCase):
-    def test_debiased_transport_matches_two_atom_closed_form(self):
-        x = torch.tensor([[-0.1], [0.1]], dtype=torch.double)
-        y = torch.tensor([[-0.2], [0.2]], dtype=torch.double)
-        eps = 0.05 ** 2
-
-        def exact_two_atom(a, b):
-            same, cross = (a - b) ** 2 / 2, (a + b) ** 2 / 2
-            return -eps * (np.logaddexp(-same / eps, -cross / eps) - np.log(2.))
-
-        expected = exact_two_atom(.1, .2) - (exact_two_atom(.1, .1) + exact_two_atom(.2, .2)) / 2
-        self.assertAlmostEqual(sinkhorn_divergence(x, y).item(), expected, places=10)
-        self.assertAlmostEqual(sinkhorn_divergence(x, x).item(), 0., places=10)
-        self.assertAlmostEqual(sinkhorn_divergence(x, y).item(),
-                               sinkhorn_divergence(y, x).item(), places=9)
-
-    def test_transport_envelope_gradient_matches_finite_difference(self):
-        x = torch.tensor([-0.12, 0.03, 0.09], dtype=torch.double, requires_grad=True)
-        y = torch.tensor([-0.10, -0.02, 0.1, 0.16], dtype=torch.double)
-        sinkhorn_divergence(x, y).backward()
-        delta = x.detach().new_zeros(3)
-        for i in range(len(x)):
-            delta[i] = 1e-5
-            plus = sinkhorn_divergence(x.detach() + delta, y).item()
-            minus = sinkhorn_divergence(x.detach() - delta, y).item()
-            self.assertAlmostEqual(x.grad[i].item(), (plus - minus) / (2e-5), places=5)
-            delta[i] = 0.
-
-    def test_scalar_gap_loss_pairs_each_gap_with_its_own_score(self):
-        ages = torch.tensor([0., 0.3, 0.7])
-        self.assertEqual(tuplet_gap(ages, ages, [[0, 1, 2]], margin=0.1).item(), 0.)
 
 
 class RBMTest(unittest.TestCase):

@@ -48,3 +48,246 @@ details > summary {
         padding-inline: 0.75rem;
     }
 }
+
+:root {
+    --docs-ink: #15273b;
+    --docs-muted: #42566d;
+    --docs-accent: #075d79;
+    --docs-border: #d7e2eb;
+    --docs-panel: #f1f6fa;
+}
+
+body {
+    margin: 0;
+    color: var(--docs-ink);
+    font: 16px/1.65 system-ui, sans-serif;
+    background: #fff;
+}
+
+.docs-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 2rem;
+    padding: .85rem clamp(1rem, 4vw, 4rem);
+    background: #11283d;
+}
+
+.docs-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1.25rem;
+}
+
+.docs-header a, .docs-header a:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+.docs-header a:hover {
+    text-decoration: underline;
+}
+
+.docs-brand {
+    font-size: 1.3rem;
+    font-weight: 750;
+}
+
+.docs-skip {
+    position: absolute;
+    top: .5rem;
+    left: .5rem;
+    padding: .5rem 1rem;
+    background: #fff;
+    transform: translateY(-200%);
+    z-index: 2;
+}
+
+.docs-skip:focus {
+    transform: none;
+}
+
+a:focus-visible, summary:focus-visible, input:focus-visible {
+    outline: 2px solid #087aa5;
+    outline-offset: 3px;
+}
+
+div.document {
+    width: min(100%, 1440px);
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 3rem);
+    margin: 0 auto;
+    padding: 1.5rem clamp(1rem, 3vw, 3rem);
+    box-sizing: border-box;
+}
+
+div.documentwrapper, div.bodywrapper, div.body,
+div.sphinxsidebar, div.footer {
+    float: none;
+    width: auto;
+    margin: 0;
+    min-width: 0;
+}
+
+#docs-content {
+    grid-column: 2;
+    grid-row: 1;
+    height: 0;
+}
+
+div.documentwrapper {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+div.body {
+    max-width: 100%;
+    padding: .25rem 0 1rem;
+}
+
+div.sphinxsidebar {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 1rem;
+    background: var(--docs-panel);
+    border: 1px solid var(--docs-border);
+    border-radius: .75rem;
+    font-size: .9rem;
+}
+
+div.sphinxsidebar h3, div.body h1, div.body h2,
+div.body h3, div.body h4, div.body h5, div.body h6 {
+    color: var(--docs-ink);
+    font-family: inherit;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+div.body h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -.035em;
+}
+
+div.body h2 {
+    margin-top: 2rem;
+    border-bottom: 1px solid var(--docs-border);
+    padding-bottom: .35rem;
+}
+
+div.body a, div.sphinxsidebar a {
+    color: var(--docs-accent);
+}
+
+div.sphinxsidebar a {
+    border-bottom: 0;
+}
+
+div.sphinxsidebar a.current {
+    font-weight: 750;
+    text-decoration: underline;
+}
+
+div.sphinxsidebar #searchbox h3 {
+    font-size: 1rem;
+}
+
+div.sphinxsidebar #searchbox input[type="text"] {
+    width: 65%;
+}
+
+.docs-navigation > ul {
+    padding: 0;
+    list-style: none;
+}
+
+.docs-navigation li a {
+    display: inline-block;
+    padding-block: .18rem;
+}
+
+.docs-page-toc summary {
+    font-weight: 650;
+}
+
+.docs-entry-points ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.docs-entry-points li a {
+    display: block;
+    padding: .6rem .85rem;
+    border: 1px solid var(--docs-border);
+    border-radius: .5rem;
+    background: var(--docs-panel);
+    font-weight: 650;
+}
+
+div.body pre {
+    overflow-x: auto;
+    border: 1px solid var(--docs-border);
+    border-radius: .5rem;
+}
+
+div.body table.docutils th {
+    background: var(--docs-panel);
+    color: var(--docs-ink);
+}
+
+div.body table.docutils tbody tr:nth-child(even) {
+    background: #f7fafc;
+}
+
+div.footer {
+    padding: 1rem clamp(1rem, 3vw, 3rem);
+    color: var(--docs-muted);
+}
+
+@media (max-width: 760px) {
+    div.document {
+        display: flex;
+        flex-direction: column;
+    }
+
+    div.documentwrapper, div.sphinxsidebar {
+        width: 100%;
+    }
+
+    div.sphinxsidebar {
+        position: static;
+        box-sizing: border-box;
+    }
+
+    .docs-navigation > ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .25rem 1rem;
+    }
+
+    .docs-navigation > ul > li > ul {
+        display: none;
+    }
+
+    #docs-content {
+        margin-top: -1rem;
+    }
+}
+
+.catalog-dropdown {
+  margin: 0.75rem 0;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #d4dce3;
+  border-radius: 0.35rem;
+}
+
+.catalog-dropdown > summary {
+  cursor: pointer;
+  font-weight: 600;
+}

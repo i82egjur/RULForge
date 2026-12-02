@@ -15,16 +15,17 @@ import traceback
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "reports" / "fd001_runs"
 sys.path.insert(0, str(ROOT))
-from rulforge.configs import load_config
+from rulforge.configs import preset_path
+from benchmarks.datasets.configuration import resolve_method
+from benchmarks.datasets.configuration import load_config
 from rulforge.evaluation import Evaluator
 from tools._legacy_metrics import _legacy_distribution, phm2012_metrics, point_metrics
-from rulforge.trainers.prediction import predict_batches
+from tools._benchmark import predict_batches
 from tools._legacy import train_method
 from tools.consolidation_results import REPORTS, update
-from rulforge.trainers._state import select_device
-from rulforge.models._catalog import (
-    ACTIVE_GRAPHS as GRAPH, ACTIVE_MODELS,
-)
+from rulforge.core.device import select_device
+from rulforge.methods.direct_regression.deterministic.direct_regression import _GRAPH_NETWORKS as GRAPH
+from rulforge.configs import PRESET_NAMES as ACTIVE_MODELS
 os.environ.setdefault("MPLCONFIGDIR", str(ROOT / "reports" / ".mpl"))
 os.environ.setdefault("RUL_DATASETS_DATA_ROOT", "/home/regea/dataset")
 
@@ -94,7 +95,7 @@ def monitor_optimizers(row):
 
 
 def data_for(train_only_scale=True, window=30, seed=0):
-    from rulforge.data.loading import load_data
+    from benchmarks.datasets.loading import load_data
 
     root = Path(os.environ["RUL_DATASETS_DATA_ROOT"]) / "CMAPSS"
     required = ["test_FD001.txt", "RUL_FD001.txt"]
@@ -107,17 +108,17 @@ def data_for(train_only_scale=True, window=30, seed=0):
         if not (root / filename).is_file():
             raise FileNotFoundError("Existing read-only FD001 input required: " + filename)
     return load_data("FD001", seed, fd001_train_only_scaling=train_only_scale or window != 30,
-                     window_size=window)
+                     window_size=window, preserve_reader_split=False)
 
 
 def graph_run(method, data, args, device, row, feature_extractor):
     import torch
     from tools._legacy import preprocess_data_method
-    from rulforge.models._graph import GraphAlgorithm
+    from rulforge.methods.direct_regression.deterministic._graph import GraphAlgorithm
     from tools._legacy import fit_graph
-    from rulforge.configs import graph_direct_config
-    from rulforge.architectures.graph_input import graph_feature_config
-    from rulforge.trainers.strategies.sampling.gnn_preprocess import graph_loader
+    from benchmarks.datasets.configuration import graph_direct_config
+    from rulforge.components.direct_regression.architectures.graph.components.feature_graph import graph_feature_config
+    from rulforge.data.sampling.gnn_preprocess import graph_loader
 
     tr_x = data[0]
     if args.graph_preset == "cmapss":
@@ -154,11 +155,14 @@ def graph_run(method, data, args, device, row, feature_extractor):
                   for partition in (train, val, test))
     sensor_adjacency = None
     if args.dataset == "FEMTO1" and method == "STFA":
-        from rulforge.data.femto import FEMTO_SENSOR_ADJACENCY
+        from benchmarks.datasets.femto import FEMTO_SENSOR_ADJACENCY
         sensor_adjacency = FEMTO_SENSOR_ADJACENCY
     config = graph_feature_config(method, config, *tr_x[0].shape[1:], feature_extractor,
                                   sensor_adjacency=sensor_adjacency)
-    algorithm = GraphAlgorithm(method, config, hp, device, feature_extractor, selections, loss_config).to(device)
+    from rulforge.methods import _catalog as catalog
+
+    network = catalog.ModelCatalog._model_class(None, method)._network
+    algorithm = GraphAlgorithm(method, config, hp, device, feature_extractor, selections, loss_config, network).to(device)
     row["hyperparameters"]["architecture"] = config
     started = synchronized_time(device)
     fit_graph(algorithm, bound(tr, args.batches), bound(va, args.batches), device,
@@ -193,7 +197,7 @@ def run_one(args, output):
         extractor = None
         point_metric = point_metrics
         if args.dataset == "FEMTO1":
-            from rulforge.data.femto import load_femto
+            from benchmarks.datasets.femto import load_femto
             from rulforge.data.features import FeatureExtractor
 
             extractor = FeatureExtractor().to(device)
@@ -226,25 +230,24 @@ def run_one(args, output):
             row["entry"] = "models.models.train_method"
             censor = args.censor
             if censor is None:
-                censor = 0.25 if args.model in ("cvae", "cvae_corrected") else 0.
+                censor = 0.25 if args.model == "cvae" else 0.
             train_x, train_y = data[:2]
             if censor:
-                from rulforge.data.censoring import apply_incremental_censoring
+                from benchmarks.datasets.censoring import apply_incremental_censoring
                 train_x, train_y, _ = apply_incremental_censoring(train_x, train_y, set(), censor)
             row["censored_fraction"] = censor
             overrides = json.loads(args.config.read_text()) if args.config else {}
             # Older audit invocations wrapped model fields under "config".
             overrides = dict(overrides.pop("config", {}), **overrides)
             config = load_config(args.model, overrides=overrides)
-            if args.model == "proposal" and extractor is not None and len(train_x) < 3:
-                probe_proposal(train_x, train_y, extractor, device, row)
             train, val, test, scale = preprocess_data_method(
                 train_x, train_y, *data[2:6], method=args.model, censored_prop=censor,
                 config=config, seed_offset=args.seed)
             row["preprocessing"] = dict(config.get("preprocessing", {}), batch_size=config["batch_size"])
             if isinstance(scale, (tuple, list)):
                 scale = scale[0]
-            row["configuration"] = "configs/models/{}.json".format(args.model)
+            config_path = preset_path(resolve_method(args.model))
+            row["configuration"] = str(config_path.relative_to(ROOT / "rulforge"))
             config = capped_config(config, args.epochs)
             training = bound(train, args.batches)
             validation = bound(val, args.batches)
@@ -257,18 +260,15 @@ def run_one(args, output):
             raise RuntimeError("Training entry point returned without a nonzero optimizer gradient")
         if not row["updated_parameter_steps"]:
             raise RuntimeError("No checked optimizer step changed a parameter")
-        row["sinkhorn_evaluations"] = getattr(model, "sinkhorn_evaluations", None)
-        if args.model == "proposal" and not row["sinkhorn_evaluations"]:
-            raise RuntimeError("Proposal training did not evaluate a conditional Sinkhorn term")
         record_parameters(row, model)
         before = synchronized_time(device)
-        if args.model == "koopman":
+        if args.model == "kidm":
             pred, true, latent = model.predict_RUL(training[0], test, return_representation=True)
             if not np.allclose(true * scale, official_targets, atol=1e-4):
                 raise ValueError("Koopman test targets differ from the official partition")
             inputs = dict(y_true=official_targets, y_pred=pred * scale, representations=latent)
         else:
-            inputs = predict_batches(args.model, model, test[1] if args.model == "proposal" else test,
+            inputs = predict_batches(args.model, model, test,
                                      float(scale), device, official_targets=official_targets)
         config = dict(row["hyperparameters"], audit_epoch_cap=args.epochs, audit_batch_cap=args.batches)
         Evaluator().evaluate(**inputs, dataset=args.dataset, model_name=args.model,
@@ -300,27 +300,6 @@ def run_one(args, output):
             stream.write(record)
 
 
-def probe_proposal(train_x, train_y, extractor, device, row):
-    import torch
-    from rulforge.architectures.encoders.ranking import RankingAttentionEncoder
-    from rulforge.models.proposal import RankingRUL
-
-    raw = torch.from_numpy(train_x[0][:4]).to(device)
-    labels = torch.from_numpy(train_y[0][:4]).to(device) / max(y.max() for y in train_y)
-    encoder = RankingAttentionEncoder(raw.shape[2], seq_len=raw.shape[1], feature_extractor=extractor)
-    model = RankingRUL(encoder=encoder, emb_dim=encoder.output_size).to(device)
-    result = model(raw)
-    predictions = result[0] if isinstance(result, tuple) else result
-    if predictions.numel() != labels.numel() or not torch.isfinite(predictions).all().item():
-        raise FloatingPointError("Invalid proposal supervised probe predictions")
-    loss = (predictions.reshape_as(labels) - labels).pow(2).mean()
-    loss.backward()
-    gradients = [param.grad for param in model.parameters() if param.grad is not None]
-    if not gradients or not all(torch.isfinite(g).all().item() for g in gradients):
-        raise FloatingPointError("Invalid proposal supervised probe gradients")
-    row["probe_forward_backward"] = True
-    raise BenchmarkBlocked("Conditional transport requires three distinct learning trajectories; FEMTO1 provides two. "
-                           "The supervised forward and backward probe passed.")
 
 
 def feature_audit(row):
@@ -339,7 +318,7 @@ def feature_audit(row):
 
 
 def run_femto_similarity(args, row, official_targets, device, data, extractor):
-    from rulforge.trainers.strategies.sampling.preprocessing_similarity import preprocess_windowed_similarity
+    from rulforge.data.sampling.preprocessing_similarity import preprocess_windowed_similarity
     from tools._legacy import eval_method
 
     train, val, partition, _ = preprocess_windowed_similarity(*data[:6], shared_validation_runs=True)
@@ -376,7 +355,7 @@ def record_parameters(row, model):
 
 def save_checkpoint(model, directory, row):
     import torch
-    from rulforge.trainers._state import snapshot_state
+    from rulforge.core.training.checkpoint import snapshot_state
 
     filename = "checkpoint.pt"
     with (directory / filename).open("xb") as stream:
@@ -387,11 +366,14 @@ def save_checkpoint(model, directory, row):
 def run_similarity(args, row, official_targets, device):
     import numpy as np
     import pandas as pd
-    from rulforge.trainers.similarity import eval_method_similarity, extract_hi_training
+    from rulforge.components.similarity.matching.trajectory import (
+        eval_method_similarity,
+        extract_hi_training,
+    )
 
     # This benchmark uses the original trajectory-based similarity preprocessor.
     from tools._similarity_data import preprocess_data_similarity
-    from rulforge.data.readers.cmapss import CmapssReader
+    from benchmarks.datasets.readers.cmapss import CmapssReader
 
     reader = CmapssReader(fd=1, feature_select=list(range(24)))
     labels = ["unit", "cycle"] + ["feature_{}".format(i) for i in range(24)]
@@ -431,8 +413,6 @@ def run_similarity(args, row, official_targets, device):
 
 
 def _preset_argument(value):
-    from rulforge.configs._model_names import resolve_method
-
     try:
         return resolve_method(value)
     except ValueError as error:
@@ -440,7 +420,7 @@ def _preset_argument(value):
 
 
 def main():
-    from rulforge import available_methods
+    from tools._benchmark import available_methods
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", nargs="?", help="Run identifier")

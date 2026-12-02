@@ -1,5 +1,4 @@
 """Analytical, stochastic and lifecycle checks for BayesRUL."""
-import itertools
 import math
 import tempfile
 import unittest
@@ -8,17 +7,22 @@ import numpy as np
 import torch
 from torch import nn
 
-from rulforge import evaluate_predictions, experiment, load_config, load_model
-from rulforge.architectures.components.variational import VariationalAffine, WeightPosterior
+from rulforge import evaluate_predictions
+from tools._benchmark import experiment, load_model
+from rulforge.configs import load_config
+from rulforge.components.direct_regression.variational.variational import (
+    VariationalAffine,
+    WeightPosterior,
+)
 from rulforge.data.partitions import SensorPartitions
-from rulforge.evaluation.probabilistic import gaussian_moments
-from rulforge.losses import build_loss
-from rulforge.losses.variational import negative_weight_elbo, radial_gaussian_kl
-from rulforge.models.bayesrul import GaussianRUL
+from rulforge.evaluation.metrics.probabilistic import gaussian_moments
+from rulforge.components._loss_registry import build_loss
+from rulforge.components.direct_regression.losses.variational import negative_weight_elbo
+from rulforge.components.direct_regression.losses.posterior import radial_gaussian_kl
+from rulforge.components.direct_regression.variational.gaussian_rul import GaussianRUL
 
 
 METHODS = ("hnn", "mcd", "de", "lrt", "fo", "rad")
-BACKBONES = ("linear", "conv", "conv2", "inception")
 
 
 def synthetic():
@@ -28,8 +32,8 @@ def synthetic():
     return SensorPartitions(*(([x[s]], [y[s]]) for s in (slice(0, 7), slice(7, 9), slice(9, 12))))
 
 
-def make_run(method, backbone, partitions, **options):
-    overrides = dict(epochs=1, batch_size=4, architectures=dict(encoder="bayesrul_" + backbone),
+def make_run(method, partitions, **options):
+    overrides = dict(epochs=1, batch_size=4,
                      inference=dict(draws=2, predictive_samples=3))
     if method == "de":
         overrides["ensemble"] = dict(size=2)
@@ -156,7 +160,7 @@ class ForecastAndLifecycleTest(unittest.TestCase):
         encoder.dropout.p = 0.
         same, _ = model.predict_conditionals(x, draws=4)
         self.assertTrue(torch.equal(same, same[0:1].expand_as(same)))
-        hnn = GaussianRUL((2, 3), encoder="bayesrul_linear")
+        hnn = GaussianRUL((2, 3), encoder=encoder)
         self.assertEqual(hnn.predict_conditionals(x, draws=8)[0].size(0), 1)
 
     def test_population_sample_and_mixture_scores(self):
@@ -185,27 +189,21 @@ class ForecastAndLifecycleTest(unittest.TestCase):
         self.assertAlmostEqual(calibrated["metrics"]["probabilistic"]["rmsce"]["value"], math.sqrt(1.25 / 3.))
 
     def test_architecture_limits_and_readout(self):
-        for shape, backbone, text in (((10, 18), "conv", "time >= 11"),
-                                       ((11, 17), "conv", "sensors >= 18"),
-                                       ((4, 3), "conv2", ">= 4"),
-                                       ((7, 18), "conv2", ">= 8"),
-                                       ((11, 17), "inception", "exactly 18")):
-            dropout = .25 if shape[0] == 7 else 0.
-            with self.assertRaisesRegex(ValueError, text):
-                GaussianRUL(shape, encoder="bayesrul_" + backbone, dropout=dropout)
-        corrected = GaussianRUL((8, 8), encoder="bayesrul_conv2", dropout=.25)
-        self.assertEqual(corrected.encoder.output_size, 128)
-        self.assertEqual(corrected.regressor.linear.in_features, 128)
-        self.assertEqual(tuple(corrected(torch.zeros(2, 8, 8))[0].shape), (2, 1))
+        with self.assertRaisesRegex(ValueError, "exactly 18"):
+            GaussianRUL((11, 17))
+        model = GaussianRUL((11, 18), dropout=.25)
+        self.assertEqual(model.encoder.output_size, 64)
+        self.assertEqual(model.regressor.linear.in_features, 64)
+        self.assertEqual(tuple(model(torch.zeros(2, 11, 18))[0].shape), (2, 1))
         for method in ("lrt", "fo", "rad"):
             with self.assertRaisesRegex(ValueError, "dropout=0"):
-                GaussianRUL((8, 8), encoder="bayesrul_conv2", dropout=.25, method=method)
+                GaussianRUL((11, 18), dropout=.25, method=method)
 
-    def test_all_backbones_and_methods_fit_and_predict(self):
+    def test_all_methods_fit_and_predict(self):
         partitions = synthetic()
-        for method, backbone in itertools.product(METHODS, BACKBONES):
-            with self.subTest(method=method, backbone=backbone):
-                run = make_run(method, backbone, partitions)
+        for method in METHODS:
+            with self.subTest(method=method):
+                run = make_run(method, partitions)
                 run.fit()
                 prediction = run.predict()
                 self.assertEqual(prediction["predictive_samples"].shape, (3, 3))
@@ -223,7 +221,7 @@ class ForecastAndLifecycleTest(unittest.TestCase):
 
     def test_pretraining_preserves_rho_and_checkpoint_round_trip(self):
         partitions = synthetic()
-        run = make_run("rad", "linear", partitions, bayesrul=dict(
+        run = make_run("rad", partitions, bayesrul=dict(
             posterior=dict(pretrain_epochs=1, radial_kl="monte_carlo")))
         before = {name: p.detach().clone() for name, p in run.model.named_parameters()}
         run.pretrain()
@@ -247,8 +245,8 @@ class ForecastAndLifecycleTest(unittest.TestCase):
     def test_initialize_posterior_from_deterministic_backbone(self):
         options = load_config("bayesrul_lrt")["bayesrul"]["posterior"]
         x = torch.randn(2, 11, 18)
-        source = GaussianRUL((11, 18), encoder="bayesrul_conv").eval()
-        target = GaussianRUL((11, 18), encoder="bayesrul_conv", method="lrt", posterior=options)
+        source = GaussianRUL((11, 18)).eval()
+        target = GaussianRUL((11, 18), method="lrt", posterior=options)
         scales = {name: p.detach().clone() for name, p in target.named_parameters() if name.endswith(".rho")}
         target.initialize_posterior(source)
         for mean, fitted in zip(source(x), target.predict_conditionals(x, stochastic=False)):
@@ -258,7 +256,7 @@ class ForecastAndLifecycleTest(unittest.TestCase):
 
     def test_ensemble_parameter_optimizer_and_checkpoint_independence(self):
         partitions = synthetic()
-        run = make_run("de", "linear", partitions)
+        run = make_run("de", partitions)
         first, second = run.model.members
         self.assertEqual(run.model.seeds, (7, 8))
         self.assertTrue(all(a.data_ptr() != b.data_ptr() and not torch.equal(a, b)
@@ -281,7 +279,7 @@ class ForecastAndLifecycleTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             expected = run.predict()["distribution"]["loc"]
             paths = run.model.save_members(folder)
-            other = make_run("de", "linear", partitions)
+            other = make_run("de", partitions)
             other.model.load_members(paths)
             np.testing.assert_array_equal(other.predict()["distribution"]["loc"], expected)
             run.save_checkpoint(folder + "/ensemble.pt")

@@ -1,0 +1,9 @@
+<nav class="docs-navigation" aria-label="Documentation">
+  {{ toctree(maxdepth=rulforge_navigation_depth, collapse=False, titles_only=True, includehidden=True) }}
+</nav>
+{% if display_toc and toc %}
+<details class="docs-page-toc">
+  <summary>On this page</summary>
+  <nav aria-label="On this page">{{ toc }}</nav>
+</details>
+{% endif %}

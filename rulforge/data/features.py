@@ -5,8 +5,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-
-from rulforge.configs import feature_config
+from rulforge.configs.model_configuration import feature_config
 
 
 DEFAULT_FEATURES = tuple(feature_config()["features"])
@@ -28,62 +27,20 @@ _LOG_FEATURES = ("std", "msra", "rms", "peak_to_peak", "envelope_rms")
 _SCALARS = DEFAULT_FEATURES + _EXTRA[:-2] + tuple("log_" + n for n in _LOG_FEATURES)
 AVAILABLE_FEATURES = _SCALARS + _EXTRA[-2:] + tuple("cumulative_" + n for n in _SCALARS)
 _EPS = 1e-8
+_LEGACY_FFT = hasattr(torch, "rfft")
 
 
-def _finite(x):
-    x = torch.where(x == x, x, torch.zeros_like(x))
-    x = torch.where(x == float("inf"), torch.full_like(x, 1e6), x)
-    return torch.where(x == -float("inf"), torch.full_like(x, -1e6), x)
+def _real_fft(signal, *, onesided=True):
+    if _LEGACY_FFT:
+        return torch.rfft(signal, 1, onesided=onesided)
+    transform = torch.fft.rfft if onesided else torch.fft.fft
+    return torch.view_as_real(transform(signal))
 
 
-def _sqrt_nonnegative(x):
-    # The square root has no finite derivative at zero. Choose zero there.
-    if not (x.requires_grad and torch.is_grad_enabled()):
-        return x.sqrt()
-    positive = x > 0
-    safe = torch.where(positive, x, torch.ones_like(x))
-    return torch.where(positive, safe.sqrt(), torch.zeros_like(x))
-
-
-def _standard_deviation(x, unbiased):
-    if x.shape[-1] == 1:
-        return x[..., 0] * 0.
-    if not (x.requires_grad and torch.is_grad_enabled()):
-        return x.std(dim=-1, unbiased=unbiased)
-    return _sqrt_nonnegative(x.var(dim=-1, unbiased=unbiased))
-
-
-def _nonzero_ratio(numerator, denominator):
-    safe = denominator > 0
-    divisor = torch.where(safe, denominator, torch.ones_like(denominator))
-    return torch.where(safe, numerator / divisor, torch.zeros_like(numerator))
-
-
-def hilbert_envelope(signal, spectrum=None):
-    """Return the magnitude of the analytic signal along the last axis.
-
-    Parameters
-    ----------
-    signal : torch.Tensor
-        Real floating signals with time on the last axis.
-    spectrum : torch.Tensor or None
-        Two-sided FFT with shape (*signal.shape, 2), storing real and imaginary
-        parts on its last axis. Default is ``None``.
-
-    Returns
-    -------
-    torch.Tensor
-        Real-valued signal envelope of the same shape and dtype as signal.
-    """
-    if spectrum is None:
-        spectrum = torch.rfft(signal, 1, onesided=False)
-    size = signal.shape[-1]
-    h = signal.new_zeros(size)
-    h[0] = 1.
-    h[1:(size + 1) // 2] = 2.
-    if size % 2 == 0:
-        h[size // 2] = 1.
-    return torch.ifft(spectrum * h.unsqueeze(-1), 1).norm(dim=-1)
+def _inverse_real_fft(spectrum, length):
+    if _LEGACY_FFT:
+        return torch.irfft(spectrum, 1, signal_sizes=(length,))
+    return torch.fft.irfft(torch.view_as_complex(spectrum), n=length)
 
 
 class FeatureExtractor(nn.Module):
@@ -99,11 +56,11 @@ class FeatureExtractor(nn.Module):
         Positive raw sample count per patch. None resolves to 64. Default is
         ``None``.
     sampling_rate : float or None
-        Positive sampling frequency in Hz. None resolves to 25600 Hz. Default
-        is ``None``.
+        Positive sampling frequency in Hz. Required for features using
+        physical frequency coordinates. Default is ``None``.
     band : sequence of float or None
-        Two increasing passband edges in Hz below Nyquist. None resolves to
-        (100, 1000). Default is ``None``.
+        Two increasing passband edges in Hz below Nyquist. Required for
+        band_energy_ratio. Default is ``None``.
     ema_alpha : float or None
         Coefficient in [0, 1] for cumulative features. None resolves to 0.3.
         Default is ``None``.
@@ -147,11 +104,11 @@ class FeatureExtractor(nn.Module):
             Positive raw sample count per patch. None resolves to 64. Default is
             ``None``.
         sampling_rate : float or None
-            Positive sampling frequency in Hz. None resolves to 25600 Hz. Default
-            is ``None``.
+            Positive sampling frequency in Hz. Required for features using
+            physical frequency coordinates. Default is ``None``.
         band : sequence of float or None
-            Two increasing passband edges in Hz below Nyquist. None resolves to
-            (100, 1000). Default is ``None``.
+            Two increasing passband edges in Hz below Nyquist. Required for
+            band_energy_ratio. Default is ``None``.
         ema_alpha : float or None
             Coefficient in [0, 1] for cumulative features. None resolves to 0.3.
             Default is ``None``.
@@ -182,8 +139,8 @@ class FeatureExtractor(nn.Module):
                        spectral_interval=spectral_interval, spectral_band_width=spectral_band_width)
         self.rul_config = feature_config({key: value for key, value in options.items() if value is not None})
         features = self.rul_config["features"]
-        patch_size, sampling_rate = self.rul_config["patch_size"], self.rul_config["sampling_rate"]
-        band, ema_alpha = self.rul_config["band"], self.rul_config["ema_alpha"]
+        patch_size, ema_alpha = self.rul_config["patch_size"], self.rul_config["ema_alpha"]
+        self.rul_config.update(sampling_rate=sampling_rate, band=band)
         stft_frame = self.rul_config["stft_frame"]
         spectral_interval = self.rul_config["spectral_interval"]
         spectral_band_width = self.rul_config["spectral_band_width"]
@@ -197,15 +154,22 @@ class FeatureExtractor(nn.Module):
             raise ValueError("Unknown features: {}".format(", ".join(sorted(unknown))))
         if not isinstance(patch_size, int) or patch_size < 1:
             raise ValueError("patch_size must be a positive integer")
-        if not math.isfinite(sampling_rate) or sampling_rate <= 0 or not 0 <= ema_alpha <= 1:
-            raise ValueError("Use a positive finite sampling rate and an EMA alpha in [0, 1]")
+        self._names = tuple(self._base_name(name) for name in self.features)
+        frequency_features = {"spectral_centroid", "peak_frequency", "power_mean_frequency",
+                              "power_median_frequency", "occupied_bandwidth",
+                              "max_amplitude_frequency", "band_energy_ratio"}
+        if sampling_rate is None and frequency_features.intersection(self._names):
+            raise ValueError("Supply sampling_rate in Hz for physical frequency features")
+        if sampling_rate is not None and (not math.isfinite(sampling_rate) or sampling_rate <= 0):
+            raise ValueError("sampling_rate must be positive and finite")
+        if not 0 <= ema_alpha <= 1:
+            raise ValueError("ema_alpha must be in [0, 1]")
         self.patch_size = patch_size
         self.sampling_rate = sampling_rate
         self.ema_alpha = ema_alpha
         self.stft_frame = stft_frame
         self.spectral_interval = spectral_interval
         self.spectral_band_width = spectral_band_width
-        self._names = tuple(self._base_name(name) for name in self.features)
         self._cumulative = any(name != base for name, base in zip(self.features, self._names))
         widths = {name: 1 for name in _SCALARS}
         if "stft_magnitude" in self._names:
@@ -316,7 +280,7 @@ class FeatureExtractor(nn.Module):
         from scipy.signal import butter, lfilter, lfilter_zi
 
         nyquist = self.sampling_rate / 2
-        if not 0 < band[0] < band[1] < nyquist:
+        if band is None or len(band) != 2 or not 0 < band[0] < band[1] < nyquist:
             raise ValueError("Band edges must be increasing and below Nyquist")
         b, a = butter(4, [band[0] / nyquist, band[1] / nyquist], btype="band")
         self.filter_pad = 3 * max(len(a), len(b))
@@ -343,10 +307,10 @@ class FeatureExtractor(nn.Module):
         initial = self.filter_initial.to(dtype=signal.dtype, device=signal.device)
 
         def filter_once(data):
-            spectrum = torch.rfft(F.pad(data, (0, self.filter_fft_size - data.shape[-1])), 1)
+            spectrum = _real_fft(F.pad(data, (0, self.filter_fft_size - data.shape[-1])))
             real = spectrum[..., 0] * kernel[..., 0] - spectrum[..., 1] * kernel[..., 1]
             imag = spectrum[..., 0] * kernel[..., 1] + spectrum[..., 1] * kernel[..., 0]
-            filtered = torch.irfft(torch.stack((real, imag), dim=-1), 1, signal_sizes=(self.filter_fft_size,))
+            filtered = _inverse_real_fft(torch.stack((real, imag), dim=-1), self.filter_fft_size)
             return filtered[..., :data.shape[-1]] + initial * data[..., :1]
 
         filtered = filter_once(filter_once(padded).flip([-1])).flip([-1])[..., pad:-pad]
@@ -368,9 +332,9 @@ class FeatureExtractor(nn.Module):
             if name == "std":
                 return get("population_std").clamp_min(_EPS)
             if name == "population_std":
-                return _standard_deviation(x, unbiased=False)
+                return FeatureExtractor._standard_deviation(x, unbiased=False)
             if name == "sample_std":
-                return _standard_deviation(x, unbiased=True)
+                return FeatureExtractor._standard_deviation(x, unbiased=True)
             if name == "sample_variance":
                 return x.var(dim=-1) if n > 1 else x[..., 0] * 0.
             if name == "mean":
@@ -399,7 +363,7 @@ class FeatureExtractor(nn.Module):
             if name == "rms":
                 return (get("square_mean") + _EPS).sqrt()
             if name == "raw_msra":
-                return _sqrt_nonnegative(get("abs")).mean(dim=-1).pow(2)
+                return FeatureExtractor._sqrt_nonnegative(get("abs")).mean(dim=-1).pow(2)
             if name == "msra":
                 return get("raw_msra") + _EPS
             if name == "peak_to_peak":
@@ -410,7 +374,7 @@ class FeatureExtractor(nn.Module):
                 power, deviation, regularize, correction, offset = _MOMENTS[name]
                 moment = get("centered").pow(power).mean(dim=-1)
                 divisor = get(deviation).pow(power)
-                result = moment / (divisor + _EPS) if regularize else _nonzero_ratio(moment, divisor)
+                result = moment / (divisor + _EPS) if regularize else FeatureExtractor._nonzero_ratio(moment, divisor)
                 if correction == "skew":
                     result = result * n ** 2 / ((n - 1) * (n - 2)) if n > 2 else result * 0.
                 elif correction == "kurt":
@@ -422,19 +386,19 @@ class FeatureExtractor(nn.Module):
                 divisor = get(denominator) + epsilon
                 if epsilon or denominator == "legacy_mean_abs":
                     return dividend / divisor
-                return _nonzero_ratio(dividend, divisor)
+                return FeatureExtractor._nonzero_ratio(dividend, divisor)
             if name == "entropy":
                 return -(F.softmax(x, dim=-1) * F.log_softmax(x, dim=-1)).sum(dim=-1)
             if name in ("arcsin_std", "arctan_std"):
                 transformed = x.clamp(-1 + 1e-7, 1 - 1e-7).asin() if name == "arcsin_std" else x.atan()
-                return _standard_deviation(transformed, unbiased=True)
+                return FeatureExtractor._standard_deviation(transformed, unbiased=True)
             if name == "ema":
                 index = torch.arange(n - 1, -1, -1, dtype=x.dtype, device=x.device)
                 weights = (1 - self.ema_alpha) ** index
                 return x[..., 0] * weights[0] + self.ema_alpha * (x[..., 1:] * weights[1:]).sum(dim=-1)
             if name == "spectrum":
                 # A single full FFT also supplies the one-sided magnitude and Hilbert envelope.
-                return torch.rfft(x, 1, onesided=False)
+                return _real_fft(x, onesided=False)
             if name == "magnitude":
                 return get("spectrum").norm(dim=-1)
             if name == "onesided_magnitude":
@@ -452,7 +416,7 @@ class FeatureExtractor(nn.Module):
             if name == "peak_frequency":
                 return get("onesided_frequencies")[get("onesided_magnitude").argmax(dim=-1)]
             if name == "envelope":
-                return hilbert_envelope(x, get("spectrum"))
+                return FeatureExtractor.hilbert_envelope(x, get("spectrum"))
             if name == "envelope_rms":
                 return (get("envelope").pow(2).mean(dim=-1) + _EPS).sqrt()
             if name == "envelope_mean":
@@ -486,9 +450,11 @@ class FeatureExtractor(nn.Module):
             if name == "stft_magnitude":
                 frame = self.stft_frame
                 window = torch.hann_window(frame, periodic=True, dtype=x.dtype, device=x.device)
+                options = {} if _LEGACY_FFT else {"return_complex": True}
                 values = torch.stft(x.reshape(-1, n), n_fft=frame, hop_length=frame,
-                                    win_length=frame, window=window).norm(dim=-1)
-                return values.reshape(*x.shape[:-1], -1)
+                                    win_length=frame, window=window, **options)
+                magnitude = values.norm(dim=-1) if _LEGACY_FFT else values.abs()
+                return magnitude.reshape(*x.shape[:-1], -1)
             raise ValueError("Unknown feature: {}".format(name))
 
         results = []
@@ -499,8 +465,8 @@ class FeatureExtractor(nn.Module):
                 value = value / value.abs().clamp_min(1e-12).sqrt()
             results.append(value)
         if all(value.dim() == x.dim() - 1 for value in results):
-            return _finite(torch.stack(results, dim=-1))
-        return _finite(torch.cat([value.unsqueeze(-1) if value.dim() == x.dim() - 1 else value
+            return FeatureExtractor._finite(torch.stack(results, dim=-1))
+        return FeatureExtractor._finite(torch.cat([value.unsqueeze(-1) if value.dim() == x.dim() - 1 else value
                                   for value in results], dim=-1))
 
     def forward(self, x):
@@ -531,6 +497,65 @@ class FeatureExtractor(nn.Module):
         values = self._patch_features(x).reshape(batch, channels, patches, self.features_per_channel)
         return values.transpose(1, 2).reshape(batch, patches, self.output_channels(channels))
 
+    @staticmethod
+    def _finite(x):
+        x = torch.where(x == x, x, torch.zeros_like(x))
+        x = torch.where(x == float("inf"), torch.full_like(x, 1e6), x)
+        return torch.where(x == -float("inf"), torch.full_like(x, -1e6), x)
+
+    @staticmethod
+    def _sqrt_nonnegative(x):
+        # The square root has no finite derivative at zero. Choose zero there.
+        if not (x.requires_grad and torch.is_grad_enabled()):
+            return x.sqrt()
+        positive = x > 0
+        safe = torch.where(positive, x, torch.ones_like(x))
+        return torch.where(positive, safe.sqrt(), torch.zeros_like(x))
+
+    @staticmethod
+    def _standard_deviation(x, unbiased):
+        if x.shape[-1] == 1:
+            return x[..., 0] * 0.
+        if not (x.requires_grad and torch.is_grad_enabled()):
+            return x.std(dim=-1, unbiased=unbiased)
+        return FeatureExtractor._sqrt_nonnegative(x.var(dim=-1, unbiased=unbiased))
+
+    @staticmethod
+    def _nonzero_ratio(numerator, denominator):
+        safe = denominator > 0
+        divisor = torch.where(safe, denominator, torch.ones_like(denominator))
+        return torch.where(safe, numerator / divisor, torch.zeros_like(numerator))
+
+    @staticmethod
+    def hilbert_envelope(signal, spectrum=None):
+        """Return the magnitude of the analytic signal along the last axis.
+
+        Parameters
+        ----------
+        signal : torch.Tensor
+            Real floating signals with time on the last axis.
+        spectrum : torch.Tensor or None
+            Two-sided FFT with shape (*signal.shape, 2), storing real and imaginary
+            parts on its last axis. Default is ``None``.
+
+        Returns
+        -------
+        torch.Tensor
+            Real-valued signal envelope of the same shape and dtype as signal.
+        """
+        if spectrum is None:
+            spectrum = _real_fft(signal, onesided=False)
+        size = signal.shape[-1]
+        h = signal.new_zeros(size)
+        h[0] = 1.
+        h[1:(size + 1) // 2] = 2.
+        if size % 2 == 0:
+            h[size // 2] = 1.
+        analytic = spectrum * h.unsqueeze(-1)
+        if _LEGACY_FFT:
+            return torch.ifft(analytic, 1).norm(dim=-1)
+        return torch.fft.ifft(torch.view_as_complex(analytic.contiguous())).abs()
+
 
 # power, standard deviation, regularized denominator, correction, offset
 _MOMENTS = {
@@ -554,3 +579,6 @@ _RATIOS = {
     "raw_impulse_factor": ("abs_max", "mean_abs", 0.),
     "signed_crest_factor": ("max", "raw_rms", _EPS),
 }
+
+
+hilbert_envelope = FeatureExtractor.hilbert_envelope

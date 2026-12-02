@@ -7,7 +7,8 @@ import torch
 from torch.utils.data import DataLoader, TensorDataset
 
 from tools._legacy_metrics import distribution_metrics, evaluate_batches, point_metrics
-from rulforge.trainers._state import paired_vectors, snapshot_state
+from rulforge.core.tensors import paired_vectors
+from rulforge.core.training.checkpoint import snapshot_state
 from tools._legacy import fit_supervised
 
 
@@ -74,9 +75,9 @@ class TrainingTest(unittest.TestCase):
         self.assertAlmostEqual(optimizer.param_groups[0]["lr"], 0.25 * 0.5 ** scheduler.last_epoch)
 
     def test_vae_rmse_has_a_finite_gradient_at_zero(self):
-        from rulforge.losses.regression import NormRMSELoss
+        from rulforge.components.generic.losses.squared_error import SquaredErrorLoss
         predictions = torch.zeros(2, requires_grad=True)
-        loss = NormRMSELoss()(predictions, torch.zeros(2))
+        loss = SquaredErrorLoss(norm=True)(predictions, torch.zeros(2))
         loss.backward()
         self.assertEqual(loss.item(), 0.)
         self.assertTrue(torch.equal(predictions.grad, torch.zeros(2)))
@@ -97,7 +98,7 @@ class TrainingTest(unittest.TestCase):
         self.assertIsInstance(model, torch.nn.Module)
 
     def test_graph_preprocessing_has_a_distinct_validation_partition(self):
-        from rulforge.trainers.strategies.sampling.gnn_preprocess import preprocessing_fcstgnn
+        from rulforge.data.sampling.gnn_preprocess import preprocessing_fcstgnn
 
         x_train = [np.full((2, 30, 14), 1)]
         x_val = [np.full((1, 30, 14), 2)]
@@ -114,22 +115,24 @@ class TrainingTest(unittest.TestCase):
 
 class RegistryTest(unittest.TestCase):
     def test_registry_loads_all_active_entries_and_configs(self):
-        from rulforge.models._networks import GRAPH_MODELS
         from rulforge.configs import load_config
-        from rulforge.models._catalog import ACTIVE_GRAPHS, ACTIVE_MODELS
-        from rulforge.trainers.strategies.sampling import build_sampling
+        from rulforge.methods.direct_regression.deterministic.direct_regression import _GRAPH_NETWORKS as ACTIVE_GRAPHS
+        from rulforge.configs import PRESET_NAMES as ACTIVE_MODELS
+        from rulforge.data.sampling import build_sampling
 
-        self.assertEqual(len(ACTIVE_MODELS), 50)
+        removed = {"MSWRLRCN", "MultiScaleConvolutional", "MultiTaskRUL",
+                   "XiangQiangJianQiao", "XCM"}
+        self.assertTrue(removed.isdisjoint(ACTIVE_MODELS))
         self.assertTrue({"bayesrul_" + name for name in ("hnn", "mcd", "de", "lrt", "fo", "rad")}
                         .issubset(ACTIVE_MODELS))
         for method in ACTIVE_MODELS:
             with self.subTest(method=method):
                 config = load_config(method)
                 self.assertTrue(callable(build_sampling(config["training"]["sampling"], config, None)))
-        self.assertEqual(set(ACTIVE_GRAPHS), set(GRAPH_MODELS))
+        self.assertTrue(all(load_config(name)["training"]["sampling"] == "graph" for name in ACTIVE_GRAPHS))
 
     def test_graph_loader_keeps_terminal_order_and_sensor_axis(self):
-        from rulforge.trainers.strategies.sampling.gnn_preprocess import graph_loader
+        from rulforge.data.sampling.gnn_preprocess import graph_loader
 
         windows = np.arange(60, dtype=np.float32).reshape(3, 10, 2)
         targets = np.array([4., 1., 8.], dtype=np.float32)
@@ -144,7 +147,7 @@ class RegistryTest(unittest.TestCase):
         self.assertTrue(torch.equal(x, torch.from_numpy(wide).transpose(1, 2)))
 
     def test_optional_exponential_smoothing_uses_normalized_weights(self):
-        from rulforge.trainers.strategies.sampling.lstm import preprocess_lstm
+        from rulforge.data.sampling.lstm import preprocess_lstm
 
         x = [np.array([[[1.], [3.], [5.]]], dtype=np.float32)]
         labels = [np.array([1.], dtype=np.float32)]
@@ -159,8 +162,8 @@ class RegistryTest(unittest.TestCase):
 
 class FD001ReaderTest(unittest.TestCase):
     def test_fit_uses_training_engines_and_preserves_terminal_targets(self):
-        from rulforge.data.loading import load_data
-        from rulforge.data.readers.cmapss import CmapssReader
+        from benchmarks.datasets.loading import load_data
+        from benchmarks.datasets.readers.cmapss import CmapssReader
 
         root = Path(CmapssReader(fd=1)._CMAPSS_ROOT)
         if not (root / "train_FD001.txt").is_file():

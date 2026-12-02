@@ -4,24 +4,18 @@ Run with the existing test environment containing TensorFlow 2.x. TensorFlow
 is imported here only and is never required by RULForge.
 """
 import argparse
-import ast
 import importlib.util
 from pathlib import Path
 import re
 import sys
-import subprocess
-from types import ModuleType, SimpleNamespace
-from unittest.mock import patch
 
 import numpy as np
 import torch
 from torch import nn
 
-from rulforge import load_config
-from rulforge import models
-from rulforge.architectures.components.keras_compat import CatalogLSTM
-from rulforge.losses.multitask import RULFailureLoss
-from rulforge.trainers._state import binary_event_targets
+from rulforge.configs import load_config
+from rulforge.components.direct_regression import architectures
+from rulforge.components.generic.layers.lstm import CatalogLSTM
 
 
 def _load(path, name):
@@ -30,76 +24,6 @@ def _load(path, name):
     sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
-
-
-def _historical_symbols(checkout, tree_path, symbols, namespace):
-    code = subprocess.check_output(["git", "-C", str(checkout), "show", tree_path], text=True)
-    tree = ast.parse(code, filename=tree_path)
-    tree.body = [statement for statement in tree.body if getattr(statement, "name", None) in symbols]
-    assert len(tree.body) == len(symbols)
-    exec(compile(tree, tree_path, "exec"), namespace)
-    return namespace
-
-
-def _multitask_support(checkout, keras, tf):
-    losses = ModuleType("ceruleo.models.keras.losses")
-    losses.__dict__.update(_historical_symbols(
-        checkout, "0e18ac3dbd7a1bf377b2584f70819481479f52bf:ceruleo/models/keras/losses.py",
-        {"weighted_binary_cross_entropy", "time_to_failure_rul"},
-        dict(K=keras.backend, tf=tf, mse=keras.losses.mse)))
-    dataset = ModuleType("ceruleo.models.keras.dataset")
-    # The pinned catalog only uses the historic base to hold the data shape
-    # and call compile before applying the specialized objective.
-    class ReferenceTrainable:
-        def __init__(self, window, batch_size, step, transformer, *args, **kwargs):
-            self.window = window
-            self.transformer = transformer
-
-        def compile(self):
-            self.model.compile(optimizer=keras.optimizers.Adam(lr=0.001), loss="mse")
-
-    dataset.KerasTrainableModel = ReferenceTrainable
-    sys.modules[losses.__name__] = losses
-    sys.modules[dataset.__name__] = dataset
-    from sklearn.base import BaseEstimator, TransformerMixin
-
-    transformer = _historical_symbols(
-        checkout, "9c0b5cfe685c1173a9c615ccabbb7faf7c618eda:rul_pm/transformation/target.py",
-        {"TTEBinarizer"}, dict(BaseEstimator=BaseEstimator, TransformerMixin=TransformerMixin))
-    labels = np.array([0., 0.199, 0.2, 0.201, 1.], dtype="float32")
-    expected = transformer["TTEBinarizer"]().transform(labels)
-    actual = binary_event_targets(torch.from_numpy(labels), {"failure": .2})
-    np.testing.assert_array_equal(expected, actual[:, 1].numpy())
-    sample = np.array([[.31, 0.], [.34, .7], [.45, .3], [.6, .8], [.1, 1.]], dtype="float32")
-    native = torch.tensor(sample, requires_grad=True)
-    actual_loss = RULFailureLoss()(native, actual)
-    actual_loss.backward()
-    tf_sample = tf.convert_to_tensor(sample)
-    with tf.GradientTape() as tape:
-        tape.watch(tf_sample)
-        expected_loss = losses.time_to_failure_rul({0: 1., 1: 2.})(tf.convert_to_tensor(actual.numpy()), tf_sample)
-    np.testing.assert_allclose(actual_loss.item(), expected_loss.numpy(), atol=1e-6)
-    np.testing.assert_allclose(native.grad.numpy(), tape.gradient(expected_loss, tf_sample).numpy(), atol=1e-6)
-    print("MultiTaskRUL historical target, composite loss and loss gradient match", flush=True)
-
-
-def _recurrent_dropout(tf, native, reference, sample, keras_layers):
-    rng = np.random.RandomState(71)
-    masks = [(rng.random_sample((sample.shape[0], layer.units)) >= .2).astype("float32") / .8
-             for layer in keras_layers for _ in range(4)]
-    for index, layer in enumerate(keras_layers):
-        group = [tf.convert_to_tensor(mask) for mask in masks[index * 4:(index + 1) * 4]]
-        layer.cell.get_recurrent_dropout_mask_for_cell = (
-            lambda inputs, training, count, group=group: group)
-    mask_stream = iter(masks)
-    with patch("rulforge.architectures.components.keras_compat.F.dropout",
-               side_effect=lambda *args, **kwargs: torch.from_numpy(next(mask_stream))):
-        actual = native.train()(torch.from_numpy(sample)).detach().numpy()
-    assert next(mask_stream, None) is None
-    expected = reference(sample, training=True).numpy()
-    np.testing.assert_allclose(actual, expected, atol=3e-6, rtol=1e-5)
-    print("MultiTaskRUL fixed recurrent masks, training output_max_error={:.9g}".format(
-        np.max(np.abs(actual - expected))), flush=True)
 
 
 def _groups(keras, model, name):
@@ -207,7 +131,7 @@ def compare(keras, tf, name, native, reference, shape, explain=None):
                                    atol=1e-7, rtol=1e-6)
     sample = rng.normal(size=(3,) + shape).astype("float64" if name == "MVCNN" else "float32")
     # Ensure the ReLU readout exposes the trunk's signal and gradient.
-    if name not in ("MVCNN", "MultiTaskRUL"):
+    if name != "MVCNN":
         final = keras_groups["dense"][-1]
         expected = reference(sample, training=False).numpy()
         if (expected <= 0.).any():
@@ -238,11 +162,6 @@ def compare(keras, tf, name, native, reference, shape, explain=None):
                                             explain(sample[0])):
             np.testing.assert_allclose(actual_map.numpy(), expected_map, atol=3e-6, rtol=1e-4)
         print("XCM signed spatial and temporal explanation maps match", flush=True)
-    if name == "MultiTaskRUL":
-        targets = binary_event_targets(torch.tensor([0.1, 0.2, 0.6]), {"failure": .2})
-        compiled = reference.compiled_loss(tf.convert_to_tensor(targets.numpy()), expected)
-        np.testing.assert_allclose(RULFailureLoss()(output, targets).item(), compiled.numpy(), atol=1e-6)
-        _recurrent_dropout(tf, native, reference, sample, keras_groups["lstm"])
 
 
 def main():
@@ -262,8 +181,6 @@ def main():
     base = args.checkout / "ceruleo" / "models" / "keras"
     _load(base / "layers.py", "ceruleo.models.keras.layers")
     name = args.model
-    if name == "MultiTaskRUL":
-        _multitask_support(args.checkout, keras, tf)
     source = base / "catalog" / (name + ".py")
     upstream = _load(source, "ceruleo_reference_model")
     arch = load_config(name)["architecture"]
@@ -287,19 +204,12 @@ def main():
             exec(compile(code.replace(old, new), str(source), "exec"), upstream.__dict__)
             keras.backend.set_floatx("float64")
             factory = upstream.MVCNN
-        if name == "MultiTaskRUL":
-            wrapper = factory(arch["layers_lstm"], arch["layers_dense"], shape[0], 32, 1,
-                              SimpleNamespace(n_features=shape[1]), True, None)
-            wrapper.model = wrapper.build_model()
-            wrapper.compile()
-            reference = wrapper.model
-        else:
-            reference = factory(shape, **arch)
+        reference = factory(shape, **arch)
         explain = None
         if name == "XCM":
             reference, extras = reference
             explain = lambda window: upstream.explain(extras, window)
-        native = getattr(models, name)(shape, **arch)
+        native = getattr(architectures, name)(shape, **arch)
         if name == "MVCNN":
             native = native.double()
         compare(keras, tf, name, native, reference, shape, explain=explain)

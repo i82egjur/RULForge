@@ -1,0 +1,51 @@
+name: Modern CPU checks
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installed:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.9"
+            torch: "2.6.0"
+          - python: "3.11"
+            torch: "2.15.0"
+          - python: "3.13"
+            torch: "2.15.0"
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install CPU dependencies and package
+        env:
+          TORCH_VERSION: ${{ matrix.torch }}
+        run: |
+          python -m pip install "torch==${TORCH_VERSION}" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install '.[test]'
+          python -m pip check
+      - run: python -m unittest discover -s tests -v
+      - name: Run installed API smoke test and tutorials
+        run: |
+          cd "${RUNNER_TEMP}"
+          python -m rulforge list methods
+          python "${GITHUB_WORKSPACE}/scripts/smoke_installed.py"
+          for example in direct_regression custom_components custom_method censoring; do
+            cp "${GITHUB_WORKSPACE}/docs/getting-started/examples/${example}.py" .
+            python "${example}.py"
+          done

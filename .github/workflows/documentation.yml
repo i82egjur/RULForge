@@ -1,0 +1,90 @@
+name: Documentation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: Documentation edition
+        type: choice
+        options: [validate, development, stable]
+        default: validate
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'workflow_dispatch' && inputs.edition != 'validate' && 'rulforge-pages-deploy' || format('rulforge-docs-{0}', github.ref) }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      RULFORGE_SOURCE_SHA: ${{ github.sha }}
+      RULFORGE_DOCS_EDITION: ${{ inputs.edition == 'stable' && 'stable' || 'development' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the source revision
+        env:
+          EDITION: ${{ inputs.edition }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$RULFORGE_SOURCE_SHA"
+          case "$EDITION" in
+            development) test "$GITHUB_REF" = refs/heads/main ;;
+            stable)
+              [[ "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+              test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$RULFORGE_SOURCE_SHA"
+              ;;
+          esac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install CPU package and documentation requirements
+        run: |
+          python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install '.[docs]'
+          python -m pip check
+          if [[ "$RULFORGE_DOCS_EDITION" = stable ]]; then
+            test "$GITHUB_REF_NAME" = "v$(python -c 'from importlib.metadata import version; print(version("rulforge"))')"
+          fi
+      - run: python scripts/generate_model_catalog.py --check
+      - name: Verify source docstrings and execute the installed examples
+        run: |
+          python scripts/audit_docstrings.py --source --numpydoc --output "${RUNNER_TEMP}/source-docstrings.csv"
+          cd "${RUNNER_TEMP}"
+          python "${GITHUB_WORKSPACE}/scripts/validate_documentation.py" --examples examples.csv --installed
+      - name: Build Sphinx and validate links and API
+        run: |
+          python -m sphinx -E -a -W --keep-going -b html docs docs/_build/html
+          python scripts/validate_documentation.py --html docs/_build/html
+          python scripts/validate_documentation.py --catalogue docs/_build/html
+          python scripts/audit_docstrings.py --html docs/_build/html --output "${RUNNER_TEMP}/rendered-docstrings.csv"
+          test "$(cat docs/_build/html/source-commit.txt)" = "$RULFORGE_SOURCE_SHA"
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.edition != 'validate' && vars.RULFORGE_PAGES_APPROVED == 'true'
+        with:
+          path: docs/_build/html
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.edition != 'validate' && vars.RULFORGE_PAGES_APPROVED == 'true'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

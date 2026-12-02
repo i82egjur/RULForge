@@ -1,0 +1,63 @@
+{
+  "epochs": 2000,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "early_stopping": 1000,
+  "hidden_dim": 50,
+  "pretrain_epochs": 100,
+  "pretrain_patience": 10,
+  "beta": 1.0,
+  "architecture": {
+    "latent_dim": 7,
+    "encoder_hidden_dim": 10,
+    "feature_dim": 7,
+    "decoder_dims": [
+      20,
+      28
+    ],
+    "dropout": 0.5,
+    "prediction_input": "features"
+  },
+  "architectures": {
+    "model": "cvae_rul",
+    "encoder": "feature_sequence_mlp",
+    "decoder": "variational_mlp",
+    "regressor": "gru"
+  },
+  "losses": {
+    "pretraining": {
+      "name": "variational_mse",
+      "hyperparameters": {
+        "kl_weight": "$beta",
+        "kl_dim": -1
+      }
+    },
+    "pretraining_validation": {
+      "name": "variational_mse",
+      "hyperparameters": {
+        "kl_weight": "$beta",
+        "kl_dim": -1
+      }
+    },
+    "supervised": {
+      "name": "rmse",
+      "hyperparameters": {
+        "epsilon": 1e-08
+      }
+    },
+    "validation": {
+      "name": "rmse"
+    }
+  },
+  "training": {
+    "trainer": "reconstruction",
+    "sampling": "cvae",
+    "builder": "cvae_rul",
+    "representation_loss": "pretraining",
+    "auxiliary_losses": [
+      "pretraining_validation"
+    ],
+    "fine_tuning": "selected",
+    "freeze_labelled_encoder": true
+  }
+}

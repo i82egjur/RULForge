@@ -1,6 +1,7 @@
 """Trajectory inputs and configurable bearing feature extraction."""
 from .features import FeatureExtractor
-from .loading import load_partitions
-from .partitions import SensorPartitions, TrajectoryMetadata
+from .partitions import SensorPartitions
+from .trajectory_metadata import TrajectoryMetadata
+from .survival import SurvivalTarget
 
-__all__ = ["FeatureExtractor", "SensorPartitions", "TrajectoryMetadata", "load_partitions"]
+__all__ = ["FeatureExtractor", "SensorPartitions", "SurvivalTarget", "TrajectoryMetadata"]

@@ -1,14 +1,17 @@
-"""Public API for remaining useful life estimation experiments."""
+"""Tools for estimating remaining useful life."""
+
+from ._version import __version__
 from .catalog import (
-    available_pretraining_losses, available_regression_losses, available_training_protocols, component_catalog,
+    available_methods, available_pretraining_losses, available_regression_losses,
+    available_training_protocols, complete_architectures, component_catalog, method_catalog,
+    reconstruction_architectures,
 )
-from .configs import load_config
 from .evaluation import Evaluator, available_metrics, evaluate_predictions
-from .losses import available_losses
-from .models import available_architectures, available_methods, available_models, experiment, load_model, model_catalog
+from .components._loss_registry import available_losses
 
 __all__ = [
-    "available_architectures", "available_losses", "available_methods", "available_metrics",
+    "Evaluator", "available_losses", "available_methods", "available_metrics",
     "available_pretraining_losses", "available_regression_losses", "available_training_protocols",
-    "available_models", "model_catalog", "component_catalog", "Evaluator", "evaluate_predictions", "experiment", "load_config", "load_model",
+    "complete_architectures", "component_catalog", "evaluate_predictions", "method_catalog",
+    "reconstruction_architectures",
 ]

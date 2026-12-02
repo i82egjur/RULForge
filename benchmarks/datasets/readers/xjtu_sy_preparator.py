@@ -1,0 +1,157 @@
+import os.path
+import numpy as np
+from typing import Tuple, List, Dict, Optional
+from sklearn import preprocessing as scalers
+from .run_files import RunFiles
+from .saving import RunStorage
+from .scaling import ReaderScaling
+
+
+class XjtuSyPreparator:
+    """Prepare and scale XJTU-SY bearing run arrays.
+
+    Parameters
+    ----------
+    fd : int
+        Dataset subset or operating-condition identifier.
+    data_root : str
+        Root directory containing dataset files or preparation outputs.
+    run_split_dist : Dict[str, List[int]] or None
+        Mapping from split names to ordered run identifiers. Default is
+        ``None``.
+    """
+    DEFAULT_WINDOW_SIZE: int = 32768
+    _FD_FOLDERS: Dict[int, str] = {1: "35Hz12kN", 2: "37.5Hz11kN", 3: "40Hz10kN"}
+    _DEFAULT_RUN_SPLIT_DIST: Dict[str, List[int]] = {
+        "dev": [1, 2],
+        "val": [3],
+        "test": [4, 5],
+    }
+
+    def __init__(
+        self,
+        fd: int,
+        data_root: str,
+        run_split_dist: Optional[Dict[str, List[int]]] = None,
+    ) -> None:
+        """See the class documentation for initialization parameters."""
+        self.fd = fd
+        self.data_root = data_root
+        self.run_split_dist = run_split_dist or self._DEFAULT_RUN_SPLIT_DIST
+
+    def prepare_split(self, split: Optional[str] = None) -> None:
+        """Prepare the requested partition for loading.
+
+        Parameters
+        ----------
+        split : str or None
+            Reader partition to load or prepare. Default is ``None``.
+        """
+        run_file_path = self._get_run_file_path(1)
+        if not RunStorage.exists(run_file_path):
+            runs = self._load_raw_runs()
+            runs = self._sort_runs(runs)
+            self._save_efficient(runs)
+        if not os.path.exists(self._get_scaler_path()):
+            features, _ = self.load_runs("dev")
+            scaler = ReaderScaling.fit_scaler(features)
+            ReaderScaling.save_scaler(scaler, self._get_scaler_path())
+
+    def load_runs(self, split: str) -> Tuple[List[np.ndarray], List[np.ndarray]]:
+        """Load the runs assigned to the requested split.
+
+        Parameters
+        ----------
+        split : str
+            Reader partition to load or prepare.
+        """
+        self._validate_split(split)
+        run_idx = self.run_split_dist[split]
+        run_paths = [self._get_run_file_path(idx) for idx in run_idx]
+        features, targets = RunStorage.load_multiple(run_paths)
+
+        return features, targets
+
+    def load_scaler(self) -> scalers.StandardScaler:
+        """Load the fitted sensor scaler.
+
+        Returns
+        -------
+        object
+            Deserialized fitted scaler.
+        """
+        return ReaderScaling.load_scaler(self._get_scaler_path())
+
+    def _load_raw_runs(self) -> Dict[int, Tuple[np.ndarray, np.ndarray]]:
+        file_paths = self._get_csv_file_paths()
+        features = RunStorage.load_raw(
+            file_paths, self.DEFAULT_WINDOW_SIZE, columns=[0, 1], skip_rows=1
+        )
+        targets = RunFiles.get_targets_from_file_paths(
+            file_paths, self._timestep_from_file_path
+        )
+        runs = {idx: (features[idx], targets[idx]) for idx in features}
+
+        return runs
+
+    def _sort_runs(
+        self, runs: Dict[int, Tuple[np.ndarray, np.ndarray]]
+    ) -> Dict[int, Tuple[np.ndarray, np.ndarray]]:
+        sort_idx = {run_idx: np.argsort(t)[::-1] for run_idx, (_, t) in runs.items()}
+        runs = {
+            run_idx: (f[sort_idx[run_idx]], t[sort_idx[run_idx]])
+            for run_idx, (f, t) in runs.items()
+        }
+
+        return runs
+
+    def _get_csv_file_paths(self) -> Dict[int, List[str]]:
+        fd_folder_path = self._get_fd_folder_path()
+        file_paths = {}
+        run_folders = self._get_run_folders(fd_folder_path)
+        for run_idx, run_folder in run_folders.items():
+            run_path = os.path.join(fd_folder_path, run_folder)
+            feature_files = RunFiles.get_files_in_path(run_path)
+            file_paths[run_idx] = feature_files
+
+        return file_paths
+
+    def _get_run_folders(self, split_path: str) -> Dict[int, str]:
+        all_folders = sorted(os.listdir(split_path))
+        run_folders = {
+            int(f[-1]): f
+            for f in all_folders
+            if os.path.isdir(os.path.join(split_path, f))
+        }
+
+        return run_folders
+
+    @staticmethod
+    def _timestep_from_file_path(file_path: str) -> int:
+        file_name = os.path.basename(file_path)
+        time_step = int(file_name.replace(".csv", ""))
+
+        return time_step
+
+    def _save_efficient(self, runs) -> None:
+        for run_idx, (features, targets) in runs.items():
+            RunStorage.save(self._get_run_file_path(run_idx), features, targets)
+
+    def _validate_split(self, split: str) -> None:
+        if split not in ["dev", "val", "test"]:
+            raise ValueError(
+                "XJTU-SY provides a dev, val and test split, "
+                f"but you provided '{split}'."
+            )
+
+    def _get_scaler_path(self) -> str:
+        file_name = f"scaler_{self.run_split_dist['dev']}.pkl"
+        file_path = os.path.join(self._get_fd_folder_path(), file_name)
+
+        return file_path
+
+    def _get_run_file_path(self, run_idx: int) -> str:
+        return os.path.join(self._get_fd_folder_path(), f"run_{run_idx}.npy")
+
+    def _get_fd_folder_path(self) -> str:
+        return os.path.join(self.data_root, self._FD_FOLDERS[self.fd])

@@ -10,7 +10,7 @@ COLUMNS = (
     "phase mode model dataset device seed stage_epochs batch_cap scaler censored_fraction configuration entry "
     "status reason gradient_steps nonzero_gradient_steps test_engines rmse nasa_score log_nasa_score crps picp mpiw "
     "train_seconds eval_seconds wall_seconds peak_cpu_mib peak_gpu_mib picp_90 mpiw_90 nmpiw_90 min_predictive_std "
-    "parameters trainable_parameters checked_optimizer_steps updated_parameter_steps sinkhorn_evaluations "
+    "parameters trainable_parameters checked_optimizer_steps updated_parameter_steps "
     "hyperparameters preprocessing checkpoint run_directory"
 ).split()
 

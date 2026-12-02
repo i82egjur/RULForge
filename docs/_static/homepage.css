@@ -1,0 +1,115 @@
+.rulforge-wordmark {
+    padding-top: 1.75rem;
+    color: var(--lumina-text-muted);
+    text-align: center;
+}
+
+.rulforge-wordmark p {
+    margin-bottom: 0.6rem;
+}
+
+.rulforge-wordmark strong {
+    margin-inline-end: 0.4em;
+    color: var(--lumina-text);
+    font-size: 1.4rem;
+}
+
+.rulforge-mark {
+    display: block;
+    margin: 0 auto 0.6rem;
+    color: var(--lumina-text-muted);
+}
+
+#a-pytorch-library-for-remaining-useful-life-estimation > h1 {
+    max-inline-size: 23ch;
+    margin: 0 auto 0.7rem;
+    font-size: 2rem;
+    font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.rulforge-tagline {
+    color: var(--lumina-text-muted);
+    text-align: center;
+    text-wrap: balance;
+}
+
+.rulforge-home-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-bottom: 1.65rem;
+    border-bottom: 1px solid var(--lumina-border);
+    font-weight: 600;
+}
+
+.rulforge-home-links > a {
+    margin: 0.25rem 0.7rem;
+}
+
+.rulforge-capabilities > ul,
+#tutorial-guide {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem 1.4rem;
+}
+
+.rulforge-capabilities > ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    padding: 0;
+    list-style: none;
+}
+
+.rulforge-capabilities li {
+    border-top: 1px solid var(--lumina-border);
+    padding-top: 0.65rem;
+    list-style: none;
+}
+
+.rulforge-capabilities li > p:first-child {
+    font-weight: 600;
+}
+
+.rulforge-capabilities li > p {
+    margin: 0 0 0.2rem;
+}
+
+#tutorial-guide > h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+#tutorial-guide h3 {
+    margin: 0;
+}
+
+#a-pytorch-library-for-remaining-useful-life-estimation > section {
+    margin-top: 2rem;
+}
+
+.rulforge-workflow {
+    display: flow-root;
+}
+
+.rulforge-workflow img {
+    float: inline-end;
+    max-width: 46%;
+    height: auto;
+    margin: 0 0 1rem 1rem;
+    color-scheme: light;
+}
+
+[data-theme="dark"] .rulforge-workflow img {
+    color-scheme: dark;
+}
+
+@media (max-width: 48rem) {
+    .rulforge-workflow img {
+        display: block;
+        float: none;
+        max-width: 100%;
+        margin: 0 auto 1rem;
+    }
+}

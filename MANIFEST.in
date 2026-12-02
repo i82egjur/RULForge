@@ -1,0 +1,5 @@
+include README.md CHANGELOG.md CONTRIBUTING.md CITATION.cff
+include docs/requirements.txt
+recursive-include third_party/licenses *.txt
+global-exclude codex_*.md
+prune reports

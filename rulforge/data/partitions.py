@@ -1,50 +1,9 @@
 """Pre-windowed, ordered trajectories supplied by the dataset readers."""
-from dataclasses import dataclass
-from typing import Optional, Sequence, Tuple
 
 import numpy as np
-
-
-@dataclass
-class TrajectoryMetadata:
-    """Optional IDs and per-window metadata, ordered like the sensor
-    trajectories.
-
-    Parameters
-    ----------
-    ids : Tuple or None
-        One identifier per trajectory, in the same order as its sensor windows.
-        Default is ``None``.
-    timestamps : Tuple or None
-        Elapsed times in dataset units for each window, grouped by trajectory.
-        Default is ``None``.
-    censored : Tuple or None
-        Per-trajectory Boolean masks with one censoring flag per window.
-        Default is ``None``.
-    """
-
-    ids: Optional[Tuple] = None
-    timestamps: Optional[Tuple] = None
-    censored: Optional[Tuple] = None
-
-    def validate(self, features):
-        """Check that metadata aligns with the supplied trajectory windows.
-
-        Parameters
-        ----------
-        features : sequence of array-like
-            Chronological trajectories of sensor windows with shape (windows, time,
-            channels).
-        """
-        if self.ids is not None and len(self.ids) != len(features):
-            raise ValueError("Provide one ID per trajectory")
-        for name in ("timestamps", "censored"):
-            values = getattr(self, name)
-            if values is not None and (
-                    len(values) != len(features) or any(
-                        np.asarray(value).shape != (len(run),)
-                        for run, value in zip(features, values))):
-                raise ValueError("Provide one {} value per window in each trajectory".format(name))
+from dataclasses import dataclass
+from typing import Optional, Sequence
+from .trajectory_metadata import TrajectoryMetadata
 
 
 @dataclass
@@ -68,9 +27,6 @@ class SensorPartitions:
     dataset : str or None
         Dataset identifier, such as ``'FD001'`` or ``'FEMTO1'``. Default is
         ``None``.
-    censored_proportion : float or None
-        Fraction of eligible trajectories affected by censoring. None delegates
-        to the preset. Default is ``None``.
     validation_labels_known : bool
         Use ground-truth validation RUL where the method can exploit it.
         Default is ``False``.
@@ -81,19 +37,25 @@ class SensorPartitions:
         Optional metadata aligned with the corresponding split. Default is
         ``None``.
     pretraining : sequence of array-like or None
-        Unlabelled sensor trajectories for a modular reconstruction stage.
+        Unlabelled sensor trajectories for methods with a label-free stage.
         Each array is shaped (windows, time, channels). Default is None.
+    training_censored : sequence of array-like or None
+        Boolean masks aligned to training windows, supported by censor-aware methods.
+    shared_validation_runs : bool or None
+        Identify paired training and validation segments for health matching.
+        None preserves the legacy partition convention.
     """
 
     train: tuple
     validation: tuple
     test: tuple
     dataset: Optional[str] = None
-    censored_proportion: Optional[float] = None
     validation_labels_known: bool = False
     validation_metadata: Optional[TrajectoryMetadata] = None
     test_metadata: Optional[TrajectoryMetadata] = None
     pretraining: Optional[Sequence] = None
+    training_censored: Optional[Sequence] = None
+    shared_validation_runs: Optional[bool] = None
 
     def __post_init__(self):
         """Validate window, target and metadata alignment across the splits."""
@@ -103,6 +65,10 @@ class SensorPartitions:
             if any(len(run) != len(target) and (index != 2 or len(target) != 1)
                    for run, target in zip(features, labels)):
                 raise ValueError("Window and RUL counts differ within a trajectory")
+        if self.training_censored is not None:
+            TrajectoryMetadata(censored=self.training_censored).validate(self.train[0])
+            if any(np.asarray(mask).dtype != np.bool_ for mask in self.training_censored):
+                raise ValueError("Censoring masks must contain Boolean values")
         for split, metadata in ((self.validation, self.validation_metadata), (self.test, self.test_metadata)):
             if metadata is not None:
                 metadata.validate(split[0])
@@ -114,10 +80,8 @@ class SensorPartitions:
         ----------
         observed : array-like
             Prediction targets in dataset units and in their reported order.
-        validation : tuple
-            Pair of feature trajectories and RUL trajectories. Each run contains
-            windows with shape (windows, time, channels). Test runs can supply a
-            single terminal target. Default is ``False``.
+        validation : bool
+            Align to the validation split when true. Otherwise align to test.
 
         Returns
         -------
@@ -127,7 +91,7 @@ class SensorPartitions:
         """
         features, labels = self.validation if validation else self.test
         metadata = self.validation_metadata if validation else self.test_metadata
-        targets = [np.asarray(target).reshape(-1) for target in labels]
+        targets = [np.asarray(target).reshape(len(target), -1)[:, -1] for target in labels]
         # Some readouts produce one output per trajectory. Others score every window.
         for terminal in (False, True):
             if not terminal and any(len(run) != len(target) for run, target in zip(features, targets)):
@@ -146,45 +110,49 @@ class SensorPartitions:
             return result
         return {}
 
+    @staticmethod
+    def complete_trajectories(features, labels):
+        """Select trajectories with a final RUL of at most one.
 
-def complete_trajectories(features, labels):
-    """Select trajectories with a final RUL of at most one.
+        Parameters
+        ----------
+        features : sequence of array-like
+            Chronological trajectories of sensor windows with shape (windows, time,
+            channels).
+        labels : array-like
+            One temporal coordinate per observation, in a consistent time or RUL
+            unit.
 
-    Parameters
-    ----------
-    features : sequence of array-like
-        Chronological trajectories of sensor windows with shape (windows, time,
-        channels).
-    labels : array-like
-        One temporal coordinate per observation, in a consistent time or RUL
-        unit.
+        Returns
+        -------
+        tuple of list
+            Selected sensor trajectories and their aligned RUL vectors.
+        """
+        complete = [index for index, target in enumerate(labels) if np.asarray(target).reshape(-1)[-1] <= 1]
+        if not complete:
+            raise ValueError("At least one complete training trajectory is required")
+        return [features[index] for index in complete], [labels[index] for index in complete]
 
-    Returns
-    -------
-    tuple of list
-        Selected sensor trajectories and their aligned RUL vectors.
-    """
-    complete = [index for index, target in enumerate(labels) if np.asarray(target).reshape(-1)[-1] <= 1]
-    if not complete:
-        raise ValueError("At least one complete training trajectory is required")
-    return [features[index] for index in complete], [labels[index] for index in complete]
+    @staticmethod
+    def training_label_scale(labels):
+        """Get the positive maximum RUL used to scale training labels.
+
+        Parameters
+        ----------
+        labels : array-like
+            One temporal coordinate per observation, in a consistent time or RUL
+            unit.
+
+        Returns
+        -------
+        float
+            Positive maximum RUL across the supplied vectors, in dataset units.
+        """
+        scale = float(max(np.max(target) for target in labels))
+        if not np.isfinite(scale) or scale <= 0:
+            raise ValueError("RUL scaling requires a positive finite training maximum")
+        return scale
 
 
-def training_label_scale(labels):
-    """Get the positive maximum RUL used to scale training labels.
-
-    Parameters
-    ----------
-    labels : array-like
-        One temporal coordinate per observation, in a consistent time or RUL
-        unit.
-
-    Returns
-    -------
-    float
-        Positive maximum RUL across the supplied vectors, in dataset units.
-    """
-    scale = float(max(np.max(target) for target in labels))
-    if not np.isfinite(scale) or scale <= 0:
-        raise ValueError("RUL scaling requires a positive finite training maximum")
-    return scale
+complete_trajectories = SensorPartitions.complete_trajectories
+training_label_scale = SensorPartitions.training_label_scale
